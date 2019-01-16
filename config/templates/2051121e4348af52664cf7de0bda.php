@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http://oipf.test';
 $client_id = "2051121e4348af52664cf7de0bda";
 $config = [
   'business_id' => '414',
@@ -34,8 +33,6 @@ $config = [
   "client_id" => $client_id,
   "client_secret" => "6afed34f",
   "api_token" => "ccc21f1fe143424a94cf855c9495a7c1",
-  "home" => $baseUrl . "/logged",
-  "continue_url" => $baseUrl,
   'templates' => [
     "client_id" => $client_id,
     "api_token" => "ccc21f1fe143424a94cf855c9495a7c1",

@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http://clubrahbord.com' ;
 $config = [
     'business_id' => '1265' ,
 	'tree' => [
@@ -23,8 +22,6 @@ $config = [
 	"client_id" => "60884c5949c0981be9f929341049",
 	"client_secret" => "02180d22",
 	"api_token" => "3a14364904694f60b547faf5b67c34ae",
-    "home" => $baseUrl."/logged",
-    "continue_url" => $baseUrl,
     'templates' => [
         'supportNumber' => '' ,
         'logo' => '',

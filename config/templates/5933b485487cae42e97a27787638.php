@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http:/avand.oipf.ir';
 $client_id = "5933b485487cae42e97a27787638";
 $config = [
   'business_id' => '1154',
@@ -24,8 +23,6 @@ $config = [
   "client_id" => $client_id,
   "client_secret" => "7d47a6d9",
   "api_token" => "f1dfa6187cb0459b8f5e96d4d23c8158",
-  "home" => $baseUrl . "/logged",
-  "continue_url" => $baseUrl,
   "full_access_users" =>[
 //      2051,	// khodadadi
       5964,	// maghool

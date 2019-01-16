@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'https://myfanap.com';
 $config = [
   'business_id' => '125',
   'tree' => [
@@ -23,8 +22,6 @@ $config = [
   "client_id" => "84994fec93b1402825b650db",
   "client_secret" => "faf31924",
   "api_token" => "758f7be0eb3e4df19b527d1c09b995c5",
-  "home" => $baseUrl . "/logged",
-  "continue_url" => $baseUrl,
   "full_access_users" =>[
       2051,
       5964 ,
