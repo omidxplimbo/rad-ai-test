@@ -6,74 +6,52 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http://ifanap.test';
-$client_id = "2051121e4348af52664cf7de0bda";
+$baseUrl = 'http://radapi.test' ;
 $config = [
-    'business_id' => '414',
+    'business_id' => '2401',
     'tree' => [
-        'root' => '81',
-        'business' => '81',
-        'product' => '82',
-        'competition' => '165'
+        'root' => '201' ,
+        'business' => '325' ,
+        'product' => '323',
+        'service' => '322',
+        'content' => '421',
+        'collection' => '681' ,
+        'competition' => '607'
     ],
-    "elasticIndex" => "sample_avand_index",
-    "elasticNode" => "sample_avand_node",
-    "service" => "http://sandbox.fanapium.com:8080/",
+    "service" => "http://sandbox.pod.land:8080/",
     "sso" => "https://accounts.pod.land/oauth2/",
+    'elasticIndex' => 'sample_tourism_index',
+    'elasticNode' => 'sample_tourism_node',
     "sso_service" => "https://accounts.pod.land/",
-    "client_id" => $client_id,
-    "client_secret" => "6afed34f",
-    "api_token" => "ccc21f1fe143424a94cf855c9495a7c1",
-    "home" => $baseUrl . "/logged",
-    "full_access_users" => [
-        2051,
-        5964 /*behnam maghoul*/,
-        2191,
-        78348,
-        209,
-        186,
-        165,
-        83194,
-        140,
-        277,
-        185,
-        18070,
-        //880, /*sh.shahmir*/
-        // 209, /*a.avatefi*/
-        //165 /*m.taghvaei*/
-        6057 //ssoId omid salmani
-    ],
+    "client_id" => "17141p05c848c0b1b1ea4f14043dc6",
+    "client_secret" => "3d46fac8",
+    "api_token" => "2d8369c380944ce6b4e94a056825f95d",
+    "home" => $baseUrl."/logged",
     "continue_url" => $baseUrl,
+    "full_access_users" =>[
+        2191
+    ],
     'templates' => [
-        "client_id" => $client_id,
-        'logo' => '/images/logo/fanap.png',
-        'logoLink' => 'https://fanap.ir',
-        'supportNumber' => '021-89514142',
-        'customCss' => '',
-        'title' => 'آوند',
-        'description' => 'آوند',
-        'keywords' => 'آوند',
-        'icons' => [
-            'icon1' => [
-                'name' => "پست الکترونیک فناپ",
-                'icon' => "icon_opened-email-envelope",
-                'url' => "https://accounts.pod.land/oauth2/authorize/?response_type=code&redirect_uri=https%3A%2F%2Fmail.fanap.ir%2Fpublic%2Fpreauth.jsp&client_id=1d796d4286ac4c84aec7abv0&prompt=none",
+        'logo' => '/avand/images/logo/oil.png',
+        'logoLink' => 'http://www.oict.ir',
+        'customCss' => '/avand/css/custom/oipf.css' ,
+        'title' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
+        'description' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
+        'keywords' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
+        'hasTouca' => false,
+        'hasEfanap' => false,
+        'ios' => [
+            "maintenance" => [
+                "status" => "0",
+                "image_url" => ""
             ],
-            'icon2' => [
-                'name' => "رویداد ها",
-                'icon' => "icon_wall-calendar-with-lines",
-                'url' => "/events",
-            ],
-            'icon3' => [
-                'name' => "علاقه مندی ها",
-                'icon' => "icon_favorite",
-                'url' => "/favorite",
-            ],
-            'icon4' => [
-                'name' => "سامانه یکپارچه فناپ",
-                'icon' => "icon_fanap",
-                'url' => "https://e.fanap.ir",
-            ],
+            "version" => [
+                "version" => 100,
+                "image_url" => "",
+                "url" => ""
+            ]
         ],
     ]
 ];
+
+
