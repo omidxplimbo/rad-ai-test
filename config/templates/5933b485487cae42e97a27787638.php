@@ -16,7 +16,6 @@ $config = [
   ],
   "elasticIndex" => "bank_oipf_index",
   "elasticNode" => "bank_oipf_node",
-  //  "service" => "http://10.20.17.23:8080/",
   "service" => "http://10.20.17.15:8003/srv/core/",
   "sso" => "http://10.20.17.12:8080/oauth2/",
   "sso_service" => "http://10.20.17.12:8080/",
