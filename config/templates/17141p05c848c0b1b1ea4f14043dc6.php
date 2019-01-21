@@ -37,7 +37,8 @@ $config = [
         5964,
         140,
         186,
-        17159
+        17159,
+        18070 //amirian
     ],
     'templates' => [
         'logo' => '/avand/images/logo/oil.png',
