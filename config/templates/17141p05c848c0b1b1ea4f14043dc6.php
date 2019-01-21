@@ -13,7 +13,9 @@ $config = [
         'business' => '325' ,
         'product' => '323',
         'service' => '322',
-        'content' => '421'
+        'content' => '421',
+        'collection' => '681',
+        'competition' => '607'
     ],
     "service" => "http://sandbox.pod.land:8080/",
     "sso" => "https://accounts.pod.land/oauth2/",
