@@ -28,7 +28,8 @@ $config = [
       4612,	// r.firouz
       1825,	// barzegar
       2191,	// ranjbar
-      1861	// bagheri
+      1861,	// bagheri
+      18070 // amirian
   ],
   'templates' => [
     "client_id" => $client_id,

@@ -27,7 +27,8 @@ $config = [
       5964 ,
       2191,
       1861,
-      830 // nasir zade
+      830, // nasir zade
+      18070 //amirian
   ],
   'templates' => [
     'logo' => '/avand/images/logo/fanap.png',

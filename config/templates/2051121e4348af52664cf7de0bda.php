@@ -24,6 +24,7 @@ $config = [
     140,
     277,
     185,
+    18070 //amirian
   ],
   "elasticIndex" => "sample7_avand_index",
   "elasticNode" => "sample7_avand_node",
