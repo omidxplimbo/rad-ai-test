@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<project name="uikitPlatform" default="build">
+<project name="radApi" default="build">
 
     <property name="build-dir" value="${basedir}/build" />
     <property name="toolsdir" value="/usr/bin/" />
@@ -38,9 +38,7 @@
         <delete dir="${basedir}/build/code-browser"/>
         <delete dir="${basedir}/build/coverage"/>
         <delete dir="${basedir}/spod_fanapium"/>
-        <delete dir="${basedir}/spod_uikit"/>
         <delete dir="${basedir}/vendor"/>
-        <delete dir="${basedir}/node_modules"/>
         <delete dir="${basedir}/build/logs"/>
         <delete dir="${basedir}/build/pdepend"/>
     </target>
