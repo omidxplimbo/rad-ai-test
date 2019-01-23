@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http://tourism.test' ;
 $config = [
     'business_id' => '2401',
     'tree' => [
@@ -14,7 +13,9 @@ $config = [
         'business' => '325' ,
         'product' => '323',
         'service' => '322',
-        'content' => '421'
+        'content' => '421',
+        'collection' => '681',
+        'competition' => '607'
     ],
     "service" => "http://sandbox.pod.land:8080/",
     "sso" => "https://accounts.pod.land/oauth2/",
@@ -24,8 +25,6 @@ $config = [
     "client_id" => "17141p05c848c0b1b1ea4f14043dc6",
     "client_secret" => "3d46fac8",
     "api_token" => "2d8369c380944ce6b4e94a056825f95d",
-    "home" => $baseUrl."/logged",
-    "continue_url" => $baseUrl,
     'full_access_users' =>[
         2051,
         2191,
@@ -38,7 +37,8 @@ $config = [
         5964,
         140,
         186,
-        17159
+        17159,
+        18070 //amirian
     ],
     'templates' => [
         'logo' => '/avand/images/logo/oil.png',

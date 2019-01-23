@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http://avand.bpi.ir';
 $client_id = "5933b485487cae42e97a27787638";
 $config = [
   'business_id' => '125',
@@ -24,14 +23,13 @@ $config = [
   "client_id" => "17062tf63146758c3928cb17f1efcf",
   "client_secret" => "60a6834e",
   "api_token" => "ac3a0339a0bd48609d6b725e7470dd41",
-  "home" => $baseUrl . "/logged",
-  "continue_url" => $baseUrl,
   "full_access_users" =>[
       2051,
       5964 ,
       2191,
       1861,
-      830 // nasir zade
+      830, // nasir zade
+      18070 //amirian
   ],
   'templates' => [
     'logo' => '/images/logo/fanap.png',

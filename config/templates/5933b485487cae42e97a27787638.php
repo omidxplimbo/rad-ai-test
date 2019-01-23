@@ -6,7 +6,6 @@
  * Time: 12:03 PM
  */
 
-$baseUrl = 'http:/avand.oipf.ir';
 $client_id = "5933b485487cae42e97a27787638";
 $config = [
   'business_id' => '1154',
@@ -17,22 +16,20 @@ $config = [
   ],
   "elasticIndex" => "bank_oipf_index",
   "elasticNode" => "bank_oipf_node",
-  //  "service" => "http://10.20.17.23:8080/",
   "service" => "http://10.20.17.15:8003/srv/core/",
   "sso" => "http://10.20.17.12:8080/oauth2/",
   "sso_service" => "http://10.20.17.12:8080/",
   "client_id" => $client_id,
   "client_secret" => "7d47a6d9",
   "api_token" => "f1dfa6187cb0459b8f5e96d4d23c8158",
-  "home" => $baseUrl . "/logged",
-  "continue_url" => $baseUrl,
   "full_access_users" =>[
 //      2051,	// khodadadi
       5964,	// maghool
       4612,	// r.firouz
       1825,	// barzegar
       2191,	// ranjbar
-      1861	// bagheri
+      1861,	// bagheri
+      18070 // amirian
   ],
   'templates' => [
     "client_id" => $client_id,

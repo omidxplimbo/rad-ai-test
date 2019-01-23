@@ -11,3 +11,6 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+.idea/
+/config/templates/*.test.php
+/config/templates/*.dev.php
