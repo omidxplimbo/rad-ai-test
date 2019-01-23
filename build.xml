@@ -3,7 +3,7 @@
 <project name="radApi" default="build">
 
     <property name="build-dir" value="${basedir}/build" />
-    <property name="toolsdir" value="/usr/bin/" />
+    <property name="toolsdir" value="/usr/local/bin/" />
 
     <target name="build" depends="prepare,lint,phploc-ci,pdepend,phpmd-ci,phpcs-ci,phpcpd-ci,phpunit,phpdox"/>
 
