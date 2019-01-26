@@ -9,11 +9,12 @@
     "license": "MIT",
     "require": {
         "php": "^7.1.3",
+        "cms/system": "@dev",
+        "fanap/platform": "@dev",
         "fideloper/proxy": "^4.0",
         "laravel/framework": "5.7.*",
         "laravel/tinker": "^1.0",
-        "cms/system": "@dev",
-        "fanap/platform": "@dev"
+        "yajra/laravel-oci8": "^5.7"
     },
     "require-dev": {
         "beyondcode/laravel-dump-server": "^1.0",

@@ -164,7 +164,7 @@ return [
 
         Cms\System\CmsServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
-
+        Yajra\Oci8\Oci8ServiceProvider::class,
         /*
          * Package Service Providers...
          */
