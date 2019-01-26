@@ -2,17 +2,15 @@
 
 return [
     'oracle' => [
-        'driver'         => 'oracle',
-        'tns'            => env('DB_TNS', 'magrathea'),
-        'host'           => env('DB_HOST', ''),
-        'port'           => env('DB_PORT', '1521'),
-        'database'       => env('DB_DATABASE', ''),
-        'username'       => env('DB_USERNAME', ''),
-        'password'       => env('DB_PASSWORD', ''),
-        'charset'        => 'utf8',
-        'prefix' => '',
-        'prefix_schema'  =>  '',
-        'edition'        =>  '',
-        'server_version' =>  '',
+        'driver' => 'oracle',
+        'host' => env('DB_HOST', '172.16.110.28'),
+        'port' => env('DB_PORT', '1525'),
+        'database' => env('DB_DATABASE', 'PDB_FPSPS_DETC'),
+        'service_name' => 'PDB_FPSPS_DETC',
+        'username' => env('DB_USERNAME', 'FPSPS_ETC'),
+        'password' => env('DB_PASSWORD', strtolower('FPSPS_ETC')),
+        'charset' => env('DB_CHARSET', 'UTF8'),
+        'prefix' => env('DB_PREFIX', ''),
+        'prefix_schema' => env('DB_SCHEMA_PREFIX', ''),
     ],
 ];
