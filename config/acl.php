@@ -1,10 +1,10 @@
 <?php
 $clientId = $_SERVER['HTTP_CLIENT_ID'];
 $uri = explode('?',$_SERVER['REQUEST_URI']);
-if(!empty($clientId)){
+if(!empty($clientId)) {
     include 'templates/'.$clientId.'.php';
     return $config['full_access_users'];
 }
-if(is_null($config) && $uri[0] != "/api/cms/universals/images"){
+if(is_null($config) && $uri[0] != "/api/cms/universals/images") {
     die('HTTP_CLIENT_ID Not Authorized');
 }
