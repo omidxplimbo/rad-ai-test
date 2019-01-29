@@ -3,7 +3,7 @@
 return [
     'oracle' => [
         'driver' => 'oracle',
-        'host' => env('DB_HOST', '172.16.110.28'),
+        'host' => env('DB_HOST', 'orgnrfpspsd0201.fns'),
         'port' => env('DB_PORT', '1525'),
         'database' => env('DB_DATABASE', 'PDB_FPSPS_DETC'),
         'service_name' => 'PDB_FPSPS_DETC',
