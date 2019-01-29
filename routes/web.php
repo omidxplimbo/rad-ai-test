@@ -12,5 +12,5 @@
 */
 
 Route::get('/', function () {
-    dd (\DB::connection()->getPdo());
+    return response(\App\User::all());
 });
