@@ -84,7 +84,7 @@ return [
 
         'oracle' => [
             'driver' => 'oracle',
-            'host' =>'orgnrfpspsd0201.fns',
+            'host' =>'172.16.110.28', // orgnrfpspsd0201.fns
             'port' => '1525',
             'database' => 'PDB_FPSPS_DETC',
             'service_name' => 'PDB_FPSPS_DETC',
