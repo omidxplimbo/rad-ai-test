@@ -11,6 +11,4 @@
 |
 */
 
-Route::get('/', function () {
-    return response(\App\User::all());
-});
+Route::get('/', function () {});

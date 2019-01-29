@@ -1,4 +1,5 @@
 <?php
+ini_set('error_reporting', ~E_NOTICE);
 $clientId = $_SERVER['HTTP_CLIENT_ID'];
 $uri = explode('?',$_SERVER['REQUEST_URI']);
 if(!empty($clientId)) {
