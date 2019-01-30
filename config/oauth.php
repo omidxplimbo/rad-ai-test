@@ -7,6 +7,6 @@ if(!empty($clientId)) {
     include 'templates/'.$clientId.'.php';
     return $config;
 }
-if(is_null($config) && $uri[0] != "/api/cms/universals/images") {
-   //die('HTTP_CLIENT_ID Not Authorized');
+if(is_null($config)) {
+   die('HTTP_CLIENT_ID Not Authorized');
 }

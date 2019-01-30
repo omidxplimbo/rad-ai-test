@@ -25,7 +25,8 @@ $config = [
         140,
         277,
         185,
-        18070
+        18070,
+        83194
     ],
     "elasticIndex" => "sample7_avand_index",
     "elasticNode" => "sample7_avand_node",
