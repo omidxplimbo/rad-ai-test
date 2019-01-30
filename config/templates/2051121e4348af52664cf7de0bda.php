@@ -13,7 +13,8 @@ $config = [
         'root' => '81',
         'business' => '81',
         'product' => '82',
-        'collection' => '681'
+        'collection' => '681',
+        'competition' => '607'
     ],
     "full_access_users" => [
         2051,
