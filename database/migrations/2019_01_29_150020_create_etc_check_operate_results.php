@@ -15,9 +15,9 @@ class CreateEtcCheckOperateResults extends Migration
     {
         Schema::create('etc_check_operate_results', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('call_id');
+            $table->integer('call_check_id');
             $table->text('description');
-            $table->integer('result');
+            $table->integer('const_check_id');
         });
     }
 
