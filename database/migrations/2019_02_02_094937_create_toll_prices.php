@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcCheckOperateResults extends Migration
+class CreateTollPrices extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,13 @@ class CreateEtcCheckOperateResults extends Migration
      */
     public function up()
     {
-        Schema::create('etc_check_operate_results', function (Blueprint $table) {
+        Schema::create('toll_prices', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('call_check_id');
-            $table->text('description');
-            $table->integer('const_check_id');
+            $table->decimal('price');
+            $table->integer('gateway_serial');
+            $table->integer('tsp_serial');
+            $table->integer('version');
+            $table->timestamps();
         });
     }
 
@@ -28,6 +30,6 @@ class CreateEtcCheckOperateResults extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_check_operate_results');
+        Schema::dropIfExists('toll_prices');
     }
 }

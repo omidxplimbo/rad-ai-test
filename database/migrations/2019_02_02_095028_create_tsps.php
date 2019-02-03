@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcGateways extends Migration
+class CreateTsps extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,10 @@ class CreateEtcGateways extends Migration
      */
     public function up()
     {
-        Schema::create('etc_gateways', function (Blueprint $table) {
+        Schema::create('tsps', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name');
+            $table->integer('sso_id');
             $table->integer('serial');
-            $table->integer('tsp_serial');
             $table->timestamps();
         });
     }
@@ -29,6 +28,6 @@ class CreateEtcGateways extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_gateways');
+        Schema::dropIfExists('tsps');
     }
 }

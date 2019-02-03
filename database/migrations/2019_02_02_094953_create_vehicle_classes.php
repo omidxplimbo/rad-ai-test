@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcVehicleClasses extends Migration
+class CreateVehicleClasses extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEtcVehicleClasses extends Migration
      */
     public function up()
     {
-        Schema::create('etc_vehicle_classes', function (Blueprint $table) {
+        Schema::create('vehicle_classes', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
             $table->timestamps();
@@ -27,6 +27,6 @@ class CreateEtcVehicleClasses extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_vehicle_classes');
+        Schema::dropIfExists('vehicle_classes');
     }
 }

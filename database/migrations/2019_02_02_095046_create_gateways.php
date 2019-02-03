@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcTspConfigs extends Migration
+class CreateGateways extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,13 @@ class CreateEtcTspConfigs extends Migration
      */
     public function up()
     {
-        Schema::create('etc_tsp_configs', function (Blueprint $table) {
+        Schema::create('gateways', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('camera_serial');
+            $table->string('name');
+            $table->integer('serial');
+            $table->string('latitude');
+            $table->string('longitude');
             $table->integer('tsp_serial');
-            $table->integer('gateway_serial');
-            $table->integer('accuracy_front_license');
-            $table->integer('accuracy_back_license');
-            $table->integer('accuracy_vehicle_class');
-            $table->integer('version');
             $table->timestamps();
         });
     }
@@ -33,6 +31,6 @@ class CreateEtcTspConfigs extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_tsp_configs');
+        Schema::dropIfExists('gateways');
     }
 }

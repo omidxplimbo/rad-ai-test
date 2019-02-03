@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcSelfDeclarations extends Migration
+class CreateTspConfigs extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,15 @@ class CreateEtcSelfDeclarations extends Migration
      */
     public function up()
     {
-        Schema::create('etc_self_declarations', function (Blueprint $table) {
+        Schema::create('tsp_configs', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('provider_id');
+            $table->integer('camera_serial');
+            $table->integer('tsp_serial');
             $table->integer('gateway_serial');
-            $table->integer('license');
-            $table->integer('sso_id');
-            $table->integer('traverse_time');
+            $table->integer('accuracy_front_license');
+            $table->integer('accuracy_back_license');
+            $table->integer('accuracy_vehicle_class');
+            $table->integer('version');
             $table->timestamps();
         });
     }
@@ -31,6 +33,6 @@ class CreateEtcSelfDeclarations extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_self_declarations');
+        Schema::dropIfExists('tsp_configs');
     }
 }

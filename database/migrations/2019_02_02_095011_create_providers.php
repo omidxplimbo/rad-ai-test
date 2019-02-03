@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcProviders extends Migration
+class CreateProviders extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEtcProviders extends Migration
      */
     public function up()
     {
-        Schema::create('etc_providers', function (Blueprint $table) {
+        Schema::create('providers', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
             $table->timestamps();
@@ -27,6 +27,6 @@ class CreateEtcProviders extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_providers');
+        Schema::dropIfExists('providers');
     }
 }

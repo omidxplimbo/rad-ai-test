@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcCallCheckOperates extends Migration
+class CreateCallCheckOperates extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEtcCallCheckOperates extends Migration
      */
     public function up()
     {
-        Schema::create('etc_call_check_operates', function (Blueprint $table) {
+        Schema::create('call_check_operates', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('traverse_ocr_id');
             $table->integer('camera_serial');
@@ -33,6 +33,6 @@ class CreateEtcCallCheckOperates extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_call_check_operates');
+        Schema::dropIfExists('call_check_operates');
     }
 }

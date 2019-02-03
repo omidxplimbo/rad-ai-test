@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcTollPrices extends Migration
+class CreateTraverserStates extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,11 @@ class CreateEtcTollPrices extends Migration
      */
     public function up()
     {
-        Schema::create('etc_toll_prices', function (Blueprint $table) {
+        Schema::create('traverser_states', function (Blueprint $table) {
             $table->increments('id');
-            $table->decimal('price');
-            $table->integer('gateway_serial');
-            $table->integer('tsp_serial');
-            $table->integer('version');
+            $table->integer('sso_id');
+            $table->integer('issuer_id');
+            $table->string('state');
             $table->timestamps();
         });
     }
@@ -30,6 +29,6 @@ class CreateEtcTollPrices extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_toll_prices');
+        Schema::dropIfExists('traverser_states');
     }
 }

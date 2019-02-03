@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcTraverserState extends Migration
+class CreateIssuers extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,10 @@ class CreateEtcTraverserState extends Migration
      */
     public function up()
     {
-        Schema::create('etc_traverser_states', function (Blueprint $table) {
+        Schema::create('issuers', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('sso_id');
-            $table->integer('issuer_id');
-            $table->string('state');
+            $table->integer('rate');
             $table->timestamps();
         });
     }
@@ -29,6 +28,6 @@ class CreateEtcTraverserState extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_traverser_state');
+        Schema::dropIfExists('issuers');
     }
 }

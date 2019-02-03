@@ -8,5 +8,5 @@ if(!empty($clientId)) {
     return $config['full_access_users'];
 }
 if(is_null($config)) {
-    die('HTTP_CLIENT_ID Not Authorized');
+   // die('HTTP_CLIENT_ID Not Authorized');
 }

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEtcTraverseOcrs extends Migration
+class CreateTraverseOcrs extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEtcTraverseOcrs extends Migration
      */
     public function up()
     {
-        Schema::create('etc_traverse_ocrs', function (Blueprint $table) {
+        Schema::create('traverse_ocrs', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('tag_serial');
             $table->integer('camera_code_front');
@@ -42,6 +42,6 @@ class CreateEtcTraverseOcrs extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('etc_traverse_ocrs');
+        Schema::dropIfExists('traverse_ocrs');
     }
 }
