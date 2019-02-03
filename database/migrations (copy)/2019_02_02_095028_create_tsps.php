@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateVehicleClasses extends Migration
+class CreateTsps extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,10 @@ class CreateVehicleClasses extends Migration
      */
     public function up()
     {
-        Schema::create('vehicles', function (Blueprint $table) {
+        Schema::create('tsps', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name');
+            $table->integer('sso_id');
+            $table->integer('serial');
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ class CreateVehicleClasses extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('vehicle_classes');
+        Schema::dropIfExists('tsps');
     }
 }
