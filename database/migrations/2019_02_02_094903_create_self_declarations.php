@@ -19,7 +19,7 @@ class CreateSelfDeclarations extends Migration
             $table->integer('gateway_serial');
             $table->decimal('price');
             $table->integer('traverse_time');
-            $table->string('license');
+            $table->integer('license');
             $table->string('payment_id');
             $table->integer('sso_id');
             $table->integer('vehicle_id');
