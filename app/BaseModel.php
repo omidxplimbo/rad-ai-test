@@ -14,7 +14,7 @@ class BaseModel extends Model
             $messages = $message ;
         }
         $count = 0 ;
-        if(!empty($data['count'])){
+        if(!empty($data['data'])){
             $count = !empty($data['count']) ? $data['count'] : count($data) ;
         }
         if(  !empty($messages) && !is_array($messages) ){
