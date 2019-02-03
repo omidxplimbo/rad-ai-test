@@ -91,7 +91,7 @@ return [
             'username' => 'FPSPS_ETC',
             'password' => strtolower('FPSPS_ETC'),
             'charset' =>'UTF8',
-            'prefix' => 'fnp_etc_',
+            'prefix' => 'et_',
             'prefix_schema' => '',
         ],
 
