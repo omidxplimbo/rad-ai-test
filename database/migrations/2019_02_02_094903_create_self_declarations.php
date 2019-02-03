@@ -20,7 +20,7 @@ class CreateSelfDeclarations extends Migration
             $table->decimal('price')->nullable(false);
             $table->integer('traverse_time')->nullable(false);
             $table->integer('license')->nullable(false);
-            $table->string('payment_id')->nullable(false);;
+            $table->string('payment_id')->nullable(false);
             $table->integer('sso_id');
             $table->integer('vehicle_id')->nullable(false);
             $table->string('type')->nullable(false);

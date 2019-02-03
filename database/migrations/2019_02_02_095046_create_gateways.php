@@ -14,7 +14,7 @@ class CreateGateways extends Migration
     {
         Schema::create('gateways', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name')->nullable(false);
+            $table->string('name')->nullable(false)->unique();
             $table->integer('serial')->nullable(false)->unique();
             $table->string('latitude')->nullable(false);
             $table->string('longitude')->nullable(false);
