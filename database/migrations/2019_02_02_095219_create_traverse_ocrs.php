@@ -23,7 +23,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('gateway_serial');
             $table->integer('accuracy_front_license');
             $table->integer('accuracy_back_license');
-            $table->integer('vehicle_class');
+            $table->string('vehicle_class');
             $table->integer('accuracy_vehicle_class');
             $table->integer('tsp_serial');
             $table->string('license_type_front');
