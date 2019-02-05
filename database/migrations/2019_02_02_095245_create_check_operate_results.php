@@ -15,9 +15,9 @@ class CreateCheckOperateResults extends Migration
     {
         Schema::create('check_operate_results', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('call_check_id');
+            $table->integer('call_check_id')->unsigned();
             $table->text('description');
-            $table->integer('const_check_id');
+            $table->integer('const_check_id')->unsigned();
             $table->timestamps();
             $table->foreign('call_check_id')->references('id')->on('call_check_operates');
             $table->foreign('const_check_id')->references('id')->on('const_check_operates');
