@@ -3,11 +3,40 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Input;
 
 class BaseModel extends Model
 {
-
     public $_pagination = 50 ;
+
+    public function lists($with = []){
+        $attributes['offset'] = !empty(Input::get('offset')) ? (int) Input::get('offset') : 0;
+        $attributes['size'] = !empty(Input::get('size')) ? (int) Input::get('size') : $this->_pagination;
+        if(!empty($with)){
+            $result = $this->with($with)->limit($attributes['size'])->offset($attributes['offset'])->get();
+        }else{
+            $result = $this->limit($attributes['size'])->offset($attributes['offset'])->get();
+        }
+        return $this->modelResponse(['data' => $result->toArray(), 'count' => $this->count()]);
+    }
+
+    public function edit($id){
+        return $this->modelResponse(['data' => [$this->find($id)]]);
+    }
+
+    public function insertRow($payload){
+        $response = $this->create($payload);
+        return $this->modelResponse(['data' => $response]);
+    }
+
+    public function updateRow($payload,$id){
+        $record = $this->find($id);
+        if(!empty($record->version)){
+            $payload['version'] = $record->version + 1 ;
+        }
+        $record->update($payload);
+        return $this->modelResponse(['data' => $record]);
+    }
 
     public function modelResponse($data,$error=false,$message=''){
         if( !empty($error) && $error == true ){
@@ -29,4 +58,5 @@ class BaseModel extends Model
             'result' => !empty($data['data']) ? $data['data'] : []
         ];
     }
+
 }
