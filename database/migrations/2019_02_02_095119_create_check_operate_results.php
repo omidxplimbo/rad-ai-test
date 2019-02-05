@@ -18,6 +18,7 @@ class CreateCheckOperateResults extends Migration
             $table->integer('call_check_id');
             $table->text('description');
             $table->integer('const_check_id');
+            $table->timestamps();
         });
     }
 
