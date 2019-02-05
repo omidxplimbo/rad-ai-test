@@ -22,12 +22,12 @@ class CreateSelfDeclarations extends Migration
             $table->string('license');
             $table->string('payment_id');
             $table->integer('sso_id');
-            $table->integer('vehicle_id');
+            $table->integer('vehicle_class');
             $table->string('type');
             $table->timestamps();
 //            $table->foreign('provider_id')->references('id')->on('providers');
 //            $table->foreign('gateway_serial')->references('serial')->on('gateways');
-//            $table->foreign('vehicle_id')->references('id')->on('vehicles');
+//            $table->foreign('vehicle_class')->references('id')->on('vehicles');
         });
     }
 

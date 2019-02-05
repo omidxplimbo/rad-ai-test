@@ -16,6 +16,7 @@ class CreateVehicles extends Migration
         Schema::create('vehicles', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
+            $table->integer('vehicle_class');
             $table->timestamps();
         });
     }
