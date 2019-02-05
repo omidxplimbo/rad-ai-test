@@ -29,20 +29,28 @@ class BaseModel extends Model
     }
 
     public function insertRow($payload){
-        $response = $this->create($payload);
-        return $this->modelResponse(['data' => $response]);
+        try{
+            $response = $this->create($payload);
+            return $this->modelResponse(['data' => $response]);
+        }catch (\Exception $e){
+
+        }
     }
 
     public function updateRow($payload,$id){
-        $record = $this->find($id);
-        if(!isset($record)){
-            return $this->modelResponse('', true, ' شناسه '.$id.' یافت نشد');
+        try{
+            $record = $this->find($id);
+            if(!isset($record)){
+                return $this->modelResponse('', true, ' شناسه '.$id.' یافت نشد');
+            }
+            if(!empty($record->version)){
+                $payload['version'] = $record->version + 1 ;
+            }
+            $record->update($payload);
+            return $this->modelResponse(['data' => $record]);
+        }catch (\Exception $e){
+
         }
-        if(!empty($record->version)){
-            $payload['version'] = $record->version + 1 ;
-        }
-        $record->update($payload);
-        return $this->modelResponse(['data' => $record]);
     }
 
     public function modelResponse($data,$error=false,$message=''){

@@ -91,7 +91,7 @@ return [
             'username' => 'FPSPS_ETC_TEST',
             'password' => strtolower('FPSPS_ETC_TEST'),
             'charset' =>'UTF8',
-            'prefix' => 'BO_',
+            'prefix' => 'XO_',
             'prefix_schema' => '',
         ],
 
