@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Input;
 
 class BaseModel extends Model
 {
-    public $_pagination = 50 ;
+    public $_pagination = 999 ;
 
     public function lists($with = []){
         $attributes['offset'] = !empty(Input::get('offset')) ? (int) Input::get('offset') : 0;
