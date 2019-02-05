@@ -11,6 +11,21 @@ class VehicleTableSeeder extends Seeder
      */
     public function run()
     {
-        //
+        $data = [
+            1 => 'سواری',
+            2 => 'وانت',
+            3 => 'مینی بوس',
+            4 => 'کامیونت',
+            5 => 'اتوبوس',
+            6 => 'کامیون دو محور',
+            7 => 'کامیون سه محور',
+            8 => 'تریلی',
+        ];
+        foreach ($data as $key => $value) {
+            DB::table('vehicles')->insert([
+                'name' =>$value,
+                'vehicle_class' => $key
+            ]);
+        }
     }
 }
