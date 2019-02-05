@@ -15,7 +15,7 @@ class CreateIssuers extends Migration
     {
         Schema::create('issuers', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sso_id');
+            $table->integer('sso_id')->unique();
             $table->integer('rate');
             $table->timestamps();
         });
