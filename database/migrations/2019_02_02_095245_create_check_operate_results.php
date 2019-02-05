@@ -18,6 +18,9 @@ class CreateCheckOperateResults extends Migration
             $table->integer('call_check_id');
             $table->text('description');
             $table->integer('const_check_id');
+            $table->timestamps();
+            $table->foreign('call_check_id')->references('id')->on('call_check_operates');
+            $table->foreign('const_check_id')->references('id')->on('const_check_operates');
         });
     }
 

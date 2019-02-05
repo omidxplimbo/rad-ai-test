@@ -14,12 +14,13 @@ class CreateGateways extends Migration
     {
         Schema::create('gateways', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name')->nullable(false)->unique();
-            $table->integer('serial')->nullable(false)->unique();
+            $table->string('name')->unique();
+            $table->integer('serial')->unique();
             $table->string('latitude')->nullable(false);
             $table->string('longitude')->nullable(false);
-            $table->integer('tsp_serial')->nullable(false);
+            $table->integer('tsp_serial');
             $table->timestamps();
+            $table->foreign('tsp_serial')->references('serial')->on('tsps');
         });
     }
 

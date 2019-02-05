@@ -17,9 +17,11 @@ class CreateTollPrices extends Migration
             $table->increments('id');
             $table->decimal('price');
             $table->integer('gateway_serial');
-            $table->integer('tsp_serial');
+            $table->integer('vehicle_class');
             $table->integer('version');
             $table->timestamps();
+            $table->foreign('tsp_serial')->references('serial')->on('tsps');
+            $table->foreign('gateway_serial')->references('serial')->on('gateways');
         });
     }
 

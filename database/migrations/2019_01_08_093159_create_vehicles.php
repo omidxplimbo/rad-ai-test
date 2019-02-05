@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class RenameTollPricesVehicle extends Migration
+class CreateVehicles extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,11 @@ class RenameTollPricesVehicle extends Migration
      */
     public function up()
     {
-        Schema::table('toll_prices', function(Blueprint $table) {
-            $table->renameColumn('tsp_serial', 'vehicle_id');
+        Schema::create('vehicles', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->integer('vehicle_class')->unique();
+            $table->timestamps();
         });
     }
 
@@ -25,8 +28,6 @@ class RenameTollPricesVehicle extends Migration
      */
     public function down()
     {
-        Schema::table('stnk', function(Blueprint $table) {
-            $table->renameColumn('vehicle_id', 'tsp_serial');
-        });
+        Schema::dropIfExists('vehicles');
     }
 }
