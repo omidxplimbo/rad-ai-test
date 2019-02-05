@@ -165,6 +165,7 @@ return [
         Cms\System\CmsServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
         Yajra\Oci8\Oci8ServiceProvider::class,
+        Anetwork\Validation\PersianValidationServiceProvider::class,
         /*
          * Package Service Providers...
          */

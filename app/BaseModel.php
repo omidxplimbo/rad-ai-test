@@ -21,7 +21,11 @@ class BaseModel extends Model
     }
 
     public function edit($id){
-        return $this->modelResponse(['data' => [$this->find($id)]]);
+        $record = $this->find($id) ;
+        if(!isset($record)){
+            return $this->modelResponse('', true, ' شناسه '.$id.' یافت نشد');
+        }
+        return $this->modelResponse(['data' => [$record]]);
     }
 
     public function insertRow($payload){
@@ -31,6 +35,9 @@ class BaseModel extends Model
 
     public function updateRow($payload,$id){
         $record = $this->find($id);
+        if(!isset($record)){
+            return $this->modelResponse('', true, ' شناسه '.$id.' یافت نشد');
+        }
         if(!empty($record->version)){
             $payload['version'] = $record->version + 1 ;
         }
