@@ -11,6 +11,7 @@ class VehicleTableSeeder extends Seeder
      */
     public function run()
     {
+        \Cms\Packages\vehicle\Vehicle::query()->truncate();
         $data = [
             1 => 'سواری',
             2 => 'وانت',
@@ -22,8 +23,8 @@ class VehicleTableSeeder extends Seeder
             8 => 'تریلی',
         ];
         foreach ($data as $key => $value) {
-            DB::table('vehicles')->insert([
-                'name' =>$value,
+            \Illuminate\Support\Facades\DB::table('vehicles')->insert([
+                'name' => $value,
                 'vehicle_class' => $key
             ]);
         }
