@@ -15,16 +15,19 @@ class CreateSelfDeclarations extends Migration
     {
         Schema::create('self_declarations', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('provider_id')->nullable(false);
-            $table->integer('gateway_serial')->nullable(false);
+            $table->integer('provider_id')->unsigned();
+            $table->integer('gateway_serial');
             $table->decimal('price')->nullable(false);
             $table->integer('traverse_time')->nullable(false);
             $table->integer('license')->nullable(false);
             $table->string('payment_id')->nullable(false);
             $table->integer('sso_id');
-            $table->string('vehicle_class')->nullable(false);
+            $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
             $table->timestamps();
+            $table->foreign('provider_id')->references('id')->on('providers');
+            $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
+            $table->foreign('gateway_serial')->references('serial')->on('gateways');
         });
     }
 

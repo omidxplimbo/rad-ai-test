@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateIssuers extends Migration
+class CreateVehicles extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateIssuers extends Migration
      */
     public function up()
     {
-        Schema::create('issuers', function (Blueprint $table) {
+        Schema::create('vehicles', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sso_id');
-            $table->integer('rate');
+            $table->string('name');
+            $table->integer('vehicle_class')->unique();
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ class CreateIssuers extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('issuers');
+        Schema::dropIfExists('vehicles');
     }
 }

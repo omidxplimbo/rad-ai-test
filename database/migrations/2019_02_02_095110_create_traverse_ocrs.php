@@ -23,7 +23,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('gateway_serial');
             $table->integer('accuracy_front_license');
             $table->integer('accuracy_back_license');
-            $table->string('vehicle_class');
+            $table->integer('vehicle_class');
             $table->integer('accuracy_vehicle_class');
             $table->integer('tsp_serial');
             $table->string('license_type_front');
@@ -32,6 +32,9 @@ class CreateTraverseOcrs extends Migration
             $table->string('status');
             $table->integer('sso_id')->nullable();
             $table->timestamps();
+            $table->foreign('tsp_serial')->references('serial')->on('tsps');
+            $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
+            $table->foreign('gateway_serial')->references('serial')->on('gateways');
         });
     }
 

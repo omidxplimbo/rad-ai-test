@@ -15,7 +15,7 @@ class CreateCallCheckOperates extends Migration
     {
         Schema::create('call_check_operates', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('traverse_ocr_id');
+            $table->integer('traverse_ocr_id')->unsigned();
             $table->integer('camera_serial');
             $table->integer('tsp_serial');
             $table->integer('gateway_serial');
@@ -23,6 +23,9 @@ class CreateCallCheckOperates extends Migration
             $table->integer('accuracy_back_license');
             $table->integer('accuracy_vehicle_class');
             $table->timestamps();
+            $table->foreign('tsp_serial')->references('serial')->on('tsps');
+            $table->foreign('gateway_serial')->references('serial')->on('gateways');
+            $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');
         });
     }
 
