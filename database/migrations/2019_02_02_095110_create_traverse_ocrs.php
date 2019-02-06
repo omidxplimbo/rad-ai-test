@@ -31,6 +31,7 @@ class CreateTraverseOcrs extends Migration
             $table->string('state');
             $table->string('status');
             $table->integer('sso_id')->nullable();
+            $table->string('description')->nullable();
             $table->timestamps();
             $table->foreign('tsp_serial')->references('serial')->on('tsps');
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
