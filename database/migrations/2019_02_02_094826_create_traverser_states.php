@@ -15,12 +15,12 @@ class CreateTraverserStates extends Migration
     {
         Schema::create('traverser_states', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sso_id')->unique();
-            $table->integer('issuer_id')->unique()->unsigned();
+            $table->integer('sso_id');
+            $table->integer('issuer_id')->unsigned();
             $table->string('state');
             $table->decimal('delegation');
             $table->timestamps();
-            $table->foreign('issuer_id')->references('id')->on('issuers');
+            $table->unique(['sso_id','issuer_id']);
         });
     }
 
