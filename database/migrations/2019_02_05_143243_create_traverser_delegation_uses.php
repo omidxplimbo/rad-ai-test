@@ -19,8 +19,10 @@ class CreateTraverserDelegationUses extends Migration
             $table->integer('issuer_id')->nullable(false);
             $table->integer('traverse_time')->nullable(false);
             $table->decimal('price')->nullable(false);
-            $table->integer('gateway_serial')->nullable(false);
+            $table->integer('gateway_serial');
             $table->timestamps();
+            $table->foreign('gateway_serial')->references('serial')->on('gateways');
+
         });
     }
 
