@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
         $this->call(GatewayTableSeeder::class);
         $this->call(TspTableSeeder::class);
         $this->call(VehicleTableSeeder::class);
+        $this->call(TraverserOcrTableSeeder::class);
     }
 }
