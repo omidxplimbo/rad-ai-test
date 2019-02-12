@@ -15,10 +15,9 @@ class CreateTraverserIssuers extends Migration
     {
         Schema::create('traverser_issuers', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sso_id')->unsigned();
+            $table->integer('sso_id')->unique();
             $table->integer('issuer_id')->unsigned();
             $table->timestamps();
-            $table->unique(['sso_id','issuer_id']);
         });
     }
 
