@@ -22,7 +22,6 @@ class CreateTraverserDelegationUses extends Migration
             $table->integer('gateway_serial');
             $table->timestamps();
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
-
         });
     }
 

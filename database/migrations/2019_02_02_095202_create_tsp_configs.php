@@ -23,6 +23,7 @@ class CreateTspConfigs extends Migration
             $table->integer('accuracy_vehicle_class');
             $table->integer('version');
             $table->timestamps();
+            $table->unique(['camera_serial','tsp_serial','gateway_serial']);
             $table->foreign('tsp_serial')->references('serial')->on('tsps');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
         });
