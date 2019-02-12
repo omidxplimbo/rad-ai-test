@@ -91,11 +91,12 @@ return [
 //            'username' => 'FPSPS_ETC_TEST',
 //            'password' => strtolower('FPSPS_ETC_TEST'),
 //            'charset' =>'UTF8',
-//            'prefix' => 'sp_',
+//            'prefix' => '',
+//            'prefix_indexes' => true,
 //            'prefix_schema' => '',
 //        ],
 
-        'oracle' => [
+         'oracle' => [
             'driver' => 'oracle',
             'host' =>'172.16.110.28', // orgnrfpspsd0201.fns
             'port' => '1525',
@@ -104,7 +105,7 @@ return [
             'username' => 'FPSPS_ETC',
             'password' => strtolower('FPSPS_ETC'),
             'charset' =>'UTF8',
-            'prefix' => 'sp_',
+            'prefix' => 'fnp',
             'prefix_schema' => '',
         ],
 
