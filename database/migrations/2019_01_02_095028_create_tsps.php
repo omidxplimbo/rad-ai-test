@@ -15,8 +15,8 @@ class CreateTsps extends Migration
     {
         Schema::create('tsps', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name')->nullable();
-            $table->integer('sso_id')->nullable();
+            $table->string('name')->unique();
+            $table->integer('sso_id')->unique();
             $table->integer('serial')->nullable()->unique();
             $table->timestamps();
         });

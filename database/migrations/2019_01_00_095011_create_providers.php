@@ -15,6 +15,7 @@ class CreateProviders extends Migration
     {
         Schema::create('providers', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('sso_id')->unique();
             $table->string('name')->unique();
             $table->timestamps();
         });
