@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateConstCheckOperates extends Migration
+class CreateTraverserIssuers extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateConstCheckOperates extends Migration
      */
     public function up()
     {
-        Schema::create('const_check_operates', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('name');
-            $table->timestamps();
+        Schema::create('traverser_issuers', function (Blueprint $table) {
+            $table->integer('sso_id')->unsigned();
+            $table->integer('issuer_id')->unsigned();
+            $table->unique(['sso_id','issuer_id']);
         });
     }
 
@@ -27,6 +27,6 @@ class CreateConstCheckOperates extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('const_check_operates');
+        Schema::dropIfExists('traverser_issuers');
     }
 }
