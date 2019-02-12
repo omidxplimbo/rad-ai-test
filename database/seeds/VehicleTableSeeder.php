@@ -14,13 +14,14 @@ class VehicleTableSeeder extends Seeder
         \Cms\Packages\vehicle\Vehicle::query()->truncate();
         $data = [
             1 => 'سواری',
-            2 => 'وانت',
-            3 => 'مینی بوس',
-            4 => 'کامیونت',
-            5 => 'اتوبوس',
-            6 => 'کامیون دو محور',
-            7 => 'کامیون سه محور',
-            8 => 'تریلی',
+            2 => 'وانت و مینی بوس',
+            3 => 'کامیونت',
+            4 => 'اتوبوس و کامیون دو محور',
+            5 => 'کامیون سه محور',
+            6 => 'تریلی',
+            7 => 'تانکر و نفت کش',
+            8 => 'سواری عمومی',
+            9 => 'سواری بومی'
         ];
         foreach ($data as $key => $value) {
             \Illuminate\Support\Facades\DB::table('vehicles')->insert([
