@@ -25,6 +25,7 @@ class CreateSelfDeclarations extends Migration
             $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
             $table->timestamps();
+            $table->unique('license','payment_id');
             $table->foreign('provider_id')->references('sso_id')->on('providers');
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
