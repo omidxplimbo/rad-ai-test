@@ -29,7 +29,7 @@ class CreateTraverseOcrs extends Migration
             $table->string('license_type_front');
             $table->string('license_type_back');
             $table->string('state');
-            $table->string('status');
+            $table->string('status')->nullable();
             $table->integer('sso_id')->nullable();
             $table->string('description')->nullable();
             $table->timestamps();
