@@ -21,7 +21,6 @@ class CreateSelfDeclarations extends Migration
             $table->integer('traverse_time')->nullable(false);
             $table->integer('license')->nullable(false);
             $table->string('payment_id')->nullable(false);
-            $table->integer('sso_id');
             $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
             $table->timestamps();
