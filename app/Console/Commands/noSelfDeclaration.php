@@ -54,7 +54,7 @@ class noSelfDeclaration extends Command
     {
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id',DB::raw('SUM(price) as used'))->groupBy('sso_id');
         $rows = DB::table('traverse_ocrs')
-            ->select('traverse_ocrs.id','traverser_licenses.issuer_id','traverse_ocrs.traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_states.delegation','traverser_states.state','traverser_licenses.sso_id','du.used')
+            ->select('traverse_ocrs.id','traverser_licenses.issuer_id','traverse_ocrs.traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_states.delegation','traverser_states.state','traverser_licenses.sso_id',DB::raw('du.used'))
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
@@ -67,13 +67,15 @@ class noSelfDeclaration extends Command
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql(). ') du'),
                 function($join) use ($subQuery) {
-                    $join->on("traverser_states.sso_id","=","du.sso_id");
+                    $join->on('traverser_states.sso_id','=',DB::raw('du.sso_id'));
                 }
             )
             ->whereNull('self_declarations.traverse_time')
             ->whereNull('traverse_ocrs.status')
             ->where('traverse_ocrs.state','accepted')
             ->get();
+
+
         if (!empty($rows)) {
             foreach ($rows as $row) {
                 if(!empty($row->state)){
@@ -86,7 +88,7 @@ class noSelfDeclaration extends Command
                             $this->ocrChangeStatus($row->id,'gray');
                             break;
                         case 'yellow' :
-                            if( $row->delegation < ($row->gatewayprice + $row->used) ){
+                            if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
                                 $this->ocrChangeStatus($row->id,'gray');
                             }else{
                                 // invoice
