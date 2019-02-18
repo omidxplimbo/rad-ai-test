@@ -15,7 +15,7 @@ class CreateLicenseTags extends Migration
     {
         Schema::create('license_tags', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('tag');
+            $table->integer('tag_serial');
             $table->integer('issuer_id');
             $table->integer('license');
             $table->unique(['license']);

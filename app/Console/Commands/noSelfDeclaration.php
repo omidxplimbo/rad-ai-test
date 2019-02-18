@@ -2,7 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\BaseModel;
+use Cms\Packages\issuer\Issuer;
 use Cms\Packages\issuer\TraverserDelegationUse;
+use Cms\Packages\traverse_ocr\TraverseOcr;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -35,7 +38,7 @@ class noSelfDeclaration extends Command
 
 
     function ocrChangeStatus($id,$status){
-        DB::table('traverse_ocrs')->where('id',$id)->update(['status' => $status]);
+        return TraverseOcr::where('id',$id)->update(['status' => $status]);
     }
 
 
@@ -54,7 +57,7 @@ class noSelfDeclaration extends Command
     {
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id',DB::raw('SUM(price) as used'))->groupBy('sso_id');
         $rows = DB::table('traverse_ocrs')
-            ->select('traverse_ocrs.id','traverser_licenses.issuer_id','traverse_ocrs.traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_states.delegation','traverser_states.state','traverser_licenses.sso_id',DB::raw('du.used'))
+            ->select('traverse_ocrs.id','traverse_ocrs.license','traverser_licenses.issuer_id','traverse_ocrs.traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_states.delegation','traverser_states.state','traverser_licenses.sso_id',DB::raw('du.used'))
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
@@ -76,7 +79,7 @@ class noSelfDeclaration extends Command
             ->get();
 
 
-        if (!empty($rows)) {
+        if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
                 if(!empty($row->state)){
                     switch ($row->state) {
@@ -86,6 +89,11 @@ class noSelfDeclaration extends Command
                             break;
                         case 'red' :
                             $this->ocrChangeStatus($row->id,'gray');
+                            BaseModel::createSmsMessageQueues([
+                                'sso_id' => $row->sso_id ,
+                                'message' => 'Sepandar',
+                                'type' => 'sepandar'
+                            ]);
                             break;
                         case 'yellow' :
                             if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
@@ -104,6 +112,11 @@ class noSelfDeclaration extends Command
                             break;
                         default :
                             $this->ocrChangeStatus($row->id,'gray');
+                            BaseModel::createSmsMessageQueues([
+                                'license' => $row->license ,
+                                'message' => 'Police',
+                                'type' => 'police'
+                            ]);
                     }
                 }
             }

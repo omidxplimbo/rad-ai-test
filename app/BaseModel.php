@@ -2,7 +2,9 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Input;
 
 class BaseModel extends Model
@@ -96,6 +98,13 @@ class BaseModel extends Model
         } catch (\Exception $e) {
             return $this->errorHandler($e->getMessage());
         }
+    }
+
+
+    public static function createSmsMessageQueues($data){
+        $data['created_at'] =  Carbon::now();
+        $data['updated_at'] =  Carbon::now();
+        return DB::table('sms_message_queues')->insert($data);
     }
 
 }

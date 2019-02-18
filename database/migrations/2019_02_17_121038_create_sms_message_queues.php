@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSmsMessages extends Migration
+class CreateSmsMessageQueues extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,13 @@ class CreateSmsMessages extends Migration
      */
     public function up()
     {
-        Schema::create('sms_messages', function (Blueprint $table) {
+        Schema::create('sms_message_queues', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('cellphoneNumber');
+            $table->integer('sso_id')->nullable();
+            $table->integer('license')->nullable();
             $table->string('message');
-            $table->string('status');
+            $table->string('status')->default(0);
+            $table->string('type');
             $table->timestamps();
         });
     }
@@ -29,6 +31,6 @@ class CreateSmsMessages extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sms_messages');
+        Schema::dropIfExists('sms_message_queues');
     }
 }
