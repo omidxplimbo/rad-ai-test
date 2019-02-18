@@ -45,7 +45,7 @@ class addThings extends Command
             ->leftJoin('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->whereNull('traverser_licenses.license')
             ->get();
-        if (!empty($rows)) {
+        if ($rows->isNotEmpty()){
             $licenses = [];
             foreach ($rows as $row) {
                 $createdThing = $this->createThingsJob([

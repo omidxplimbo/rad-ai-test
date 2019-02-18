@@ -50,7 +50,7 @@ class selfDeclaration extends Command
             })
             ->whereNotNull('self_declarations.traverse_time')
             ->get();
-        if (!empty($rows)) {
+        if ($rows->isNotEmpty()) {
 
         }
     }
