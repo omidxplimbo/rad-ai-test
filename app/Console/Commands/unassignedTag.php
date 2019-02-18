@@ -44,7 +44,7 @@ class unassignedTag extends Command
             ->select('traverse_ocrs.tag_serial', 'license_tags.issuer_id', 'traverse_ocrs.license')
             ->join('license_tags', function ($join) {
                 $join->on('license_tags.license', '=', 'traverse_ocrs.license');
-                $join->on('license_tags.tag', '!=', 'traverse_ocrs.tag_serial');
+                $join->on('license_tags.tag_serial', '!=', 'traverse_ocrs.tag_serial');
             })
             ->get();
         if ($rows->isNotEmpty()) {
