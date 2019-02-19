@@ -19,7 +19,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('camera_code_front');
             $table->integer('camera_code_back');
             $table->integer('license');
-            $table->integer('traverse_time');
+            $table->date('traverse_time');
             $table->integer('gateway_serial');
             $table->integer('accuracy_front_license');
             $table->integer('accuracy_back_license');
