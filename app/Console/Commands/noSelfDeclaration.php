@@ -55,9 +55,21 @@ class noSelfDeclaration extends Command
      */
     public function handle()
     {
+        $selects=[
+            'traverse_ocrs.id',
+            'traverse_ocrs.license',
+            'traverser_licenses.issuer_id',
+            'traverse_ocrs.traverse_time',
+            'toll_prices.price as gatewayPrice',
+            'toll_prices.gateway_serial as gateway',
+            'traverser_states.delegation',
+            'traverser_states.state',
+            'traverser_licenses.sso_id',
+            DB::raw('du.used')
+        ];
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id',DB::raw('SUM(price) as used'))->groupBy('sso_id');
         $rows = DB::table('traverse_ocrs')
-            ->select('traverse_ocrs.id','traverse_ocrs.license','traverser_licenses.issuer_id','traverse_ocrs.traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_states.delegation','traverser_states.state','traverser_licenses.sso_id',DB::raw('du.used'))
+            ->select($selects)
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
