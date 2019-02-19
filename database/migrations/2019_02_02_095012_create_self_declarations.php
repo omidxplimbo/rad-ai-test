@@ -18,7 +18,8 @@ class CreateSelfDeclarations extends Migration
             $table->integer('provider_id')->unsigned();
             $table->integer('gateway_serial');
             $table->decimal('price')->nullable(false);
-            $table->integer('traverse_time')->nullable(false);
+            $table->date('traverse_time')->nullable(false);
+            $table->integer('ocr_id')->nullable()->unique();
             $table->integer('license')->nullable(false);
             $table->string('payment_id')->nullable(false);
             $table->integer('vehicle_class');

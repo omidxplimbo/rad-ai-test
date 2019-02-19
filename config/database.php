@@ -91,8 +91,8 @@ return [
 //            'username' => 'FPSPS_ETC_TEST',
 //            'password' => strtolower('FPSPS_ETC_TEST'),
 //            'charset' =>'UTF8',
-//            'prefix' => '',
-//            'prefix_indexes' => true,
+//            'prefix' => 'oretc_',
+//            'prefix_indexes' => false,
 //            'prefix_schema' => '',
 //        ],
 
@@ -105,7 +105,8 @@ return [
             'username' => 'FPSPS_ETC',
             'password' => strtolower('FPSPS_ETC'),
             'charset' =>'UTF8',
-            'prefix' => 'fnp',
+            'prefix' => 'oretc_',
+            'prefix_indexes' => false,
             'prefix_schema' => '',
         ],
 

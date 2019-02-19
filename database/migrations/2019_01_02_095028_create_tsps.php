@@ -17,7 +17,7 @@ class CreateTsps extends Migration
             $table->increments('id');
             $table->string('name')->unique();
             $table->integer('sso_id')->unique();
-            $table->integer('serial')->nullable()->unique();
+            $table->integer('serial')->unique();
             $table->timestamps();
         });
     }
