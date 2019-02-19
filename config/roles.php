@@ -166,7 +166,7 @@ return [
                 'search_by_state' => 'جستجوی بلیط با وضعیت',
                 'ticket_excel_export' => 'خروجی Excel بلیط',
                 'ticket_issuing' => 'لیست سانس های قابل فروش',
-                'ticket_reception' => 'صدور بلیط های بک فاکتور' ,
+                'ticket_reception' => 'صدور بلیط های یک فاکتور' ,
                 'ticket_pure_issuing' => 'لیست سانس های قابل فروش بدون اطلاعات فیلتر فرم' ,
                 'ticket_factor' => 'صدور فاکتور برای بلیط',
                 'ticket_groups' => 'دریافت گروهی بلیط های فاکتور',

@@ -21,9 +21,7 @@ class CreateTraverserStates extends Migration
             $table->decimal('delegation')->nullable();
             $table->timestamps();
             $table->unique(['sso_id','issuer_id']);
-            $table->foreign('sso_id')->references('sso_id')->on('traverser_licenses');
-
-
+            $table->foreign('sso_id')->references('sso_id')->on('traverser_issuers');
         });
     }
 

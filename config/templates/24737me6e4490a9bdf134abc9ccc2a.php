@@ -45,16 +45,15 @@ $config = [
         'hasTouca' => false,
         'hasEfanap' => false,
         "ios" => [
-          "maintenance" => [
-            "status" => "0",
-            "image_url" => ""
-          ],
-          "version" => [
-            "version" => 100,
-            "image_url" => "",
-            "url" => ""
-         ]
-      ]
+            "maintenance" => [
+                "status" => "0",
+                "image_url" => ""
+            ],
+            "version" => [
+                "version" => 100,
+                "image_url" => "",
+                "url" => ""
+            ]
+        ]
     ]
 ];
-
