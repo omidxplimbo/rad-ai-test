@@ -66,19 +66,17 @@ class selfDeclaration extends Command
                     $query->where('traverse_ocrs.status')
                           ->orWhere('traverse_ocrs.status','gray');
                     break;
-
                 case 'gray' :
                     $query->where('traverse_ocrs.status','gray');
                     break ;
-
                 case 'nothing' :
                     $query->whereNull('traverse_ocrs.status');
-
             }
 
         $rows = $query->whereNull('self_declarations.ocr_id')
             ->where('traverse_ocrs.state','accepted')
             ->get();
+
 
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
