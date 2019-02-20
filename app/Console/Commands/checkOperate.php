@@ -2,26 +2,29 @@
 
 namespace App\Console\Commands;
 
+use Cms\Packages\call_check_operate\CallCheckOperate;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Cms\Packages\issuer\TraverserLicense;
+use Carbon\Carbon;
 
-class addThings extends Command
+class checkOperate extends Command
 {
+
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'addThings:start {apiToken}';
+    protected $signature = 'traverser:checkOperate';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'php artisan addThings:start {apiToken}';
+    protected $description = 'Command description';
 
     /**
      * Create a new command instance.
@@ -38,46 +41,75 @@ class addThings extends Command
      *
      * @return mixed
      */
+
+    function ocrChangeStatus($id, $status)
+    {
+        return TraverseOcr::where('id', $id)->update(['state' => $status]);
+    }
+
+    function addCheckOperate($data)
+    {
+        CallCheckOperate::_()->insertRow($data);
+        $this->ocrChangeStatus($data['id'], 'check_operate');
+    }
+
     public function handle()
     {
+        $selects = [
+            'traverse_ocrs.id AS ocr_id',
+            'traverse_ocrs.license As ocr_license',
+            'traverse_ocrs.accuracy_front_license AS ocr_accuracy_front_license ',
+            'traverse_ocrs.accuracy_back_license AS ocr_accuracy_back_license',
+            'traverse_ocrs.accuracy_vehicle_class AS ocr_accuracy_vehicle_class ',
+            'traverse_ocrs.gateway_serial AS ocr_gateway_serial',
+            'traverse_ocrs.tsp_serial AS ocr_tsp_serial',
+            'traverse_ocrs.traverse_time AS ocr_traverse_time',
+            'tsp_configs.accuracy_license config_accuracy_license',
+            'tsp_configs.camera_serial config_camera_serial'
+        ];
         $rows = DB::table('traverse_ocrs')
-            ->select('traverse_ocrs.license', 'traverse_ocrs.vehicle_class')
-            ->leftJoin('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
-            ->whereNull('traverser_licenses.license')
+            ->select($selects)
+            ->join('tsp_configs', function ($join) {
+                $join->on('tsp_configs.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('tsp_configs.tsp_serial', '=', 'traverse_ocrs.tsp_serial');
+            })
+            ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->get();
-        if ($rows->isNotEmpty()){
-            $licenses = [];
+
+        if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                $createdThing = $this->createThingsJob([
-                    'name' => $row->license,
-                    'type' => 'vehicle',
-                    'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
-                ]);
-                if (!empty($createdThing->id)) {
-                    $licenses[]['license'] = $row->license;
-                }
-            }
-            if (!empty($licenses)) {
-                try {
-                    TraverserLicense::_()->insert($licenses);
-                } catch (\Exception $e) {
-                    
+                if (!empty($row->ocrId)) {
+                    $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = 0;
+                     ($row['ocr_accuracy_front_license'] <= $row['config_accuracy_license']) ?  $accuracy_front_license = 1:null;
+
+                    if ($row['ocr_accuracy_back_license'] <= $row['config_accuracy_license']) {
+                        $accuracy_back_license = 1;
+                    }
+
+                    if ($row['ocr_accuracy_vehicle_class'] <= $row['config_accuracy_license']) {
+                        $accuracy_vehicle_class = 1;
+                    }
+
+                    if ($row['traverse_time'] >= Carbon::now()) {
+                        $traverse_time = 1;
+                    }
+
+                    if (strlen($row['ocr_license'] != 9)) {
+
+                    }
+                    $this->addCheckOperate([
+                        'traverse_ocr_id' => $row->ocr_id,
+                        'camera_serial' => $row->config_camera_serial,
+                        'tsp_serial' => $row->ocr_tsp_serial,
+                        'gateway_serial' => $row->ocr_gateway_serial,
+                        'accuracy_front_license' => $accuracy_front_license,
+                        'accuracy_back_license' => $accuracy_back_license,
+                        'accuracy_vehicle_class' => $accuracy_vehicle_class,
+                        'traverse_time' => $traverse_time
+                    ]);
                 }
             }
         }
     }
 
-    public function createThingsJob($thing)
-    {
-        $requestUrl = 'https://accounts.pod.land/things';
-        $ch = curl_init($requestUrl);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($thing));
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization:Bearer {$this->argument('apiToken')}"]);
-        curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-        $response = curl_exec($ch);
-        curl_close($ch);
-        return json_decode($response);
-    }
 }
