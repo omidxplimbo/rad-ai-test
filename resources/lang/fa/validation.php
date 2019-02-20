@@ -220,6 +220,23 @@ return [
         'merchantId' => 'شناسه خدمت دهنده',
         'sellers' => 'فروشنده ها',
         'services' => 'سرویس ها',
+        'gateways'=>'دروازه',
+        'license'=>'پلاک',
+        'payment_id'=>'شناسه پرداخت',
+        'vehicle_class'=>'کلاس خودرو',
+        'serial'=>'سریال',
+        'latitude'=>'عرض جغرافیایی',
+        'longitude'=>'طول جغرافیایی',
+        'tsp_serial'=>'سریال tsp',
+        'gateway_serial'=>'سریال دروازه',
+        'sso_id'=>'شناسه sso',
+        'cellphoneNumber'=>'شماره همراه',
+        'camera_serial'=>'سریال دوربین',
+        'delegation'=>'اعتبار',
+        'tag_serial'=>'سریال تگ',
+        'accuracy_back_license'=>'دقت دوربین عقب',
+        'accuracy_front_license'=>'دقت دوربین جلو',
+        'accuracy_vehicle_class'=>'دقت کلاس خودرو'
     ]
 
 ];
