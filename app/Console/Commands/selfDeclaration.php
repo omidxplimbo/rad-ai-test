@@ -42,9 +42,19 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
+        $selects=[
+            'self_declarations.traverse_time as self_traverse_time',
+            'self_declarations.id as self_id',
+            'traverse_ocrs.id as ocr_id','traverse_ocrs.license',
+            'traverser_licenses.issuer_id',
+            'traverse_ocrs.traverse_time as ocr_traverse_time',
+            'toll_prices.price as gatewayPrice',
+            'toll_prices.gateway_serial as gateway',
+            'traverser_licenses.sso_id'
+        ];
         $prefix = config('database.connections.oracle.prefix');
         $query = DB::table('traverse_ocrs')
-            ->select('self_declarations.traverse_time as self_traverse_time','self_declarations.id as self_id','traverse_ocrs.id as ocr_id','traverse_ocrs.license','traverser_licenses.issuer_id','traverse_ocrs.traverse_time as ocr_traverse_time','toll_prices.price as gatewayPrice','toll_prices.gateway_serial as gateway','traverser_licenses.sso_id')
+            ->select($selects)
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
@@ -59,11 +69,11 @@ class selfDeclaration extends Command
             })
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
-            ->whereNotNull('self_declarations.traverse_time');
+            ->whereNotNull('self_declarations.traverse_time');//???
 
             switch($this->argument('statusType')){
                 case 'both' :
-                    $query->where('traverse_ocrs.status')
+                    $query->where('traverse_ocrs.status')//???
                           ->orWhere('traverse_ocrs.status','gray');
                     break;
                 case 'gray' :
@@ -73,7 +83,7 @@ class selfDeclaration extends Command
                     $query->whereNull('traverse_ocrs.status');
             }
 
-        $rows = $query->whereNull('self_declarations.ocr_id')
+        $rows = $query->whereNull('self_declarations.ocr_id')//???
             ->where('traverse_ocrs.state','accepted')
             ->get();
 
