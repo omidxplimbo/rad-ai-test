@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Cms\Packages\call_check_operate\CallCheckOperate;
+use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ class checkOperate extends Command
      *
      * @var string
      */
-    protected $signature = 'traverser:checkOperate';
+    protected $signature = 'checkOperate:start';
 
     /**
      * The console command description.
