@@ -16,8 +16,7 @@ class CreateTraverseOcrs extends Migration
         Schema::create('traverse_ocrs', function (Blueprint $table) {
             $table->increments('id');
             $table->bigInteger('tag_serial')->nullable();
-            $table->integer('camera_code_front');
-            $table->integer('camera_code_back');
+            $table->integer('camera_serial');
             $table->integer('license');
             $table->date('traverse_time');
             $table->integer('gateway_serial');
