@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\DB;
 
 class noSelfDeclaration extends Command
 {
+
+    const ORC_SELECT_TYPE = 'accept' ;
+
     /**
      * The name and signature of the console command.
      *
@@ -55,7 +58,7 @@ class noSelfDeclaration extends Command
      */
     public function handle()
     {
-        $selects=[
+        $selects = [
             'traverse_ocrs.id',
             'traverse_ocrs.license',
             'traverser_licenses.issuer_id',
@@ -87,7 +90,7 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->whereNull('traverse_ocrs.status')
-            ->where('traverse_ocrs.state','accepted')
+            ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->get();
 
 
