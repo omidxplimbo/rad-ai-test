@@ -17,7 +17,7 @@ class selfDeclaration extends Command
      *
      * @var string
      */
-    protected $signature = 'traverser:selfDeclaration {statusType}';
+    protected $signature = 'traverser:selfDeclaration';
 
     /**
      * The console command description.
@@ -55,7 +55,7 @@ class selfDeclaration extends Command
             'traverser_licenses.sso_id'
         ];
         $prefix = config('database.connections.oracle.prefix');
-        $query = DB::table('traverse_ocrs')
+        $rows = DB::table('traverse_ocrs')
             ->select($selects)
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
@@ -69,24 +69,13 @@ class selfDeclaration extends Command
                 $join->on('traverse_ocrs.traverse_time', '<=', 'self_declarations.traverse_time');
                 $join->on(DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_DAY), '>=','self_declarations.traverse_time');
             })
+            ->whereNull('traverse_ocrs.status')
+            ->orWhere('traverse_ocrs.status','gray')
+            ->whereNotNull('self_declarations.traverse_time')
+            ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
-           ->whereNotNull('self_declarations.traverse_time');
-
-            switch($this->argument('statusType')){
-                case 'both' :
-                    $query->whereNull('traverse_ocrs.status')
-                          ->orWhere('traverse_ocrs.status','gray');
-                    break;
-                case 'gray' :
-                    $query->where('traverse_ocrs.status','gray');
-                    break ;
-                case 'nothing' :
-                    $query->whereNull('traverse_ocrs.status');
-            }
-
-        $rows = $query->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)->get();
-
+            ->get();
 
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
