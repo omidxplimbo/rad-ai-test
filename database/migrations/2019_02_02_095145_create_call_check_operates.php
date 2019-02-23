@@ -16,7 +16,6 @@ class CreateCallCheckOperates extends Migration
         Schema::create('call_check_operates', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('traverse_ocr_id')->unique()->unsigned();
-            $table->integer('camera_serial');
             $table->integer('tsp_serial');
             $table->integer('gateway_serial');
             $table->integer('accuracy_front_license');
