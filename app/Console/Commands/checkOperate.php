@@ -17,7 +17,7 @@ class checkOperate extends Command
      *
      * @var string
      */
-    protected $signature = 'traverser:checkOperate';
+    protected $signature = 'checkOperate:start';
 
     /**
      * The console command description.
@@ -55,6 +55,8 @@ class checkOperate extends Command
 
     public function handle()
     {
+        DB::enableQueryLog();
+
         $selects = [
             'traverse_ocrs.id AS ocr_id',
             'traverse_ocrs.license As ocr_license',
@@ -64,39 +66,52 @@ class checkOperate extends Command
             'traverse_ocrs.gateway_serial AS ocr_gateway_serial',
             'traverse_ocrs.tsp_serial AS ocr_tsp_serial',
             'traverse_ocrs.traverse_time AS ocr_traverse_time',
-            'tsp_configs.accuracy_license config_accuracy_license',
-            'tsp_configs.camera_serial config_camera_serial'
+            'traverse_ocrs.state',
+            'tsp_configs.accuracy_license AS config_accuracy_license',
+            'tsp_configs.camera_serial AS config_camera_serial'
         ];
+
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
             ->join('tsp_configs', function ($join) {
                 $join->on('tsp_configs.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('tsp_configs.tsp_serial', '=', 'traverse_ocrs.tsp_serial');
+                $join->on('tsp_configs.camera_serial', '=', 'traverse_ocrs.camera_serial');
+            })
+            ->join('gateway_vehicles', function ($join) {
+                $join->on('gateway_vehicles.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('gateway_vehicles.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->get();
+        dd($rows);
 
         if ($rows->isNotEmpty()) {
-            foreach ($rows as $row) {
-                if (!empty($row->ocrId)) {
-                    $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = 0;
-                     ($row['ocr_accuracy_front_license'] <= $row['config_accuracy_license']) ?  $accuracy_front_license = 1:null;
 
-                    if ($row['ocr_accuracy_back_license'] <= $row['config_accuracy_license']) {
+            foreach ($rows as $row) {
+
+                    $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = $license=0;
+
+                     if($row['ocr_accuracy_front_license'] >= $row['config_accuracy_license']) {
+                         $accuracy_front_license = 1;
+                     }
+
+                    if ($row['ocr_accuracy_back_license'] >= $row['config_accuracy_license']) {
                         $accuracy_back_license = 1;
                     }
 
-                    if ($row['ocr_accuracy_vehicle_class'] <= $row['config_accuracy_license']) {
+                    if ($row['ocr_accuracy_vehicle_class'] >= $row['accuracy_vehicle_class']) {
                         $accuracy_vehicle_class = 1;
                     }
 
-                    if ($row['traverse_time'] >= Carbon::now()) {
+                    if ($row['ocr_traverse_time'] <= Carbon::now()) {
                         $traverse_time = 1;
                     }
 
                     if (strlen($row['ocr_license'] != 9)) {
-
+                        $license=1;
                     }
+
                     $this->addCheckOperate([
                         'traverse_ocr_id' => $row->ocr_id,
                         'camera_serial' => $row->config_camera_serial,
@@ -105,9 +120,9 @@ class checkOperate extends Command
                         'accuracy_front_license' => $accuracy_front_license,
                         'accuracy_back_license' => $accuracy_back_license,
                         'accuracy_vehicle_class' => $accuracy_vehicle_class,
-                        'traverse_time' => $traverse_time
+                        'traverse_time' => $traverse_time,
+                        'license' => $license
                     ]);
-                }
             }
         }
     }
