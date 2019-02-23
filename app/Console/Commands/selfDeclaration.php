@@ -10,13 +10,14 @@ class selfDeclaration extends Command
 {
 
     const SELF_DECLARATION_DEADLINE_DAY = 10 ;
+    const ORC_SELECT_TYPE = 'accept' ;
 
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'traverser:selfDeclaration {statusType}';
+    protected $signature = 'traverser:selfDeclaration';
 
     /**
      * The console command description.
@@ -42,10 +43,11 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
-        $selects=[
+        $selects = [
             'self_declarations.traverse_time as self_traverse_time',
             'self_declarations.id as self_id',
-            'traverse_ocrs.id as ocr_id','traverse_ocrs.license',
+            'traverse_ocrs.id as ocr_id',
+            'traverse_ocrs.license',
             'traverser_licenses.issuer_id',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'toll_prices.price as gatewayPrice',
@@ -53,7 +55,7 @@ class selfDeclaration extends Command
             'traverser_licenses.sso_id'
         ];
         $prefix = config('database.connections.oracle.prefix');
-        $query = DB::table('traverse_ocrs')
+        $rows = DB::table('traverse_ocrs')
             ->select($selects)
             ->join('toll_prices', function ($join) {
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
@@ -67,26 +69,13 @@ class selfDeclaration extends Command
                 $join->on('traverse_ocrs.traverse_time', '<=', 'self_declarations.traverse_time');
                 $join->on(DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_DAY), '>=','self_declarations.traverse_time');
             })
+            ->whereNull('traverse_ocrs.status')
+            ->orWhere('traverse_ocrs.status','gray')
+            ->whereNotNull('self_declarations.traverse_time')
+            ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
-            ->whereNotNull('self_declarations.traverse_time');//???
-
-            switch($this->argument('statusType')){
-                case 'both' :
-                    $query->where('traverse_ocrs.status')//???
-                          ->orWhere('traverse_ocrs.status','gray');
-                    break;
-                case 'gray' :
-                    $query->where('traverse_ocrs.status','gray');
-                    break ;
-                case 'nothing' :
-                    $query->whereNull('traverse_ocrs.status');
-            }
-
-        $rows = $query->whereNull('self_declarations.ocr_id')//???
-            ->where('traverse_ocrs.state','accepted')
             ->get();
-
 
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
@@ -96,7 +85,6 @@ class selfDeclaration extends Command
                 $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array) $row;
             }
         }
-
         if(!empty($ocrRecords)){
             foreach ($ocrRecords as $ocrRecord){
                 // invoice

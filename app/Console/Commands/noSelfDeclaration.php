@@ -7,10 +7,14 @@ use Cms\Packages\issuer\Issuer;
 use Cms\Packages\issuer\TraverserDelegationUse;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class noSelfDeclaration extends Command
 {
+
+    const ORC_SELECT_TYPE = 'accept' ;
+
     /**
      * The name and signature of the console command.
      *
@@ -48,6 +52,35 @@ class noSelfDeclaration extends Command
     }
 
 
+    function blackGrayStatus($row){
+        $checkPassedDate = Carbon::now()->timestamp ;
+        $threeDayPassed = strtotime('+3 days',strtotime($row->traverse_time)) ;
+        $message = [] ;
+        $status = '' ;
+        if(is_null($row->status)){
+            $status = 'gray' ;
+            $message = [
+                'sso_id' => $row->sso_id ,
+                'message' => 'Sepandar',
+                'type' => 'sepandar'
+            ];
+        }elseif( $row->status == 'gray' ){
+            if( $threeDayPassed <= $checkPassedDate ){
+                $status = 'black' ;
+                $message = [
+                    'sso_id' => $row->sso_id ,
+                    'message' => 'police',
+                    'type' => 'police'
+                ];
+            }
+        }
+        if(!empty($status) && count($message) > 0  && $row->state !== 'yellow' ){
+            $this->ocrChangeStatus($row->id,$status);
+            BaseModel::createSmsMessageQueues($message);
+        }
+    }
+
+
     /**
      * Execute the console command.
      *
@@ -55,8 +88,9 @@ class noSelfDeclaration extends Command
      */
     public function handle()
     {
-        $selects=[
+        $selects = [
             'traverse_ocrs.id',
+            'traverse_ocrs.status',
             'traverse_ocrs.license',
             'traverser_licenses.issuer_id',
             'traverse_ocrs.traverse_time',
@@ -87,49 +121,38 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->whereNull('traverse_ocrs.status')
-            ->where('traverse_ocrs.state','accepted')
+            ->orWhere('traverse_ocrs.status','gray')
+            ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->get();
 
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                if(!empty($row->state)){
-                    switch ($row->state) {
-                        case 'green' :
-                                // invoice
-                            $this->ocrChangeStatus($row->id,'white');
-                            break;
-                        case 'red' :
-                            $this->ocrChangeStatus($row->id,'gray');
-                            BaseModel::createSmsMessageQueues([
-                                'sso_id' => $row->sso_id ,
-                                'message' => 'Sepandar',
-                                'type' => 'sepandar'
+                switch ($row->state) {
+                    case 'green' :
+                        // invoice
+                        $this->ocrChangeStatus($row->id,'white');
+                        break;
+                    case 'red' :
+                        $this->blackGrayStatus($row);
+                        break;
+                    case 'yellow' :
+                        if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
+                            $this->blackGrayStatus($row);
+                        }else{
+                            // invoice
+                            $this->addUsedTraverse([
+                                'id' => $row->id ,
+                                'sso_id' => $row->sso_id,
+                                'issuer_id' => $row->issuer_id,
+                                'traverse_time' => strtotime(date('Y-m-d',$row->traverse_time)),
+                                'price' => $row->gatewayprice,
+                                'gateway_serial' => $row->gateway,
                             ]);
-                            break;
-                        case 'yellow' :
-                            if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
-                                $this->ocrChangeStatus($row->id,'gray');
-                            }else{
-                                // invoice
-                                $this->addUsedTraverse([
-                                    'id' => $row->id ,
-                                    'sso_id' => $row->sso_id,
-                                    'issuer_id' => $row->issuer_id,
-                                    'traverse_time' => strtotime(date('Y-m-d',$row->traverse_time)),
-                                    'price' => $row->gatewayprice,
-                                    'gateway_serial' => $row->gateway,
-                                ]);
-                            }
-                            break;
-                        default :
-                            $this->ocrChangeStatus($row->id,'gray');
-                            BaseModel::createSmsMessageQueues([
-                                'license' => $row->license ,
-                                'message' => 'Police',
-                                'type' => 'police'
-                            ]);
-                    }
+                        }
+                        break;
+                    default :
+                        $this->blackGrayStatus($row);
                 }
             }
         }
