@@ -81,8 +81,6 @@ class BaseModel extends Model
         preg_match('#ORA\-[0-9]+#',$messages,$code);
         if(!empty($code)){
             $errorMessage = $errorHandler[array_first($code)];
-        }
-        if(!empty($errorMessage)){
             $splitFields[1] = str_replace('"','',$splitFields[1]);
             preg_match('#'.strtoupper($prefix).'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
             if(!empty($field)){

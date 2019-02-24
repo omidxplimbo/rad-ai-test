@@ -8,5 +8,6 @@ return [
     'GATEWAYS' => 'نام دروازه' ,
     'GATEWAYS_NAME_UK' => 'نام دروازه' ,
     'SE_DECLARATIO_VEHIC_CLA_FK' => 'کلاس خودرو' ,
+    'PROVIDERS_SSO_ID_UK' => 'شناسه صادر کننده',
     'undefinedError' =>  'بروز خطای سیستمی'
 ];
