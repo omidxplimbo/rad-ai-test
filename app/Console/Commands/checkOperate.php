@@ -50,8 +50,16 @@ class checkOperate extends Command
 
     function addCheckOperate($data)
     {
-        CallCheckOperate::_()->insertRow($data);
-        $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
+        DB::commit();
+        try {
+            CallCheckOperate::_()->insertRow($data);
+            $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollback();
+            return $this->errorHandler($e->getMessage());
+        }
+
     }
 
     public function handle()
