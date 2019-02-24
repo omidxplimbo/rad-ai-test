@@ -64,8 +64,6 @@ class checkOperate extends Command
 
     public function handle()
     {
-        DB::enableQueryLog();
-
         $selects = [
             'traverse_ocrs.id AS ocr_id',
             'traverse_ocrs.license As ocr_license',
@@ -98,6 +96,7 @@ class checkOperate extends Command
             })
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->get();
+
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
