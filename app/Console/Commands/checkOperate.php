@@ -37,23 +37,6 @@ class checkOperate extends Command
         parent::__construct();
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
-
-    function ocrChangeStatus($id, $status)
-    {
-        return TraverseOcr::where('id', $id)->update(['state' => $status]);
-    }
-
-    function addCheckOperate($data)
-    {
-        CallCheckOperate::_()->insertRow($data);
-        $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
-    }
-
     public function handle()
     {
         $selects = [
@@ -133,6 +116,23 @@ class checkOperate extends Command
                 ]);
             }
         }
+    }
+
+    function addCheckOperate($data)
+    {
+        CallCheckOperate::_()->insertRow($data);
+        $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return mixed
+     */
+
+    function ocrChangeStatus($id, $status)
+    {
+        return TraverseOcr::where('id', $id)->update(['state' => $status]);
     }
 
 }
