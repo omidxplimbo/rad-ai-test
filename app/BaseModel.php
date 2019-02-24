@@ -87,7 +87,9 @@ class BaseModel extends Model
                 $realPrefix = array_first($field);
                 preg_match('#'.strtoupper($realPrefix).'+[a-zA-z]+#',$splitFields[1],$field);
                 $field = explode(strtoupper($realPrefix),array_first($field));
-                $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
+                if(!empty($errorHandler[array_last($field)])){
+                    $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
+                }
             }
         }
         return (object)[
