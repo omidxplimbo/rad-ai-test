@@ -69,13 +69,17 @@ class selfDeclaration extends Command
                 $join->on('traverse_ocrs.traverse_time', '<=', 'self_declarations.traverse_time');
                 $join->on(DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_DAY), '>=','self_declarations.traverse_time');
             })
-            ->whereNull('traverse_ocrs.status')
-            ->orWhere('traverse_ocrs.status','gray')
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
+            ->whereNull('self_declarations.ocr_id')
+            ->where(function($q){
+                $q->whereNull('traverse_ocrs.status');
+                $q->orWhere('traverse_ocrs.status','gray');
+            })
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
+
 
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
