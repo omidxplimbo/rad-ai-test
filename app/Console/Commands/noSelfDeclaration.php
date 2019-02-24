@@ -14,6 +14,7 @@ class noSelfDeclaration extends Command
 {
 
     const ORC_SELECT_TYPE = 'accept' ;
+    const SELF_DECLARATION_DEADLINE_DAY = 10 ;
 
     /**
      * The name and signature of the console command.
@@ -101,6 +102,7 @@ class noSelfDeclaration extends Command
             'traverser_licenses.sso_id',
             DB::raw('du.used')
         ];
+        $prefix = config('database.connections.oracle.prefix');
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id',DB::raw('SUM(price) as used'))->groupBy('sso_id');
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
@@ -109,9 +111,12 @@ class noSelfDeclaration extends Command
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
-            ->leftJoin('self_declarations', function ($join) {
+            ->leftJoin('self_declarations', function ($join) use($prefix) {
                 $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
-                $join->on('self_declarations.traverse_time', '=', 'traverse_ocrs.traverse_time');
+                $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+                $join->on('traverse_ocrs.traverse_time', '<=', 'self_declarations.traverse_time');
+                $join->on(DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_DAY), '>=','self_declarations.traverse_time');
             })
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql(). ') du'),
@@ -120,11 +125,12 @@ class noSelfDeclaration extends Command
                 }
             )
             ->whereNull('self_declarations.traverse_time')
-            ->whereNull('traverse_ocrs.status')
-            ->orWhere('traverse_ocrs.status','gray')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
+            ->where(function($q){
+                $q->whereNull('traverse_ocrs.status');
+                $q->orWhere('traverse_ocrs.status','gray');
+            })
             ->get();
-
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {

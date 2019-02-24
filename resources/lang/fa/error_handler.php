@@ -25,8 +25,8 @@ return [
     'SSO_ID_UK' => 'sso_id',
 
     //vehicle table
-    'VEHICLE_VEHICL_CLAS_UK' => 'نوع خودرو',//؟؟
-    '-----' => 'کد خودرو',//؟؟؟
+    'VEHICLE_VEHICL_CLAS_UK' => 'نوع خودرو',//؟؟؟؟؟
+    '-----' => 'کد خودرو',//
 
     //call_check_operates table
     'CA_CH_OPERA_TRAVE_OC_ID_UK' => 'شناسه ocr',
