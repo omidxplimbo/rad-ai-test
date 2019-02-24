@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\BaseModel;
 use Cms\Packages\call_check_operate\CallCheckOperate;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
@@ -50,14 +51,14 @@ class checkOperate extends Command
 
     function addCheckOperate($data)
     {
-        DB::commit();
+        DB::beginTransaction();
         try {
             CallCheckOperate::_()->insertRow($data);
             $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
             DB::commit();
         } catch (\Exception $e) {
             DB::rollback();
-            return $this->errorHandler($e->getMessage());
+            dd($e->getMessage());
         }
 
     }
@@ -97,7 +98,6 @@ class checkOperate extends Command
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->get();
 
-
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
                 $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = $license = 0;
@@ -128,7 +128,6 @@ class checkOperate extends Command
                         $license = 1;
                     }
                 }
-
                 $this->addCheckOperate([
                     'traverse_ocr_id' => $row->ocr_id,
                     'tsp_serial' => $row->ocr_tsp_serial,
