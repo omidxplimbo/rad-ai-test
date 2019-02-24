@@ -74,18 +74,24 @@ class BaseModel extends Model
 
     public function errorHandler($messages)
     {
-        $finalMessage = [];
-        $errors = explode("\n", $messages);
-        if (!empty($errors) && is_array($errors)) {
-            foreach ($errors as $e => $error) {
-                if (strpos($error, 'Error') !== false) {
-                    array_push($finalMessage, $error);
-                }
-            }
+        $errorMessage = '' ;
+        $prefix =  config('database.connections.oracle.username');
+        $errorHandler = Lang::get('error_handler');
+        $splitFields = explode("\n",$messages);
+        preg_match('#ORA\-[0-9]+#',$messages,$code);
+        if(!empty($code)){
+            $errorMessage = $errorHandler[array_first($code)];
+        }
+        if(!empty($errorMessage)){
+            preg_match('#'.strtoupper($prefix).'\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
+            $realPrefix = array_first($field);
+            preg_match('#'.strtoupper($realPrefix).'+[a-zA-z]+#',$splitFields[1],$field);
+            $field = explode(strtoupper($realPrefix),array_first($field));
+            $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
         }
         return (object)[
             'hasError' => true,
-            'message' => $finalMessage,
+            'message' => !empty($errorMessage) ? $errorMessage : $errorHandler['undefinedError'] ,
             'count' => '',
             'result' => []
         ];
