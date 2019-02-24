@@ -83,11 +83,14 @@ class BaseModel extends Model
             $errorMessage = $errorHandler[array_first($code)];
         }
         if(!empty($errorMessage)){
-            preg_match('#'.strtoupper($prefix).'\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
-            $realPrefix = array_first($field);
-            preg_match('#'.strtoupper($realPrefix).'+[a-zA-z]+#',$splitFields[1],$field);
-            $field = explode(strtoupper($realPrefix),array_first($field));
-            $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
+            $splitFields[1] = str_replace('"','',$splitFields[1]);
+            preg_match('#'.strtoupper($prefix).'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
+            if(!empty($field)){
+                $realPrefix = array_first($field);
+                preg_match('#'.strtoupper($realPrefix).'+[a-zA-z]+#',$splitFields[1],$field);
+                $field = explode(strtoupper($realPrefix),array_first($field));
+                $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
+            }
         }
         return (object)[
             'hasError' => true,
