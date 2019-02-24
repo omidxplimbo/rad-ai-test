@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Lang;
 
 class BaseModel extends Model
 {
@@ -89,6 +90,7 @@ class BaseModel extends Model
             'result' => []
         ];
     }
+    
 
     public function updateRow($payload, $id)
     {
