@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\BaseModel;
+use Cms\Packages\issuer\TraverserDelegationUse;
+use Cms\Packages\traverse_ocr\TraverseOcr;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -34,6 +36,16 @@ class selfDeclaration extends Command
     public function __construct()
     {
         parent::__construct();
+    }
+
+    function ocrChangeStatus($id,$status){
+        return TraverseOcr::where('id',$id)->update(['status' => $status]);
+    }
+
+
+    function addUsedTraverse($data){
+        TraverserDelegationUse::_()->insertRow($data);
+        $this->ocrChangeStatus($data['id'],'white');
     }
 
     /**
@@ -81,6 +93,8 @@ class selfDeclaration extends Command
             ->get();
 
 
+
+
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
@@ -99,7 +113,14 @@ class selfDeclaration extends Command
 
                     }
                 }
-                DB::table('traverse_ocrs')->where('id',$ocrRecord['ocr_id'])->update(['status' => 'white']);
+//                $this->addUsedTraverse([
+//                    'id' => $ocrRecord['ocr_id'] ,
+//                    'sso_id' => $row->sso_id,
+//                    'issuer_id' => $row->issuer_id,
+//                    'traverse_time' => strtotime(date('Y-m-d',$row->traverse_time)),
+//                    'price' => $row->gatewayprice,
+//                    'gateway_serial' => $row->gateway,
+//                ]);
             }
         }
 
