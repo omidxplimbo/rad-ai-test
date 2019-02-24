@@ -11,6 +11,13 @@ class BaseModel extends Model
 {
     public $_pagination = 999;
 
+    public static function createSmsMessageQueues($data)
+    {
+        $data['created_at'] = Carbon::now();
+        $data['updated_at'] = Carbon::now();
+        return DB::table('sms_message_queues')->insert($data);
+    }
+
     public function lists($with = [])
     {
         $attributes['offset'] = !empty(Input::get('offset')) ? (int)Input::get('offset') : 0;
@@ -47,7 +54,7 @@ class BaseModel extends Model
 
     public function edit($id)
     {
-        $record = $this->find($id);
+        $record = $this->find((int)$id);
         if (!isset($record)) {
             return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
         }
@@ -70,8 +77,8 @@ class BaseModel extends Model
         $errors = explode("\n", $messages);
         if (!empty($errors) && is_array($errors)) {
             foreach ($errors as $e => $error) {
-                if(strpos($error, 'Error') !== false){
-                    array_push($finalMessage,$error);
+                if (strpos($error, 'Error') !== false) {
+                    array_push($finalMessage, $error);
                 }
             }
         }
@@ -85,7 +92,7 @@ class BaseModel extends Model
 
     public function updateRow($payload, $id)
     {
-        $record = $this->find($id);
+        $record = $this->find((int)$id);
         if (!isset($record)) {
             return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
         }
@@ -98,13 +105,6 @@ class BaseModel extends Model
         } catch (\Exception $e) {
             return $this->errorHandler($e->getMessage());
         }
-    }
-
-
-    public static function createSmsMessageQueues($data){
-        $data['created_at'] =  Carbon::now();
-        $data['updated_at'] =  Carbon::now();
-        return DB::table('sms_message_queues')->insert($data);
     }
 
 }
