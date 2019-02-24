@@ -94,7 +94,6 @@ class selfDeclaration extends Command
 
 
 
-
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
@@ -113,14 +112,7 @@ class selfDeclaration extends Command
 
                     }
                 }
-//                $this->addUsedTraverse([
-//                    'id' => $ocrRecord['ocr_id'] ,
-//                    'sso_id' => $row->sso_id,
-//                    'issuer_id' => $row->issuer_id,
-//                    'traverse_time' => strtotime(date('Y-m-d',$row->traverse_time)),
-//                    'price' => $row->gatewayprice,
-//                    'gateway_serial' => $row->gateway,
-//                ]);
+                $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
             }
         }
 
