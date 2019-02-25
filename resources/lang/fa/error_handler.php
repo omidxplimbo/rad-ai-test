@@ -102,8 +102,7 @@ return [
     'TS_CONFIG_TS_SERIA_FK' => 'سریال tsp',
 
     //tsp_configs table
-    'TS_CONFIG_GATEWA_SERIA_FK' => 'سریال دروازه',
-    'TS_CONFIG_TS_SERIA_FK' => 'سریال tsp',
+    'STAK_HOLDER_BUSINES_ID_FK' => 'شناسه کسب و کار',
 
 
     /*
