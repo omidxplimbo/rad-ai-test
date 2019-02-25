@@ -75,20 +75,22 @@ class BaseModel extends Model
     public function errorHandler($messages)
     {
         $errorMessage = '' ;
-        $prefix =  config('database.connections.oracle.username');
+        $prefix =  strtoupper(config('database.connections.oracle.username'));
         $errorHandler = Lang::get('error_handler');
         $splitFields = explode("\n",$messages);
+        $splitFields[1] = str_replace('"','',$splitFields[1]);
         preg_match('#ORA\-[0-9]+#',$messages,$code);
         if(!empty($code)){
             $errorMessage = $errorHandler[array_first($code)];
-            $splitFields[1] = str_replace('"','',$splitFields[1]);
-            preg_match('#'.strtoupper($prefix).'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
+            preg_match('#'.$prefix.'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
             if(!empty($field)){
-                $realPrefix = array_first($field);
-                preg_match('#'.strtoupper($realPrefix).'+[a-zA-z]+#',$splitFields[1],$field);
-                $field = explode(strtoupper($realPrefix),array_first($field));
-                if(!empty($errorHandler[array_last($field)])){
-                    $errorMessage = str_replace('#field',$errorHandler[array_last($field)],$errorMessage);
+                $realPrefix = strtoupper(array_first($field));
+                preg_match('#'.$realPrefix.'+[a-zA-z]+#',$splitFields[1],$field);
+                $field = explode($realPrefix,array_first($field));
+                $lastColumn = array_last($field) ;
+                $errorMessage = str_replace('#field',$lastColumn,$errorMessage);
+                if(!empty($errorHandler[$lastColumn])){
+                    $errorMessage = str_replace($lastColumn,$errorHandler[$lastColumn],$errorMessage);
                 }
             }
         }

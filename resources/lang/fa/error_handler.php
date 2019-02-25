@@ -102,8 +102,9 @@ return [
     'TS_CONFIG_TS_SERIA_FK' => 'سریال tsp',
 
     //tsp_configs table
-    'STAK_HOLDER_BUSINES_ID_FK' => 'شناسه کسب و کار',
-
+    'GATEW_SHAR_BUSINE_ID_FK' => 'شناسه کسب و کار',
+    'GAT_SH_BUSI_ID_GAT_SE_UK' => 'دروازه و کسب و کار' ,
+    'GATEW_SHAR_GATEW_SERI_FK' =>  'سریال دروازه',
 
     /*
     * Exception
