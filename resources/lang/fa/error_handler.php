@@ -9,6 +9,7 @@ return [
     'ORA-02291' => 'مقدار #field وارد شده اشتباه است' ,
     'ORA-01400' => 'فیلد #field الزامیست' ,
     'ORA-01438' => 'تعداد کاراکتر وارد شده بیش از حد مجاز است' ,
+    'ORA-01722' => 'مقدار وارد شده معتبر نمی باشد و می بایست عدد باشد' ,
 
     /*
      * Unique
@@ -25,7 +26,7 @@ return [
     'SSO_ID_UK' => 'sso_id',
 
     //vehicle table
-    'VEHICLE_VEHICL_CLAS_UK' => 'نوع خودرو',//؟؟؟؟؟
+    'VEHICLE_VEHICL_CLAS_UK' => 'کلاس خودرو',//؟؟؟؟؟
     '-----' => 'کد خودرو',//
 
     //call_check_operates table
@@ -78,17 +79,17 @@ return [
 
     //self_declaration table
     'SE_DECLARATIO_PROVID_ID_FK' => 'شناسه سرویس دهنده',
-    'SE_DECLARATIO_VEHIC_CLA_FK' => 'نوع خودرو',
+    'SE_DECLARATIO_VEHIC_CLA_FK' => 'کلاس خودرو',
     'SE_DECLARATI_GATE_SER_FK' => 'سریال دروازه',
 
     //toll_prices table
     'TOL_PRICE_GATEWA_SERIA_FK' => 'سریال دروازه',
-    'TOL_PRICE_VEHICL_CLAS_FK' => 'نوع خودرو',
+    'TOL_PRICE_VEHICL_CLAS_FK' => 'کلاس خودرو',
 
     //traverse_ocrs table
     'TRAVERS_OCR_TS_SERIA_FK' => 'سریال tsp',
     'TRAVER_OC_GATEW_SERI_FK' => 'سریال دروازه',
-    'TRAVER_OC_VEHIC_CLA_FK' => 'نوع خودرو',
+    'TRAVER_OC_VEHIC_CLA_FK' => 'کلاس خودرو',
 
     //traverser_delegation_uses table
     'TRAVE_DELEGA_US_GAT_SE_FK' => 'سریال دروازه',
