@@ -17,6 +17,7 @@ class CreateSelfDeclarations extends Migration
             $table->increments('id');
             $table->integer('provider_id')->unsigned();
             $table->integer('gateway_serial');
+            $table->string('delegation_hash')->nullable(false);
             $table->decimal('price')->nullable(false);
             $table->date('traverse_time')->nullable(false);
             $table->integer('ocr_id')->nullable()->unique();
