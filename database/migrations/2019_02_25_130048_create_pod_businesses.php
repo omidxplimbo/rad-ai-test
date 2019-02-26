@@ -16,11 +16,12 @@ class CreatePodBusinesses extends Migration
         Schema::create('pod_businesses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('business_id')->unsigned()->unique();
-            $table->integer('sso_id');
-            $table->string('api_token');
-            $table->string('type');
-            $table->string('client_id');
-            $table->string('client_secret');
+            $table->integer('sso_id')->nullable(false);
+            $table->integer('user_id')->nullable(false);
+            $table->string('api_token')->nullable(false);
+            $table->string('type')->nullable(false);
+            $table->string('client_id')->nullable(false);
+            $table->string('client_secret')->nullable(false);
             $table->timestamps();
         });
     }

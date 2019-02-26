@@ -8,7 +8,6 @@ use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Cms\Packages\issuer\TraverserLicense;
 use Carbon\Carbon;
 
 class checkOperate extends Command

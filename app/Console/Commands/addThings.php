@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use Cms\Packages\traverser\TraverserLicense;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Cms\Packages\issuer\TraverserLicense;
 
 class addThings extends Command
 {

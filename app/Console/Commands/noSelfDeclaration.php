@@ -4,8 +4,8 @@ namespace App\Console\Commands;
 
 use App\BaseModel;
 use Cms\Packages\issuer\Issuer;
-use Cms\Packages\issuer\TraverserDelegationUse;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Cms\Packages\traverser\TraverserDelegationUse;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
