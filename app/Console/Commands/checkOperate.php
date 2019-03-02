@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\BaseModel;
 use Cms\Packages\call_check_operate\CallCheckOperate;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
@@ -130,8 +129,6 @@ class checkOperate extends Command
                         $license = 1;
                     }
                 }
-
-
                 $this->addCheckOperate([
                     'traverse_ocr_id' => $row->ocr_id,
                     'tsp_serial' => $row->ocr_tsp_serial,
