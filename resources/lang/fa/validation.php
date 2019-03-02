@@ -237,7 +237,9 @@ return [
         'tag_serial'=>'سریال تگ',
         'accuracy_back_license'=>'دقت دوربین عقب',
         'accuracy_front_license'=>'دقت دوربین جلو',
-        'accuracy_vehicle_class'=>'دقت کلاس خودرو'
+        'accuracy_vehicle_class'=>'دقت کلاس خودرو',
+        'registrationNumber'=>'شناسه ملی کسب و کار',
+        'nationalCode'=>'شماره ثبت کسب و کار'
     ]
 
 ];
