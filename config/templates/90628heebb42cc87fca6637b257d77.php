@@ -10,13 +10,13 @@ $client_id = "90628heebb42cc87fca6637b257d77";
 $config = [
   'business_id' => '2949',
   'tree' => [
-    'root' => '',
-    'business' => '',
-    'product' => '',
+    'root' => '321',
+    'business' => '862',
+    'product' => '861',
   ],
   "elasticIndex" => "bank_etc_index",
   "elasticNode" => "bank_etc_node",
-  "service" => "http://core.pod.land/",
+  "service" => "https://sandbox.pod.land/srv/basic-platform/",
   "sso" => "https://accounts.pod.land/oauth2/",
   "sso_service" => "https://accounts.pod.land/",
   "client_id" => $client_id,

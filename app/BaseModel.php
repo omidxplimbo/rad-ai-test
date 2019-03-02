@@ -36,10 +36,6 @@ class BaseModel extends Model
         if (!empty($error) && $error == true) {
             $messages = $message;
         }
-        $count = 0;
-        if (!empty($data['data'])) {
-            $count = !empty($data['count']) ? $data['count'] : count($data);
-        }
         if (!empty($messages) && !is_array($messages)) {
             $messages = [
                 $messages
@@ -48,7 +44,7 @@ class BaseModel extends Model
         return (object)[
             'hasError' => !empty($messages) ? true : false,
             'message' => !empty($messages) ? $messages : [],
-            'count' => $count,
+            'count' => !empty($data['count']) ? $data['count'] : 0 ,
             'result' => !empty($data['data']) ? $data['data'] : []
         ];
     }

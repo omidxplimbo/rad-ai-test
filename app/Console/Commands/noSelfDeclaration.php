@@ -3,9 +3,11 @@
 namespace App\Console\Commands;
 
 use App\BaseModel;
+use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\issuer\Issuer;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Cms\Packages\traverser\TraverserDelegationUse;
+use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -89,13 +91,17 @@ class noSelfDeclaration extends Command
      */
     public function handle()
     {
+
+        $gatewayShares = GatewayShare::_()->gatewayShares();
         $selects = [
             'traverse_ocrs.id',
             'traverse_ocrs.status',
+            'toll_prices.product_id',
             'traverse_ocrs.license',
-            'traverser_licenses.issuer_id',
+            'traverser_states.issuer_id',
+            'traverser_states.issuer_user_id',
             'traverse_ocrs.traverse_time',
-            'toll_prices.price as gatewayPrice',
+            'toll_prices.price as gateway_price',
             'toll_prices.gateway_serial as gateway',
             'traverser_states.delegation',
             'traverser_states.state',
@@ -111,12 +117,17 @@ class noSelfDeclaration extends Command
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
+            ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
+            ->join('pod_businesses', function($join){
+                $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
+                $join->where('pod_businesses.type','sepandar');
+            })
             ->leftJoin('self_declarations', function ($join) use($prefix) {
                 $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
                 $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
-                $join->on('traverse_ocrs.traverse_time', '<=', 'self_declarations.traverse_time');
-                $join->on(DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_DAY), '>=','self_declarations.traverse_time');
+                $join->on('self_declarations.traverse_time', '<=', 'traverse_ocrs.traverse_time');
+                $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_DAY));
             })
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql(). ') du'),
@@ -134,10 +145,72 @@ class noSelfDeclaration extends Command
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
+                $totalPrice = 0 ;
+                $invoiceShares = [] ;
+                foreach ($gatewayShares[$row->gateway]['business'] as $share){
+                    if( $share['type'] == 'price' ){
+                        $invoiceShares[$share['business_id']]['amount'] = $share['amount'] ;
+                        $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
+                        $totalPrice += $share['amount'];
+                    }
+                }
+                $totalPercent = $row->gateway_price - $totalPrice ;
+                foreach ($gatewayShares[$row->gateway]['business'] as $share){
+                    if( $share['type'] == 'percent' ){
+                        $invoiceShares[$share['business_id']]['amount'] = ( $totalPercent*$share['amount'] ) / 100 ;
+                        $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
+                    }
+                }
+                $issueInvoice = [
+                    'userId' => (int) $row->issuer_user_id ,
+                    'currencyCode' => 'IRR',
+                    'addressId' => "0",
+                    'preferredTaxRate' => "0" ,
+                    'verificationNeeded' => 'false',
+                    'preview' => 'false',
+                    'customerInvoiceItemVOs' => [
+                        [
+                            'productId' => $row->product_id,
+                            'price' => (int) $row->gateway_price,
+                            'quantity' => "1",
+                            'description' => 'description of item'
+                        ]
+                    ]
+                ];
+                foreach ($invoiceShares as $is => $invoiceShare){
+                    if($invoiceShare['type'] == 'sepandar'){
+                        $issueInvoice['mainInvoice'] = [
+                            'guildCode' => 'TRANSPORTATION_GUILD' ,
+                            'invoiceItemVOs' => [
+                                [
+                                    'productId' => $row->product_id,
+                                    'price' => $invoiceShare['amount'],
+                                    'quantity' => "1",
+                                    'description' => 'description of item'
+                                ]
+                            ],
+                        ];
+                    }else{
+                        $issueInvoice['subInvoices'][] = [
+                            'businessId' => $is,
+                            'guildCode' => 'TRANSPORTATION_GUILD',
+                            'invoiceItemVOs' => [
+                                [
+                                    'productId' => $row->product_id,
+                                    'price' => $invoiceShare['amount'],
+                                    'quantity' => "1",
+                                    'description' => 'description of item'
+                                ]
+                            ],
+                        ];
+                    }
+                }
                 switch ($row->state) {
                     case 'green' :
-                        // invoice
-                        $this->ocrChangeStatus($row->id,'white');
+                        $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
+                        if($invoice->hasError == false){
+                            $this->ocrChangeStatus($row->id,'white');
+                        }
                         break;
                     case 'red' :
                         $this->blackGrayStatus($row);
@@ -146,15 +219,18 @@ class noSelfDeclaration extends Command
                         if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
                             $this->blackGrayStatus($row);
                         }else{
-                            // invoice
-                            $this->addUsedTraverse([
-                                'id' => $row->id ,
-                                'sso_id' => $row->sso_id,
-                                'issuer_id' => $row->issuer_id,
-                                'traverse_time' => strtotime(date('Y-m-d',$row->traverse_time)),
-                                'price' => $row->gatewayprice,
-                                'gateway_serial' => $row->gateway,
-                            ]);
+                            $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
+                            if( $invoice->hasError == false ){
+                                $this->ocrChangeStatus($row->id,'white');
+                                $this->addUsedTraverse([
+                                    'id' => $row->id ,
+                                    'sso_id' => $row->sso_id,
+                                    'issuer_id' => $row->issuer_id,
+                                    'traverse_time' => date('Y-m-d',$row->traverse_time),
+                                    'price' => $row->gatewayprice,
+                                    'gateway_serial' => $row->gateway,
+                                ]);
+                            }
                         }
                         break;
                     default :

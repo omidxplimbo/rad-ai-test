@@ -19,7 +19,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('camera_serial_back');
             $table->integer('camera_serial_front');
             $table->integer('license');
-            $table->date('traverse_time');
+            $table->timestamp('traverse_time');
             $table->integer('gateway_serial');
             $table->integer('accuracy_front_license');
             $table->integer('accuracy_back_license');
@@ -30,12 +30,12 @@ class CreateTraverseOcrs extends Migration
             $table->string('license_type_back');
             $table->string('state');
             $table->string('status')->nullable();
-            $table->integer('sso_id')->nullable();
+            $table->integer('check_operate_sso_id')->nullable();
             $table->string('description')->nullable();
             $table->timestamps();
-            $table->foreign('tsp_serial')->references('serial')->on('tsps');
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
+            $table->foreign('tsp_serial')->references('serial')->on('pod_businesses');
         });
     }
 
