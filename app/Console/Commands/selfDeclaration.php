@@ -114,7 +114,6 @@ class selfDeclaration extends Command
             }
             if(!empty($ocrRecords)){
                 foreach ($ocrRecords as $oc => $ocrRecord){
-
                     $totalPrice = 0 ;
                     $invoiceShares = [] ;
                     foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share){
@@ -175,8 +174,6 @@ class selfDeclaration extends Command
                             ];
                         }
                     }
-
-
                     $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
                     if( $invoice->hasError == false ){
                         foreach ($ocrRecord['self_declarations'] as $self){
