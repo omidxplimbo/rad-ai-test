@@ -18,9 +18,7 @@ class CreateGateways extends Migration
             $table->integer('serial')->unique();
             $table->string('latitude')->nullable(false);
             $table->string('longitude')->nullable(false);
-            $table->integer('tsp_serial');
             $table->timestamps();
-            $table->foreign('tsp_serial')->references('serial')->on('tsps');
         });
     }
 

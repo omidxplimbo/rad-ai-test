@@ -12,8 +12,6 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(GatewayTableSeeder::class);
-        $this->call(TspTableSeeder::class);
         $this->call(VehicleTableSeeder::class);
-        $this->call(TraverserOcrTableSeeder::class);
     }
 }

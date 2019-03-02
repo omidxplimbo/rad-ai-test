@@ -20,6 +20,8 @@ $config = [
         2051,
         5964 /*behnam maghoul*/,
         2191,
+        6279,
+        6926,
         209,
         186,
         165,
@@ -27,7 +29,17 @@ $config = [
         277,
         185,
         18070,
-        83194
+        83194,
+	6926, /* qc - e.rafieepour*/
+    	6279, /* qc - n.pichaz*/
+
+	1709, /*fanap pardakht - sh.mohammadi */
+	3823, /*fanap pardakht - moahammad.keshavarz */
+	1359, /*fanap pardakht - b.alipoor */
+
+	17430, /*fanap soft - s.alipour*/
+	17460, /*fanap soft - milad.heidari*/
+	17452, /*fanap soft - bhamidpour*/
     ],
     "elasticIndex" => "sample7_avand_index",
     "elasticNode" => "sample7_avand_node",

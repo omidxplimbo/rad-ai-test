@@ -17,17 +17,20 @@ class CreateSelfDeclarations extends Migration
             $table->increments('id');
             $table->integer('provider_id')->unsigned();
             $table->integer('gateway_serial');
+            $table->integer('charged')->default(0);
+            $table->string('bill_number')->nullable();
             $table->decimal('price')->nullable(false);
-            $table->date('traverse_time')->nullable(false);
+            $table->timestamp('traverse_time')->nullable(false);
             $table->integer('ocr_id')->nullable()->unique();
             $table->integer('license')->nullable(false);
             $table->string('payment_id')->nullable(false);
             $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
             $table->timestamps();
-            $table->foreign('provider_id')->references('sso_id')->on('providers');
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
+            $table->foreign('ocr_id')->references('id')->on('traverse_ocrs');
+            $table->foreign('license')->references('license')->on('traverser_licenses');
         });
     }
 

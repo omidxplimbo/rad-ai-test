@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateIssuers extends Migration
+class CreateTraverserLicenses extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreateIssuers extends Migration
      */
     public function up()
     {
-        Schema::create('issuers', function (Blueprint $table) {
+        Schema::create('traverser_licenses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sso_id')->unique();
-            $table->integer('rate');
+            $table->integer('sso_id')->nullable();
+            $table->integer('issuer_id')->nullable();
+            $table->integer('license')->unique();
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ class CreateIssuers extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('issuers');
+        Schema::dropIfExists('traverser_licenses');
     }
 }

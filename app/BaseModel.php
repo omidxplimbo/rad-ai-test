@@ -6,10 +6,18 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Lang;
 
 class BaseModel extends Model
 {
     public $_pagination = 999;
+
+    public static function createSmsMessageQueues($data)
+    {
+        $data['created_at'] = Carbon::now();
+        $data['updated_at'] = Carbon::now();
+        return DB::table('sms_message_queues')->insert($data);
+    }
 
     public function lists($with = [])
     {
@@ -28,10 +36,6 @@ class BaseModel extends Model
         if (!empty($error) && $error == true) {
             $messages = $message;
         }
-        $count = 0;
-        if (!empty($data['data'])) {
-            $count = !empty($data['count']) ? $data['count'] : count($data);
-        }
         if (!empty($messages) && !is_array($messages)) {
             $messages = [
                 $messages
@@ -40,14 +44,14 @@ class BaseModel extends Model
         return (object)[
             'hasError' => !empty($messages) ? true : false,
             'message' => !empty($messages) ? $messages : [],
-            'count' => $count,
+            'count' => !empty($data['count']) ? $data['count'] : 0 ,
             'result' => !empty($data['data']) ? $data['data'] : []
         ];
     }
 
     public function edit($id)
     {
-        $record = $this->find($id);
+        $record = $this->find((int)$id);
         if (!isset($record)) {
             return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
         }
@@ -66,26 +70,38 @@ class BaseModel extends Model
 
     public function errorHandler($messages)
     {
-        $finalMessage = [];
-        $errors = explode("\n", $messages);
-        if (!empty($errors) && is_array($errors)) {
-            foreach ($errors as $e => $error) {
-                if(strpos($error, 'Error') !== false){
-                    array_push($finalMessage,$error);
+        $errorMessage = '' ;
+        $prefix =  strtoupper(config('database.connections.oracle.username'));
+        $errorHandler = Lang::get('error_handler');
+        $splitFields = explode("\n",$messages);
+        $splitFields[1] = str_replace('"','',$splitFields[1]);
+        preg_match('#ORA\-[0-9]+#',$messages,$code);
+        if(!empty($code)){
+            $errorMessage = $errorHandler[array_first($code)];
+            preg_match('#'.$prefix.'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
+            if(!empty($field)){
+                $realPrefix = strtoupper(array_first($field));
+                preg_match('#'.$realPrefix.'+[a-zA-z]+#',$splitFields[1],$field);
+                $field = explode($realPrefix,array_first($field));
+                $lastColumn = array_last($field) ;
+                $errorMessage = str_replace('#field',$lastColumn,$errorMessage);
+                if(!empty($errorHandler[$lastColumn])){
+                    $errorMessage = str_replace($lastColumn,$errorHandler[$lastColumn],$errorMessage);
                 }
             }
         }
         return (object)[
             'hasError' => true,
-            'message' => $finalMessage,
+            'message' => !empty($errorMessage) ? $errorMessage : $errorHandler['undefinedError'] ,
             'count' => '',
             'result' => []
         ];
     }
+    
 
     public function updateRow($payload, $id)
     {
-        $record = $this->find($id);
+        $record = $this->find((int)$id);
         if (!isset($record)) {
             return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
         }
@@ -98,13 +114,6 @@ class BaseModel extends Model
         } catch (\Exception $e) {
             return $this->errorHandler($e->getMessage());
         }
-    }
-
-
-    public static function createSmsMessageQueues($data){
-        $data['created_at'] =  Carbon::now();
-        $data['updated_at'] =  Carbon::now();
-        return DB::table('sms_message_queues')->insert($data);
     }
 
 }
