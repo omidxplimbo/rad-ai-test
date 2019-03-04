@@ -48,7 +48,17 @@ class sendSms extends Command
                     try {
                         $sessionResponse = Police::_()->generateSessionId();
                         if(!empty($sessionResponse->AuthenticateResult) && !empty($sessionResponse->AuthenticateResult->SessionID)){
-                                $sessionId = $sessionResponse->AuthenticateResult->SessionID ;
+                            $sessionId = $sessionResponse->AuthenticateResult->SessionID ;
+                            Police::_()->sendEventInvoiceBatch([
+                                // json_decode($row->message)
+                                'invoices' => [
+                                    'EventID' => '' ,
+                                    'Fee' => '' ,
+                                    'PaymentStatus' => '' ,
+                                    'Balance' => ''
+                                ] ,
+                                'sessionID' => $sessionId
+                            ]);
                         }
                     } catch ( \Exception $e) {
 
