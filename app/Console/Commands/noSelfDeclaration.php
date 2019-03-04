@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\BaseModel;
 use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\issuer\Issuer;
+use Cms\Packages\pod_business\PodBusiness;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Cms\Packages\traverser\TraverserDelegationUse;
 use Fanap\Platform\Fanapium;
@@ -84,6 +85,8 @@ class noSelfDeclaration extends Command
     }
 
 
+
+
     /**
      * Execute the console command.
      *
@@ -98,6 +101,8 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.status',
             'toll_prices.product_id',
             'traverse_ocrs.license',
+            'pod_businesses.api_token',
+            'traverse_ocrs.id as ocr_id',
             'traverser_states.issuer_id',
             'traverser_states.issuer_user_id',
             'traverse_ocrs.traverse_time',
@@ -164,16 +169,16 @@ class noSelfDeclaration extends Command
                 $issueInvoice = [
                     'userId' => (int) $row->issuer_user_id ,
                     'currencyCode' => 'IRR',
-                    'addressId' => "0",
-                    'preferredTaxRate' => "0" ,
+                    'addressId' => '0',
+                    'preferredTaxRate' => '0' ,
                     'verificationNeeded' => 'false',
                     'preview' => 'false',
                     'customerInvoiceItemVOs' => [
                         [
                             'productId' => $row->product_id,
                             'price' => (int) $row->gateway_price,
-                            'quantity' => "1",
-                            'description' => 'description of item'
+                            'quantity' => '1',
+                            'description' =>  'ocrId:' . $row->ocr_id
                         ]
                     ]
                 ];
@@ -185,8 +190,8 @@ class noSelfDeclaration extends Command
                                 [
                                     'productId' => $row->product_id,
                                     'price' => $invoiceShare['amount'],
-                                    'quantity' => "1",
-                                    'description' => 'description of item'
+                                    'quantity' => '1',
+                                    'description' => 'ocrId:' . $row->ocr_id
                                 ]
                             ],
                         ];
@@ -198,25 +203,51 @@ class noSelfDeclaration extends Command
                                 [
                                     'productId' => $row->product_id,
                                     'price' => $invoiceShare['amount'],
-                                    'quantity' => "1",
-                                    'description' => 'description of item'
+                                    'quantity' => '1',
+                                    'description' => 'ocrId:' . $row->ocr_id
                                 ]
                             ],
                         ];
                     }
                 }
+
+
+                $issuerToken = PodBusiness::_()->where(['user_id' => $row->issuer_user_id])->first();
                 switch ($row->state) {
                     case 'green' :
                         $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
                         if($invoice->hasError == false){
                             $this->ocrChangeStatus($row->id,'white');
+                            $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
+                            $invoiceLog['price'] = $row->gateway_price;
+                            $invoiceLog['ocr_id'] = $row->ocr_id;
+                            $invoiceLog['created_at'] = Carbon::now();
+                            $invoiceLog['updated_at'] = Carbon::now();
+                            $invoiceLog['share'] = json_encode($invoiceShares);
+                            $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
+                            $invoiceLog['payed'] = $invoice->result->payed  ;
+                            $payCredit = Fanapium::_()->payCredit([
+                                'created_at' => Carbon::now(),
+                                'updated_at' => Carbon::now(),
+                                '_token_' => $issuerToken->api_token,
+                                'invoiceId' => $invoice->result->customerInvoice->id ,
+                                'wallet' => 'SEPANDAR_WALLET'
+                            ]);
+                            if( $payCredit->hasError == true ){
+                                $invoiceLog['payed_error_description'] = $payCredit->message;
+                            }
+                            try{
+                                DB::table('invoice_logs')->insert($invoiceLog);
+                            }catch (\Exception $e){
+
+                            }
                         }
                         break;
                     case 'red' :
                         $this->blackGrayStatus($row);
                         break;
                     case 'yellow' :
-                        if( $row->delegation < ($row->gatewayprice + (int) $row->used ) ){
+                        if( $row->delegation < ($row->gateway_price + (int) $row->used ) ){
                             $this->blackGrayStatus($row);
                         }else{
                             $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
@@ -226,10 +257,33 @@ class noSelfDeclaration extends Command
                                     'id' => $row->id ,
                                     'sso_id' => $row->sso_id,
                                     'issuer_id' => $row->issuer_id,
-                                    'traverse_time' => date('Y-m-d',$row->traverse_time),
-                                    'price' => $row->gatewayprice,
+                                    'traverse_time' => $row->traverse_time,
+                                    'price' => $row->gateway_price,
                                     'gateway_serial' => $row->gateway,
                                 ]);
+                                $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
+                                $invoiceLog['price'] = $row->gateway_price;
+                                $invoiceLog['ocr_id'] = $row->ocr_id;
+                                $invoiceLog['created_at'] = Carbon::now();
+                                $invoiceLog['updated_at'] = Carbon::now();
+                                $invoiceLog['share'] = json_encode($invoiceShares);
+                                $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
+                                $invoiceLog['payed'] = $invoice->result->payed  ;
+                                $payCredit = Fanapium::_()->payCredit([
+                                    'created_at' => Carbon::now(),
+                                    'updated_at' => Carbon::now(),
+                                    '_token_' => $issuerToken->api_token,
+                                    'invoiceId' => $invoice->result->customerInvoice->id ,
+                                    'wallet' => 'SEPANDAR_WALLET'
+                                ]);
+                                if( $payCredit->hasError == true ){
+                                    $invoiceLog['payed_error_description'] = $payCredit->message;
+                                }
+                                try{
+                                    DB::table('invoice_logs')->insert($invoiceLog);
+                                }catch (\Exception $e){
+
+                                }
                             }
                         }
                         break;

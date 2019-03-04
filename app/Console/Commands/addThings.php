@@ -49,17 +49,17 @@ class addThings extends Command
 
         if ($rows->isNotEmpty()){
             foreach ($rows as $row) {
-                $this->createThingsJob([
+                $thing = $this->createThingsJob([
                     'name' => $row->license,
                     'type' => 'vehicle',
                     'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
                 ]);
-                try {
-                    TraverserLicense::_()->insert([
-                        'license' => $row->license
-                    ]);
-                } catch (\Exception $e) {
+                if( ( !empty($thing->error) && $thing->error == 'conflict_username' ) ||  !empty($thing->id) ){
+                    try {
+                        TraverserLicense::_()->insert(['license' => $row->license]);
+                    } catch (\Exception $e) {
 
+                    }
                 }
             }
         }
