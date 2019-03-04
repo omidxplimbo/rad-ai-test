@@ -15,5 +15,5 @@ return [
     * Exception
     */
 
-    'undefinedCode' =>  0000
+    'undefinedCode' =>  9999
 ];

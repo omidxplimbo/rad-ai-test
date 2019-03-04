@@ -44,7 +44,7 @@ class BaseModel extends Model
         return (object)[
             'hasError' => !empty($messages) ? true : false,
             'message' => !empty($messages) ? $messages : [],
-            'count' => !empty($data['count']) ? $data['count'] : 0 ,
+            'count' => !empty($data['count']) ? $data['count'] : 0,
             'result' => !empty($data['data']) ? $data['data'] : []
         ];
     }
@@ -70,41 +70,43 @@ class BaseModel extends Model
 
     public function errorHandler($messages)
     {
-        $errorMessage = '' ;
-        $errorCode = '' ;
-        $prefix =  strtoupper(config('database.connections.oracle.username'));
+        $errorMessage = '';
+        $errorCode = '';
+        $prefix = strtoupper(config('database.connections.oracle.username'));
         $errorMessageHandler = Lang::get('error_handler');
         $errorCodeHandler = Lang::get('error_code');
-        $splitFields = explode("\n",$messages);
-        $splitFields[1] = str_replace('"','',$splitFields[1]);
-        preg_match('#ORA\-[0-9]+#',$messages,$code);
-        if(!empty($code)){
+        $splitFields = explode("\n", $messages);
+        $splitFields[1] = str_replace('"', '', $splitFields[1]);
+        preg_match('#ORA\-[0-9]+#', $messages, $code);
+        if (!empty($code)) {
             $errorMessage = $errorMessageHandler[array_first($code)];
-            $errorCode = $errorCodeHandler[array_first($code)];
-
-
-            preg_match('#'.$prefix.'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
-            if(!empty($field)){
+            if (isset($errorCodeHandler[array_first($code)])) {
+                $errorCode = $errorCodeHandler[array_first($code)];
+            } else {
+                $errorCode = $errorCodeHandler['undefinedCode'];
+            }
+            preg_match('#' . $prefix . '+\.+([a-zA-Z]+)\_#', $splitFields[1], $field);
+            if (!empty($field)) {
                 $realPrefix = strtoupper(array_first($field));
-                preg_match('#'.$realPrefix.'+[a-zA-z]+#',$splitFields[1],$field);
-                $field = explode($realPrefix,array_first($field));
-                $lastColumn = array_last($field) ;
-                $errorMessage = str_replace('#field',$lastColumn,$errorMessage);
+                preg_match('#' . $realPrefix . '+[a-zA-z]+#', $splitFields[1], $field);
+                $field = explode($realPrefix, array_first($field));
+                $lastColumn = array_last($field);
+                $errorMessage = str_replace('#field', $lastColumn, $errorMessage);
 
-                if(!empty($errorMessageHandler[$lastColumn])){
-                    $errorMessage = str_replace($lastColumn,$errorMessageHandler[$lastColumn],$errorMessage);
+                if (!empty($errorMessageHandler[$lastColumn])) {
+                    $errorMessage = str_replace($lastColumn, $errorMessageHandler[$lastColumn], $errorMessage);
                 }
             }
         }
         return (object)[
             'hasError' => true,
-            'errorCode' => !empty($errorCode) ? $errorCode : $errorCodeHandler['undefinedCode'] ,
-            'message' => !empty($errorMessage) ? $errorMessage : $errorMessageHandler['undefinedError'] ,
+            'errorCode' => !empty($errorCode) ? $errorCode : $errorCodeHandler['undefinedCode'],
+            'message' => !empty($errorMessage) ? $errorMessage : $errorMessageHandler['undefinedError'],
             'count' => '',
             'result' => []
         ];
     }
-    
+
 
     public function updateRow($payload, $id)
     {
