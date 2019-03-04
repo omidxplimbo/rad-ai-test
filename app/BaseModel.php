@@ -75,13 +75,18 @@ class BaseModel extends Model
     public function errorHandler($messages)
     {
         $errorMessage = '' ;
+        $errorCode = '' ;
         $prefix =  strtoupper(config('database.connections.oracle.username'));
-        $errorHandler = Lang::get('error_handler');
+        $errorMessageHandler = Lang::get('error_handler');
+        $errorCodeHandler = Lang::get('error_code');
         $splitFields = explode("\n",$messages);
         $splitFields[1] = str_replace('"','',$splitFields[1]);
         preg_match('#ORA\-[0-9]+#',$messages,$code);
         if(!empty($code)){
-            $errorMessage = $errorHandler[array_first($code)];
+            $errorMessage = $errorMessageHandler[array_first($code)];
+            $errorCode = $errorCodeHandler[array_first($code)];
+
+
             preg_match('#'.$prefix.'+\.+([a-zA-Z]+)\_#',$splitFields[1],$field);
             if(!empty($field)){
                 $realPrefix = strtoupper(array_first($field));
@@ -89,14 +94,16 @@ class BaseModel extends Model
                 $field = explode($realPrefix,array_first($field));
                 $lastColumn = array_last($field) ;
                 $errorMessage = str_replace('#field',$lastColumn,$errorMessage);
-                if(!empty($errorHandler[$lastColumn])){
-                    $errorMessage = str_replace($lastColumn,$errorHandler[$lastColumn],$errorMessage);
+
+                if(!empty($errorMessageHandler[$lastColumn])){
+                    $errorMessage = str_replace($lastColumn,$errorMessageHandler[$lastColumn],$errorMessage);
                 }
             }
         }
         return (object)[
             'hasError' => true,
-            'message' => !empty($errorMessage) ? $errorMessage : $errorHandler['undefinedError'] ,
+            'errorCode' => !empty($errorCode) ? $errorCode : $errorCodeHandler['undefinedCode'] ,
+            'message' => !empty($errorMessage) ? $errorMessage : $errorMessageHandler['undefinedError'] ,
             'count' => '',
             'result' => []
         ];
