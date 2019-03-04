@@ -71,10 +71,9 @@ class checkOperate extends Command
             'traverse_ocrs.gateway_serial AS ocr_gateway_serial',
             'traverse_ocrs.tsp_serial AS ocr_tsp_serial',
             'traverse_ocrs.traverse_time AS ocr_traverse_time',
-            'traverse_ocrs.state',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
-            'gateway_vehicles.accuracy_vehicle_class',
+            'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
         ];
 
         $rows = DB::table('traverse_ocrs')
@@ -94,43 +93,42 @@ class checkOperate extends Command
             })
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->get();
-
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = $license = $accuracy_license_back_front = 0;
+                $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = $license = $accuracy_license_back_front = 1;
                 if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
-                    $accuracy_front_license = 1;
+                    $accuracy_front_license = 0;
                 }
 
                 if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
-                    $accuracy_back_license = 1;
+                    $accuracy_back_license = 0;
                 }
 
-                if ($row->ocr_accuracy_vehicle_class < $row->accuracy_vehicle_class) {
-                    $accuracy_vehicle_class = 1;
+                if ($row->ocr_accuracy_vehicle_class < $row->gate_accuracy_vehicle_class) {
+                    $accuracy_vehicle_class = 0;
                 }
 
-                if ($row->ocr_accuracy_back_license != $row->config_accuracy_license_front) {
-                    $accuracy_license_back_front = 1;
+                if ($row->ocr_accuracy_back_license != $row->ocr_accuracy_front_license) {
+                    $accuracy_license_back_front = 0;
                 }
 
                 if ($row->ocr_traverse_time > Carbon::now()) {
-                    $traverse_time = 1;
+                    $traverse_time = 0;
                 }
 
-                if (strlen($row->ocr_license != 9) || !is_numeric($row->ocr_license)) {
-                    $license = 1;
+                if (strlen($row->ocr_license) != 9 || !is_numeric($row->ocr_license)) {
+                    $license = 0;
                 } else {
                     $part1 = substr($row->ocr_license, 0, 2);
                     $part2 = substr($row->ocr_license, 2, 2);
                     $part3 = substr($row->ocr_license, 4, 3);
                     $part4 = substr($row->ocr_license, 7, 2);
                     if ($part1 == "00" || $part2 == "00" || $part3 == "000" || $part4 == "00") {
-                        $license = 1;
+                        $license = 0;
                     }
                 }
 
-                if ($accuracy_front_license || $accuracy_back_license || $accuracy_vehicle_class || $traverse_time || $license || $accuracy_license_back_front) {
+                if (!$accuracy_front_license || !$accuracy_back_license || !$accuracy_vehicle_class || !$traverse_time || !$license || !$accuracy_license_back_front) {
                     $this->addCheckOperate([
                         'traverse_ocr_id' => $row->ocr_id,
                         'tsp_serial' => $row->ocr_tsp_serial,
