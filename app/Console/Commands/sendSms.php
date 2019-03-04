@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Fanap\Platform\shared\Police;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -41,10 +42,30 @@ class sendSms extends Command
         $rows = DB::table('sms_message_queues')
             ->where('status',0)
             ->get();
-
         if($rows->isNotEmpty()){
             foreach ($rows as $row){
-                
+                if($row->type == 'police' ){
+                    try {
+                        $sessionResponse = Police::_()->generateSessionId();
+                        if(!empty($sessionResponse->AuthenticateResult) && !empty($sessionResponse->AuthenticateResult->SessionID)){
+                            $sessionId = $sessionResponse->AuthenticateResult->SessionID ;
+                            Police::_()->sendEventInvoiceBatch([
+                                // json_decode($row->message)
+                                'invoices' => [
+                                    'EventID' => '' ,
+                                    'Fee' => '' ,
+                                    'PaymentStatus' => '' ,
+                                    'Balance' => ''
+                                ] ,
+                                'sessionID' => $sessionId
+                            ]);
+                        }
+                    } catch ( \Exception $e) {
+
+                    }
+                }else{
+
+                }
             }
         }
     }

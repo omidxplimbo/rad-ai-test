@@ -28,7 +28,6 @@ $config = [
         140,
         277,
         185,
-        18070,
         83194,
 	6926, /* qc - e.rafieepour*/
     	6279, /* qc - n.pichaz*/
@@ -40,6 +39,7 @@ $config = [
 	17430, /*fanap soft - s.alipour*/
 	17460, /*fanap soft - milad.heidari*/
 	17452, /*fanap soft - bhamidpour*/
+        18070
     ],
     "elasticIndex" => "sample7_avand_index",
     "elasticNode" => "sample7_avand_node",
