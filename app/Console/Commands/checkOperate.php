@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\BaseModel;
 use Cms\Packages\call_check_operate\CallCheckOperate;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
@@ -146,6 +145,7 @@ class checkOperate extends Command
                 } else {
                     $this->ocrChangeStatus($row->ocr_id, 'accept');
                 }
+
             }
         }
     }

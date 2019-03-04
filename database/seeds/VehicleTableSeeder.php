@@ -11,7 +11,6 @@ class VehicleTableSeeder extends Seeder
      */
     public function run()
     {
-        \Cms\Packages\vehicle\Vehicle::query()->truncate();
         $data = [
             1 => 'سواری',
             2 => 'وانت و مینی بوس',

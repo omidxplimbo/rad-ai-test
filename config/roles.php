@@ -2,14 +2,22 @@
 return [
     'routes' => [
         'denyOnRoles' => [
-//            2031 => [ // merchant staff
-//                'Reservation\\Packages\\ticket\\src\\controllers\\TicketPackageController@lists'
-//            ]
+
         ],
         'merged' => [],
         'denyAccessChecker' => [
             'home',
-            'cms.dashboard'
+            'cms.dashboard' ,
+            'universal_search' ,
+            'universal_intros',
+            'l5-swagger.api',
+            'l5-swagger.oauth2_callback',
+            'l5-swagger.docs',
+            'l5-swagger.asset',
+            'universal_set_intros',
+            'universal_images',
+            'universal_seen',
+            'universal_date'
         ],
         'translate' => [
             'pages' => [
@@ -124,6 +132,9 @@ return [
                 'user_lists' => 'لیست کاربران' ,
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
                 'user_store' => 'ذخیره کاربران',
+                'user_cover_reset' => 'حذف تصویر کاربر' ,
+                'user_set_cover' => 'افزودن تصویر کاربر' ,
+                'user_search' => 'جستجو کاربران' ,
                 'user_edit' => 'نمایش فرم ویرایش کاربران' ,
                 'user_update' => 'ویرایش کاربران' ,
                 'user_business' => 'کسب و کارهای کاربر' ,
@@ -136,6 +147,83 @@ return [
                 'wall_store' => 'ذخیره پیشخوان',
                 'wall_edit' => 'نمایش فرم ویرایش پیشخوان' ,
                 'wall_update' => 'ویرایش پیشخوان' ,
+                'self_declaration_lists' => 'لیست خوداظهاری' ,
+                'self_declaration_store' =>  'ذخیره خوداظهاری' ,
+                'self_declaration_edit' =>  'نمایش فرم ویرایش  خوداظهاری' ,
+                'self_declaration_update' => 'ویرایش خوداظهاری' ,
+                'gateway_lists' => 'لیست قطعه' ,
+                'gateway_store' =>  'ذخیره قطعه' ,
+                'gateway_edit' =>  'نمایش فرم ویرایش  قطعه' ,
+                'gateway_update' => 'ویرایش قطعه' ,
+                'vehicle_lists' => 'لیست کلاس خودرو' ,
+                'vehicle_store' =>  'ذخیره کلاس خودرو' ,
+                'vehicle_edit' =>  'نمایش فرم ویرایش  کلاس خودرو' ,
+                'vehicle_update' => 'ویرایش کلاس خودرو' ,
+                'issuer_traverser_store' => 'معرفی تردد کننده توسط صادر کننده' ,
+                'tsp_config_lists' => 'لیست تنظیم دوربین Tsp' ,
+                'tsp_config_store' =>  'ذخیره تنظیم دوربین Tsp' ,
+                'tsp_config_edit' =>  'نمایش فرم ویرایش  تنظیم دوربین Tsp' ,
+                'tsp_config_update' => 'ویرایش تنظیم دوربین Tsp' ,
+                'traverser_state_lists' => 'لیست وضعیت تردد ها' ,
+                'traverser_state_store' =>  'ذخیره وضعیت تردد ها' ,
+                'traverser_state_edit' =>  'نمایش فرم ویرایش  وضعیت تردد ها' ,
+                'traverser_state_update' => 'ویرایش وضعیت تردد ها' ,
+                'toll_price_lists' => 'لیست قیمت عوارض' ,
+                'toll_price_store' =>  'ذخیره قیمت عوارض' ,
+                'toll_price_edit' =>  'نمایش فرم ویرایش  قیمت عوارض' ,
+                'toll_price_update' => 'ویرایش قیمت عوارض' ,
+                'traverse_ocr_update' => 'ویرایش تردد' ,
+                'license_tag_lists' => 'لیست پلاک-تگ' ,
+                'license_tag_store' =>  'ذخیره پلاک-تگ' ,
+                'license_tag_edit' =>  'نمایش فرم ویرایش  پلاک-تگ' ,
+                'license_tag_update' => 'ویرایش پلاک-تگ' ,
+                'call_check_operate_lists' => 'لیست چک اپراتوری' ,
+                'call_check_operate_edit' => 'نمایش فرم ویرایش چک اپراتوری' ,
+                'gateway_vehicle_lists' => 'لیست تنظیمات کلاس خودرو TSP' ,
+                'gateway_vehicle_store' =>  'ذخیره تنظیمات کلاس خودرو TSP' ,
+                'gateway_vehicle_edit' =>  'نمایش فرم ویرایش  تنظیمات کلاس خودرو TSP' ,
+                'gateway_vehicle_update' => 'ویرایش تنظیمات کلاس خودرو TSP' ,
+
+                'gateway_share_lists' => 'لیست تسهیم' ,
+                'gateway_share_store' =>  'ذخیره تسهیم' ,
+                'gateway_share_edit' =>  'نمایش فرم ویرایش تسهیم' ,
+                'gateway_share_update' => 'ویرایش تسهیم' ,
+
+                'traverse_licenses' => 'لیست پلاک تردد کننده' ,
+                'traverse_license_store' =>  'ذخیره پلاک تردد کننده' ,
+
+                'unassigned_tags' => 'لیست پلاک های بدون تگ' ,
+                'traverser_reports' => 'گزارش وضعیت مالی تردد کننده' ,
+                'traverse_thing_licenses' => 'نمایش شناسه پلاک' ,
+
+                'pod_business_lists' => 'لیست کسب و کار های پاد' ,
+                'pod_business_store' => 'ذخیره کسب و کار های پاد' ,
+                'pod_businesses' => 'کسب و کار های پاد',
+
+                'user_upload_image' => 'آپلود تصویر' ,
+
+                'traversers' => 'تردد کننده' ,
+                'gateway_shares' => 'تسهیم' ,
+                'tag-categories' => 'دسته بندی' ,
+                'users' => 'کاربران' ,
+                'universal_date' => 'تنظیمات عمومی',
+                'user_email' => 'ارسال ایمیل' ,
+
+                'self_declarations' => 'خود اظهاری' ,
+                'gateways' => 'دروازه' ,
+                'vehicles' => 'کلاس خودرو' ,
+                'issuers' => 'صادرکننده' ,
+                'tsp_configs' => 'تنظیمات Tsp' ,
+                'traverser_states' => 'وضعیت تردد کننده' ,
+                'toll_prices' => 'قیمت عوارض' ,
+                'traverse_ocrs' => 'تردد' ,
+                'license_tags' => 'تگ پلاک' ,
+                'check_operates' => 'چک اپراتوری' ,
+                'gateway_vehicles' => 'تنظیمات کلاس خودرو TSP' ,
+
+                'universals' => 'عمومی' ,
+                'universal_current_date' => 'تاریخ امروز' ,
+
                 'wall_view'=> 'نمایش پیشخوان' ,
                 'wall_user_lists' => 'لیست پیشخوان کاربر',
                 'dealerpermission_lists' => 'لیست اجازه فروش' ,

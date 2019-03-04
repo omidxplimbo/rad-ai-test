@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Cms\Packages\traverser\TraverserLicense;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class addThings extends Command
@@ -45,23 +46,20 @@ class addThings extends Command
             ->leftJoin('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->whereNull('traverser_licenses.license')
             ->get();
+
         if ($rows->isNotEmpty()){
-            $licenses = [];
             foreach ($rows as $row) {
-                $createdThing = $this->createThingsJob([
+                $thing = $this->createThingsJob([
                     'name' => $row->license,
                     'type' => 'vehicle',
                     'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
                 ]);
-                if (!empty($createdThing->id)) {
-                    $licenses[]['license'] = $row->license;
-                }
-            }
-            if (!empty($licenses)) {
-                try {
-                    TraverserLicense::_()->insert($licenses);
-                } catch (\Exception $e) {
-                    
+                if( ( !empty($thing->error) && $thing->error == 'conflict_username' ) ||  !empty($thing->id) ){
+                    try {
+                        TraverserLicense::_()->insert(['license' => $row->license]);
+                    } catch (\Exception $e) {
+
+                    }
                 }
             }
         }

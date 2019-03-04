@@ -25,9 +25,9 @@ class CreateCallCheckOperates extends Migration
             $table->integer('accuracy_license_back_front');
             $table->integer('license');
             $table->timestamps();
-            $table->foreign('tsp_serial')->references('serial')->on('tsps');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
             $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');
+            $table->foreign('tsp_serial')->references('serial')->on('pod_businesses');
         });
     }
 

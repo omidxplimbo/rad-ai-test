@@ -17,6 +17,7 @@ class CreateGatewayVehicles extends Migration
             $table->increments('id');
             $table->integer('gateway_serial');
             $table->integer('accuracy_vehicle_class');
+            $table->integer('accuracy_license_back_front');
             $table->unique(['gateway_serial']);
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
             $table->timestamps();

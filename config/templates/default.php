@@ -16,7 +16,7 @@ $config = [
   ],
   "elasticIndex" => "bank_etc_index",
   "elasticNode" => "bank_etc_node",
-  "service" => "http://core.pod.land/",
+  "service" => "https://sandbox.pod.land/srv/basic-platform/",
   "sso" => "https://accounts.pod.land/oauth2/",
   "sso_service" => "https://accounts.pod.land/",
   "client_id" => $client_id,
