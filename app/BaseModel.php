@@ -85,7 +85,7 @@ class BaseModel extends Model
             } else {
                 $errorCode = $errorCodeHandler['undefinedCode'];
             }
-            preg_match('#' . $prefix . '+\.+([a-zA-Z]+)\_#', $splitFields[1], $field);
+            preg_match('#' . $prefix . '+\.+([a-zA-Z]+[0-9])+\_#', $splitFields[1], $field);
             if (!empty($field)) {
                 $realPrefix = strtoupper(array_first($field));
                 preg_match('#' . $realPrefix . '+[a-zA-z]+#', $splitFields[1], $field);
