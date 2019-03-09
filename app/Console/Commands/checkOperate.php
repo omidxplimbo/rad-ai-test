@@ -74,6 +74,7 @@ class checkOperate extends Command
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
+            'gateway_vehicles.accuracy_license_back_front AS gate_accuracy_license_back_front',
         ];
 
         $rows = DB::table('traverse_ocrs')
@@ -95,7 +96,14 @@ class checkOperate extends Command
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                $accuracy_front_license = $accuracy_back_license = $accuracy_vehicle_class = $traverse_time = $license = $accuracy_license_back_front = 1;
+
+                $accuracy_front_license =
+                $accuracy_back_license =
+                $accuracy_vehicle_class =
+                $traverse_time = $license =
+                $accuracy_license_back_front =
+                $combination_accuracy_license_back_front = 1;
+
                 if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
                     $accuracy_front_license = 0;
                 }
@@ -110,6 +118,14 @@ class checkOperate extends Command
 
                 if ($row->ocr_accuracy_back_license != $row->ocr_accuracy_front_license) {
                     $accuracy_license_back_front = 0;
+                }
+
+                if ($row->ocr_accuracy_back_license != $row->ocr_accuracy_front_license) {
+                    $accuracy_license_back_front = 0;
+                }
+
+                if ($row->gate_accuracy_license_back_front < (($row->ocr_accuracy_back_license + $row->ocr_accuracy_front_license) / 2)) {
+                    $combination_accuracy_license_back_front = 0;
                 }
 
                 if ($row->ocr_traverse_time > Carbon::now()) {
@@ -128,7 +144,15 @@ class checkOperate extends Command
                     }
                 }
 
-                if (!$accuracy_front_license || !$accuracy_back_license || !$accuracy_vehicle_class || !$traverse_time || !$license || !$accuracy_license_back_front) {
+                if (
+                    !$accuracy_front_license ||
+                    !$accuracy_back_license ||
+                    !$accuracy_vehicle_class ||
+                    !$traverse_time ||
+                    !$license ||
+                    !$accuracy_license_back_front ||
+                    !$combination_accuracy_license_back_front
+                ) {
                     $this->addCheckOperate([
                         'traverse_ocr_id' => $row->ocr_id,
                         'tsp_serial' => $row->ocr_tsp_serial,
@@ -138,6 +162,7 @@ class checkOperate extends Command
                         'accuracy_vehicle_class' => $accuracy_vehicle_class,
                         'traverse_time' => $traverse_time,
                         'accuracy_license_back_front' => $accuracy_license_back_front,
+                        'combination_accuracy_license_back_front' => $combination_accuracy_license_back_front,
                         'license' => $license
                     ]);
                 } else {

@@ -72,7 +72,8 @@ class BaseModel extends Model
     {
         $errorMessage = '';
         $errorCode = '';
-        $prefix = strtoupper(config('database.connections.oracle.username'));
+        $username = strtoupper(config('database.connections.oracle.username'));
+        $prefix = strtoupper(config('database.connections.oracle.prefix'));
         $errorMessageHandler = Lang::get('error_handler');
         $errorCodeHandler = Lang::get('error_code');
         $splitFields = explode("\n", $messages);
@@ -85,16 +86,14 @@ class BaseModel extends Model
             } else {
                 $errorCode = $errorCodeHandler['undefinedCode'];
             }
-            preg_match('#' . $prefix . '+\.+([a-zA-Z]+)\_#', $splitFields[1], $field);
-            if (!empty($field)) {
-                $realPrefix = strtoupper(array_first($field));
-                preg_match('#' . $realPrefix . '+[a-zA-z]+#', $splitFields[1], $field);
-                $field = explode($realPrefix, array_first($field));
+            preg_match('#' . $username .'.'.$prefix. '([a-zA-Z_]+)#', $splitFields[1], $field);
+            if (isset($field[1])) {
                 $lastColumn = array_last($field);
                 $errorMessage = str_replace('#field', $lastColumn, $errorMessage);
-
                 if (!empty($errorMessageHandler[$lastColumn])) {
                     $errorMessage = str_replace($lastColumn, $errorMessageHandler[$lastColumn], $errorMessage);
+                }else{
+                    $errorMessage = $errorMessageHandler['undefinedError'];
                 }
             }
         }
