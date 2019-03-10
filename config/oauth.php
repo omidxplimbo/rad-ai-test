@@ -1,12 +1,14 @@
 <?php
+$clientId = 'default';
 ini_set('error_reporting', ~E_NOTICE);
-$clientId = $_SERVER['HTTP_CLIENT_ID'];
-if(!empty($_GET['client'])){$clientId = $_GET['client'] ;}
-$uri = explode('?',$_SERVER['REQUEST_URI']);
+if(!empty($_SERVER['HTTP_CLIENT_ID'])){
+    $clientId = $_SERVER['HTTP_CLIENT_ID'];
+}
+if(!empty($_GET['client'])){$clientId = $_GET['client'];}
 if(!empty($clientId)) {
     include 'templates/'.$clientId.'.php';
     return $config;
 }
 if(is_null($config)) {
-   die('HTTP_CLIENT_ID Not Authorized');
+    die('HTTP_CLIENT_ID Not Authorized');
 }
