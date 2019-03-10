@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\DB;
 
 class addThings extends Command
 {
+
+    const LIMITED = 100 ;
+
+
     /**
      * The name and signature of the console command.
      *
@@ -45,6 +49,7 @@ class addThings extends Command
             ->select('traverse_ocrs.license', 'traverse_ocrs.vehicle_class')
             ->leftJoin('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->whereNull('traverser_licenses.license')
+            ->limit(self::LIMITED)
             ->get();
 
         if ($rows->isNotEmpty()){

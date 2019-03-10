@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class unassignedTag extends Command
 {
+
+    const LIMITED = 100 ;
+
+
     /**
      * The name and signature of the console command.
      *
@@ -46,6 +50,7 @@ class unassignedTag extends Command
                 $join->on('license_tags.license', '=', 'traverse_ocrs.license');
                 $join->on('license_tags.tag_serial', '!=', 'traverse_ocrs.tag_serial');
             })
+            ->limit(self::LIMITED)
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {

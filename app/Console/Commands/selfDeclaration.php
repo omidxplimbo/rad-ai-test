@@ -16,6 +16,7 @@ class selfDeclaration extends Command
 
     const SELF_DECLARATION_DEADLINE_DAY = 10 ;
     const ORC_SELECT_TYPE = 'accept' ;
+    const LIMITED = 100 ;
 
     /**
      * The name and signature of the console command.
@@ -97,6 +98,7 @@ class selfDeclaration extends Command
             ->whereNull('self_declarations.ocr_id')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->where('self_declarations.charged',1)
+            ->limit(self::LIMITED)
             ->where(function($q){
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhere('traverse_ocrs.status','gray');

@@ -18,6 +18,7 @@ class noSelfDeclaration extends Command
 
     const ORC_SELECT_TYPE = 'accept' ;
     const SELF_DECLARATION_DEADLINE_DAY = 10 ;
+    const LIMITED = 100 ;
 
     /**
      * The name and signature of the console command.
@@ -142,6 +143,7 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
+            ->limit(self::LIMITED)
             ->where(function($q){
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhere('traverse_ocrs.status','gray');

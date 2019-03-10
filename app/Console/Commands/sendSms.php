@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\DB;
 
 class sendSms extends Command
 {
+
+    const LIMITED = 100 ;
+
+
     /**
      * The name and signature of the console command.
      *
@@ -41,6 +45,7 @@ class sendSms extends Command
     {
         $rows = DB::table('sms_message_queues')
             ->where('status',0)
+            ->limit(self::LIMITED)
             ->get();
         if($rows->isNotEmpty()){
             foreach ($rows as $row){
@@ -50,7 +55,6 @@ class sendSms extends Command
                         if(!empty($sessionResponse->AuthenticateResult) && !empty($sessionResponse->AuthenticateResult->SessionID)){
                             $sessionId = $sessionResponse->AuthenticateResult->SessionID ;
                             Police::_()->sendEventInvoiceBatch([
-                                // json_decode($row->message)
                                 'invoices' => [
                                     'EventID' => '' ,
                                     'Fee' => '' ,
