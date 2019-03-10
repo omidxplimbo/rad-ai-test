@@ -51,11 +51,15 @@ class BaseModel extends Model
 
     public function edit($id)
     {
-        $record = $this->find((int)$id);
-        if (!isset($record)) {
-            return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
+        try {
+            $record = $this->find((int)$id);
+            if (!isset($record)) {
+                return $this->modelResponse('', true, ' شناسه ' . $id . ' یافت نشد');
+            }
+            return $this->modelResponse(['data' => [$record]]);
+        } catch (\Exception $e) {
+            return $this->errorHandler($e->getMessage());
         }
-        return $this->modelResponse(['data' => [$record]]);
     }
 
     public function insertRow($payload)

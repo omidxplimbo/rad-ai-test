@@ -18,7 +18,7 @@ class CreateLicenseTags extends Migration
             $table->bigInteger('tag_serial');
             $table->integer('issuer_id');
             $table->integer('license');
-            $table->unique(['license']);
+            $table->unique(['license','tag_serial','issuer_id']);
             $table->timestamps();
         });
     }
