@@ -125,6 +125,7 @@ class selfDeclaration extends Command
                     $totalPrice = 0 ;
                     $invoiceShares = [] ;
                     $providerToken = PodBusiness::_()->where(['user_id' => $ocrRecord['provider_id']])->first();
+
                     foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share){
                         if( $share['type'] == 'price' ){
                             $invoiceShares[$share['business_id']]['amount'] = $share['amount'] ;
@@ -201,20 +202,22 @@ class selfDeclaration extends Command
                         $invoiceLog['share'] = json_encode($invoiceShares);
                         $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
                         $invoiceLog['payed'] = $invoice->result->payed  ;
-                        $payCredit = Fanapium::_()->payCredit([
-                            'created_at' => Carbon::now(),
-                            'updated_at' => Carbon::now(),
-                            '_token_' => $providerToken->api_token,
-                            'invoiceId' => $invoice->result->customerInvoice->id ,
-                            'wallet' => 'SEPANDAR_WALLET'
-                        ]);
-                        if( $payCredit->hasError == true ){
-                            $invoiceLog['payed_error_description'] = $payCredit->message;
-                        }
-                        try{
-                            DB::table('invoice_logs')->insert($invoiceLog);
-                        }catch (\Exception $e){
+                        if(!empty($providerToken->api_token)){
+                            $payCredit = Fanapium::_()->payCredit([
+                                'created_at' => Carbon::now(),
+                                'updated_at' => Carbon::now(),
+                                '_token_' => $providerToken->api_token,
+                                'invoiceId' => $invoice->result->customerInvoice->id ,
+                                'wallet' => 'SEPANDAR_WALLET'
+                            ]);
+                            if( $payCredit->hasError == true ){
+                                $invoiceLog['payed_error_description'] = $payCredit->message;
+                            }
+                            try{
+                                DB::table('invoice_logs')->insert($invoiceLog);
+                            }catch (\Exception $e){
 
+                            }
                         }
                     }
                 }
