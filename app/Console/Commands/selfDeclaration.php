@@ -65,7 +65,6 @@ class selfDeclaration extends Command
             'self_declarations.traverse_time as self_traverse_time',
             'self_declarations.id as self_id',
             'self_declarations.provider_id',
-            'self_declarations.id as self_id',
             'self_declarations.bill_number',
             'toll_prices.product_id',
             'pod_businesses.api_token',
@@ -106,7 +105,6 @@ class selfDeclaration extends Command
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
-
 
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $ocrRecords = [] ;
