@@ -101,12 +101,12 @@ class selfDeclaration extends Command
             ->limit(self::LIMITED)
             ->where(function($q){
                 $q->whereNull('traverse_ocrs.status');
-                //$q->orWhere('traverse_ocrs.status','gray');
+                $q->orWhere('traverse_ocrs.status','gray');
             })
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
-        
+
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
