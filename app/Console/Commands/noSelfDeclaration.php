@@ -74,7 +74,14 @@ class noSelfDeclaration extends Command
                 $status = 'black' ;
                 $message = [
                     'sso_id' => $row->sso_id ,
-                    'message' => 'police',
+                    'message' => json_encode([
+                        'license' => $row->license ,
+                        'vehicle_class' => $row->vehicle_class ,
+                        'event_id' => 0 ,
+                        'price' => $row->gateway_price ,
+                        'traverse_time' => strtotime($row->traverse_time) ,
+                        'gateway' =>  $row->gateway
+                    ]),
                     'type' => 'police'
                 ];
             }
@@ -104,6 +111,7 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.license',
             'pod_businesses.api_token',
             'traverse_ocrs.id as ocr_id',
+            'traverse_ocrs.vehicle_class',
             'traverser_states.issuer_id',
             'traverser_states.issuer_user_id',
             'traverse_ocrs.traverse_time',
@@ -149,6 +157,8 @@ class noSelfDeclaration extends Command
                 $q->orWhere('traverse_ocrs.status','gray');
             })
             ->get();
+
+
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {

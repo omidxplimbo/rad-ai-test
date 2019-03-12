@@ -51,18 +51,15 @@ class sendSms extends Command
             foreach ($rows as $row){
                 if($row->type == 'police' ){
                     try {
-                        $sessionResponse = Police::_()->generateSessionId();
-                        if(!empty($sessionResponse->AuthenticateResult) && !empty($sessionResponse->AuthenticateResult->SessionID)){
-                            $sessionId = $sessionResponse->AuthenticateResult->SessionID ;
-                            Police::_()->sendEventInvoiceBatch([
-                                'invoices' => [
-                                    'EventID' => '' ,
-                                    'Fee' => '' ,
-                                    'PaymentStatus' => '' ,
-                                    'Balance' => ''
-                                ] ,
-                                'sessionID' => $sessionId
-                            ]);
+                        $sendSmsPolice = Police::_()->sendSmsRecord(json_decode($row->message));
+                        if(!empty($sendSmsPolice->id)){
+                            try{
+                                DB::table('sms_message_queues')->where('id',$row->id)->update([
+                                    'status' => $sendSmsPolice->id
+                                ]);
+                            }catch (\Exception $e){
+
+                            }
                         }
                     } catch ( \Exception $e) {
 
