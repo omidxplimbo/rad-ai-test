@@ -34,8 +34,8 @@ return [
     'CA_CH_OPER_TRAV_OC_ID_UK' => 'شناسه ocr',////////////////
 
     //gateway_vehicles table
-    'GATEW_VEHICL_GATEW_SERI_UK' => 'سریال در وازه یا کلاس خودرو',//compand 2 column
-    'GATE_VEHIC_GATE_SER_UK' => 'سریال در وازه یا کلاس خودرو',//compand 2 column
+    'GATEW_VEHICL_GATEW_SERI_UK' => 'سریال دروازه',//compand 2 column
+    'GATE_VEHIC_GATE_SER_UK' => 'سریال دروازه',//compand 2 column
 
     //issuers table
     'ISSUERS_SSO_ID_UK' => 'شناسه کاربر',
