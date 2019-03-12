@@ -107,6 +107,7 @@ class selfDeclaration extends Command
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
 
+
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
