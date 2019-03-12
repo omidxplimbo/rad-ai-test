@@ -11,6 +11,7 @@ use Carbon\Carbon;
 
 class checkOperate extends Command
 {
+    const LIMITED = 100 ;
 
     /**
      * The name and signature of the console command.
@@ -45,6 +46,7 @@ class checkOperate extends Command
     function ocrChangeStatus($id, $status)
     {
         return TraverseOcr::where('id', $id)->update(['state' => $status]);
+
     }
 
     function addCheckOperate($data)
@@ -71,10 +73,12 @@ class checkOperate extends Command
             'traverse_ocrs.gateway_serial AS ocr_gateway_serial',
             'traverse_ocrs.tsp_serial AS ocr_tsp_serial',
             'traverse_ocrs.traverse_time AS ocr_traverse_time',
+            'traverse_ocrs.created_at AS ocr_created_at',
+            'traverse_ocrs.license_validate AS ocr_license_validate',
+            'traverse_ocrs.license_text_image AS ocr_license_text_image',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
-            'gateway_vehicles.accuracy_license_back_front AS gate_accuracy_license_back_front',
         ];
 
         $rows = DB::table('traverse_ocrs')
@@ -93,6 +97,7 @@ class checkOperate extends Command
                 $join->on('gateway_vehicles.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
             })
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
+            ->limit(self::LIMITED)
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
@@ -100,58 +105,71 @@ class checkOperate extends Command
                 $accuracy_front_license =
                 $accuracy_back_license =
                 $accuracy_vehicle_class =
-                $traverse_time = $license =
-                $accuracy_license_back_front =
-                $combination_accuracy_license_back_front = 1;
+                $avg_accuracy_license_back_front =
+                $traverse_time =
+                $license =1;
+
+                $check_text_image = '';
 
                 if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
                     $accuracy_front_license = 0;
                 }
 
+
                 if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
                     $accuracy_back_license = 0;
                 }
+
 
                 if ($row->ocr_accuracy_vehicle_class < $row->gate_accuracy_vehicle_class) {
                     $accuracy_vehicle_class = 0;
                 }
 
-                if ($row->ocr_accuracy_back_license != $row->ocr_accuracy_front_license) {
-                    $accuracy_license_back_front = 0;
+
+                $avg = ($row->ocr_accuracy_back_license * $row->ocr_accuracy_front_license) / 100;
+                if ($row->ocr_accuracy_back_license < $avg || $row->ocr_accuracy_front_license < $avg) {
+                    $avg_accuracy_license_back_front = 0;
                 }
 
-                if ($row->ocr_accuracy_back_license != $row->ocr_accuracy_front_license) {
-                    $accuracy_license_back_front = 0;
-                }
 
-                if ($row->gate_accuracy_license_back_front < (($row->ocr_accuracy_back_license + $row->ocr_accuracy_front_license) / 2)) {
-                    $combination_accuracy_license_back_front = 0;
-                }
-
-                if ($row->ocr_traverse_time > Carbon::now()) {
+                if ($row->ocr_traverse_time > $row->ocr_created_at) {
                     $traverse_time = 0;
                 }
 
-                if (strlen($row->ocr_license) != 9 || !is_numeric($row->ocr_license)) {
+
+                if ($row->ocr_license_validate == 1) {
                     $license = 0;
-                } else {
-                    $part1 = substr($row->ocr_license, 0, 2);
-                    $part2 = substr($row->ocr_license, 2, 2);
-                    $part3 = substr($row->ocr_license, 4, 3);
-                    $part4 = substr($row->ocr_license, 7, 2);
-                    if ($part1 == "00" || $part2 == "00" || $part3 == "000" || $part4 == "00") {
-                        $license = 0;
-                    }
                 }
+
+
+                if ($row->ocr_license_text_image == 'B_1') {
+                    $check_text_image = 'B_1';
+                }
+                if ($row->ocr_license_text_image == 'FBI_1') {
+                    $check_text_image = 'FBI_1';
+                }
+
+//                if ($row->ocr_license_text_image == 'FB_1') {
+//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
+//                }
+
+
+//                if ($row->ocr_license_text_image == 'F_1') {
+//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
+//                }
+//                if ($row->ocr_license_text_image == 'F_2') {
+//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
+//                }
+
+
+
 
                 if (
                     !$accuracy_front_license ||
                     !$accuracy_back_license ||
                     !$accuracy_vehicle_class ||
                     !$traverse_time ||
-                    !$license ||
-                    !$accuracy_license_back_front ||
-                    !$combination_accuracy_license_back_front
+                    !$avg_accuracy_license_back_front
                 ) {
                     $this->addCheckOperate([
                         'traverse_ocr_id' => $row->ocr_id,
@@ -160,10 +178,10 @@ class checkOperate extends Command
                         'accuracy_front_license' => $accuracy_front_license,
                         'accuracy_back_license' => $accuracy_back_license,
                         'accuracy_vehicle_class' => $accuracy_vehicle_class,
+                        'avg_accuracy_license_back_front' => $avg_accuracy_license_back_front,
                         'traverse_time' => $traverse_time,
-                        'accuracy_license_back_front' => $accuracy_license_back_front,
-                        'combination_accuracy_license_back_front' => $combination_accuracy_license_back_front,
-                        'license' => $license
+                        'license' => $license,
+                        'check_text_image' => $check_text_image
                     ]);
                 } else {
                     $this->ocrChangeStatus($row->ocr_id, 'accept');
@@ -173,4 +191,34 @@ class checkOperate extends Command
         }
     }
 
+    function validationLicense($license)
+    {
+        $err = 1;
+        if (strlen($license) != 9 || !is_numeric($license)) {
+            $err = 0;
+        } else {
+
+            $part1 = substr($license, 0, 2);
+            $part2 = substr($license, 2, 2);
+            $part3 = substr($license, 4, 3);
+            $part4 = substr($license, 7, 2);
+
+            if (strpos($part1, '0') !== false) {
+                $err = 0;
+            }
+
+            if (!($part2 >= 01 and $part2 <= 76)) {
+                $err = 0;
+            }
+
+            if (strpos($part3, '0') !== false) {
+                $err = 0;
+            }
+
+            if (!($part4 >= 10 and $part4 <= 99)) {
+                $err = 0;
+            }
+
+        }
+    }
 }
