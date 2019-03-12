@@ -22,8 +22,8 @@ class CreateCallCheckOperates extends Migration
             $table->integer('accuracy_back_license');
             $table->integer('accuracy_vehicle_class');
             $table->integer('traverse_time');
-            $table->integer('accuracy_license_back_front');
-            $table->integer('combination_accuracy_license_back_front');
+            $table->integer('avg_accuracy_license_back_front');
+            $table->string('license_text_image');
             $table->integer('license');
             $table->timestamps();
             $table->foreign('gateway_serial')->references('serial')->on('gateways');

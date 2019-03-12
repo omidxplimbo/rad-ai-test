@@ -11,7 +11,7 @@ use Carbon\Carbon;
 
 class checkOperate extends Command
 {
-    const LIMITED = 100 ;
+    const LIMITED = 100;
 
     /**
      * The name and signature of the console command.
@@ -51,15 +51,8 @@ class checkOperate extends Command
 
     function addCheckOperate($data)
     {
-        DB::beginTransaction();
-        try {
             CallCheckOperate::_()->insertRow($data);
             $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
-            DB::commit();
-        } catch (\Exception $e) {
-            DB::rollback();
-        }
-
     }
 
     public function handle()
@@ -76,6 +69,7 @@ class checkOperate extends Command
             'traverse_ocrs.created_at AS ocr_created_at',
             'traverse_ocrs.license_validate AS ocr_license_validate',
             'traverse_ocrs.license_text_image AS ocr_license_text_image',
+            'traverse_ocrs.state',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
@@ -102,91 +96,83 @@ class checkOperate extends Command
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
 
-                $accuracy_front_license =
-                $accuracy_back_license =
-                $accuracy_vehicle_class =
-                $avg_accuracy_license_back_front =
-                $traverse_time =
-                $license =1;
-
-                $check_text_image = '';
-
-                if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
-                    $accuracy_front_license = 0;
-                }
-
-
-                if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
-                    $accuracy_back_license = 0;
-                }
-
-
-                if ($row->ocr_accuracy_vehicle_class < $row->gate_accuracy_vehicle_class) {
-                    $accuracy_vehicle_class = 0;
-                }
-
-
-                $avg = ($row->ocr_accuracy_back_license * $row->ocr_accuracy_front_license) / 100;
-                if ($row->ocr_accuracy_back_license < $avg || $row->ocr_accuracy_front_license < $avg) {
-                    $avg_accuracy_license_back_front = 0;
-                }
-
-
-                if ($row->ocr_traverse_time > $row->ocr_created_at) {
-                    $traverse_time = 0;
-                }
-
-
-                if ($row->ocr_license_validate == 1) {
-                    $license = 0;
-                }
-
-
-                if ($row->ocr_license_text_image == 'B_1') {
-                    $check_text_image = 'B_1';
-                }
-                if ($row->ocr_license_text_image == 'FBI_1') {
-                    $check_text_image = 'FBI_1';
-                }
-
-//                if ($row->ocr_license_text_image == 'FB_1') {
-//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
-//                }
-
-
-//                if ($row->ocr_license_text_image == 'F_1') {
-//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
-//                }
-//                if ($row->ocr_license_text_image == 'F_2') {
-//                    $this->ocrChangeStatus($row->ocr_id, 'accept');
-//                }
-
-
-
-
-                if (
-                    !$accuracy_front_license ||
-                    !$accuracy_back_license ||
-                    !$accuracy_vehicle_class ||
-                    !$traverse_time ||
-                    !$avg_accuracy_license_back_front
-                ) {
-                    $this->addCheckOperate([
-                        'traverse_ocr_id' => $row->ocr_id,
-                        'tsp_serial' => $row->ocr_tsp_serial,
-                        'gateway_serial' => $row->ocr_gateway_serial,
-                        'accuracy_front_license' => $accuracy_front_license,
-                        'accuracy_back_license' => $accuracy_back_license,
-                        'accuracy_vehicle_class' => $accuracy_vehicle_class,
-                        'avg_accuracy_license_back_front' => $avg_accuracy_license_back_front,
-                        'traverse_time' => $traverse_time,
-                        'license' => $license,
-                        'check_text_image' => $check_text_image
-                    ]);
+                if ($row->ocr_license_text_image == 'B_2') {
+                    $this->ocrChangeStatus($row->ocr_id, 'tsp_report');
                 } else {
-                    $this->ocrChangeStatus($row->ocr_id, 'accept');
-                }
 
+                    $accuracy_front_license =
+                    $accuracy_back_license =
+                    $accuracy_vehicle_class =
+                    $avg_accuracy_license_back_front =
+                    $traverse_time =
+                    $license = 1;
+
+                    $license_text_image = '';
+
+                    if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
+                        $accuracy_front_license = 0;
+                    }
+
+
+                    if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
+                        $accuracy_back_license = 0;
+                    }
+
+
+                    if ($row->ocr_accuracy_vehicle_class < $row->gate_accuracy_vehicle_class) {
+                        $accuracy_vehicle_class = 0;
+                    }
+
+
+                    $avg = ($row->ocr_accuracy_back_license * $row->ocr_accuracy_front_license) / 100;
+                    if ($row->ocr_accuracy_back_license < $avg || $row->ocr_accuracy_front_license < $avg) {
+                        $avg_accuracy_license_back_front = 0;
+                    }
+
+
+                    if ($row->ocr_traverse_time > $row->ocr_created_at) {
+                        $traverse_time = 0;
+                    }
+
+
+                    if ($row->ocr_license_validate == 1) {
+                        $license = 0;
+                    }
+
+
+                    if ($row->ocr_license_text_image == 'B_1') {
+                        $license_text_image = 'B_1';
+
+                    }
+
+                    if ($row->ocr_license_text_image == 'FBI_1') {
+                        $license_text_image = 'FBI_1';
+                    }
+                    if (
+                        !$accuracy_front_license ||
+                        !$accuracy_back_license ||
+                        !$accuracy_vehicle_class ||
+                        !$traverse_time ||
+                        !$avg_accuracy_license_back_front ||
+                        $license_text_image != ''
+                    ) {
+                        $this->addCheckOperate([
+                            'traverse_ocr_id' => $row->ocr_id,
+                            'tsp_serial' => $row->ocr_tsp_serial,
+                            'gateway_serial' => $row->ocr_gateway_serial,
+                            'accuracy_front_license' => $accuracy_front_license,
+                            'accuracy_back_license' => $accuracy_back_license,
+                            'accuracy_vehicle_class' => $accuracy_vehicle_class,
+                            'avg_accuracy_license_back_front' => $avg_accuracy_license_back_front,
+                            'traverse_time' => $traverse_time,
+                            'license' => $license,
+                            'license_text_image' => $license_text_image
+                        ]);
+                    } else {
+                        $this->ocrChangeStatus($row->ocr_id, 'accept');
+                    }
+
+                }
             }
         }
     }
