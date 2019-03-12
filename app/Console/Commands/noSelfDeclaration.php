@@ -17,7 +17,8 @@ class noSelfDeclaration extends Command
 {
 
     const ORC_SELECT_TYPE = 'accept' ;
-    const SELF_DECLARATION_DEADLINE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 3 ;
     const LIMITED = 100 ;
 
     /**
@@ -86,8 +87,8 @@ class noSelfDeclaration extends Command
                 ];
             }
         }
+        $this->ocrChangeStatus($row->id,$status);
         if(!empty($status) && count($message) > 0  && $row->state !== 'yellow' ){
-            $this->ocrChangeStatus($row->id,$status);
             BaseModel::createSmsMessageQueues($message);
         }
     }
@@ -140,8 +141,8 @@ class noSelfDeclaration extends Command
                 $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
                 $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
-                $join->on('self_declarations.traverse_time', '<=', 'traverse_ocrs.traverse_time');
-                $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_DAY));
+                $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
+                $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
             })
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql(). ') du'),
@@ -157,7 +158,6 @@ class noSelfDeclaration extends Command
                 $q->orWhere('traverse_ocrs.status','gray');
             })
             ->get();
-
 
 
         if ($rows->isNotEmpty()) {
