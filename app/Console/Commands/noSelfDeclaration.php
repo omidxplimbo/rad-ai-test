@@ -87,9 +87,12 @@ class noSelfDeclaration extends Command
                 ];
             }
         }
-        $this->ocrChangeStatus($row->id,$status);
-        if(!empty($status) && count($message) > 0  && $row->state !== 'yellow' ){
-            BaseModel::createSmsMessageQueues($message);
+
+        if(!empty($status)){
+            $this->ocrChangeStatus($row->id,$status);
+            if( $row->state !== 'yellow'  && count($message) > 0 ){
+                BaseModel::createSmsMessageQueues($message);
+            }
         }
     }
 
