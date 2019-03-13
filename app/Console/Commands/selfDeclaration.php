@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 class selfDeclaration extends Command
 {
 
-    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 3 ;
     const ORC_SELECT_TYPE = 'accept' ;
     const LIMITED = 100 ;
