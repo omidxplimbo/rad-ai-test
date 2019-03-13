@@ -109,7 +109,7 @@ class checkOperate extends Command
 
                     $license_text_image = '';
 
-                    if ($row->ocr_license_text_image == 'BF_1' || $row->ocr_license_text_image == 'FB_2') {
+                    if ($row->ocr_license_text_image == 'FB_1' || $row->ocr_license_text_image == 'FB_2') {
                         $multiple = $row->config_accuracy_license_front * $row->config_accuracy_license_back/100;
                         if (!($multiple < $row->ocr_accuracy_front_license && $multiple < $row->ocr_accuracy_back_license)) {
                             $avg_accuracy_license_back_front = 0;
