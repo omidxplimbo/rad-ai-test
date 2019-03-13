@@ -167,6 +167,7 @@ class noSelfDeclaration extends Command
 
 
         if ($rows->isNotEmpty()) {
+            $usedAmount = [] ;
             foreach ($rows as $row) {
                 $totalPrice = 0 ;
                 $invoiceShares = [] ;
@@ -229,7 +230,6 @@ class noSelfDeclaration extends Command
                     }
                 }
 
-
                 $issuerToken = PodBusiness::_()->where(['user_id' => $row->issuer_user_id])->first();
                 switch ($row->state) {
                     case 'green' :
@@ -265,7 +265,10 @@ class noSelfDeclaration extends Command
                         $this->blackGrayStatus($row);
                         break;
                     case 'yellow' :
-                        if( $row->delegation < ($row->gateway_price + (int) $row->used ) ){
+                        if(!isset($usedAmount[$row->sso_id])){
+                            @$usedAmount[$row->sso_id] = $row->used ;
+                        }
+                        if( $row->delegation < ($row->gateway_price + (int) $usedAmount[$row->sso_id] ) ){
                             $this->blackGrayStatus($row);
                         }else{
                             $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
@@ -302,7 +305,9 @@ class noSelfDeclaration extends Command
                                 }catch (\Exception $e){
 
                                 }
+
                             }
+                            @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }
                         break;
                     default :
