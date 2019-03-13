@@ -32,6 +32,9 @@ return [
         '/api/cms/service_sets' => [
             '/api/cms/tickets/issuing',
             '/api/cms/tag-categories/tree/service'
+        ],
+        '/api/cms/tickets/templates' => [
+            '/api/cms/tickets/templates'
         ]
     ],
     'unlimited_ttl' => 8640000

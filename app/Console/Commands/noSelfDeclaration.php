@@ -143,6 +143,7 @@ class noSelfDeclaration extends Command
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
                 $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
                 $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
+                $join->whereNull('self_declarations.ocr_id');
             })
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql(). ') du'),
@@ -158,6 +159,7 @@ class noSelfDeclaration extends Command
                 $q->orWhere('traverse_ocrs.status','gray');
             })
             ->get();
+
 
 
         if ($rows->isNotEmpty()) {

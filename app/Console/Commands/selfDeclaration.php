@@ -93,9 +93,9 @@ class selfDeclaration extends Command
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
                 $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
                 $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
+                $join->whereNull('self_declarations.ocr_id');
             })
             ->whereNotNull('self_declarations.traverse_time')
-            ->whereNull('self_declarations.ocr_id')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
             ->where('self_declarations.charged',1)
             ->limit(self::LIMITED)
@@ -127,7 +127,6 @@ class selfDeclaration extends Command
                     $totalPrice = 0 ;
                     $invoiceShares = [] ;
                     $providerToken = PodBusiness::_()->where(['user_id' => $ocrRecord['provider_id']])->first();
-
                     foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share){
                         if( $share['type'] == 'price' ){
                             $invoiceShares[$share['business_id']]['amount'] = $share['amount'] ;
@@ -186,42 +185,42 @@ class selfDeclaration extends Command
                             ];
                         }
                     }
-                    $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
-                    if( $invoice->hasError == false ){
-                        $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
-                        foreach ($ocrRecord['self_declarations'] as $self){
-                            try{
-                                DB::table('self_declarations')->where('id',$self['self_id'])->update(['ocr_id' => $ocrRecord['ocr_id']]);
-                            }catch (\Exception $e){
+                    $usedSelf[$ocrRecord['ocr_id']] = false ;
+                    foreach ($ocrRecord['self_declarations'] as $self){
+                        $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
+                    }
+                    if($usedSelf[$ocrRecord['ocr_id']]){
+                        $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
+                        if( $invoice->hasError == false ){
+                            $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
+                            $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
+                            $invoiceLog['price'] = $ocrRecord['gateway_price'];
+                            $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
+                            $invoiceLog['created_at'] = Carbon::now();
+                            $invoiceLog['updated_at'] = Carbon::now();
+                            $invoiceLog['share'] = json_encode($invoiceShares);
+                            $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
+                            $invoiceLog['payed'] = $invoice->result->payed  ;
+                            if(!empty($providerToken->api_token)){
+                                $payCredit = Fanapium::_()->payCredit([
+                                    'created_at' => Carbon::now(),
+                                    'updated_at' => Carbon::now(),
+                                    '_token_' => $providerToken->api_token,
+                                    'invoiceId' => $invoice->result->customerInvoice->id ,
+                                    'wallet' => 'SEPANDAR_WALLET'
+                                ]);
+                                if( $payCredit->hasError == true ){
+                                    $invoiceLog['payed_error_description'] = $payCredit->message;
+                                }
+                                try{
+                                    DB::table('invoice_logs')->insert($invoiceLog);
+                                }catch (\Exception $e){
 
-                            }
-                        }
-                        $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
-                        $invoiceLog['price'] = $ocrRecord['gateway_price'];
-                        $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
-                        $invoiceLog['created_at'] = Carbon::now();
-                        $invoiceLog['updated_at'] = Carbon::now();
-                        $invoiceLog['share'] = json_encode($invoiceShares);
-                        $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
-                        $invoiceLog['payed'] = $invoice->result->payed  ;
-                        if(!empty($providerToken->api_token)){
-                            $payCredit = Fanapium::_()->payCredit([
-                                'created_at' => Carbon::now(),
-                                'updated_at' => Carbon::now(),
-                                '_token_' => $providerToken->api_token,
-                                'invoiceId' => $invoice->result->customerInvoice->id ,
-                                'wallet' => 'SEPANDAR_WALLET'
-                            ]);
-                            if( $payCredit->hasError == true ){
-                                $invoiceLog['payed_error_description'] = $payCredit->message;
-                            }
-                            try{
-                                DB::table('invoice_logs')->insert($invoiceLog);
-                            }catch (\Exception $e){
-
+                                }
                             }
                         }
                     }
+
                 }
             }
         }
