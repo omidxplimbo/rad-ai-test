@@ -22,7 +22,9 @@ class CreateTraverseOcrs extends Migration
             $table->integer('license_validate')->default(0);
             $table->timestamp('traverse_time');
             $table->integer('gateway_serial');
+            $table->integer('event_id')->nullable(false)->unique();
             $table->integer('accuracy_front_license');
+            $table->integer('version')->default(0);
             $table->integer('accuracy_back_license');
             $table->integer('vehicle_class');
             $table->integer('accuracy_vehicle_class');

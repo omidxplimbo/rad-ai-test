@@ -78,7 +78,7 @@ class noSelfDeclaration extends Command
                     'message' => json_encode([
                         'license' => $row->license ,
                         'vehicle_class' => $row->vehicle_class ,
-                        'event_id' => 0 ,
+                        'event_id' => $row->event_id ,
                         'price' => $row->gateway_price ,
                         'traverse_time' => strtotime($row->traverse_time) ,
                         'gateway' =>  $row->gateway
@@ -108,6 +108,7 @@ class noSelfDeclaration extends Command
         $selects = [
             'traverse_ocrs.id',
             'traverse_ocrs.status',
+            'traverse_ocrs.event_id',
             'toll_prices.product_id',
             'traverse_ocrs.license',
             'pod_businesses.api_token',
