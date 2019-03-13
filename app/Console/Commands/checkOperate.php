@@ -51,8 +51,8 @@ class checkOperate extends Command
 
     function addCheckOperate($data)
     {
-            CallCheckOperate::_()->insertRow($data);
-            $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
+        CallCheckOperate::_()->insertRow($data);
+        $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
     }
 
     public function handle()
@@ -109,24 +109,26 @@ class checkOperate extends Command
 
                     $license_text_image = '';
 
-                    if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
-                        $accuracy_front_license = 0;
-                    }
+                    if ($row->ocr_license_text_image == 'BF_1' || $row->ocr_license_text_image == 'FB_2') {
+                        $multiple = $row->config_accuracy_license_front * $row->config_accuracy_license_back/100;
+                        if (!($multiple < $row->ocr_accuracy_front_license && $multiple < $row->ocr_accuracy_back_license)) {
+                            $avg_accuracy_license_back_front = 0;
+                        }
+                    } else {
+
+                        if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
+                            $accuracy_front_license = 0;
+                        }
 
 
-                    if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
-                        $accuracy_back_license = 0;
+                        if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
+                            $accuracy_back_license = 0;
+                        }
                     }
 
 
                     if ($row->ocr_accuracy_vehicle_class < $row->gate_accuracy_vehicle_class) {
                         $accuracy_vehicle_class = 0;
-                    }
-
-
-                    $avg = ($row->ocr_accuracy_back_license * $row->ocr_accuracy_front_license) / 100;
-                    if ($row->ocr_accuracy_back_license < $avg || $row->ocr_accuracy_front_license < $avg) {
-                        $avg_accuracy_license_back_front = 0;
                     }
 
 
@@ -148,6 +150,7 @@ class checkOperate extends Command
                     if ($row->ocr_license_text_image == 'FBI_1') {
                         $license_text_image = 'FBI_1';
                     }
+
                     if (
                         !$accuracy_front_license ||
                         !$accuracy_back_license ||
