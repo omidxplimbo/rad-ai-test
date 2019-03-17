@@ -18,6 +18,7 @@ class CreateTspConfigs extends Migration
             $table->integer('camera_serial');
             $table->integer('tsp_serial');
             $table->integer('gateway_serial');
+            $table->integer('author_id');
             $table->integer('accuracy_license');
             $table->integer('version')->default(1);
             $table->unique(['camera_serial','tsp_serial','gateway_serial']);

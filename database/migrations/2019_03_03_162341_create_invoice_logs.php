@@ -22,7 +22,6 @@ class CreateInvoiceLogs extends Migration
             $table->integer('price');
             $table->text('payed_error_description')->nullable();
             $table->text('share');
-            $table->integer('version')->default(1);
             $table->integer('issuing')->default(0);
             $table->string('api_token');
             $table->timestamps();
