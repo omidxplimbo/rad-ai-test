@@ -17,7 +17,7 @@ class noSelfDeclaration extends Command
 {
 
     const ORC_SELECT_TYPE = 'accept' ;
-    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 3 ;
     const LIMITED = 100 ;
 
