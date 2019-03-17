@@ -16,6 +16,7 @@ class CreateGatewayVehicles extends Migration
         Schema::create('gateway_vehicles', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('gateway_serial');
+            $table->integer('version')->default(1);
             $table->integer('accuracy_vehicle_class');
             $table->integer('accuracy_license_back_front');
             $table->unique(['gateway_serial']);

@@ -106,8 +106,7 @@ class selfDeclaration extends Command
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
-
-
+        
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
@@ -189,38 +188,16 @@ class selfDeclaration extends Command
                     foreach ($ocrRecord['self_declarations'] as $self){
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                     }
-                    if($usedSelf[$ocrRecord['ocr_id']]){
-                        $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
-                        if( $invoice->hasError == false ){
-                            $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
-                            $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
-                            $invoiceLog['price'] = $ocrRecord['gateway_price'];
-                            $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
-                            $invoiceLog['created_at'] = Carbon::now();
-                            $invoiceLog['updated_at'] = Carbon::now();
-                            $invoiceLog['share'] = json_encode($invoiceShares);
-                            $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
-                            $invoiceLog['payed'] = $invoice->result->payed  ;
-                            if(!empty($providerToken->api_token)){
-                                $payCredit = Fanapium::_()->payCredit([
-                                    'created_at' => Carbon::now(),
-                                    'updated_at' => Carbon::now(),
-                                    '_token_' => $providerToken->api_token,
-                                    'invoiceId' => $invoice->result->customerInvoice->id ,
-                                    'wallet' => 'SEPANDAR_WALLET'
-                                ]);
-                                if( $payCredit->hasError == true ){
-                                    $invoiceLog['payed_error_description'] = $payCredit->message;
-                                }
-                                try{
-                                    DB::table('invoice_logs')->insert($invoiceLog);
-                                }catch (\Exception $e){
-
-                                }
-                            }
-                        }
+                    if( $usedSelf[$ocrRecord['ocr_id']] == true ){
+                        $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
+                        $invoiceLog['price'] = $ocrRecord['gateway_price'];
+                        $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
+                        $invoiceLog['api_token'] = $providerToken->api_token;
+                        $invoiceLog['created_at'] = Carbon::now();
+                        $invoiceLog['updated_at'] = Carbon::now();
+                        $invoiceLog['share'] = json_encode($issueInvoice);
+                        DB::table('invoice_logs')->insert($invoiceLog);
                     }
-
                 }
             }
         }

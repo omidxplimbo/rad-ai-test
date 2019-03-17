@@ -19,10 +19,10 @@ class CreateGatewayShares extends Migration
             $table->enum('type',['percent','price']);
             $table->integer('amount');
             $table->integer('gateway_serial');
+            $table->integer('version')->default(1);
             $table->timestamps();
             $table->unique(['business_id','gateway_serial']);
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
-            $table->foreign('business_id')->references('business_id')->on('pod_businesses');
         });
     }
 

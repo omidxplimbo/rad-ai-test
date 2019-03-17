@@ -15,15 +15,16 @@ class CreateInvoiceLogs extends Migration
     {
         Schema::create('invoice_logs', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('invoice_id');
+            $table->integer('invoice_id')->nullable();
             $table->integer('ocr_id');
-            $table->string('bill_number');
-            $table->integer('payed');
+            $table->string('bill_number')->nullable();
+            $table->integer('payed')->nullable();
             $table->integer('price');
             $table->text('payed_error_description')->nullable();
             $table->text('share');
-            $table->integer('share_version')->default(0);
-            $table->integer('product_version')->default(0);
+            $table->integer('version')->default(1);
+            $table->integer('issuing')->default(0);
+            $table->string('api_token');
             $table->timestamps();
         });
     }

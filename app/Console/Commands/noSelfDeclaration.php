@@ -164,8 +164,6 @@ class noSelfDeclaration extends Command
             })
             ->get();
 
-
-
         if ($rows->isNotEmpty()) {
             $usedAmount = [] ;
             foreach ($rows as $row) {
@@ -229,37 +227,17 @@ class noSelfDeclaration extends Command
                         ];
                     }
                 }
-
+                $invoiceLog['price'] = $row->gateway_price;
+                $invoiceLog['ocr_id'] = $row->ocr_id;
+                $invoiceLog['created_at'] = Carbon::now();
+                $invoiceLog['updated_at'] = Carbon::now();
+                $invoiceLog['share'] = json_encode($issueInvoice);
                 $issuerToken = PodBusiness::_()->where(['user_id' => $row->issuer_user_id])->first();
+                $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token: '';
                 switch ($row->state) {
                     case 'green' :
-                        $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
-                        if($invoice->hasError == false){
-                            $this->ocrChangeStatus($row->id,'white');
-                            $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
-                            $invoiceLog['price'] = $row->gateway_price;
-                            $invoiceLog['ocr_id'] = $row->ocr_id;
-                            $invoiceLog['created_at'] = Carbon::now();
-                            $invoiceLog['updated_at'] = Carbon::now();
-                            $invoiceLog['share'] = json_encode($invoiceShares);
-                            $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
-                            $invoiceLog['payed'] = $invoice->result->payed  ;
-                            $payCredit = Fanapium::_()->payCredit([
-                                'created_at' => Carbon::now(),
-                                'updated_at' => Carbon::now(),
-                                '_token_' => $issuerToken->api_token,
-                                'invoiceId' => $invoice->result->customerInvoice->id ,
-                                'wallet' => 'SEPANDAR_WALLET'
-                            ]);
-                            if( $payCredit->hasError == true ){
-                                $invoiceLog['payed_error_description'] = $payCredit->message;
-                            }
-                            try{
-                                DB::table('invoice_logs')->insert($invoiceLog);
-                            }catch (\Exception $e){
-
-                            }
-                        }
+                        DB::table('invoice_logs')->insert($invoiceLog);
+                        $this->ocrChangeStatus($row->id,'white');
                         break;
                     case 'red' :
                         $this->blackGrayStatus($row);
@@ -271,42 +249,16 @@ class noSelfDeclaration extends Command
                         if( $row->delegation < ($row->gateway_price + (int) $usedAmount[$row->sso_id] ) ){
                             $this->blackGrayStatus($row);
                         }else{
-                            $invoice = Fanapium::_()->issueMultiInvoice($issueInvoice);
-                            if( $invoice->hasError == false ){
-                                $this->ocrChangeStatus($row->id,'white');
-                                $this->addUsedTraverse([
-                                    'id' => $row->id ,
-                                    'sso_id' => $row->sso_id,
-                                    'issuer_id' => $row->issuer_id,
-                                    'traverse_time' => $row->traverse_time,
-                                    'price' => $row->gateway_price,
-                                    'gateway_serial' => $row->gateway,
-                                ]);
-                                $invoiceLog['bill_number'] = $invoice->result->paymentBillNumber;
-                                $invoiceLog['price'] = $row->gateway_price;
-                                $invoiceLog['ocr_id'] = $row->ocr_id;
-                                $invoiceLog['created_at'] = Carbon::now();
-                                $invoiceLog['updated_at'] = Carbon::now();
-                                $invoiceLog['share'] = json_encode($invoiceShares);
-                                $invoiceLog['invoice_id'] = $invoice->result->customerInvoice->id  ;
-                                $invoiceLog['payed'] = $invoice->result->payed  ;
-                                $payCredit = Fanapium::_()->payCredit([
-                                    'created_at' => Carbon::now(),
-                                    'updated_at' => Carbon::now(),
-                                    '_token_' => $issuerToken->api_token,
-                                    'invoiceId' => $invoice->result->customerInvoice->id ,
-                                    'wallet' => 'SEPANDAR_WALLET'
-                                ]);
-                                if( $payCredit->hasError == true ){
-                                    $invoiceLog['payed_error_description'] = $payCredit->message;
-                                }
-                                try{
-                                    DB::table('invoice_logs')->insert($invoiceLog);
-                                }catch (\Exception $e){
-
-                                }
-
-                            }
+                            $this->ocrChangeStatus($row->id,'white');
+                            $this->addUsedTraverse([
+                                'id' => $row->id ,
+                                'sso_id' => $row->sso_id,
+                                'issuer_id' => $row->issuer_id,
+                                'traverse_time' => $row->traverse_time,
+                                'price' => $row->gateway_price,
+                                'gateway_serial' => $row->gateway,
+                            ]);
+                            DB::table('invoice_logs')->insert($invoiceLog);
                             @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }
                         break;

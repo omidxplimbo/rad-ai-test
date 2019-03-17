@@ -19,6 +19,7 @@ class CreateTraverserStates extends Migration
             $table->integer('issuer_id');
             $table->integer('issuer_user_id');
             $table->string('state');
+            $table->integer('version')->default(1);
             $table->decimal('delegation')->nullable();
             $table->timestamps();
         });

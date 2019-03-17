@@ -24,7 +24,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('gateway_serial');
             $table->integer('event_id')->nullable(false)->unique();
             $table->integer('accuracy_front_license');
-            $table->integer('version')->default(0);
+            $table->integer('version')->default(1);
             $table->integer('accuracy_back_license');
             $table->integer('vehicle_class');
             $table->integer('accuracy_vehicle_class');
