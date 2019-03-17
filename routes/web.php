@@ -30,6 +30,9 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('check_operates', function () {
         Artisan::call('checkOperate:start');
     });
+    Route::get('pod_invoices', function () {
+        Artisan::call('podInvoice:start');
+    });
     Route::get('send_sms', function () {
         Artisan::call('sendSms:start');
     });
