@@ -44,27 +44,19 @@ class sendSms extends Command
     public function handle()
     {
         $rows = DB::table('sms_message_queues')
-            ->where('status',0)
+            ->where(['status' => 0 , 'type' => 'sepandar'])
             ->limit(self::LIMITED)
             ->get();
         if($rows->isNotEmpty()){
             foreach ($rows as $row){
-                if($row->type == 'sepandar' ){
-                    try {
-                        $sendSmsPolice = Police::_()->sendSmsRecord(json_decode($row->message));
-                        if(!empty($sendSmsPolice->id)){
-                            try{
-                                DB::table('sms_message_queues')->where('id',$row->id)->update([
-                                    'status' => $sendSmsPolice->id
-                                ]);
-                            }catch (\Exception $e){
-
-                            }
-                        }
-                    } catch ( \Exception $e) {
-
+                try {
+                    $sendSmsPolice = Police::_()->sendSmsRecord(json_decode($row->message));
+                    if(!empty($sendSmsPolice->id)){
+                        DB::table('sms_message_queues')->where('id',$row->id)->update([
+                            'status' => $sendSmsPolice->id
+                        ]);
                     }
-                }else{
+                } catch ( \Exception $e) {
 
                 }
             }

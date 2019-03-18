@@ -1,0 +1,56 @@
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+$jobby = new \Jobby\Jobby();
+
+$jobby->add('addThingsArtisan', [
+    'command' => 'php artisan sendSms:start 1752efd76f184713a477ad9437369e97',
+    'schedule' => '* * * * *',
+    'output' => 'logs/addThings.log',
+    'enabled' => true
+]);
+
+$jobby->add('checkOperateArtisan', [
+    'command' => 'php artisan checkOperate:start',
+    'schedule' => '* * * * *',
+    'output' => 'logs/checkOperate.log',
+    'enabled' => true
+]);
+
+$jobby->add('noSelfDeclarationArtisan', [
+    'command' => 'php artisan traverser:noSelfDeclaration',
+    'schedule' => '* * * * *',
+    'output' => 'logs/noSelfDeclaration.log',
+    'enabled' => true
+]);
+
+$jobby->add('selfDeclarationArtisan', [
+    'command' => 'php artisan traverser:selfDeclaration',
+    'schedule' => '* * * * *',
+    'output' => 'logs/selfDeclaration.log',
+    'enabled' => true
+]);
+
+$jobby->add('podInvoiceArtisan', [
+    'command' => 'php artisan podInvoice:start',
+    'schedule' => '* * * * *',
+    'output' => 'logs/podInvoice.log',
+    'enabled' => true
+]);
+
+$jobby->add('unassignedTagArtisan', [
+    'command' => 'php artisan unassignedTag:start',
+    'schedule' => '* * * * *',
+    'output' => 'logs/unassignedTag.log',
+    'enabled' => true
+]);
+
+
+$jobby->add('sendSmsArtisan', [
+    'command' => 'php artisan sendSms:start',
+    'schedule' => '* * * * *',
+    'output' => 'logs/sendSms.log',
+    'enabled' => true
+]);
+
+$jobby->run();

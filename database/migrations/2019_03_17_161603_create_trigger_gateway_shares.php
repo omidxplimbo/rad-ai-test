@@ -19,7 +19,7 @@ after update on ".$prefix."gateway_shares
      for each row
         begin
          insert into ".$prefix."gateway_share_versions (id,business_id,type,amount,gateway_serial,version)  
-         values (:new.id,:new.business_id,:new.type,:new.amount,:new.gateway_serial,:new.version) ;
+         values (:old.id,:old.business_id,:old.type,:old.amount,:old.gateway_serial,:old.version) ;
     end;");
     }
 

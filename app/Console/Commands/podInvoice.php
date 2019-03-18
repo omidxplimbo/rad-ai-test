@@ -43,6 +43,7 @@ class podInvoice extends Command
         $podInvoices = DB::table('invoice_logs')->where('issuing',0)->get();
         if($podInvoices->isNotEmpty()){
             foreach ($podInvoices as $podInvoice){
+                $podInvoice->share = json_decode($podInvoice->share) ;
                 $invoice = Fanapium::_()->issueMultiInvoice(json_decode($podInvoice->share));
                 if( $invoice->hasError == false ){
                     $payCredit = Fanapium::_()->payCredit([

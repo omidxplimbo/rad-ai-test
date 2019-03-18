@@ -17,6 +17,7 @@ class CreateInvoiceLogs extends Migration
             $table->increments('id');
             $table->integer('invoice_id')->nullable();
             $table->integer('ocr_id');
+            $table->integer('user_id');
             $table->string('bill_number')->nullable();
             $table->integer('payed')->nullable();
             $table->integer('price');

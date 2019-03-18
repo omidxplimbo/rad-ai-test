@@ -19,7 +19,7 @@ after update on ".$prefix."toll_prices
      for each row
         begin
          insert into ".$prefix."toll_price_versions (id,price,gateway_serial,vehicle_class,version,product_id)  
-         values (:new.id,:new.price,:new.gateway_serial,:new.vehicle_class,:new.version,:new.product_id) ;
+         values (:old.id,:old.price,:old.gateway_serial,:old.vehicle_class,:old.version,:old.product_id) ;
     end;");
     }
 

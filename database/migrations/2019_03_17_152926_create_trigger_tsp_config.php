@@ -19,7 +19,7 @@ after update on ".$prefix."tsp_configs
      for each row
         begin
          insert into ".$prefix."tsp_config_versions (id,camera_serial,tsp_serial,gateway_serial,accuracy_license,version,author_id)  
-         values (:new.id,:new.camera_serial,:new.tsp_serial,:new.gateway_serial,:new.accuracy_license,:new.version,:new.author_id) ;
+         values (:old.id,:old.camera_serial,:old.tsp_serial,:old.gateway_serial,:old.accuracy_license,:old.version,:old.author_id) ;
     end;");
     }
 

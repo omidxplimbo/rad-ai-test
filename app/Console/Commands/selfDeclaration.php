@@ -191,6 +191,7 @@ class selfDeclaration extends Command
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                     }
                     if( $usedSelf[$ocrRecord['ocr_id']] == true ){
+                        $invoiceLog['user_id'] = $ocrRecord['provider_id'];
                         $invoiceLog['price'] = $ocrRecord['gateway_price'];
                         $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
                         $invoiceLog['api_token'] = $providerToken->api_token;

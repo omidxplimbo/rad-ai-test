@@ -12,6 +12,7 @@
         "cms/system": "@dev",
         "fanap/platform": "@dev",
         "fideloper/proxy": "^4.0",
+        "hellogerard/jobby": "^3.4",
         "laravel/framework": "5.7.*",
         "laravel/tinker": "^1.0",
         "yajra/laravel-oci8": "^5.7"

@@ -20,6 +20,7 @@ class CreateGatewayShareVersions extends Migration
             $table->integer('amount');
             $table->integer('gateway_serial');
             $table->integer('version')->default(1);
+            $table->integer('author_id');
             $table->timestamps();
         });
     }

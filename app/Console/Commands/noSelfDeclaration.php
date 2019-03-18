@@ -64,6 +64,7 @@ class noSelfDeclaration extends Command
         $status = '' ;
         $message = [
             'sso_id' => $row->sso_id ,
+            'license' => $row->license ,
             'message' => json_encode([
                 'license' => $row->license ,
                 'vehicle_class' => $row->vehicle_class ,
@@ -226,6 +227,7 @@ class noSelfDeclaration extends Command
                 }
                 $invoiceLog['price'] = $row->gateway_price;
                 $invoiceLog['ocr_id'] = $row->ocr_id;
+                $invoiceLog['user_id'] = $row->issuer_user_id;
                 $invoiceLog['created_at'] = Carbon::now();
                 $invoiceLog['updated_at'] = Carbon::now();
                 $invoiceLog['share'] = json_encode($issueInvoice);
