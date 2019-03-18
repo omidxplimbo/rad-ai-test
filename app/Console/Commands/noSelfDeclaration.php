@@ -18,7 +18,7 @@ class noSelfDeclaration extends Command
 
     const ORC_SELECT_TYPE = 'accept' ;
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
-    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 3 ;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 1 ;
     const LIMITED = 100 ;
 
     /**
@@ -61,33 +61,27 @@ class noSelfDeclaration extends Command
     function blackGrayStatus($row){
         $checkPassedDate = Carbon::now()->timestamp ;
         $threeDayPassed = strtotime('+3 days',strtotime($row->traverse_time)) ;
-        $message = [] ;
         $status = '' ;
+        $message = [
+            'sso_id' => $row->sso_id ,
+            'message' => json_encode([
+                'license' => $row->license ,
+                'vehicle_class' => $row->vehicle_class ,
+                'event_id' => $row->event_id ,
+                'price' => $row->gateway_price ,
+                'traverse_time' => strtotime($row->traverse_time) ,
+                'gateway' =>  $row->gateway
+            ]),
+        ];
         if(is_null($row->status)){
             $status = 'gray' ;
-            $message = [
-                'sso_id' => $row->sso_id ,
-                'message' => 'Sepandar',
-                'type' => 'sepandar'
-            ];
+            $message['type'] = 'sepandar';
         }elseif( $row->status == 'gray' ){
             if( $threeDayPassed <= $checkPassedDate ){
                 $status = 'black' ;
-                $message = [
-                    'sso_id' => $row->sso_id ,
-                    'message' => json_encode([
-                        'license' => $row->license ,
-                        'vehicle_class' => $row->vehicle_class ,
-                        'event_id' => $row->event_id ,
-                        'price' => $row->gateway_price ,
-                        'traverse_time' => strtotime($row->traverse_time) ,
-                        'gateway' =>  $row->gateway
-                    ]),
-                    'type' => 'police'
-                ];
+                $message['type'] = 'police';
             }
         }
-
         if(!empty($status)){
             $this->ocrChangeStatus($row->id,$status);
             if( $row->state !== 'yellow'  && count($message) > 0 ){
@@ -163,6 +157,9 @@ class noSelfDeclaration extends Command
                 $q->orWhere('traverse_ocrs.status','gray');
             })
             ->get();
+
+
+
 
         if ($rows->isNotEmpty()) {
             $usedAmount = [] ;

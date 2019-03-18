@@ -15,7 +15,7 @@ class selfDeclaration extends Command
 {
 
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
-    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 3 ;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 1 ;
     const ORC_SELECT_TYPE = 'accept' ;
     const LIMITED = 100 ;
 
@@ -106,7 +106,9 @@ class selfDeclaration extends Command
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
-        
+
+
+
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $ocrRecords = [] ;
         if ($rows->isNotEmpty()) {
@@ -189,7 +191,6 @@ class selfDeclaration extends Command
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                     }
                     if( $usedSelf[$ocrRecord['ocr_id']] == true ){
-                        $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
                         $invoiceLog['price'] = $ocrRecord['gateway_price'];
                         $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
                         $invoiceLog['api_token'] = $providerToken->api_token;
@@ -197,6 +198,7 @@ class selfDeclaration extends Command
                         $invoiceLog['updated_at'] = Carbon::now();
                         $invoiceLog['share'] = json_encode($issueInvoice);
                         DB::table('invoice_logs')->insert($invoiceLog);
+                        $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
                     }
                 }
             }

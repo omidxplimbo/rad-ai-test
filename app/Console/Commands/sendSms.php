@@ -49,7 +49,7 @@ class sendSms extends Command
             ->get();
         if($rows->isNotEmpty()){
             foreach ($rows as $row){
-                if($row->type == 'police' ){
+                if($row->type == 'sepandar' ){
                     try {
                         $sendSmsPolice = Police::_()->sendSmsRecord(json_decode($row->message));
                         if(!empty($sendSmsPolice->id)){
