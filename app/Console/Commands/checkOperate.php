@@ -77,12 +77,12 @@ class checkOperate extends Command
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
-            ->join('tsp_configs as tsp_config_back', function ($join) {
+            ->leftJoin('tsp_configs as tsp_config_back', function ($join) {
                 $join->on(DB::raw('tsp_config_back.gateway_serial'), '=', 'traverse_ocrs.gateway_serial');
                 $join->on(DB::raw('tsp_config_back.tsp_serial'), '=', 'traverse_ocrs.tsp_serial');
                 $join->on(DB::raw('tsp_config_back.camera_serial'), '=', 'traverse_ocrs.camera_serial_back');
             })
-            ->join('tsp_configs as tsp_config_front', function ($join) {
+            ->leftJoin('tsp_configs as tsp_config_front', function ($join) {
                 $join->on(DB::raw('tsp_config_front.gateway_serial'), '=', 'traverse_ocrs.gateway_serial');
                 $join->on(DB::raw('tsp_config_front.tsp_serial'), '=', 'traverse_ocrs.tsp_serial');
                 $join->on(DB::raw('tsp_config_front.camera_serial'), '=', 'traverse_ocrs.camera_serial_front');
@@ -106,23 +106,24 @@ class checkOperate extends Command
                     $avg_accuracy_license_back_front =
                     $traverse_time =
                     $license = 1;
-
                     $license_text_image = '';
 
                     if ($row->ocr_license_text_image == 'FB_1' || $row->ocr_license_text_image == 'FB_2') {
-                        $multiple = $row->config_accuracy_license_front * $row->config_accuracy_license_back/100;
+                        $multiple = $row->config_accuracy_license_front * $row->config_accuracy_license_back / 100;
                         if (!($multiple < $row->ocr_accuracy_front_license && $multiple < $row->ocr_accuracy_back_license)) {
                             $avg_accuracy_license_back_front = 0;
                         }
                     } else {
-
-                        if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
-                            $accuracy_front_license = 0;
+                        if (isset($row->ocr_accuracy_front_license) && !empty($row->ocr_accuracy_front_license)) {
+                            if ($row->ocr_accuracy_front_license < $row->config_accuracy_license_front) {
+                                $accuracy_front_license = 0;
+                            }
                         }
 
-
-                        if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
-                            $accuracy_back_license = 0;
+                        if (isset($row->ocr_accuracy_back_license) && !empty($row->ocr_accuracy_back_license)) {
+                            if ($row->ocr_accuracy_back_license < $row->config_accuracy_license_back) {
+                                $accuracy_back_license = 0;
+                            }
                         }
                     }
 

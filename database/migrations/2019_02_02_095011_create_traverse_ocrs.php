@@ -16,16 +16,16 @@ class CreateTraverseOcrs extends Migration
         Schema::create('traverse_ocrs', function (Blueprint $table) {
             $table->increments('id');
             $table->bigInteger('tag_serial')->nullable();
-            $table->integer('camera_serial_back');
-            $table->integer('camera_serial_front');
+            $table->integer('camera_serial_back')->nullable();
+            $table->integer('camera_serial_front')->nullable();
             $table->integer('license');
             $table->integer('license_validate')->default(0);
             $table->timestamp('traverse_time');
             $table->integer('gateway_serial');
-            $table->integer('event_id')->nullable(false)->unique();
-            $table->integer('accuracy_front_license');
+            $table->string('event_id')->nullable(false)->unique();
+            $table->integer('accuracy_front_license')->nullable();
             $table->integer('version')->default(1);
-            $table->integer('accuracy_back_license');
+            $table->integer('accuracy_back_license')->nullable();
             $table->integer('vehicle_class');
             $table->integer('accuracy_vehicle_class');
             $table->integer('tsp_serial');
