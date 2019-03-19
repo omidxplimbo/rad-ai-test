@@ -23,7 +23,7 @@ class CreateSelfDeclarations extends Migration
             $table->timestamp('traverse_time')->nullable(false);
             $table->integer('ocr_id')->nullable()->unique();
             $table->integer('license')->nullable(false);
-            $table->string('payment_id')->nullable(false)->unique();
+            $table->string('payment_id')->nullable(false);
             $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
             $table->timestamps();

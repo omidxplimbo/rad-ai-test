@@ -14,7 +14,7 @@ class CreateGatewayShareVersions extends Migration
     public function up()
     {
         Schema::create('gateway_share_versions', function (Blueprint $table) {
-            $table->increments('id');
+            $table->integer('id');
             $table->integer('business_id');
             $table->enum('type',['percent','price']);
             $table->integer('amount');

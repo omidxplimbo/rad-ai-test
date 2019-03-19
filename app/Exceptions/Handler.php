@@ -4,6 +4,9 @@ namespace App\Exceptions;
 
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\Debug\Exception\FatalErrorException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Exception\MethodNotAllowedException;
 
 class Handler extends ExceptionHandler
 {
@@ -46,6 +49,22 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        return parent::render($request, $exception);
+        $errorCode = 401 ;
+        if( app()->environment() == 'production' ){
+            if($exception instanceof NotFoundHttpException)
+            {
+                $errorCode = 404 ;
+            }elseif($exception instanceof FatalErrorException ){
+                $errorCode = 500 ;
+            }
+            elseif($exception instanceof MethodNotAllowedException ){
+                $errorCode = 403 ;
+            }
+            return response()->view('errors.error', [
+                'errorCode' => $errorCode
+            ],$errorCode);
+        }else{
+            return parent::render($request, $exception);
+        }
     }
 }

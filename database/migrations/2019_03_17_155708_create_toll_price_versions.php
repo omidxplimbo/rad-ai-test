@@ -14,7 +14,7 @@ class CreateTollPriceVersions extends Migration
     public function up()
     {
         Schema::create('toll_price_versions', function (Blueprint $table) {
-            $table->increments('id');
+            $table->integer('id');
             $table->decimal('price');
             $table->integer('gateway_serial');
             $table->integer('vehicle_class');

@@ -18,8 +18,8 @@ class CreateTriggerGatewayShares extends Migration
 after update on ".$prefix."gateway_shares
      for each row
         begin
-         insert into ".$prefix."gateway_share_versions (id,business_id,type,amount,gateway_serial,version)  
-         values (:old.id,:old.business_id,:old.type,:old.amount,:old.gateway_serial,:old.version) ;
+         insert into ".$prefix."gateway_share_versions (id,business_id,type,amount,gateway_serial,version,created_at,updated_at)  
+         values (:old.id,:old.business_id,:old.type,:old.amount,:old.gateway_serial,:old.version,:old.created_at,:old.updated_at) ;
     end;");
     }
 
