@@ -17,9 +17,9 @@ class noSelfDeclaration extends Command
 {
 
     const ORC_SELECT_TYPE = 'accept' ;
-    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
-    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 1 ;
-    const LIMITED = 100 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2 ;
+    const LIMITED = 20000 ;
 
     /**
      * The name and signature of the console command.
@@ -60,10 +60,10 @@ class noSelfDeclaration extends Command
 
     function blackGrayStatus($row){
         $checkPassedDate = Carbon::now()->timestamp ;
-        $threeDayPassed = strtotime('+3 days',strtotime($row->traverse_time)) ;
+        $threeDayPassed = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days',strtotime($row->traverse_time)) ;
         $status = '' ;
         $message = [
-            'sso_id' => $row->sso_id ,
+//            'sso_id' => $row->sso_id ,
             'license' => $row->license ,
             'message' => json_encode([
                 'license' => $row->license ,
@@ -101,8 +101,14 @@ class noSelfDeclaration extends Command
      */
     public function handle()
     {
-
+	$time = time();
+	$log = "\n[" . date("Y/m/d H:i:s") . "] - ";
         $gatewayShares = GatewayShare::_()->gatewayShares();
+	$gateways = DB::table('gateways')->get();
+	$gatewayArray = [];
+	foreach($gateways as $gateway){
+		$gatewayArray[$gateway->serial] = $gateway->name;
+	}
         $selects = [
             'traverse_ocrs.id',
             'traverse_ocrs.status',
@@ -157,11 +163,9 @@ class noSelfDeclaration extends Command
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhere('traverse_ocrs.status','gray');
             })
-            ->get();
-
-
-
-
+	    ->orderBy('traverse_ocrs.status','DESC')
+	    ->orderBy('traverse_ocrs.traverse_time','ASC')
+            ->get();		
         if ($rows->isNotEmpty()) {
             $usedAmount = [] ;
             foreach ($rows as $row) {
@@ -181,6 +185,7 @@ class noSelfDeclaration extends Command
                         $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
                     }
                 }
+		$description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
                 $issueInvoice = [
                     'userId' => (int) $row->issuer_user_id ,
                     'currencyCode' => 'IRR',
@@ -188,12 +193,14 @@ class noSelfDeclaration extends Command
                     'preferredTaxRate' => '0' ,
                     'verificationNeeded' => 'false',
                     'preview' => 'false',
+		    'description' => $description,
                     'customerInvoiceItemVOs' => [
                         [
                             'productId' => $row->product_id,
-                            'price' => (int) $row->gateway_price,
+                            //'price' => (int) $row->gateway_price,
+			    'price' => "auto",
                             'quantity' => '1',
-                            'description' =>  'ocrId:' . $row->ocr_id
+                            'description' =>  $description
                         ]
                     ]
                 ];
@@ -201,12 +208,15 @@ class noSelfDeclaration extends Command
                     if($invoiceShare['type'] == 'sepandar'){
                         $issueInvoice['mainInvoice'] = [
                             'guildCode' => 'TRANSPORTATION_GUILD' ,
+			    'billNumber' => $row->ocr_id,
+			    'description' => $description,
                             'invoiceItemVOs' => [
                                 [
                                     'productId' => $row->product_id,
-                                    'price' => $invoiceShare['amount'],
+                                    //'price' => $invoiceShare['amount'],
+				    'price' => 0,
                                     'quantity' => '1',
-                                    'description' => 'ocrId:' . $row->ocr_id
+                                    'description' =>  $description
                                 ]
                             ],
                         ];
@@ -214,12 +224,15 @@ class noSelfDeclaration extends Command
                         $issueInvoice['subInvoices'][] = [
                             'businessId' => $is,
                             'guildCode' => 'TRANSPORTATION_GUILD',
+			    'billNumber' => $row->ocr_id,
+			    'description' => $description,
                             'invoiceItemVOs' => [
                                 [
                                     'productId' => $row->product_id,
-                                    'price' => $invoiceShare['amount'],
+                                    //'price' => $invoiceShare['amount'],
+   				    'price' => "auto",
                                     'quantity' => '1',
-                                    'description' => 'ocrId:' . $row->ocr_id
+                                    'description' =>  $description
                                 ]
                             ],
                         ];
@@ -266,5 +279,6 @@ class noSelfDeclaration extends Command
                 }
             }
         }
+	echo $log . count($rows) . " time : " . (time() - $time) . " s";
     }
 }

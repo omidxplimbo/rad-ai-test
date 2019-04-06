@@ -11,7 +11,7 @@ use Carbon\Carbon;
 
 class checkOperate extends Command
 {
-    const LIMITED = 100;
+    const LIMITED = 10000;
 
     /**
      * The name and signature of the console command.
@@ -95,8 +95,7 @@ class checkOperate extends Command
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-
-                if ($row->ocr_license_text_image == 'B_2') {
+                if ($row->ocr_license_text_image == 'B_2' && (!isset($row->ocr_accuracy_back_license) || $row->ocr_accuracy_back_license < 65)) {
                     $this->ocrChangeStatus($row->ocr_id, 'tsp_report');
                 } else {
 
@@ -111,7 +110,7 @@ class checkOperate extends Command
                     if ($row->ocr_license_text_image == 'FB_1' || $row->ocr_license_text_image == 'FB_2') {
                         $multiple = $row->config_accuracy_license_front * $row->config_accuracy_license_back / 100;
                         if (!($multiple < $row->ocr_accuracy_front_license && $multiple < $row->ocr_accuracy_back_license)) {
-                            $avg_accuracy_license_back_front = 0;
+                            $avg_accuracy_license_back_front = 1;
                         }
                     } else {
                         if (isset($row->ocr_accuracy_front_license) && !empty($row->ocr_accuracy_front_license)) {
@@ -175,7 +174,6 @@ class checkOperate extends Command
                     } else {
                         $this->ocrChangeStatus($row->ocr_id, 'accept');
                     }
-
                 }
             }
         }

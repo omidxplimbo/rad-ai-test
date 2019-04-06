@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 class addThings extends Command
 {
 
-    const LIMITED = 100 ;
+    const LIMITED = 5000 ;
 
 
     /**
@@ -19,7 +19,7 @@ class addThings extends Command
      *
      * @var string
      */
-    protected $signature = 'addThings:start {apiToken}';
+    protected $signature = 'addThings:start {apiToken} {offset} {limit}';
 
     /**
      * The console command description.
@@ -45,34 +45,62 @@ class addThings extends Command
      */
     public function handle()
     {
+	$time = time();
+	$count = 0;
+	$duplicateRow = 0;
+	$duplicateThing = 0;
         $rows = DB::table('traverse_ocrs')
             ->select('traverse_ocrs.license', 'traverse_ocrs.vehicle_class')
             ->leftJoin('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->whereNull('traverser_licenses.license')
-            ->limit(self::LIMITED)
+	    ->offset($this->argument('offset'))
+            ->limit($this->argument('limit'))
             ->get();
-
+	echo "\n[" . date("F j, Y, g:i a") . "] offset-" . $this->argument('offset') . " : " . count($rows) . " rows selected\n";
         if ($rows->isNotEmpty()){
             foreach ($rows as $row) {
+		$licenseRow = DB::table('traverser_licenses')
+		    ->select('license')
+		    ->where(['license' => $row->license])
+		    ->get();
+		if(count($licenseRow) > 0){
+			//echo "offset-" . $this->argument('offset') . " : " . $row->license . " : duplicateRow \n";
+			$duplicateRow++;
+			continue;
+		}
                 $thing = $this->createThingsJob([
                     'name' => $row->license,
                     'type' => 'vehicle',
                     'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
                 ]);
-                if( ( !empty($thing->error) && $thing->error == 'conflict_username' ) ||  !empty($thing->id) ){
+		
+		if(!empty($thing->error)){
+			if($thing->error == 'conflict_thing_username'){
+				$duplicateThing++;
+			}else{
+				echo "\n error : " . $thing->error . "\n";
+			}
+			
+		}
+
+                if( ( !empty($thing->error) && $thing->error == 'conflict_thing_username' ) ||  !empty($thing->id) ){
                     try {
                         TraverserLicense::_()->insert(['license' => $row->license]);
+			$count++;
                     } catch (\Exception $e) {
 
                     }
                 }
             }
         }
+	$time = time() - $time;
+	echo "\n[" . date("F j, Y, g:i a") . "] offset-" . $this->argument('offset') . " inserted : $count duplicateRow : $duplicateRow time : $time duplicateThing : $duplicateThing \n</br></br>\n";
     }
 
     public function createThingsJob($thing)
     {
-        $requestUrl = 'https://accounts.pod.land/things';
+        //$requestUrl = 'https://accounts.pod.land/things';
+	$requestUrl = 'http://10.20.17.42:8080/things';
         $ch = curl_init($requestUrl);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

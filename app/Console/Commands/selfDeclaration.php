@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\DB;
 class selfDeclaration extends Command
 {
 
-    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 11 ;
-    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 1 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2 ;
     const ORC_SELECT_TYPE = 'accept' ;
-    const LIMITED = 100 ;
+    const LIMITED = 1000 ;
 
     /**
      * The name and signature of the console command.
@@ -62,6 +62,12 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
+	$gateways = DB::table('gateways')->get();
+	$gatewayArray = [];
+	foreach($gateways as $gateway){
+		$gatewayArray[$gateway->serial] = $gateway->name;
+	}
+
         $selects = [
             'self_declarations.traverse_time as self_traverse_time',
             'self_declarations.id as self_id',
@@ -97,11 +103,12 @@ class selfDeclaration extends Command
             })
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
-            ->where('self_declarations.charged',1)
+            //->where('self_declarations.charged',1)
             ->limit(self::LIMITED)
             ->where(function($q){
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhere('traverse_ocrs.status','gray');
+		$q->orWhere('traverse_ocrs.status','black');
             })
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
@@ -142,6 +149,7 @@ class selfDeclaration extends Command
                             $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
                         }
                     }
+		    $description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
                     $issueInvoice = [
                         'userId' => (int) $ocrRecord['provider_id']  ,
                         'currencyCode' => 'IRR',
@@ -149,12 +157,14 @@ class selfDeclaration extends Command
                         'preferredTaxRate' => '0' ,
                         'verificationNeeded' => 'false',
                         'preview' => 'false',
+			'description' => $description,
                         'customerInvoiceItemVOs' => [
                             [
                                 'productId' => $ocrRecord['product_id'],
-                                'price' => (int) $ocrRecord['gateway_price'],
+                                //'price' => (int) $ocrRecord['gateway_price'],
+				'price' => "auto",
                                 'quantity' => '1',
-                                'description' => $ocrRecord['bill_number']
+                                'description' => $description
                             ]
                         ]
                     ];
@@ -162,12 +172,15 @@ class selfDeclaration extends Command
                         if($invoiceShare['type'] == 'sepandar'){
                             $issueInvoice['mainInvoice'] = [
                                 'guildCode' => 'TRANSPORTATION_GUILD' ,
+				'billNumber' => $ocrRecord['ocr_id'],
+				'description' => $description,
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
-                                        'price' =>$invoiceShare['amount'],
+                                        //'price' =>$invoiceShare['amount'],
+					'price' =>0,
                                         'quantity' => '1',
-                                        'description' => $ocrRecord['bill_number']
+                                        'description' => $description
                                     ]
                                 ],
                             ];
@@ -175,12 +188,15 @@ class selfDeclaration extends Command
                             $issueInvoice['subInvoices'][] = [
                                 'businessId' => $is,
                                 'guildCode' => 'TRANSPORTATION_GUILD',
+				'billNumber' => $ocrRecord['ocr_id'],
+				'description' => $description,
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
-                                        'price' => $invoiceShare['amount'],
+                                        //'price' => $invoiceShare['amount'],
+					'price' => "auto",	
                                         'quantity' => '1',
-                                        'description' => $ocrRecord['bill_number']
+                                        'description' => $description
                                     ]
                                 ],
                             ];
@@ -188,8 +204,14 @@ class selfDeclaration extends Command
                     }
                     $usedSelf[$ocrRecord['ocr_id']] = false ;
                     foreach ($ocrRecord['self_declarations'] as $self){
-                        $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
+		            try {
+				$usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
+		            } catch (\Exception $e) {
+				//dd($e->getMessage());
+		            }
                     }
+			//var_dump($ocrRecord);
+			//dd($usedSelf[$ocrRecord['ocr_id']]);
                     if( $usedSelf[$ocrRecord['ocr_id']] == true ){
                         $invoiceLog['user_id'] = $ocrRecord['provider_id'];
                         $invoiceLog['price'] = $ocrRecord['gateway_price'];

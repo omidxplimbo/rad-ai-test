@@ -168,7 +168,6 @@ return [
                 'traverser_state_store' =>  'ذخیره وضعیت تردد ها' ,
                 'traverser_state_edit' =>  'نمایش فرم ویرایش  وضعیت تردد ها' ,
                 'traverser_state_update' => 'ویرایش وضعیت تردد ها' ,
-
                 'toll_price_lists' => 'لیست قیمت عوارض' ,
                 'toll_price_store' =>  'ذخیره قیمت عوارض' ,
                 'toll_price_edit' =>  'نمایش فرم ویرایش  قیمت عوارض' ,
@@ -224,8 +223,6 @@ return [
 
                 'universals' => 'عمومی' ,
                 'universal_current_date' => 'تاریخ امروز' ,
-
-                'traverse_debt' => 'بدهکاری پلاک' ,
 
                 'wall_view'=> 'نمایش پیشخوان' ,
                 'wall_user_lists' => 'لیست پیشخوان کاربر',

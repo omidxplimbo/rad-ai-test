@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 class sendSms extends Command
 {
 
-    const LIMITED = 100 ;
+    const LIMITED = 1000;
 
 
     /**
@@ -43,23 +43,51 @@ class sendSms extends Command
      */
     public function handle()
     {
-        $rows = DB::table('sms_message_queues')
-            ->where(['status' => 0 , 'type' => 'sepandar'])
-            ->limit(self::LIMITED)
-            ->get();
-        if($rows->isNotEmpty()){
-            foreach ($rows as $row){
-                try {
-                    $sendSmsPolice = Police::_()->sendSmsRecord(json_decode($row->message));
-                    if(!empty($sendSmsPolice->id)){
-                        DB::table('sms_message_queues')->where('id',$row->id)->update([
-                            'status' => $sendSmsPolice->id
-                        ]);
-                    }
-                } catch ( \Exception $e) {
-
-                }
-            }
-        }
+	for($i = 1; $i <= 6; $i++){
+		$rows = DB::table('sms_message_queues')
+		    ->where(['status' => 0, 'type' => 'police'])
+		    ->limit(self::LIMITED)
+		    ->get();
+		if ($rows->isNotEmpty()) {
+		    $messages = [];
+		    foreach ($rows as $row) {
+			$data = json_decode($row->message);
+			$data->message_id = $row->id;
+		        $messages[] = $data;
+		    }
+		    //var_dump($messages);
+		    $log = "\n[" . date("Y/m/d H:i:s") . "] - ";
+		    $count = count($messages);
+		    $startTime = time();
+		    $inserted = 0;
+		    try {
+			$policeTime = time();
+		        $policeResults = Police::_()->sendSmsRecord($messages);
+			$policeTime = time() - $policeTime;
+			echo "\n policeTime : $policeTime\n";
+			//var_dump($policeResults);
+		        if(!empty($policeResults)){
+			    $n = 0;
+		            foreach ($policeResults as $policeResult) {
+		                if(!empty($policeResult->id)){
+				    //echo "\n " . ($n++) . " : " . $policeResult->id;
+		                    DB::table('sms_message_queues')->where('id',$policeResult->message_id)->update([
+		                        'status' => $policeResult->id
+		                    ]);
+				    $inserted++;
+		                }else{
+					var_dump($policeResults);
+				}
+		            }
+		        }else{
+				var_dump($policeResults);
+			}
+		    } catch ( \Exception $e) {
+			//dd($e->getMessage());
+		    }
+		    $time = time() - $startTime;
+		    echo $log . "count : $count inserted ; $inserted time : $time s\n";
+		}
+	}
     }
 }

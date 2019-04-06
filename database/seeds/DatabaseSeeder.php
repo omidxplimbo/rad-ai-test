@@ -11,12 +11,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        //$this->call(VehicleTableSeeder::class);
-//        $this->call(PodBusinessTableSeeder::class);
-//        $this->call(GatewayTableSeeder::class);
-//        $this->call(TspConfigTableSeeder::class);
-//        $this->call(GatewayVehicleTableSeeder::class);
-        $this->call(GatewayShareTableSeeder::class);
-        //$this->call(TollPriceTableSeeder::class);
+        $this->call(VehicleTableSeeder::class);
+/*
+        $this->call(GatewayTableSeeder::class);
+        $this->call(PodBusinessTableSeeder::class);
+        $this->call(TspConfigTableSeeder::class);
+        $this->call(GatewayVehicleTableSeeder::class);
+        $this->call(TollPriceTableSeeder::class);
+*/
     }
 }
