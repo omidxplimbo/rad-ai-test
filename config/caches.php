@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'path_set_cache' => [
+        '/api/cms/tickets/issuing' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+        '/api/cms/services' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+        '/api/cms/tag-categories/tree/service' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+        '/api/cms/my-businesses/2202' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+        '/api/cms/tickets/templates' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+    ],
+    'path_del_cache' => [
+        '/api/cms/services' => [
+            '/api/cms/services' ,
+            '/api/cms/tickets/issuing',
+            '/api/cms/tag-categories/tree/service'
+        ],
+        '/api/cms/service_sets' => [
+            '/api/cms/tickets/issuing',
+            '/api/cms/tag-categories/tree/service'
+        ],
+        '/api/cms/tickets/templates' => [
+            '/api/cms/tickets/templates'
+        ]
+    ],
+    'unlimited_ttl' => 8640000
+];

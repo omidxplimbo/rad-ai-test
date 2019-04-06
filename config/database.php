@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'mysql'),
+    'default' => 'oracle',
 
     /*
     |--------------------------------------------------------------------------
@@ -81,6 +81,34 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+
+        'oracle' => [
+            'driver' => 'oracle',
+            'host' =>'172.16.110.28',
+            'port' => '1525',
+            'database' => 'PDB_FPSPS_TETC',
+            'service_name' => 'PDB_FPSPS_TETC',
+            'username' => 'FPSPS_ETC_TEST',
+            'password' => strtolower('FPSPS_ETC_TEST'),
+            'charset' =>'UTF8',
+            'prefix' => 'oretcs2_',
+            'prefix_indexes' => false,
+            'prefix_schema' => '',
+        ],
+
+//         'oracle' => [
+//            'driver' => 'oracle',
+//            'host' =>'172.16.110.28', // orgnrfpspsd0201.fns
+//            'port' => '1525',
+//            'database' => 'PDB_FPSPS_DETC',
+//            'service_name' => 'PDB_FPSPS_DETC',
+//            'username' => 'FPSPS_ETC',
+//            'password' => strtolower('FPSPS_ETC'),
+//            'charset' =>'UTF8',
+//            'prefix' => 'oretc_',
+//            'prefix_indexes' => false,
+//            'prefix_schema' => '',
+//        ],
 
     ],
 

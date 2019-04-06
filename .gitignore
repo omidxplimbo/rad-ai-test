@@ -14,3 +14,6 @@ yarn-error.log
 .idea/
 /config/templates/*.test.php
 /config/templates/*.dev.php
+libclntsh.so
+libocci.so
+/config/database.php

@@ -11,6 +11,32 @@
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+// selfDeclaration
+
+use Illuminate\Support\Facades\Artisan;
+
+Route::group(['prefix' => '/jobs/'], function () {
+    Route::get('self_declaration', function () {
+        Artisan::call('traverser:selfDeclaration');
+    });
+    Route::get('no_self_declaration', function () {
+        Artisan::call('traverser:noSelfDeclaration');
+    });
+    Route::get('add_things', function () {
+        Artisan::call('addThings:start',[
+            'apiToken' => '1752efd76f184713a477ad9437369e97'
+        ]);
+    });
+    Route::get('check_operates', function () {
+        Artisan::call('checkOperate:start');
+    });
+    Route::get('pod_invoices', function () {
+        Artisan::call('podInvoice:start');
+    });
+    Route::get('send_sms', function () {
+        Artisan::call('sendSms:start');
+    });
+    Route::get('unassigned_tags', function () {
+        Artisan::call('unassignedTag:start');
+    });
 });

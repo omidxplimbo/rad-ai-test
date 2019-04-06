@@ -16,9 +16,9 @@ $config = [
   ],
   "elasticIndex" => "bank_oipf_index",
   "elasticNode" => "bank_oipf_node",
-  "service" => "http://10.20.17.15:8003/srv/core/",
+  "service" => "http://core.pod.land/",
   "sso" => "http://10.20.17.12:8080/oauth2/",
-  "sso_service" => "http://10.20.17.12:8080/",
+  "sso_service" => "https://accounts.pod.land/",
   "client_id" => $client_id,
   "client_secret" => "7d47a6d9",
   "api_token" => "f1dfa6187cb0459b8f5e96d4d23c8158",
@@ -29,6 +29,7 @@ $config = [
       1825,	// barzegar
       2191,	// ranjbar
       1861,	// bagheri
+      5933,
       18070 // amirian
   ],
   'templates' => [

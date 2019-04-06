@@ -164,6 +164,9 @@ return [
 
         Cms\System\CmsServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
+        Yajra\Oci8\Oci8ServiceProvider::class,
+        Anetwork\Validation\PersianValidationServiceProvider::class,
+        SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
 
         /*
          * Package Service Providers...
@@ -226,7 +229,8 @@ return [
         'URL' => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
-
+        'PDF' => niklasravnsborg\LaravelPdf\Facades\Pdf::class,
+        'QRCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class
     ],
 
 ];
