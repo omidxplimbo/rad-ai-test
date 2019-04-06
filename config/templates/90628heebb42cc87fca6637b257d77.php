@@ -24,6 +24,7 @@ $config = [
   "api_token" => "1752efd76f184713a477ad9437369e97",
   "full_access_users" => [
       90628 ,
+      136262,
       2191, // saeedrnjbr
       17188 , //omid
       147, /// haeri
