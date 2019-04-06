@@ -4,7 +4,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 $jobby = new \Jobby\Jobby();
 
 $jobby->add('addThingsArtisan', [
-    'command' => 'php artisan sendSms:start 1752efd76f184713a477ad9437369e97',
+    'command' => 'php artisan addThings:start 1752efd76f184713a477ad9437369e97',
     'schedule' => '* * * * *',
     'output' => 'logs/addThings.log',
     'enabled' => true
