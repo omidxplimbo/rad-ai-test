@@ -62,11 +62,11 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
-	$gateways = DB::table('gateways')->get();
-	$gatewayArray = [];
-	foreach($gateways as $gateway){
-		$gatewayArray[$gateway->serial] = $gateway->name;
-	}
+        $gateways = DB::table('gateways')->get();
+        $gatewayArray = [];
+        foreach($gateways as $gateway){
+            $gatewayArray[$gateway->serial] = $gateway->name;
+        }
 
         $selects = [
             'self_declarations.traverse_time as self_traverse_time',
