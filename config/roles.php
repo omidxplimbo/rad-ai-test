@@ -204,7 +204,7 @@ return [
 
                 'traverse_financial_report' => 'گزارش مالی تردد',
                 'traverse_self_declaration_report' => 'گزارش خوداظهاری',
-                'traverse_thing' => 'غیر فعال سازی پلاک',
+                'traverse_deactive_thing' => 'غیر فعال سازی پلاک',
 
                 'traversers' => 'تردد کننده' ,
                 'gateway_shares' => 'تسهیم' ,
