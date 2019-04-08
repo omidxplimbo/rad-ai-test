@@ -202,6 +202,10 @@ return [
 
                 'user_upload_image' => 'آپلود تصویر' ,
 
+                'traverse_financial_report' => 'گزارش مالی تردد',
+                'traverse_self_declaration_report' => 'گزارش خوداظهاری',
+                'traverse_thing' => 'عیر فعال سازی پلاک',
+
                 'traversers' => 'تردد کننده' ,
                 'gateway_shares' => 'تسهیم' ,
                 'tag-categories' => 'دسته بندی' ,
