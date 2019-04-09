@@ -205,6 +205,7 @@ return [
                 'traverse_financial_report' => 'گزارش مالی تردد',
                 'traverse_self_declaration_report' => 'گزارش خوداظهاری',
                 'traverse_deactive_thing' => 'غیر فعال سازی پلاک',
+                'traverse_debt_settlement' => 'تسویه لیست سیاه' ,
 
                 'traversers' => 'تردد کننده' ,
                 'gateway_shares' => 'تسهیم' ,

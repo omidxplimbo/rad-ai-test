@@ -242,7 +242,8 @@ return [
         'accuracy_front_license'=>'دقت دوربین جلو',
         'accuracy_vehicle_class'=>'دقت کلاس خودرو',
         'registrationNumber'=>'شناسه ملی کسب و کار',
-        'nationalCode'=>'شماره ثبت کسب و کار'
+        'nationalCode'=>'شماره ثبت کسب و کار' ,
+        'event_id' => 'شناسه تردد'
     ]
 
 ];
