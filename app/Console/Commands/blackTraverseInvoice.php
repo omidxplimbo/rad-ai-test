@@ -51,7 +51,6 @@ class blackTraverseInvoice extends Command
      */
     public function handle()
     {
-        dd('black_traverse_invoice');
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $gateways = DB::table('gateways')->get();
         $gatewayArray = [];
