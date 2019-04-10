@@ -39,4 +39,7 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('unassigned_tags', function () {
         Artisan::call('unassignedTag:start');
     });
+    Route::get('black_traverse_invoice', function () {
+        Artisan::call('blackTraverseInvoice:start');
+    });
 });
