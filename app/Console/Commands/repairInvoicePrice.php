@@ -46,7 +46,7 @@ class repairInvoicePrice extends Command
             ->join('traverse_ocrs','traverse_ocrs.id','=','invoice_logs.ocr_id')
             ->join('toll_prices','traverse_ocrs.gateway_serial','=','toll_prices.gateway_serial')
             ->get();
-        foreach ($invoiceLogs->toArray() as $il => $invoiceLog){
+        foreach ($invoiceLogs as $il => $invoiceLog){
             $sharing = json_decode($invoiceLog->share);
             $sharing->customerInvoiceItemVOs[0]->price = $invoiceLog->price;
             $sharing->subInvoices[0]->invoiceItemVOs[0]->price = $invoiceLog->price;
