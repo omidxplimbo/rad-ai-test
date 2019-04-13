@@ -50,11 +50,11 @@ $config = [
         'keywords' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
         'hasTouca' => false,
         'hasEfanap' => false,
-    ], 'public_key' => '-----BEGIN PUBLIC KEY-----
+    ],
+    'public_key' => '-----BEGIN PUBLIC KEY-----
     MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCgIQEDry5ppnYg8bCXAvHZaGfQ
     ++ga4pmtDv/7lOMb9GOOdryepeQFJetFCfQwL7pm+/1+R5OsyvXd9JkXbKwNOaec
     9y7wKJAoFv8cx7PLJ5YQyYnu8FYyKRUW/51O224qv0hrTgL4a+lFOfwTfNiJXfVG
     5WjDZf2wYWeyrQnLHwIDAQAB
     -----END PUBLIC KEY-----'
-
 ];
