@@ -9,8 +9,8 @@
 $config = [
     'business_id' => '2401',
     'tree' => [
-        'root' => '201' ,
-        'business' => '325' ,
+        'root' => '201',
+        'business' => '325',
         'product' => '323',
         'service' => '322',
         'content' => '421',
@@ -25,7 +25,7 @@ $config = [
     "client_id" => "17141p05c848c0b1b1ea4f14043dc6",
     "client_secret" => "3d46fac8",
     "api_token" => "2d8369c380944ce6b4e94a056825f95d",
-    'full_access_users' =>[
+    'full_access_users' => [
         2051,
         2191,
         277,
@@ -44,11 +44,17 @@ $config = [
     'templates' => [
         'logo' => '/avand/images/logo/oil.png',
         'logoLink' => 'http://www.oict.ir',
-        'customCss' => '/avand/css/custom/oipf.css' ,
+        'customCss' => '/avand/css/custom/oipf.css',
         'title' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
         'description' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
         'keywords' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
         'hasTouca' => false,
         'hasEfanap' => false,
-    ]
+    ], 'public_key' => '-----BEGIN PUBLIC KEY-----
+    MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCgIQEDry5ppnYg8bCXAvHZaGfQ
+    ++ga4pmtDv/7lOMb9GOOdryepeQFJetFCfQwL7pm+/1+R5OsyvXd9JkXbKwNOaec
+    9y7wKJAoFv8cx7PLJ5YQyYnu8FYyKRUW/51O224qv0hrTgL4a+lFOfwTfNiJXfVG
+    5WjDZf2wYWeyrQnLHwIDAQAB
+    -----END PUBLIC KEY-----'
+
 ];
