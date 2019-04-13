@@ -16,19 +16,19 @@ $config = [
   ],
   "elasticIndex" => "bank_etc_index",
   "elasticNode" => "bank_etc_node",
-  "service" => "http://10.20.17.15:8003/srv/core/",
-  "sso" => "http://10.20.17.12:8080/oauth2/",
-  "sso_service" => "http://10.20.17.12:8080/",
+  "service" => "http://sandbox.pod.land:8080/",
+  "sso" => "https://accounts.pod.land/oauth2/",
+  "sso_service" => "https://accounts.pod.land/",
   "client_id" => $client_id,
   "client_secret" => "e71619ea",
   "api_token" => "1752efd76f184713a477ad9437369e97",
   "full_access_users" => [
-//      90628 ,
+      90628 ,
       2191, // saeedrnjbr
       17188 , //omid
       147, /// haeri
       2051, // javad
-//      90939, 
+      90939,
       1861
   ]
 ];

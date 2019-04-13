@@ -108,7 +108,7 @@ class selfDeclaration extends Command
             ->where(function($q){
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhere('traverse_ocrs.status','gray');
-		$q->orWhere('traverse_ocrs.status','black');
+		        $q->orWhere('traverse_ocrs.status','black');
             })
             ->orderBy('self_declarations.traverse_time','ASC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
@@ -161,8 +161,8 @@ class selfDeclaration extends Command
                         'customerInvoiceItemVOs' => [
                             [
                                 'productId' => $ocrRecord['product_id'],
-                                //'price' => (int) $ocrRecord['gateway_price'],
-				                'price' => "auto",
+                                'price' => (int) $ocrRecord['gateway_price'],
+                                //'price' => "auto",
                                 'quantity' => '1',
                                 'description' => $description
                             ]
@@ -193,8 +193,8 @@ class selfDeclaration extends Command
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
-                                        //'price' => $invoiceShare['amount'],
-					                    'price' => "auto",
+                                        'price' => $invoiceShare['amount'],
+                                        //'price' => "auto",
                                         'quantity' => '1',
                                         'description' => $description
                                     ]
