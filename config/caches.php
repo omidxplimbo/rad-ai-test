@@ -31,8 +31,6 @@ return [
         ],
         '/api/cms/service_sets' => [
             '/api/cms/tickets/issuing',
-            '/api/cms/tickets/factor',
-            '/api/cms/tickets/reception',
             '/api/cms/tag-categories/tree/service'
         ],
         '/api/cms/tickets/factor' => [
