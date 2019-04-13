@@ -19,7 +19,7 @@ class CreatePodBusinesses extends Migration
             $table->integer('business_id')->unique()->unsigned();
             $table->integer('sso_id')->nullable(false);
             $table->integer('user_id');
-            $table->string('api_token')->nullable(false);
+            $table->string('api_token')->unique();
             $table->string('type')->nullable(false);
             $table->string('client_id')->nullable(false);
             $table->string('name')->nullable(false);
