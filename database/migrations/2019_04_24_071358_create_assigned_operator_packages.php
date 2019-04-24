@@ -18,13 +18,13 @@ class CreateAssignedOperatorPackages extends Migration
             $table->string('license');
             $table->integer('operator_package_id');
             $table->integer('operator_id');
-            $table->integer('confirmed_by')->nullable();
-            $table->integer('confirmed_date')->nullable();
+            $table->integer('author_id')->nullable();
+            $table->integer('date')->nullable();
             $table->enum('status',['unknown','accept','reject']);
             $table->integer('traverse_ocr_id')->unsigned()->unique();
             $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');
             $table->foreign('operator_package_id')->references('id')->on('operator_packages');
-            $table->foreign('operator_id')->references('id')->on('operators');
+            $table->foreign('operator_id')->references('sso_id')->on('operators');
             $table->timestamps();
         });
     }
