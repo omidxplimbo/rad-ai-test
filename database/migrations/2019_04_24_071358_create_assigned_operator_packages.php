@@ -19,7 +19,8 @@ class CreateAssignedOperatorPackages extends Migration
             $table->integer('operator_package_id');
             $table->integer('operator_id');
             $table->integer('author_id')->nullable();
-            $table->integer('date')->nullable();
+            $table->timestamp('date')->nullable();
+            $table->integer('end_of_work')->default(0);
             $table->enum('status',['unknown','accept','reject']);
             $table->integer('traverse_ocr_id')->unsigned()->unique();
             $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');

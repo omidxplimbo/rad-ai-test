@@ -178,35 +178,5 @@ class checkOperate extends Command
             }
         }
     }
-
-    function validationLicense($license)
-    {
-        $err = 1;
-        if (strlen($license) != 9 || !is_numeric($license)) {
-            $err = 0;
-        } else {
-
-            $part1 = substr($license, 0, 2);
-            $part2 = substr($license, 2, 2);
-            $part3 = substr($license, 4, 3);
-            $part4 = substr($license, 7, 2);
-
-            if (strpos($part1, '0') !== false) {
-                $err = 0;
-            }
-
-            if (!($part2 >= 01 and $part2 <= 76)) {
-                $err = 0;
-            }
-
-            if (strpos($part3, '0') !== false) {
-                $err = 0;
-            }
-
-            if (!($part4 >= 10 and $part4 <= 99)) {
-                $err = 0;
-            }
-
-        }
-    }
+    
 }
