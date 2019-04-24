@@ -136,6 +136,12 @@ return [
     'TS_CONFI_GATEW_SERI_FK' =>  'سریال دروازه',
 
 
+    //operate table
+    'OPERATORS_USER_ID_UK' => 'شناسه کاربر',
+    'OPERATORS_SSO_ID_UK' => 'شناسه sso',
+    'OPERATOR_TS_SERIA_FK' => 'شناسه tsp',
+
+
     /*
     * Exception
     */
