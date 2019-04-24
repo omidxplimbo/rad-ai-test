@@ -17,7 +17,7 @@ class CreateOperators extends Migration
             $table->increments('id');
             $table->integer('user_id')->unique();
             $table->integer('sso_id')->unique();
-            $table->string('type');
+            $table->enum('type',['tsp_operator','tsp_admin']);
             $table->integer('tsp_serial');
             $table->string('first_name');
             $table->string('last_name');
