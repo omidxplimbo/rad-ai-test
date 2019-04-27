@@ -189,20 +189,23 @@ return [
                 'gateway_share_edit' =>  'نمایش فرم ویرایش تسهیم' ,
                 'gateway_share_update' => 'ویرایش تسهیم' ,
 
+                'operator_packages' => 'پکیج های اپراتور' ,
                 'operator_package_lists' => 'لیست پکیج های اپراتور' ,
                 'operator_package_store' =>  'ذخیره پکیج های اپراتور' ,
                 'operator_package_edit' =>  'نمایش فرم ویرایش پکیج های اپراتور' ,
                 'operator_package_update' => 'ویرایش پکیج های اپراتور' ,
 
+                'operators' => 'اپراتور' ,
                 'operator_lists' => 'لیست اپراتور' ,
                 'operator_store' =>  'ذخیره اپراتور' ,
                 'operator_edit' =>  'نمایش فرم ویرایش اپراتور' ,
                 'operator_update' => 'ویرایش اپراتور' ,
 
+                'assigned_operator_packages' => 'اختصاص پکیج' ,
                 'assigned_operator_package_assign_operator_report' => 'گزارش پکیج های اختصاصی' ,
                 'assigned_operator_package_list_check_operates' =>  'چک اپراتوری پکیج های اختصاصی' ,
                 'assigned_operator_package_lists' =>  'لیست پکیج های اختصاصی' ,
-                'assigned_operator_package_store' => 'ذخیره پکیج های اختصاصی' ,
+                'assigned_operator_package_store' => 'اختصاص پکیج' ,
                 'assigned_operator_package_status' => 'تعیین وضعیت پکیج های اختصاصی' ,
                 'assigned_operator_package_end_of_work' => 'پایان کار پکیج های اختصاصی' ,
 
