@@ -1,0 +1,23 @@
+{
+  "name": "package/assigned_operator_package",
+  "description": "This demo package will do some city",
+  "authors": [
+    {
+      "name": "saeedRnjbr",
+      "email": "saeedrnjbr@gmail.com"
+    }
+  ],
+  "require": {
+  },
+  "require-dev": {
+  },
+  "autoload": {
+    "psr-4": {
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+    }
+  },
+  "minimum-stability": "stable"
+}
