@@ -12,6 +12,7 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 .idea/
+.idea/modules.xml
 libclntsh.so
 libocci.so
 /config/database.php
