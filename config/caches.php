@@ -38,6 +38,9 @@ return [
         ],
         '/api/cms/tickets/templates' => [
             '/api/cms/tickets/templates'
+        ],
+        '/api/cms/tickets/cancel' => [
+            '/api/cms/tickets/issuing',
         ]
     ],
     'unlimited_ttl' => 8640000
