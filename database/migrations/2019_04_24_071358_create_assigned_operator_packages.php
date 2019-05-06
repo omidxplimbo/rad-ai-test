@@ -23,6 +23,7 @@ class CreateAssignedOperatorPackages extends Migration
             $table->bigInteger('period_time')->nullable();
             $table->integer('end_of_work')->nullable()->default(0);
             $table->enum('status',['unknown','accept','reject']);
+            $table->integer('admin_check')->default(0);
             $table->enum('admin_state',['accept','referral'])->nullable();
             $table->integer('referral_operator_id')->nullable();//set if admin_state='referral'
             $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');
