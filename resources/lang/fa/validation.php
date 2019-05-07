@@ -244,7 +244,9 @@ return [
         'registrationNumber'=>'شناسه ملی کسب و کار',
         'nationalCode'=>'شماره ثبت کسب و کار' ,
         'message' => 'پیام' ,
-        'event_id' => 'شناسه تردد'
+        'event_id' => 'شناسه تردد',
+        'captchaHash' => 'شناسه امنیتی',
+        'captchaValue' => 'کد امنیتی'
     ]
 
 ];
