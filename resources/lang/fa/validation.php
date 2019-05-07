@@ -243,7 +243,9 @@ return [
         'accuracy_vehicle_class'=>'دقت کلاس خودرو',
         'registrationNumber'=>'شناسه ملی کسب و کار',
         'nationalCode'=>'شماره ثبت کسب و کار' ,
-        'event_id' => 'شناسه تردد'
+        'event_id' => 'شناسه تردد',
+        'captchaHash' => 'هش کد کپچا',
+        'captchaValue' => 'مقدار کپچا'
     ]
 
 ];
