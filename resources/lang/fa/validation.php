@@ -243,6 +243,7 @@ return [
         'accuracy_vehicle_class'=>'دقت کلاس خودرو',
         'registrationNumber'=>'شناسه ملی کسب و کار',
         'nationalCode'=>'شماره ثبت کسب و کار' ,
+        'message' => 'پیام' ,
         'event_id' => 'شناسه تردد'
     ]
 

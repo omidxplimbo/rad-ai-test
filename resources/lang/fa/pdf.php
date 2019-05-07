@@ -41,6 +41,7 @@ return [
         'seat_string' => 'ردیف/صندلی'
     ],
     'invoice' => [
+        'id' => 'شناسه فاکتور',
         'billNumber' => 'کد فاکتور',
         'paymentBillNumber' => 'کد پرداخت',
         'cellphoneNumber' => 'شماره تلفن مشتری',
