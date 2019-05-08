@@ -229,6 +229,7 @@ return [
         'payment_id'=>'شناسه پرداخت',
         'vehicle_class'=>'کلاس خودرو',
         'serial'=>'سریال',
+        'businessType'=>'نوع فروشنده',
         'latitude'=>'عرض جغرافیایی',
         'longitude'=>'طول جغرافیایی',
         'tsp_serial'=>'سریال tsp',
