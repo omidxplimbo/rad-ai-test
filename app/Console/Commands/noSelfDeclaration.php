@@ -19,9 +19,7 @@ class noSelfDeclaration extends Command
     const ORC_SELECT_TYPE = 'accept';
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
-    const SELF_DECLARATION_DEADLINE_FIRST = 24;
-    const SELF_DECLARATION_DEADLINE_SECOND = 48;
-    const SELF_DECLARATION_DEADLINE_THIRD = 72;
+    const SELF_DECLARATION_DEADLINE_FIRST = 48;
     const LIMITED = 20000;
 
     /**
@@ -68,9 +66,7 @@ class noSelfDeclaration extends Command
     function blackGrayStatus($row)
     {
         $checkPassedDate = Carbon::now()->timestamp;
-        $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' hours', strtotime($row->traverse_time));
-        $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' hours', strtotime($row->traverse_time));
-        $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' hours', strtotime($row->traverse_time));
+        $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' hours', strtotime($row->created_at));
         $status = '';
         $message = [
 //            'sso_id' => $row->sso_id ,
@@ -89,11 +85,7 @@ class noSelfDeclaration extends Command
             $status = 'gray';
             $message['type'] = 'sepandar';
         } elseif ($row->status == 'gray') {
-            if ($third_time <= $checkPassedDate) {
-                $status = 'black';
-            } elseif ($second_time <= $checkPassedDate) {
-                $status = 'black';
-            } elseif ($first_time <= $checkPassedDate) {
+            if ($first_time <= $checkPassedDate) {
                 $status = 'black';
             }
         }
