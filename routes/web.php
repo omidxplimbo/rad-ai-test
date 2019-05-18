@@ -19,6 +19,11 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('self_declaration', function () {
         Artisan::call('traverser:selfDeclaration');
     });
+    Route::get('sms_classification', function (\Illuminate\Http\Request $request){
+        Artisan::call('smsClassification:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
     Route::get('no_self_declaration', function () {
         Artisan::call('traverser:noSelfDeclaration');
     });

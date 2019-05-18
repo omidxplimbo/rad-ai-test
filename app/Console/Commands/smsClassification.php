@@ -13,7 +13,7 @@ class smsClassification extends Command
      *
      * @var string
      */
-    protected $signature = 'smsClassification:start';
+    protected $signature = 'smsClassification:start {counter}';
 
     /**
      * The console command description.
@@ -39,7 +39,7 @@ class smsClassification extends Command
      */
     public function handle()
     {
-        $chunk = 50 ;
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 50 ;
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
