@@ -71,10 +71,10 @@ class noSelfDeclaration extends Command
         $message = [
 //            'sso_id' => $row->sso_id ,
             'license' => $row->license,
+            'type' => 'police',
             'message' => json_encode([
                 'license' => $row->license,
                 'vehicle_class' => $row->vehicle_class,
-                'type' => 'police' ,
                 'event_id' => $row->event_id,
                 'price' => $row->gateway_price,
                 'traverse_time' => strtotime($row->traverse_time),
@@ -130,6 +130,7 @@ class noSelfDeclaration extends Command
             'traverser_states.delegation',
             'traverser_states.state',
             'traverser_licenses.sso_id',
+            'traverse_ocrs.created_at',
             DB::raw('du.used')
         ];
         $prefix = config('database.connections.oracle.prefix');
