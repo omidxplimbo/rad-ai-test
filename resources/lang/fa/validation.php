@@ -247,7 +247,8 @@ return [
         'message' => 'پیام' ,
         'event_id' => 'شناسه تردد',
         'captchaHash' => 'شناسه امنیتی',
-        'captchaValue' => 'کد امنیتی'
+        'captchaValue' => 'کد امنیتی',
+        'update' => 'ویرایش شده'
     ]
 
 ];
