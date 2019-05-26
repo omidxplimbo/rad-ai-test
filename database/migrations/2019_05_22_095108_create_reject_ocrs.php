@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDeleteOcrs extends Migration
+class CreateRejectOcrs extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,16 @@ class CreateDeleteOcrs extends Migration
      */
     public function up()
     {
-        Schema::create('delete_ocrs', function (Blueprint $table) {
+        Schema::create('reject_ocrs', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('traverse_ocr_id')->unique();
-            $table->smallInteger('checked')->default(0);
+            $table->text('description');
+            $table->enum('admin_status',['accept','reject','pending'])->default('pending');
             $table->integer('operator_id')->nullable();
+            $table->integer('admin_id')->nullable();
             $table->timestamps();
             $table->foreign('traverse_ocr_id')->references('id')->on('traverse_ocrs');
+            $table->foreign('operator_id')->references('sso_id')->on('operators');
         });
     }
 
@@ -30,6 +33,6 @@ class CreateDeleteOcrs extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('delete_ocrs');
+        Schema::dropIfExists('reject_ocrs');
     }
 }
