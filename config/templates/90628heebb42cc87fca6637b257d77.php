@@ -10,9 +10,9 @@ $client_id = "90628heebb42cc87fca6637b257d77";
 $config = [
   'business_id' => '2949',
   'tree' => [
-    'root' => '241',
-    'business' => '301',
-    'product' => '302',
+    'root' => '321',
+    'business' => '862',
+    'product' => '861',
   ],
   "elasticIndex" => "bank_etc_index",
   "elasticNode" => "bank_etc_node",
