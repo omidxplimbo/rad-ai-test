@@ -44,6 +44,7 @@ $config = [
     "elasticIndex" => "sample7_avand_index",
     "elasticNode" => "sample7_avand_node",
     "service" => "http://sandbox.pod.land:8080/",
+    "core" => "http://sandbox.pod.land:8080/",
     "sso" => "https://accounts.pod.land/oauth2/",
     "sso_service" => "https://accounts.pod.land/",
     "client_id" => $client_id,
