@@ -19,7 +19,8 @@ class noSelfDeclaration extends Command
     const ORC_SELECT_TYPE = 'accept';
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
-    const SELF_DECLARATION_DEADLINE_FIRST = 48;
+    const SELF_DECLARATION_DEADLINE_SECOND = 10;
+    const SELF_DECLARATION_DEADLINE_THIRD = 15;
     const LIMITED = 20000;
 
     /**
@@ -65,13 +66,39 @@ class noSelfDeclaration extends Command
      */
     function blackGrayStatus($row)
     {
+        $ocrVersion = DB::table('traverse_ocr_versions')
+            ->select('id', 'traverse_time')
+            ->where('id', $row->id)
+            ->where('version',1)
+            ->first();
+
+
+            if($row->version==1) {
+                $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
+                $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
+                $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
+            }elseif(!empty($ocrVersion)){
+                    $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
+                    $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
+                    $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
+            }else{
+                \Log::error( 'version_doesnt_exists =>  '.$row->id);
+                return false;
+            }
+
         $checkPassedDate = Carbon::now()->timestamp;
-        $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' hours', strtotime($row->created_at));
         $status = '';
+
+        /*
+         *  from traverseTime sms1
+         * +48 hours sms2  from traverseTime
+         * +10 days from traverseTime  sms3
+         * +15 days from traverseTime =>black
+         */
+
         $message = [
 //            'sso_id' => $row->sso_id ,
             'license' => $row->license,
-            'type' => 'police',
             'message' => json_encode([
                 'license' => $row->license,
                 'vehicle_class' => $row->vehicle_class,
@@ -83,10 +110,17 @@ class noSelfDeclaration extends Command
         ];
         if (is_null($row->status)) {
             $status = 'gray';
-            $message['type'] = 'sepandar';
+            $message['type'] = 'sepandar1';
         } elseif ($row->status == 'gray') {
-            if ($first_time <= $checkPassedDate) {
+            if ($third_time <= $checkPassedDate) {
+                $status = 'pink';
+                $message['type'] = 'sepandar3';
+            } elseif ($second_time <= $checkPassedDate) {
+                $status = 'brown';
+                $message['type'] = 'sepandar2';
+            } elseif ($first_time <= $checkPassedDate) {
                 $status = 'black';
+                $message['type'] = 'police';
             }
         }
         if (!empty($status)) {
@@ -130,7 +164,7 @@ class noSelfDeclaration extends Command
             'traverser_states.delegation',
             'traverser_states.state',
             'traverser_licenses.sso_id',
-            'traverse_ocrs.created_at',
+            'traverse_ocrs.version',
             DB::raw('du.used')
         ];
         $prefix = config('database.connections.oracle.prefix');
