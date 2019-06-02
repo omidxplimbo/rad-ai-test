@@ -141,6 +141,9 @@ return [
     'OPERATORS_SSO_ID_UK' => 'شناسه sso',
     'OPERATOR_TS_SERIA_FK' => 'شناسه tsp',
 
+    //reject_ocrs table
+    'REJE_OC_TRAVER_OC_ID_UK' => 'شناسه تردد',
+
 
     /*
     * Exception
