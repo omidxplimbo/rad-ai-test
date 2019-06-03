@@ -37,6 +37,7 @@ return [
                 'tag_categories_lists' => 'دسته بندی در فرم',
                 'tags_nested' => 'زیرگروه به صورت درختی'  ,
                 'my_business_lists' => 'لیست کسب و کارها' ,
+                'my_business' => 'کسب و کار های آنلاین',
                 'my_business_store' => 'ذخیره کسب و کارها',
                 'my_business_edit' => 'نمایش فرم ویرایش کسب و کارها' ,
                 'my_business_status' => 'تغییر وضعیت کسب و کارها',

@@ -26,12 +26,10 @@ return [
     'path_del_cache' => [
         '/api/cms/services' => [
             '/api/cms/services' ,
-            '/api/cms/tickets/issuing',
-            '/api/cms/tag-categories/tree/service'
+            '/api/cms/tickets/issuing'
         ],
         '/api/cms/service_sets' => [
-            '/api/cms/tickets/issuing',
-            '/api/cms/tag-categories/tree/service'
+            '/api/cms/tickets/issuing'
         ],
         '/api/cms/tickets/factor' => [
             '/api/cms/tickets/issuing'
@@ -40,7 +38,7 @@ return [
             '/api/cms/tickets/templates'
         ],
         '/api/cms/tickets/cancel' => [
-            '/api/cms/tickets/issuing',
+            '/api/cms/tickets/issuing'
         ]
     ],
     'unlimited_ttl' => 8640000
