@@ -69,22 +69,24 @@ class noSelfDeclaration extends Command
         $ocrVersion = DB::table('traverse_ocr_versions')
             ->select('id', 'traverse_time')
             ->where('id', $row->id)
-            ->where('version',1)
+            ->where('version', 1)
             ->first();
 
 
-            if($row->version==1) {
+        if ($row->version == 0) {
+            $traverseTime = $row->traverse_time;
                 $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
                 $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
                 $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
-            }elseif(!empty($ocrVersion)){
-                    $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
-                    $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
-                    $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
-            }else{
-                \Log::error( 'version_doesnt_exists =>  '.$row->id);
-                return false;
-            }
+            } elseif (!empty($ocrVersion)) {
+            $traverseTime = $row->ocrVersion;
+            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
+            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
+            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
+        } else {
+            \Log::error('version_doesnt_exists =>  ' . $row->id);
+            return false;
+        }
 
         $checkPassedDate = Carbon::now()->timestamp;
         $status = '';
@@ -104,7 +106,7 @@ class noSelfDeclaration extends Command
                 'vehicle_class' => $row->vehicle_class,
                 'event_id' => $row->event_id,
                 'price' => $row->gateway_price,
-                'traverse_time' => strtotime($row->traverse_time),
+                'traverse_time' => $traverseTime,
                 'gateway' => $row->gateway
             ]),
         ];
@@ -121,6 +123,7 @@ class noSelfDeclaration extends Command
             } elseif ($first_time <= $checkPassedDate) {
                 $status = 'black';
                 $message['type'] = 'police';
+                //Call Api Police
             }
         }
         if (!empty($status)) {
