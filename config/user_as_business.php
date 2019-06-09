@@ -1,7 +1,9 @@
 <?php
 return [
-    'Cms\Packages\ticket\src\controllers\TicketPackageController@factor',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@verify',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@groups' ,
     'Cms\Packages\receiver\src\controllers\ReceiverPackageController@edit',
     'Cms\Packages\receiver\src\controllers\ReceiverPackageController@lists',

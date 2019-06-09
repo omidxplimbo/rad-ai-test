@@ -26,18 +26,23 @@ return [
     'path_del_cache' => [
         '/api/cms/services' => [
             '/api/cms/services' ,
-            '/api/cms/tickets/issuing'
+            '/api/cms/tickets/issuing',
+            '/api/cms/tag-categories/tree/service'
         ],
         '/api/cms/service_sets' => [
-            '/api/cms/tickets/issuing'
+            '/api/cms/tickets/issuing',
+            '/api/cms/tag-categories/tree/service'
         ],
-        '/api/cms/tickets/factor' => [
+        '/api/cms/tickets/multi_factor_issuer' => [
             '/api/cms/tickets/issuing'
         ],
         '/api/cms/tickets/templates' => [
             '/api/cms/tickets/templates'
         ],
         '/api/cms/tickets/cancel' => [
+            '/api/cms/tickets/issuing'
+        ] ,
+        'api/cms/tickets/invoice/cancel' => [
             '/api/cms/tickets/issuing'
         ]
     ],
