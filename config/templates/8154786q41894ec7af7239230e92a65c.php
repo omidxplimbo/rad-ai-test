@@ -1,0 +1,53 @@
+<?php
+$client_id = "8154786q41894ec7af7239230e92a65c";
+$config = [
+    'business_id' => '4139',
+    'tree' => [
+        'root' => '261',
+        'business' => '521',
+        'product' => '524',
+        'service' => '525',
+        'content' => '526'
+    ],
+    "elasticIndex" => "bank_eram_index",
+    "elasticNode" => "bank_eram_node",
+    "service" => "http://core.pod.land/",
+    "sso" => "https://accounts.pod.land/oauth2/",
+    "sso_service" => "https://accounts.pod.land/",
+    "client_id" => $client_id,
+    "client_secret" => "63eac53e",
+    "api_token" => "b0f35ea79cae4938bcd112c4ca57b335",
+    "home" => $baseUrl . "/logged",
+    "continue_url" => $baseUrl,
+    "full_access_users" =>[
+        2191
+    ],
+    'templates' => [
+        "client_id" => $client_id,
+        'logo' => '/images/logo/oil.png',
+        'logoLink' => 'http://www.oict.ir',
+        'supportNumber' => '021-89514142',
+        'customCss' => '/css/custom/oipf.css',
+        'title' => 'پارک ارم ',
+        'description' => '',
+        'keywords' => '',
+        'icons' => [
+            'icon2' => [
+                'name' => "رویداد ها",
+                'icon' => "icon_wall-calendar-with-lines",
+                'url' => "/events",
+            ],
+            'icon3' => [
+                'name' => "علاقه مندی ها",
+                'icon' => "icon_favorite",
+                'url' => "/favorite",
+            ],
+        ],
+    ],
+    'public_key' => '-----BEGIN PUBLIC KEY-----
+    MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCgIQEDry5ppnYg8bCXAvHZaGfQ
+    ++ga4pmtDv/7lOMb9GOOdryepeQFJetFCfQwL7pm+/1+R5OsyvXd9JkXbKwNOaec
+    9y7wKJAoFv8cx7PLJ5YQyYnu8FYyKRUW/51O224qv0hrTgL4a+lFOfwTfNiJXfVG
+    5WjDZf2wYWeyrQnLHwIDAQAB
+    -----END PUBLIC KEY-----'
+];
