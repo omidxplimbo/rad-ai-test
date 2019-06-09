@@ -11,16 +11,16 @@ $config = [
     ],
     "elasticIndex" => "bank_eram_index",
     "elasticNode" => "bank_eram_node",
-    "service" => "http://core.pod.land/",
-    "sso" => "https://accounts.pod.land/oauth2/",
-    "sso_service" => "https://accounts.pod.land/",
+    "service" => "http://91.208.165.80/srv/core/",
+    "sso" => "http://10.20.17.12:8080/oauth2/",
+    "sso_service" => "http://10.20.17.12:8080/",
     "client_id" => $client_id,
     "client_secret" => "63eac53e",
     "api_token" => "b0f35ea79cae4938bcd112c4ca57b335",
     "home" => $baseUrl . "/logged",
     "continue_url" => $baseUrl,
     "full_access_users" =>[
-        2191
+        2191,1960
     ],
     'templates' => [
         "client_id" => $client_id,
