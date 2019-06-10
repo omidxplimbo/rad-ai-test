@@ -20,7 +20,7 @@ $config = [
     "home" => $baseUrl . "/logged",
     "continue_url" => $baseUrl,
     "full_access_users" =>[
-        2191,1960
+        2191,1960, 2051,1861
     ],
     'templates' => [
         "client_id" => $client_id,
