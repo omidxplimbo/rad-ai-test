@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePaymentUniques extends Migration
+class CreateYellowOcrs extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,15 @@ class CreatePaymentUniques extends Migration
      */
     public function up()
     {
-        Schema::create('payment_uniques', function (Blueprint $table) {
+        Schema::create('yellow_ocrs', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('payment_id');
-            $table->integer('provider_id');
-            $table->unique(['payment_id','provider_id']);
+            $table->integer('ocr_id');
+            $table->integer('license');
+            $table->enum('status',['pending','accept','reject']);
+            $table->unique('ocr_id');
+            $table->unique('license');
             $table->timestamps();
+            $table->foreign('ocr_id')->references('id')->on('traverse_ocrs');
         });
     }
 
@@ -29,6 +32,6 @@ class CreatePaymentUniques extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('payment_uniques');
+        Schema::dropIfExists('yellow_ocrs');
     }
 }
