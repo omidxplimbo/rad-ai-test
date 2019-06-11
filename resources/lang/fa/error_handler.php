@@ -145,6 +145,9 @@ return [
     'REJE_OC_TRAVER_OC_ID_UK' => 'شناسه تردد',
 
 
+    //yellow_ocrs table
+    'YELLOW_OCRS_OCR_ID_UK' => 'شناسه تردد',
+
     /*
     * Exception
     */
