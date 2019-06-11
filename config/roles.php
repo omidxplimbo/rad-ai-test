@@ -277,7 +277,7 @@ return [
                 'role_edit' => 'نمایش فرم ویرایش نقش ها' ,
                 'role_update' => 'ویرایش نقش ها' ,
                 'ticket_lists' => 'لیست فاکتور های من' ,
-                'ticket_total_invoices' => 'لیست کل فاکتور ها',
+                'ticket_all_invoices' => 'لیست کل فاکتور ها',
                 'ticket_basket' => 'ثبت سبد خرید آنلاین',
                 'ticket_user' => 'بلیط های کاربر',
                 'ticket_basket_list' => 'لیست سبد خرید آنلاین',
