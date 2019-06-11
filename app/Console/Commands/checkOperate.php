@@ -70,6 +70,7 @@ class checkOperate extends Command
             'traverse_ocrs.license_validate AS ocr_license_validate',
             'traverse_ocrs.license_text_image AS ocr_license_text_image',
             'traverse_ocrs.state',
+            'traverser_states.state as  traverserState',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
@@ -90,12 +91,27 @@ class checkOperate extends Command
             ->join('gateway_vehicles', function ($join) {
                 $join->on('gateway_vehicles.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
             })
+            ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
+            ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->where('traverse_ocrs.state', '=', 'unknown')//init state for traverse_ocrs is  unknown
             ->limit(self::LIMITED)
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                if ($row->ocr_license_text_image == 'B_2' && (!isset($row->ocr_accuracy_back_license) || $row->ocr_accuracy_back_license < 65)) {
+                if($row->traverserState=='yellow'){
+                    try {
+                        YellowOcr::create([
+                            'ocr_id'=>$row->ocr_id,
+                            'license'=>$row->license,
+                            'status'=>'pending',
+                        ]);
+                        TraverseOcr::where('id', $row->ocr_id)->update(['state' => 'pending']);
+                        DB::commit();
+                    } catch (\Exception $e) {
+                        DB::rollback();
+                    }
+                }
+                elseif ($row->ocr_license_text_image == 'B_2' && (!isset($row->ocr_accuracy_back_license) || $row->ocr_accuracy_back_license < 65)) {
                     $this->ocrChangeStatus($row->ocr_id, 'tsp_report');
                 } else {
 
