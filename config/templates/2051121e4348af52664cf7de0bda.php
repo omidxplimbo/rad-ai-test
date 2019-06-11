@@ -14,7 +14,9 @@ $config = [
         'business' => '81',
         'product' => '82',
         'collection' => '681',
-        'competition' => '165'
+        'competition' => '165',
+            'service' => '322',
+
     ],
     "full_access_users" => [
         2051,
