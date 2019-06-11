@@ -21,7 +21,6 @@ $config = [
     "full_access_users" => [
         2051,
         5964 /*behnam maghoul*/,
-        2191,
         6279,
         6926,
         209,

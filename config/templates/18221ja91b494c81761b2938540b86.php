@@ -24,18 +24,36 @@ $config = [
         1960,
         1861,
         2051,
-        5964,
         2191,
+        5964,
         75
     ],
     'templates' => [
-        'logo' => '/avand/images/logo/oil.png',
+        "client_id" => $client_id,
+        'logo' => '/images/logo/oil.png',
         'logoLink' => 'http://www.oict.ir',
-        'customCss' => '/avand/css/custom/oipf.css' ,
-        'title' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
-        'description' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
-        'keywords' => 'ﺱیﺲﺘﻣ ﺝﺍﺬﺒﻫ',
-        'hasTouca' => false,
-        'hasEfanap' => false
-    ]
+        'supportNumber' => '021-89514142',
+        'customCss' => '/css/custom/oipf.css',
+        'title' => 'پارک ارم ',
+        'description' => '',
+        'keywords' => '',
+        'icons' => [
+            'icon2' => [
+                'name' => "رویداد ها",
+                'icon' => "icon_wall-calendar-with-lines",
+                'url' => "/events",
+            ],
+            'icon3' => [
+                'name' => "علاقه مندی ها",
+                'icon' => "icon_favorite",
+                'url' => "/favorite",
+            ],
+        ],
+    ],
+    'public_key' => '-----BEGIN PUBLIC KEY-----
+    MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCgIQEDry5ppnYg8bCXAvHZaGfQ
+    ++ga4pmtDv/7lOMb9GOOdryepeQFJetFCfQwL7pm+/1+R5OsyvXd9JkXbKwNOaec
+    9y7wKJAoFv8cx7PLJ5YQyYnu8FYyKRUW/51O224qv0hrTgL4a+lFOfwTfNiJXfVG
+    5WjDZf2wYWeyrQnLHwIDAQAB
+    -----END PUBLIC KEY-----'
 ];
