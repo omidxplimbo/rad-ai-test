@@ -2,16 +2,20 @@
 
 namespace App\Console\Commands;
 
-use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
+use Fanap\Platform\Fanapium;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\yellow_ocr\YellowOcr;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 
 class yellowOcrs extends Command
 {
-
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
+    const SELF_DECLARATION_DEADLINE_SECOND = 10;
+    const SELF_DECLARATION_DEADLINE_THIRD = 15;
     const LIMITED = 10;
     const LIMITDAY = 3;
 
@@ -54,6 +58,76 @@ class yellowOcrs extends Command
         return YellowOcr::where('ocr_id', $ocr_id)->update(['status' => $status]);
     }
 
+    function blackGrayStatus($row)
+    {
+        $ocrVersion = DB::table('traverse_ocr_versions')
+            ->select('id', 'traverse_time')
+            ->where('id', $row->id)
+            ->where('version', 1)
+            ->first();
+
+
+        if ($row->version == 0) {
+            $traverseTime = $row->traverse_time;
+            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
+            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
+            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
+        } elseif (!empty($ocrVersion)) {
+            $traverseTime = $ocrVersion->traverse_time;
+            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
+            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
+            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
+        } else {
+            \Log::error('version_doesnt_exists =>  ' . $row->id);
+            return false;
+        }
+
+        $checkPassedDate = Carbon::now()->timestamp;
+        $status = '';
+
+        /*
+         *  from traverseTime sms1
+         * +48 hours sms2  from traverseTime
+         * +10 days from traverseTime  sms3
+         * +15 days from traverseTime =>black
+         */
+
+        $message = [
+//            'sso_id' => $row->sso_id ,
+            'license' => $row->license,
+            'message' => json_encode([
+                'license' => $row->license,
+                'vehicle_class' => $row->vehicle_class,
+                'event_id' => $row->event_id,
+                'price' => $row->gateway_price,
+                'traverse_time' => $traverseTime,
+                'gateway' => $row->gateway
+            ]),
+        ];
+        if (is_null($row->status)) {
+            $status = 'gray';
+            $message['type'] = 'sepandar1';
+        } elseif ($row->status == 'gray') {
+            if ($third_time <= $checkPassedDate) {
+                $status = 'pink';
+                $message['type'] = 'sepandar3';
+            } elseif ($second_time <= $checkPassedDate) {
+                $status = 'brown';
+                $message['type'] = 'sepandar2';
+            } elseif ($first_time <= $checkPassedDate) {
+                $status = 'black';
+                $message['type'] = 'police';
+                //Call Api Police
+            }
+        }
+        if (!empty($status)) {
+            $this->ocrChangeStatus($row->id, $status);
+            if ($row->state !== 'yellow' && count($message) > 0) {
+                BaseModel::createSmsMessageQueues($message);
+            }
+        }
+    }
+
     /**
      * Execute the console command.
      *
@@ -61,34 +135,169 @@ class yellowOcrs extends Command
      */
     public function handle()
     {
-
-        $yelowOcrs = TraverseOcr::where('state', 'pending')
+        $gatewayShares = GatewayShare::_()->gatewayShares();
+        $gateways = DB::table('gateways')->get();
+        $gatewayArray = [];
+        foreach ($gateways as $gateway) {
+            $gatewayArray[$gateway->serial] = $gateway->name;
+        }
+        $selects = [
+            'traverse_ocrs.id',
+            'traverse_ocrs.status',
+            'traverse_ocrs.event_id',
+            'toll_prices.product_id',
+            'traverse_ocrs.license',
+            'pod_businesses.api_token',
+            'traverse_ocrs.id as ocr_id',
+            'traverse_ocrs.vehicle_class',
+            'traverser_states.issuer_id',
+            'traverser_states.issuer_user_id',
+            'traverse_ocrs.traverse_time',
+            'toll_prices.price as gateway_price',
+            'toll_prices.gateway_serial as gateway',
+            'traverser_states.delegation',
+            'traverser_states.state',
+            'traverser_licenses.sso_id',
+            'traverse_ocrs.version',
+            DB::raw('du.used')
+        ];
+        $subQuery = DB::table('traverser_delegation_uses')->select('sso_id', DB::raw('SUM(price) as used'))->groupBy('sso_id');
+        $traverseOcrs = DB::table('traverse_ocrs')
+            ->select($selects)
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
+            ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
+            ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
+            ->join('pod_businesses', function ($join) {
+                $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
+                $join->where('pod_businesses.type', 'sepandar');
+            })
+            ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
+            ->join('yellow_ocrs', 'yellow_ocrs.ocr_id', '=', 'traverse_ocrs.id')
+            ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
+                function ($join) use ($subQuery) {
+                    $join->on('traverser_states.sso_id', '=', DB::raw('du.sso_id'));
+                }
+            )
+            ->where('traverse_ocrs.state', 'pending')
+            ->where('yellow_ocrs.status', 'pending')
             ->limit(self::LIMITED)
             ->get();
-        foreach ($yelowOcrs as $row) {
-            //call api
-            $callApi = '';
-            DB::beginTransaction();
-            try {
-                if ($callApi == 'ok') {
-                    //its mean this license has cash and then  must Lower the money
-                    $this->traverseOcrState($row->id, 'accept');
-                    $this->traverseOcrStatus($row->id, 'white');
-                    $this->yellowOcrStatus($row->id, 'accept');
-                } elseif ($callApi == 'pending') {
-                    $first_time = strtotime('+' . self::LIMITDAY . ' days', strtotime($yelowOcrs->created_at));
-                    $checkPassedDate = Carbon::now()->timestamp;
-                    if ($first_time < $checkPassedDate) {
-                        $this->traverseOcrStatus($row->id, 'gray');
+        if ($traverseOcrs->isNotEmpty()) {
+            foreach ($traverseOcrs as $row) {
+                //call api
+                $callApi = '';
+                DB::beginTransaction();
+                try {
+                    if ($callApi == 'ok') {
+                        //its mean this license has cash and then  must Lower the money
+                        $this->traverseOcrState($row->id, 'accept');
+                        $this->traverseOcrStatus($row->id, 'white');
+
+                        /*
+                         * issue factor
+                         */
+                        $totalPrice = 0;
+                        $invoiceShares = [];
+                        foreach ($gatewayShares[$row->gateway]['business'] as $share) {
+                            if ($share['type'] == 'price') {
+                                $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
+                                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
+                                $totalPrice += $share['amount'];
+                            }
+                        }
+                        $totalPercent = $row->gateway_price - $totalPrice;
+                        foreach ($gatewayShares[$row->gateway]['business'] as $share) {
+                            if ($share['type'] == 'percent') {
+                                $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
+                                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
+                            }
+                        }
+                        $description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
+                        $issueInvoice = [
+                            'userId' => (int)$row->issuer_user_id,
+                            'currencyCode' => 'IRR',
+                            'addressId' => '0',
+                            'preferredTaxRate' => '0',
+                            'verificationNeeded' => 'false',
+                            'preview' => 'false',
+                            'description' => $description,
+                            'customerInvoiceItemVOs' => [
+                                [
+                                    'productId' => $row->product_id,
+                                    //'price' => (int) $row->gateway_price,
+                                    'price' => "auto",
+                                    'quantity' => '1',
+                                    'description' => $description
+                                ]
+                            ]
+                        ];
+                        foreach ($invoiceShares as $is => $invoiceShare) {
+                            if ($invoiceShare['type'] == 'sepandar') {
+                                $issueInvoice['mainInvoice'] = [
+                                    'guildCode' => 'TRANSPORTATION_GUILD',
+                                    'billNumber' => $row->ocr_id,
+                                    'description' => $description,
+                                    'invoiceItemVOs' => [
+                                        [
+                                            'productId' => $row->product_id,
+                                            //'price' => $invoiceShare['amount'],
+                                            'price' => 0,
+                                            'quantity' => '1',
+                                            'description' => $description
+                                        ]
+                                    ],
+                                ];
+                            } else {
+                                $issueInvoice['subInvoices'][] = [
+                                    'businessId' => $is,
+                                    'guildCode' => 'TRANSPORTATION_GUILD',
+                                    'billNumber' => $row->ocr_id,
+                                    'description' => $description,
+                                    'invoiceItemVOs' => [
+                                        [
+                                            'productId' => $row->product_id,
+                                            //'price' => $invoiceShare['amount'],
+                                            'price' => "auto",
+                                            'quantity' => '1',
+                                            'description' => $description
+                                        ]
+                                    ],
+                                ];
+                            }
+                        }
+                        $invoiceLog['price'] = $row->gateway_price;
+                        $invoiceLog['ocr_id'] = $row->ocr_id;
+                        $invoiceLog['user_id'] = $row->issuer_user_id;
+                        $invoiceLog['created_at'] = Carbon::now();
+                        $invoiceLog['updated_at'] = Carbon::now();
+                        $invoiceLog['share'] = json_encode($issueInvoice);
+                        $issuerToken = PodBusiness::_()->where(['user_id' => $row->issuer_user_id])->first();
+                        $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
+                        DB::table('invoice_logs')->insert($invoiceLog);
+                        /*
+                         * end of issue factor
+                         */
+
+                        $this->yellowOcrStatus($row->id, 'accept');
+                    } elseif ($callApi == 'pending') {
+                        $first_time = strtotime('+' . self::LIMITDAY . ' days', strtotime($yelowOcrs->created_at));
+                        $checkPassedDate = Carbon::now()->timestamp;
+                        if ($first_time < $checkPassedDate) {
+                            $this->blackGrayStatus($row);//black
+                            $this->yellowOcrStatus($row->id, 'reject');
+                        }
+                    } elseif ($callApi == 'nok') {
+                        $this->blackGrayStatus($row);//gray
                         $this->yellowOcrStatus($row->id, 'reject');
                     }
-                } elseif ($callApi == 'nok') {
-                    $this->traverseOcrStatus($row->id, 'gray');
-                    $this->yellowOcrStatus($row->id, 'reject');
+                    DB::commit();
+                } catch (\Exception $e) {
+                    dd($e->getMessage());
+                    DB::rollback();
                 }
-                DB::commit();
-            } catch (\Exception $e) {
-                DB::rollback();
             }
         }
 
