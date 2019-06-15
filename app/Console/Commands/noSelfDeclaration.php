@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class noSelfDeclaration extends Command
 {
 
-    const ORC_SELECT_TYPE = 'accept';
+    const OCR_SELECT_TYPE = 'accept';
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
     const SELF_DECLARATION_DEADLINE_SECOND = 10;
@@ -79,7 +79,7 @@ class noSelfDeclaration extends Command
                 $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
                 $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
             } elseif (!empty($ocrVersion)) {
-            $traverseTime = $row->ocrVersion;
+            $traverseTime = $ocrVersion->traverse_time;
             $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
             $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
             $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
@@ -199,7 +199,7 @@ class noSelfDeclaration extends Command
                 }
             )
             ->whereNull('self_declarations.traverse_time')
-            ->where('traverse_ocrs.state', self::ORC_SELECT_TYPE)
+            ->where('traverse_ocrs.state', self::OCR_SELECT_TYPE)
             ->limit(self::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');

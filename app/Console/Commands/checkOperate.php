@@ -12,6 +12,7 @@ use Carbon\Carbon;
 class checkOperate extends Command
 {
     const LIMITED = 10000;
+    const MASKAN_ISSUER = 90628;
 
     /**
      * The name and signature of the console command.
@@ -43,7 +44,7 @@ class checkOperate extends Command
      * @return mixed
      */
 
-    function ocrChangeStatus($id, $status)
+    function ocrChangeState($id, $status)
     {
         return TraverseOcr::where('id', $id)->update(['state' => $status]);
 
@@ -52,7 +53,7 @@ class checkOperate extends Command
     function addCheckOperate($data)
     {
         CallCheckOperate::_()->insertRow($data);
-        $this->ocrChangeStatus($data['traverse_ocr_id'], 'check_operate');
+        $this->ocrChangeState($data['traverse_ocr_id'], 'check_operate');
     }
 
     public function handle()
@@ -70,6 +71,8 @@ class checkOperate extends Command
             'traverse_ocrs.license_validate AS ocr_license_validate',
             'traverse_ocrs.license_text_image AS ocr_license_text_image',
             'traverse_ocrs.state',
+            'traverse_ocrs.status',
+            'traverser_states.state as traverserState',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
@@ -87,6 +90,12 @@ class checkOperate extends Command
                 $join->on(DB::raw('tsp_config_front.tsp_serial'), '=', 'traverse_ocrs.tsp_serial');
                 $join->on(DB::raw('tsp_config_front.camera_serial'), '=', 'traverse_ocrs.camera_serial_front');
             })
+            ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
+            ->leftJoin('traverser_states', function ($join) {
+                $join->on('traverser_states.sso_id', '=', 'traverser_licenses.sso_id');
+                //maskan bank issuer_id
+                $join->where('traverser_states.issuer_id', self::MASKAN_ISSUER);
+            })
             ->join('gateway_vehicles', function ($join) {
                 $join->on('gateway_vehicles.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
             })
@@ -95,8 +104,9 @@ class checkOperate extends Command
             ->get();
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
+
                 if ($row->ocr_license_text_image == 'B_2' && (!isset($row->ocr_accuracy_back_license) || $row->ocr_accuracy_back_license < 65)) {
-                    $this->ocrChangeStatus($row->ocr_id, 'tsp_report');
+                    $this->ocrChangeState($row->ocr_id, 'tsp_report');
                 } else {
 
                     $accuracy_front_license =
@@ -172,11 +182,28 @@ class checkOperate extends Command
                             'license_text_image' => $license_text_image
                         ]);
                     } else {
-                        $this->ocrChangeStatus($row->ocr_id, 'accept');
+                        try {
+                            if ($row->status == '' || $row->status == 'unknown') {
+                                if ($row->traverserState == 'yellow') {
+                                    YellowOcr::create([
+                                        'ocr_id' => $row->ocr_id,
+                                        'license' => $row->license,
+                                        'status' => 'pending',
+                                    ]);
+                                    TraverseOcr::where('id', $row->ocr_id)->update(['state' => 'pending']);
+                                }
+                            }else{
+                                $this->ocrChangeState($row->ocr_id, 'accept');
+                            }
+                            DB::commit();
+                        } catch (\Exception $e) {
+                            dd($e->getMessage());
+                            DB::rollback();
+                        }
                     }
                 }
             }
         }
     }
-    
+
 }
