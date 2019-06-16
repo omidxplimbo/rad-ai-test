@@ -292,6 +292,7 @@ return [
                 'ticket_groups' => 'دریافت گروهی بلیط های فاکتور',
                 'ticket_cancel' => 'کنسل کردن بلیط فاکتور',
                 'ticket_single_use' => 'استفاده بلیط',
+                'ticket_reception_aggregate' => ' صدور بلیط های یک فاکتور (تک مرحله ای)',
                 'ticket_single_cancel' => 'کنسل بلیط',
                 'ticket_search' => 'جستجوی بلیط ها',
                 'ticket_uses' => 'استفاده بلیط فاکتور',
