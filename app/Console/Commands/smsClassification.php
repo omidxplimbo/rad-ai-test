@@ -55,7 +55,13 @@ class smsClassification extends Command
                 ->get();
             if($rows->isNotEmpty()){
                 foreach ($rows as $row){
+                    $traverseLicense=DB::table('traverser_licenses')->where('license',$row->license)->first();
+                    if(!empty($traverseLicense->issuer_id)){
+                        $bulkDivisions[$traverseLicense->issuer_id][] = $row->id;
+                    }else{
+
                     $bulkDivisions[$provider][] = $row->id;
+                    }
                 }
             }
             $division += $chunk  ;
