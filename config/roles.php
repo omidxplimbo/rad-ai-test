@@ -295,6 +295,7 @@ return [
                 'ticket_reception_aggregate' => ' صدور بلیط های یک فاکتور (تک مرحله ای)',
                 'ticket_single_cancel' => 'کنسل بلیط',
                 'ticket_search' => 'جستجوی بلیط ها',
+                'ticket_exporter' => 'لیست بلیط های من' ,
                 'ticket_exporter_invoice' => 'صندوق من' ,
                 'ticket_uses' => 'استفاده بلیط فاکتور',
                 'ticket_pay_invoice' => 'پرداخت فاکتور',
