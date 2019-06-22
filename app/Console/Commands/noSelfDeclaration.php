@@ -73,19 +73,16 @@ class noSelfDeclaration extends Command
             ->first();
 
 
-        if ($row->version == 0) {
-            $traverseTime = $row->traverse_time;
-                $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
-                $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
-                $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
-            } elseif (!empty($ocrVersion)) {
+        if (!empty($ocrVersion)) {
             $traverseTime = $ocrVersion->traverse_time;
-            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
-            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
-            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
+                $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
+                $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
+                $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
         } else {
-            \Log::error('version_doesnt_exists =>  ' . $row->id);
-            return false;
+            $traverseTime = $row->traverse_time;
+            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
+            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
+            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
         }
 
         $checkPassedDate = Carbon::now()->timestamp;
@@ -115,16 +112,14 @@ class noSelfDeclaration extends Command
             $message['type'] = 'sepandar1';
         } elseif ($row->status == 'gray') {
             if ($third_time <= $checkPassedDate) {
-                $status = 'pink';
-                $message['type'] = 'sepandar3';
-            } elseif ($second_time <= $checkPassedDate) {
-                $status = 'brown';
-                $message['type'] = 'sepandar2';
-            } elseif ($first_time <= $checkPassedDate) {
                 $status = 'black';
                 $message['type'] = 'police';
-                //Call Api Police
-            }
+            } elseif ($second_time <= $checkPassedDate) {
+                $status = 'pink';
+                $message['type'] = 'sepandar3';
+            } elseif ($first_time <= $checkPassedDate) {
+                $status = 'brown';
+                $message['type'] = 'sepandar2';            }
         }
         if (!empty($status)) {
             $this->ocrChangeStatus($row->id, $status);

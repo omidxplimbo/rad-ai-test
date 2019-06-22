@@ -19,7 +19,6 @@ class CreateYellowOcrs extends Migration
             $table->integer('license');
             $table->enum('status',['pending','accept','reject']);
             $table->unique('ocr_id');
-            $table->unique('license');
             $table->timestamps();
             $table->foreign('ocr_id')->references('id')->on('traverse_ocrs');
         });

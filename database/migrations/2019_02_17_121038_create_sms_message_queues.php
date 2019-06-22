@@ -20,6 +20,7 @@ class CreateSmsMessageQueues extends Migration
             $table->string('message');
             $table->string('status')->default(0);
             $table->string('type');
+            $table->integer('provider_id');
             $table->timestamps();
         });
     }

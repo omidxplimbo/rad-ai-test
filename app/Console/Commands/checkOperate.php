@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Cms\Packages\call_check_operate\CallCheckOperate;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Cms\Packages\yellow_ocr\YellowOcr;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +13,7 @@ use Carbon\Carbon;
 class checkOperate extends Command
 {
     const LIMITED = 10000;
-    const MASKAN_ISSUER = 90628;
+    const MASKAN_ISSUER = 90628;   //maskan bank issuer_id
 
     /**
      * The name and signature of the console command.
@@ -72,7 +73,7 @@ class checkOperate extends Command
             'traverse_ocrs.license_text_image AS ocr_license_text_image',
             'traverse_ocrs.state',
             'traverse_ocrs.status',
-            'traverser_states.state as traverserState',
+            'traverser_states.state AS traverser_state',
             DB::raw('tsp_config_back.accuracy_license AS config_accuracy_license_back'),
             DB::raw('tsp_config_front.accuracy_license AS config_accuracy_license_front'),
             'gateway_vehicles.accuracy_vehicle_class AS gate_accuracy_vehicle_class',
@@ -162,11 +163,6 @@ class checkOperate extends Command
                     }
 
                     if (
-                        !$accuracy_front_license ||
-                        !$accuracy_back_license ||
-                        !$accuracy_vehicle_class ||
-                        !$traverse_time ||
-                        !$avg_accuracy_license_back_front ||
                         $license_text_image != ''
                     ) {
                         $this->addCheckOperate([
@@ -184,10 +180,10 @@ class checkOperate extends Command
                     } else {
                         try {
                             if ($row->status == '' || $row->status == 'unknown') {
-                                if ($row->traverserState == 'yellow') {
+                                if ($row->traverser_state == 'yellow') {
                                     YellowOcr::create([
                                         'ocr_id' => $row->ocr_id,
-                                        'license' => $row->license,
+                                        'license' => $row->ocr_license,
                                         'status' => 'pending',
                                     ]);
                                     TraverseOcr::where('id', $row->ocr_id)->update(['state' => 'pending']);
@@ -197,8 +193,8 @@ class checkOperate extends Command
                             }
                             DB::commit();
                         } catch (\Exception $e) {
-                            dd($e->getMessage());
                             DB::rollback();
+                            dd($e->getMessage());
                         }
                     }
                 }

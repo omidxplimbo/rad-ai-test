@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\yellow_ocr\YellowOcr;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Cms\Packages\pod_business\PodBusiness;
 
 class yellowOcrs extends Command
 {
@@ -18,6 +19,9 @@ class yellowOcrs extends Command
     const SELF_DECLARATION_DEADLINE_THIRD = 15;
     const LIMITED = 10;
     const LIMITDAY = 3;
+    const MASKAN_ISSUER = 90628;   //maskan bank issuer_id
+
+
 
     /**
      * The name and signature of the console command.
@@ -121,7 +125,7 @@ class yellowOcrs extends Command
             }
         }
         if (!empty($status)) {
-            $this->ocrChangeStatus($row->id, $status);
+            $this->traverseOcrStatus($row->id, $status);
             if ($row->state !== 'yellow' && count($message) > 0) {
                 BaseModel::createSmsMessageQueues($message);
             }
@@ -159,6 +163,7 @@ class yellowOcrs extends Command
             'traverser_states.state',
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
+            'yellow_ocrs.created_at as yellowocr_created_at',
             DB::raw('du.used')
         ];
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id', DB::raw('SUM(price) as used'))->groupBy('sso_id');
@@ -174,7 +179,10 @@ class yellowOcrs extends Command
                 $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
                 $join->where('pod_businesses.type', 'sepandar');
             })
-            ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
+            ->leftJoin('traverser_states', function ($join) {
+                $join->on('traverser_states.sso_id', '=', 'traverser_licenses.sso_id');
+                $join->where('traverser_states.issuer_id', self::MASKAN_ISSUER);
+            })
             ->join('yellow_ocrs', 'yellow_ocrs.ocr_id', '=', 'traverse_ocrs.id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
                 function ($join) use ($subQuery) {
@@ -185,10 +193,11 @@ class yellowOcrs extends Command
             ->where('yellow_ocrs.status', 'pending')
             ->limit(self::LIMITED)
             ->get();
+        dd($traverseOcrs);
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 //call api
-                $callApi = '';
+                $callApi = 'nok';
                 DB::beginTransaction();
                 try {
                     if ($callApi == 'ok') {
@@ -283,20 +292,21 @@ class yellowOcrs extends Command
 
                         $this->yellowOcrStatus($row->id, 'accept');
                     } elseif ($callApi == 'pending') {
-                        $first_time = strtotime('+' . self::LIMITDAY . ' days', strtotime($yelowOcrs->created_at));
+                        $first_time = strtotime('+' . self::LIMITDAY . ' days', strtotime($row->yellowocr_created_at));
                         $checkPassedDate = Carbon::now()->timestamp;
                         if ($first_time < $checkPassedDate) {
                             $this->blackGrayStatus($row);//black
                             $this->yellowOcrStatus($row->id, 'reject');
                         }
                     } elseif ($callApi == 'nok') {
+                        $this->traverseOcrState($row->id, 'accept');
                         $this->blackGrayStatus($row);//gray
                         $this->yellowOcrStatus($row->id, 'reject');
                     }
                     DB::commit();
                 } catch (\Exception $e) {
-                    dd($e->getMessage());
                     DB::rollback();
+                    dd($e->getMessage(),$row);
                 }
             }
         }
