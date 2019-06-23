@@ -12,3 +12,4 @@ if(!empty($clientId)) {
 if(is_null($config)) {
     die('HTTP_CLIENT_ID Not Authorized');
 }
+
