@@ -110,16 +110,20 @@ class noSelfDeclaration extends Command
         if (is_null($row->status)) {
             $status = 'gray';
             $message['type'] = 'sepandar1';
-        } elseif ($row->status == 'gray') {
-            if ($third_time <= $checkPassedDate) {
+        } elseif ($row->status == 'gray' || $row->status == 'purple'  || $row->status == 'pink'  || $row->status == 'brown' ) {
+            if ($third_time <= $checkPassedDate) {//15 days
                 $status = 'black';
-                $message['type'] = 'police';
-            } elseif ($second_time <= $checkPassedDate) {
+            }
+            elseif ($third_time <= $checkPassedDate) {//12 days
+                $status = 'purple';
+                $message['type'] = 'sepandar4';
+            }elseif ($second_time <= $checkPassedDate) {//10 days
                 $status = 'pink';
                 $message['type'] = 'sepandar3';
-            } elseif ($first_time <= $checkPassedDate) {
+            } elseif ($first_time <= $checkPassedDate) {//2 days
                 $status = 'brown';
-                $message['type'] = 'sepandar2';            }
+                $message['type'] = 'sepandar2';
+            }
         }
         if (!empty($status)) {
             $this->ocrChangeStatus($row->id, $status);
