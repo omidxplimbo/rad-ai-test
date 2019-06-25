@@ -71,22 +71,14 @@ class noSelfDeclaration extends Command
             ->where('id', $row->id)
             ->where('version', 1)
             ->first();
-
-
-        if (!empty($ocrVersion)) {
-            $traverseTime = $ocrVersion->traverse_time;
-                $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($ocrVersion->traverse_time));
-                $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($ocrVersion->traverse_time));
-                $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($ocrVersion->traverse_time));
-        } else {
-            $traverseTime = $row->traverse_time;
-            $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
-            $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
-            $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
-        }
+        $traverseTime= !empty($ocrVersion)? $ocrVersion->traverse_time: $row->traverse_time;
+        $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
+        $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
+        $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
 
         $checkPassedDate = Carbon::now()->timestamp;
         $status = '';
+
 
         /*
          *  from traverseTime sms1
@@ -110,7 +102,7 @@ class noSelfDeclaration extends Command
         if (is_null($row->status)) {
             $status = 'gray';
             $message['type'] = 'sepandar1';
-        } elseif ($row->status == 'gray' || $row->status == 'purple'  || $row->status == 'pink'  || $row->status == 'brown' ) {
+        } elseif (in_array( $row->status ,['gray','purple','pink','brown' ] )==true) {
             if ($third_time <= $checkPassedDate) {//15 days
                 $status = 'black';
             }
@@ -125,9 +117,10 @@ class noSelfDeclaration extends Command
                 $message['type'] = 'sepandar2';
             }
         }
+
         if (!empty($status)) {
             $this->ocrChangeStatus($row->id, $status);
-            if ($row->state !== 'yellow' && count($message) > 0) {
+            if ($row->state !== 'yellow' && isset($message['type'])) {
                 BaseModel::createSmsMessageQueues($message);
             }
         }
@@ -202,7 +195,7 @@ class noSelfDeclaration extends Command
             ->limit(self::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
-                $q->orWhere('traverse_ocrs.status', 'gray');
+                $q->orWhereIn('traverse_ocrs.status', ['gray','purple','pink','brown' ]);
             })
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
