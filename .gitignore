@@ -16,4 +16,4 @@ yarn-error.log
 libclntsh.so
 libocci.so
 /config/database.php
-/config/templates/*.php
+/config/templates/*
