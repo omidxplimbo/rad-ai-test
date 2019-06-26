@@ -45,6 +45,13 @@ return [
             'level' => 'debug',
         ],
 
+        'requestLogger' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/requestLogger.log'),
+            'level' => 'debug',
+	    'days' => 1,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

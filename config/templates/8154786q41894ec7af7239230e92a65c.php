@@ -17,6 +17,7 @@ $config = [
     "client_id" => $client_id,
     "client_secret" => "63eac53e",
     "api_token" => "b0f35ea79cae4938bcd112c4ca57b335",
+    "ticketTemplate" => 18784,
     "home" => $baseUrl . "/logged",
     "continue_url" => $baseUrl,
     "full_access_users" =>[
