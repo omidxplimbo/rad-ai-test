@@ -17,6 +17,7 @@ class CreateSmsMessageQueues extends Migration
             $table->increments('id');
             $table->integer('sso_id')->nullable();
             $table->integer('license')->nullable();
+            $table->integer('ocr_id');
             $table->string('message');
             $table->string('status')->default(0);
             $table->string('type');
