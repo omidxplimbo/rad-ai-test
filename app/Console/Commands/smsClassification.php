@@ -47,7 +47,6 @@ class smsClassification extends Command
             $rows =  DB::table('sms_message_queues')
                 ->where([
                     'status' => 0,
-                    'type' => 'police'
                 ])
                 ->whereNull('provider_id')
                 ->offset($division)
