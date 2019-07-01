@@ -151,6 +151,7 @@ class noSelfDeclaration extends Command
             $gatewayArray[$gateway->serial] = $gateway->name;
         }
         $selects = [
+            'pay_back.license as pay_back_license',
             'traverse_ocrs.id',
             'traverse_ocrs.status',
             'traverse_ocrs.event_id',
