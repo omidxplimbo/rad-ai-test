@@ -121,10 +121,12 @@ class noSelfDeclaration extends Command
         }
 
         if (!empty($status)) {
-            $this->ocrChangeStatus($row->id, $status);
+            if ($row->status != $status) {
+                $this->ocrChangeStatus($row->id, $status);
+            }
             if ($row->state !== 'yellow' && isset($message['type'])) {
                 $chkSms = DB::table('sms_message_queues')
-                    ->where(['ocr_id' => $row->id, 'type' => $message['type'] ])->first();
+                    ->where(['ocr_id' => $row->id, 'type' => $message['type']])->first();
                 if (empty($chkSms)) {
                     BaseModel::createSmsMessageQueues($message);
                 }
@@ -186,10 +188,14 @@ class noSelfDeclaration extends Command
                 $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
                 $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+                /*
+                *deadline self declaration =>  10 days before traverse until 2 days later
+                */
                 $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix . 'traverse_ocrs.traverse_time + ' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
                 $join->on('self_declarations.traverse_time', '>=', DB::raw($prefix . 'traverse_ocrs.traverse_time - ' . self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
                 $join->whereNull('self_declarations.ocr_id');
             })
+            ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
             ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
             ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
                 function ($join) use ($subQuery) {
@@ -209,6 +215,8 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             foreach ($rows as $row) {
+                if (!empty($row->pay_back_license)) {
+                }
                 $totalPrice = 0;
                 $invoiceShares = [];
                 foreach ($gatewayShares[$row->gateway]['business'] as $share) {
