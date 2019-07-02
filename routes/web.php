@@ -47,4 +47,7 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('black_traverse_invoices', function () {
         Artisan::call('blackTraverseInvoice:start');
     });
+    Route::get('pay_back', function () {
+        Artisan::call('payBack:start');
+    });
 });
