@@ -39,7 +39,7 @@ class smsClassification extends Command
      */
     public function handle()
     {
-        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 50 ;
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000 ;
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
@@ -54,13 +54,7 @@ class smsClassification extends Command
                 ->get();
             if($rows->isNotEmpty()){
                 foreach ($rows as $row){
-                    $traverseLicense=DB::table('traverser_licenses')->where('license',$row->license)->first();
-                    if(!empty($traverseLicense->issuer_id)){
-                        $bulkDivisions[$traverseLicense->issuer_id][] = $row->id;
-                    }else{
-
                     $bulkDivisions[$provider][] = $row->id;
-                    }
                 }
             }
             $division += $chunk  ;

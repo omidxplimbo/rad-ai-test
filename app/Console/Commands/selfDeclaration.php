@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\DB;
 class selfDeclaration extends Command
 {
 
-    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10 ;
-    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2 ;
-    const ORC_SELECT_TYPE = 'accept' ;
-    const LIMITED = 1000 ;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
+    const ORC_SELECT_TYPE = 'accept';
+    const LIMITED = 1000;
 
     /**
      * The name and signature of the console command.
@@ -43,16 +43,17 @@ class selfDeclaration extends Command
         parent::__construct();
     }
 
-    function ocrChangeStatus($id,$status){
-        return TraverseOcr::where('id',$id)->update(['status' => $status]);
+    function ocrChangeStatus($id, $status)
+    {
+        return TraverseOcr::where('id', $id)->update(['status' => $status]);
     }
 
 
-    function addUsedTraverse($data){
+    function addUsedTraverse($data)
+    {
         TraverserDelegationUse::_()->insertRow($data);
-        $this->ocrChangeStatus($data['id'],'white');
+        $this->ocrChangeStatus($data['id'], 'white');
     }
-
 
 
     /**
@@ -64,7 +65,7 @@ class selfDeclaration extends Command
     {
         $gateways = DB::table('gateways')->get();
         $gatewayArray = [];
-        foreach($gateways as $gateway){
+        foreach ($gateways as $gateway) {
             $gatewayArray[$gateway->serial] = $gateway->name;
         }
 
@@ -89,37 +90,40 @@ class selfDeclaration extends Command
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
-            ->join('pod_businesses', function($join){
+            ->join('pod_businesses', function ($join) {
                 $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
-                $join->where('pod_businesses.type','sepandar');
+                $join->where('pod_businesses.type', 'sepandar');
             })
-            ->leftJoin('self_declarations', function ($join) use($prefix) {
+            ->leftJoin('self_declarations', function ($join) use ($prefix) {
                 $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
                 $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
-                $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix.'traverse_ocrs.traverse_time + '.self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
-                $join->on('self_declarations.traverse_time', '>=',DB::raw($prefix.'traverse_ocrs.traverse_time - '.self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
+                /*
+                 *deadline self declaration =>  10 days before traverse until 2 days later
+                 */
+                $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix . 'traverse_ocrs.traverse_time + ' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
+                $join->on('self_declarations.traverse_time', '>=', DB::raw($prefix . 'traverse_ocrs.traverse_time - ' . self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
                 $join->whereNull('self_declarations.ocr_id');
             })
             ->whereNotNull('self_declarations.traverse_time')
-            ->where('traverse_ocrs.state',self::ORC_SELECT_TYPE)
+            ->where('traverse_ocrs.state', self::ORC_SELECT_TYPE)
             //->where('self_declarations.charged',1)
             ->limit(self::LIMITED)
-            ->where(function($q){
+            ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
-                $q->orWhere('traverse_ocrs.status','gray');
-		        $q->orWhere('traverse_ocrs.status','black');
+                $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
+                $q->orWhere('traverse_ocrs.status', 'black');
             })
-            ->orderBy('self_declarations.traverse_time','ASC')
-            ->orderBy('traverse_ocrs.traverse_time','ASC')
+            ->orderBy('self_declarations.traverse_time', 'ASC')
+            ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
 
 
-
         $gatewayShares = GatewayShare::_()->gatewayShares();
-        $ocrRecords = [] ;
+        $ocrRecords = [];
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
+
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
                 $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
                 $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
@@ -128,63 +132,63 @@ class selfDeclaration extends Command
                 $ocrRecords[$row->ocr_id]['bill_number'] = $row->bill_number;
                 $ocrRecords[$row->ocr_id]['provider_id'] = $row->provider_id;
                 $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
-                $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array) $row;
+                $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array)$row;
             }
-            if(!empty($ocrRecords)){
-                foreach ($ocrRecords as $oc => $ocrRecord){
-                    $totalPrice = 0 ;
-                    $invoiceShares = [] ;
+            if (!empty($ocrRecords)) {
+                foreach ($ocrRecords as $oc => $ocrRecord) {
+                    $totalPrice = 0;
+                    $invoiceShares = [];
                     $providerToken = PodBusiness::_()->where(['user_id' => $ocrRecord['provider_id']])->first();
-                    foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share){
-                        if( $share['type'] == 'price' ){
-                            $invoiceShares[$share['business_id']]['amount'] = $share['amount'] ;
-                            $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
+                    foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share) {
+                        if ($share['type'] == 'price') {
+                            $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
+                            $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
                             $totalPrice += $share['amount'];
                         }
                     }
-                    $totalPercent = $ocrRecord['gateway_price'] - $totalPrice ;
-                    foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share){
-                        if( $share['type'] == 'percent' ){
-                            $invoiceShares[$share['business_id']]['amount'] = ( $totalPercent*$share['amount'] ) / 100 ;
-                            $invoiceShares[$share['business_id']]['type'] = $share['business_type'] ;
+                    $totalPercent = $ocrRecord['gateway_price'] - $totalPrice;
+                    foreach ($gatewayShares[$ocrRecord['gateway']]['business'] as $share) {
+                        if ($share['type'] == 'percent') {
+                            $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
+                            $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
                         }
                     }
-		    $description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
+                    $description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
                     $issueInvoice = [
-                        'userId' => (int) $ocrRecord['provider_id']  ,
+                        'userId' => (int)$ocrRecord['provider_id'],
                         'currencyCode' => 'IRR',
                         'addressId' => '0',
-                        'preferredTaxRate' => '0' ,
+                        'preferredTaxRate' => '0',
                         'verificationNeeded' => 'false',
                         'preview' => 'false',
-			            'description' => $description,
+                        'description' => $description,
                         'customerInvoiceItemVOs' => [
                             [
                                 'productId' => $ocrRecord['product_id'],
-                                'price' => (int) $ocrRecord['gateway_price'],
+                                'price' => (int)$ocrRecord['gateway_price'],
                                 //'price' => "auto",
                                 'quantity' => '1',
                                 'description' => $description
                             ]
                         ]
                     ];
-                    foreach ($invoiceShares as $is => $invoiceShare){
-                        if($invoiceShare['type'] == 'sepandar'){
+                    foreach ($invoiceShares as $is => $invoiceShare) {
+                        if ($invoiceShare['type'] == 'sepandar') {
                             $issueInvoice['mainInvoice'] = [
-                                'guildCode' => 'TRANSPORTATION_GUILD' ,
+                                'guildCode' => 'TRANSPORTATION_GUILD',
                                 'billNumber' => $ocrRecord['ocr_id'],
                                 'description' => $description,
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
                                         //'price' =>$invoiceShare['amount'],
-					                    'price' =>0,
+                                        'price' => 0,
                                         'quantity' => '1',
                                         'description' => $description
                                     ]
                                 ],
                             ];
-                        }else{
+                        } else {
                             $issueInvoice['subInvoices'][] = [
                                 'businessId' => $is,
                                 'guildCode' => 'TRANSPORTATION_GUILD',
@@ -202,17 +206,19 @@ class selfDeclaration extends Command
                             ];
                         }
                     }
-                    $usedSelf[$ocrRecord['ocr_id']] = false ;
-                    foreach ($ocrRecord['self_declarations'] as $self){
+                    $usedSelf[$ocrRecord['ocr_id']] = false;
+                    foreach ($ocrRecord['self_declarations'] as $self) {
                         try {
-                    $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'] , 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
+                            $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                         } catch (\Exception $e) {
-                    //dd($e->getMessage());
+                            //dd($e->getMessage());
                         }
                     }
-			//var_dump($ocrRecord);
-			//dd($usedSelf[$ocrRecord['ocr_id']]);
-                    if( $usedSelf[$ocrRecord['ocr_id']] == true ){
+
+
+                    //var_dump($ocrRecord);
+                    //dd($usedSelf[$ocrRecord['ocr_id']]);
+                    if ($usedSelf[$ocrRecord['ocr_id']] == true) {
                         $invoiceLog['user_id'] = $ocrRecord['provider_id'];
                         $invoiceLog['price'] = $ocrRecord['gateway_price'];
                         $invoiceLog['ocr_id'] = $ocrRecord['ocr_id'];
@@ -221,7 +227,7 @@ class selfDeclaration extends Command
                         $invoiceLog['updated_at'] = Carbon::now();
                         $invoiceLog['share'] = json_encode($issueInvoice);
                         DB::table('invoice_logs')->insert($invoiceLog);
-                        $this->ocrChangeStatus($ocrRecord['ocr_id'],'white');
+                        $this->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                     }
                 }
             }

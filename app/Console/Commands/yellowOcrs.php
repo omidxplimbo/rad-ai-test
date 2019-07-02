@@ -193,7 +193,6 @@ class yellowOcrs extends Command
             ->where('yellow_ocrs.status', 'pending')
             ->limit(self::LIMITED)
             ->get();
-        dd($traverseOcrs);
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 //call api
