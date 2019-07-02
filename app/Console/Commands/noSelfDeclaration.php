@@ -72,15 +72,14 @@ class noSelfDeclaration extends Command
             ->where('id', $row->id)
             ->where('version', 1)
             ->first();
+
         $traverseTime = !empty($ocrVersion) ? $ocrVersion->traverse_time : $row->traverse_time;
-        $first_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time));
-        $second_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time));
-        $third_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time));
-        $fourth_time = strtotime('+' . self::SELF_DECLARATION_DEADLINE_FOURTH . ' days', strtotime($row->traverse_time));
-
-        $checkPassedDate = Carbon::now()->timestamp;
+        $first_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY . ' days', strtotime($row->traverse_time)))->format('Y-m-d');
+        $second_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->traverse_time)))->format('Y-m-d');
+        $third_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->traverse_time)))->format('Y-m-d');
+        $fourth_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FOURTH . ' days', strtotime($row->traverse_time)))->format('Y-m-d');
+        $checkPassedDate = Carbon::now()->format('Y-m-d');
         $status = '';
-
 
         /*
          *  from traverseTime sms1
@@ -205,10 +204,10 @@ class noSelfDeclaration extends Command
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', self::OCR_SELECT_TYPE)
             ->limit(self::LIMITED)
-            ->where(function ($q) {
-                $q->whereNull('traverse_ocrs.status');
-                $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
-            })
+//            ->where(function ($q) {
+//                $q->whereNull('traverse_ocrs.status');
+//                $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
+//            })
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
