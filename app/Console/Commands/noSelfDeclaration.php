@@ -151,7 +151,6 @@ class noSelfDeclaration extends Command
             $gatewayArray[$gateway->serial] = $gateway->name;
         }
         $selects = [
-            'pay_back.license as pay_back_license',
             'traverse_ocrs.id',
             'traverse_ocrs.status',
             'traverse_ocrs.event_id',
@@ -216,8 +215,6 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             foreach ($rows as $row) {
-                if (!empty($row->pay_back_license)) {
-                }
                 $totalPrice = 0;
                 $invoiceShares = [];
                 foreach ($gatewayShares[$row->gateway]['business'] as $share) {

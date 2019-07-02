@@ -1,0 +1,195 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Carbon\Carbon;
+use Cms\Packages\pod_business\PodBusiness;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Fanap\Platform\Fanapium;
+use Cms\Packages\traverser\TraverserLicense;
+use Cms\Packages\self_declaration\SelfDeclaration;
+
+class payBack extends Command
+{
+    const OCR_SELECT_TYPE = 'accept';
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
+    const SELF_DECLARATION_DEADLINE_SECOND = 10;
+    const SELF_DECLARATION_DEADLINE_THIRD = 12;
+    const SELF_DECLARATION_DEADLINE_FOURTH = 15;
+    const LIMITED = 20000;
+
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'payBack:start';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'payBack';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return mixed
+     */
+    public function handle()
+    {
+        $selects = [
+            'pay_back.license as pay_back_license',
+            'pay_back.id as pay_back_id',
+            'pay_back.amount as pay_back_amount',
+            'traverse_ocrs.id',
+            'traverse_ocrs.status',
+            'traverse_ocrs.event_id',
+            'toll_prices.product_id',
+            'traverse_ocrs.license',
+            'traverse_ocrs.vehicle_class',
+            'pod_businesses.api_token',
+            'pod_businesses.user_id',
+            'traverse_ocrs.id as ocr_id',
+            'traverser_states.issuer_id',
+            'traverser_states.issuer_user_id',
+            'traverse_ocrs.traverse_time',
+            'toll_prices.price as gateway_price',
+            'toll_prices.gateway_serial as gateway',
+            'traverser_states.delegation',
+            'traverser_states.state',
+            'traverser_licenses.sso_id',
+            'traverse_ocrs.version',
+            DB::raw('du.used')
+        ];
+        $prefix = config('database.connections.oracle.prefix');
+        $subQuery = DB::table('traverser_delegation_uses')->select('sso_id', DB::raw('SUM(price) as used'))->groupBy('sso_id');
+        $traverseOcrs = DB::table('traverse_ocrs')
+            ->select($selects)
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
+            ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
+            ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
+            ->join('pod_businesses', function ($join) {
+                $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
+                $join->where('pod_businesses.type', 'sepandar');
+            })
+            ->leftJoin('self_declarations', function ($join) use ($prefix) {
+                $join->on('self_declarations.license', '=', 'traverse_ocrs.license');
+                $join->on('self_declarations.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('self_declarations.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+                /*
+                *deadline self declaration =>  10 days before traverse until 2 days later
+                */
+                $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix . 'traverse_ocrs.traverse_time + ' . self::SELF_DECLARATION_DEADLINE_AFTER_DAY));
+                $join->on('self_declarations.traverse_time', '>=', DB::raw($prefix . 'traverse_ocrs.traverse_time - ' . self::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
+                $join->whereNull('self_declarations.ocr_id');
+            })
+            ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
+            ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
+            ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
+                function ($join) use ($subQuery) {
+                    $join->on('traverser_states.sso_id', '=', DB::raw('du.sso_id'));
+                }
+            )
+            ->whereNull('self_declarations.traverse_time')
+            ->where('traverse_ocrs.state', self::OCR_SELECT_TYPE)
+            ->limit(self::LIMITED)
+            ->where(function ($q) {
+                $q->whereNull('traverse_ocrs.status');
+                $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
+            })
+            ->orderBy('traverse_ocrs.status', 'DESC')
+            ->orderBy('traverse_ocrs.traverse_time', 'ASC')
+            ->get();
+        if ($traverseOcrs->isNotEmpty()) {
+            foreach ($traverseOcrs as $row) {
+                if (!empty($row->pay_back_license)) {
+                    if ($row->pay_back_license >= $row->gateway_price) {
+                        $payment_id = $row->pay_back_id . '_' . $row->ocr_id;
+                        $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
+                        if ($checkPaymentId == true) {
+                            dd('payment_id not unique!!!',$checkPaymentId);
+                        }
+
+                        $thingCreate = Fanapium::_()->createThings([
+                            'name' => $row->license,
+                            'type' => 'vehicle',
+                            'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
+                        ]);
+                        if (!empty($thingCreate->error) && $thingCreate->error!='conflict_thing_username') {
+                            $thingGet = Fanapium::_()->getThingsByIdenty('name', $row->license);
+                            if (!empty($thingGet->error)) {
+                                dd('things Error!!!',$thingCreate,$thingGet);
+                            }
+                        }
+
+                        $checkLicense = TraverserLicense::where('license', $row->license)->exists();
+                        if (!$checkLicense) {
+                            TraverserLicense::_()->insertRow(['license' => $row->license]);
+                        }
+
+                        $charged = 0;
+                        $increaseCredit = Fanapium::_()->increaseCredit([
+                            'amount' => $row->gateway_price,
+                            'userId' => $row->user_id,
+                            'wallet' => 'SEPANDAR_WALLET',
+                            'billNumber' => $payment_id,
+                            'description' => 'Sepandar'
+                        ]);
+                        if ($increaseCredit->hasError == false) {
+                            $charged = 1;
+                        }
+                        $selfDeclaration= [
+                            'provider_id' => (int)$row->user_id,
+                            'bill_number' => $payment_id,
+                            'charged' => $charged,
+                            'gateway_serial' => (int)$row->gateway,
+                            'price' => $row->gateway_price,
+                            'traverse_time' => $row->traverse_time,
+                            'license' => $row->license,
+                            'payment_id' => $payment_id,
+                            'vehicle_class' => $row->vehicle_class,
+                            'type' => 'pay_back',
+                            'created_at' => Carbon::now(),
+                            'updated_at' => Carbon::now()
+                        ];
+                        try {
+
+                            SelfDeclaration::insert($selfDeclaration);
+
+                            DB::table('payment_uniques')->insert([
+                                'payment_id' => $payment_id,
+                                'provider_id' => (int)$row->user_id
+                            ]);
+
+                            DB::table('pay_back')->where('id',$row->pay_back_id)->update([
+                                'amount' => $row->pay_back_amount-$row->gateway_price,
+                            ]);
+
+                            DB::commit();
+                        } catch (\Exception $e) {
+                            DB::rollback();
+                            dd('SelfDeclaration update Error!!!',$e->getMessage());
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
