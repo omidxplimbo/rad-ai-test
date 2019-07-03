@@ -148,6 +148,9 @@ return [
     //yellow_ocrs table
     'YELLOW_OCRS_OCR_ID_UK' => 'شناسه تردد',
 
+    //pay_back table
+    'PAY_BACK_LICENSE_UK' => 'پلاک خودرو',
+
     /*
     * Exception
     */

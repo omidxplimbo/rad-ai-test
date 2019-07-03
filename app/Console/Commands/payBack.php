@@ -32,7 +32,7 @@ class payBack extends Command
      *
      * @var string
      */
-    protected $description = 'payBack';
+    protected $description = 'php artisan payBack:start';
 
     /**
      * Create a new command instance.
@@ -54,7 +54,6 @@ class payBack extends Command
         $selects = [
             'pay_back.license as pay_back_license',
             'pay_back.id as pay_back_id',
-            'pay_back.amount as pay_back_amount',
             'traverse_ocrs.id',
             'traverse_ocrs.status',
             'traverse_ocrs.event_id',
@@ -120,11 +119,15 @@ class payBack extends Command
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 if (!empty($row->pay_back_license)) {
-                    if ($row->pay_back_amount >= $row->gateway_price) {
-                        $payment_id = $row->pay_back_id . '_' . $row->ocr_id.'_'.Carbon::now()->timestamp;
+                    $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
+                    if (!empty($getAmount)) {
+                        $totalAmount=$getAmount->amount;
+                    }
+                    if ($totalAmount >= $row->gateway_price) {
+                        $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
-                            dd('payment_id not unique!!!',$checkPaymentId);
+                            dd('payment_id not unique!!!', $checkPaymentId);
                         }
 
                         $thingCreate = Fanapium::_()->createThings([
@@ -132,10 +135,10 @@ class payBack extends Command
                             'type' => 'vehicle',
                             'metadata' => json_encode(['vehicle_class' => $row->vehicle_class])
                         ]);
-                        if (!empty($thingCreate->error) && $thingCreate->error!='conflict_thing_username') {
+                        if (!empty($thingCreate->error) && $thingCreate->error != 'conflict_thing_username') {
                             $thingGet = Fanapium::_()->getThingsByIdenty('name', $row->license);
                             if (!empty($thingGet->error)) {
-                                dd('things Error!!!',$thingCreate,$thingGet);
+                                dd('things Error!!!', $thingCreate, $thingGet);
                             }
                         }
 
@@ -155,7 +158,7 @@ class payBack extends Command
                         if ($increaseCredit->hasError == false) {
                             $charged = 1;
                         }
-                        $selfDeclaration= [
+                        $selfDeclaration = [
                             'provider_id' => (int)$row->user_id,
                             'bill_number' => $payment_id,
                             'charged' => $charged,
@@ -178,14 +181,14 @@ class payBack extends Command
                                 'provider_id' => (int)$row->user_id
                             ]);
 
-                            DB::table('pay_back')->where('id',$row->pay_back_id)->update([
-                                'amount' => $row->pay_back_amount-$row->gateway_price,
+                            DB::table('pay_back')->where('id', $row->pay_back_id)->update([
+                                'amount' => $totalAmount - $row->gateway_price,
                             ]);
 
                             DB::commit();
                         } catch (\Exception $e) {
                             DB::rollback();
-                            dd('SelfDeclaration update Error!!!',$e->getMessage());
+                            dd('SelfDeclaration update Error!!!', $e->getMessage());
                         }
                     }
                 }
