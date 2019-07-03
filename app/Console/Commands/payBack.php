@@ -121,7 +121,7 @@ class payBack extends Command
             foreach ($traverseOcrs as $row) {
                 if (!empty($row->pay_back_license)) {
                     if ($row->pay_back_amount >= $row->gateway_price) {
-                        $payment_id = $row->pay_back_id . '_' . $row->ocr_id;
+                        $payment_id = $row->pay_back_id . '_' . $row->ocr_id.'_'.Carbon::now()->timestamp;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
                             dd('payment_id not unique!!!',$checkPaymentId);
