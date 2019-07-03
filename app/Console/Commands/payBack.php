@@ -120,7 +120,7 @@ class payBack extends Command
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 if (!empty($row->pay_back_license)) {
-                    if ($row->pay_back_license >= $row->gateway_price) {
+                    if ($row->pay_back_amount >= $row->gateway_price) {
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
