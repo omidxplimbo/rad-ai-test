@@ -17,13 +17,14 @@ class CreateDiscountPackages extends Migration
             $table->increments('id');
             $table->string('package_name')->unique();
             $table->integer('vehicle_class');
-            $table->integer('license_letter');
+            $table->string('license_letter');
             $table->integer('license_number');
             $table->integer('sepandar_share');
             $table->integer('gateway_share');
+            $table->integer('no_limit')->default(0);
             $table->integer('traverse_count')->default(0);
-            $table->timestamp('traverse_from_date')->nullable();
-            $table->timestamp('traverse_to_date')->nullable();
+            $table->enum('traverse_from_date',['no_limit','first_traverse','from_date'])->nullable();
+            $table->enum('traverse_to_date',['no_limit','day_count','to_date'])->nullable();
             $table->timestamp('package_from_date');
             $table->timestamp('package_to_date');
             $table->integer('status')->default(0);
