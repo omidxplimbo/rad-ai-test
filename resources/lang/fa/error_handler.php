@@ -148,6 +148,15 @@ return [
     //yellow_ocrs table
     'YELLOW_OCRS_OCR_ID_UK' => 'شناسه تردد',
 
+    //pay_back table
+    'PAY_BACK_LICENSE_UK' => 'پلاک خودرو',
+
+    //discount_package table
+    'DISCO_PACKA_PACK_NA_UK' => 'نام پکیج',
+
+    //discount_package_gateways table
+    'DISC_PAC_GATE_GAT_SE_FK' => 'سریال دروازه',
+
     /*
     * Exception
     */

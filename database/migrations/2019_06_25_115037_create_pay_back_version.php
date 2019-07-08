@@ -14,11 +14,10 @@ class CreatePayBackVersion extends Migration
     public function up()
     {
         Schema::create('pay_back_versions', function (Blueprint $table) {
-            $table->increments('id');
+            $table->integer('id');
             $table->integer('license');
             $table->integer('amount');
             $table->integer('version')->default(1);
-            $table->unique('license');
             $table->timestamps();
         });
     }
