@@ -7,6 +7,8 @@ use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\pod_business\PodBusiness;
 use Cms\Packages\traverser\TraverserDelegationUse;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Cms\Packages\discount_package\DiscountPackage;
+use Cms\Packages\gateway\Gateway;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -63,11 +65,7 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
-        $gateways = DB::table('gateways')->get();
-        $gatewayArray = [];
-        foreach ($gateways as $gateway) {
-            $gatewayArray[$gateway->serial] = $gateway->name;
-        }
+        $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
 
         $selects = [
             'self_declarations.traverse_time as self_traverse_time',
@@ -78,6 +76,7 @@ class selfDeclaration extends Command
             'pod_businesses.api_token',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
+            'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'toll_prices.price as gateway_price',
             'toll_prices.gateway_serial as gateway'
@@ -107,7 +106,7 @@ class selfDeclaration extends Command
             })
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', self::ORC_SELECT_TYPE)
-            //->where('self_declarations.charged',1)
+            ->where('self_declarations.charged', 1)
             ->limit(self::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -118,24 +117,95 @@ class selfDeclaration extends Command
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
 
-
         $gatewayShares = GatewayShare::_()->gatewayShares();
+
+        $discountPackages = [];
+        $gatewaysPackages = DB::table('discount_package_gateways')->get();
+        $pakages = DiscountPackage::where('status',1)->get();
+        foreach ($pakages as $package) {
+            $gw = [];
+            foreach ($gatewaysPackages as $gatewaysPackage) {
+                if ($gatewaysPackage->discount_package_id == $package->id) {
+                    $gw[] = [
+                        'id' => $gatewaysPackage->gateway_serial,
+                        'name' => $gatewayArray[$gatewaysPackage->gateway_serial]
+                    ];
+                }
+            }
+            $package->gateways = [];
+            if (count($gw)) {
+                $package->gateways = $gw;
+            }
+            $discountPackages[] = $package->toArray();
+        }
         $ocrRecords = [];
+        $previewFactor = Fanapium::_()->issueInvoice([
+            'products' => [[
+                'id' => 0,
+                'price' => 10000,
+                'count' => 1,
+                'description' => 'توضیحات'
+            ]],
+            'userId' => 9224,
+            'verifyNeeded' => 'false',
+            'guild_code' => 'TRANSPORTATION_GUILD',
+            'voucherHash' => 'BIZILI2',
+            'preferredTaxRate' => '0.0'
+        ]);
+        if ($previewFactor->hasError == true) {
+            return $previewFactor;
+        }
+        if (!empty($previewFactor->result)) {
+            $totalVoucher = $previewFactor->result->payableAmount;
+        }
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-
-                $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
-                $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
-                $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
-                $ocrRecords[$row->ocr_id]['gateway'] = $row->gateway;
-                $ocrRecords[$row->ocr_id]['product_id'] = $row->product_id;
-                $ocrRecords[$row->ocr_id]['bill_number'] = $row->bill_number;
-                $ocrRecords[$row->ocr_id]['provider_id'] = $row->provider_id;
-                $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
-                $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array)$row;
+                if ($row->ocr_id == 687) {
+                    //discount
+                    foreach ($discountPackages as $discountPackage) {
+                        $discountType = [];
+                        if ($row->ocr_traverse_time >= $discountPackage['package_from_date'] && $row->ocr_traverse_time <= $discountPackage['package_to_date']) {
+                            if (count($discountPackage['gateways'])) {
+                                foreach ($discountPackage['gateways'] as $discountPackageGateway) {
+                                    if ($row->gateway == $discountPackageGateway['id']) {
+                                        if (substr($row->license, -2) == $discountPackage['license_number']) {
+                                            $discountType [] = 'license_number';
+                                        }
+                                        if (substr($row->license, 2, 2) == $discountPackage['license_letter']) {
+                                            $discountType [] = 'license_letter';
+                                        }
+                                        if ($row->vehicle_class == $discountPackage['vehicle_class']) {
+                                            $discountType [] = 'vehicle_class';
+                                        }
+                                        if (count($discountType)) {
+                                            $discounts[$discountPackage['id']] = [
+                                                'gatewaySerial' => $discountPackageGateway['id'],
+                                                'voucherHash' => $discountPackage['voucher_hash'],
+                                                'sepandarDiscount' => $discountPackage['sepandar_share'],
+                                                'gatewayDiscount' => $discountPackage['gateway_share']
+                                            ];
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    //
+                    $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
+                    $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
+                    $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
+                    $ocrRecords[$row->ocr_id]['gateway'] = $row->gateway;
+                    $ocrRecords[$row->ocr_id]['product_id'] = $row->product_id;
+                    $ocrRecords[$row->ocr_id]['bill_number'] = $row->bill_number;
+                    $ocrRecords[$row->ocr_id]['provider_id'] = $row->provider_id;
+                    $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
+                    $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array)$row;
+                    $ocrRecords[$row->ocr_id]['discounts'] = $discounts;
+                }
             }
             if (!empty($ocrRecords)) {
                 foreach ($ocrRecords as $oc => $ocrRecord) {
+
                     $totalPrice = 0;
                     $invoiceShares = [];
                     $providerToken = PodBusiness::_()->where(['user_id' => $ocrRecord['provider_id']])->first();
@@ -153,6 +223,52 @@ class selfDeclaration extends Command
                             $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
                         }
                     }
+
+                    //discount
+                    $discountBulkArray = [];
+
+                    $sepandarAmount = 0;
+                    $gatewayAmount = 0;
+                    foreach ($ocrRecord['discounts'] as $package_id => $discount) {
+                        $discountBulkArray[] = [
+                            'ocr_id' => $ocrRecord['ocr_id'],
+                            'discount_package_id' => $package_id,
+                            'updated_at' => Carbon::now(),
+                            'updated_at' => Carbon::now()
+                        ];
+
+                        $previewFactor = Fanapium::_()->issueInvoice([
+                            'products' => [[
+                                'id' => 0,
+                                'price' => $totalPrice,
+                                'count' => 1,
+                                'description' => 'تردد ' . $ocrRecord['ocr_id']
+                            ]],
+                            'userId' => $ocrRecord['provider_id'],
+                            'verifyNeeded' => 'false',
+                            'guild_code' => 'TRANSPORTATION_GUILD',
+                            'voucherHash' => $discount['voucherHash'],
+                            'preferredTaxRate' => '0.0',
+                        ]);
+                        if ($previewFactor->hasError == true) {
+                            dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
+                        }
+                        if (empty($previewFactor->result)) {
+                            dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
+                        }
+                        if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
+                            $sepandarAmount += ($totalPrice - $previewFactor->result->payableAmount) / 2;
+                            $gatewayAmount += ($totalPrice - $previewFactor->result->payableAmount) / 2;
+                        } else {
+                            if ($discount['sepandarDiscount'] > 0) {
+                                $sepandarAmount += $totalPrice - $previewFactor->result->payableAmount;
+                            }
+                            if ($discount['gatewayDiscount'] > 0) {
+                                $gatewayAmount += $totalPrice - $previewFactor->result->payableAmount;
+                            }
+                        }
+                    }
+                    //
                     $description = "قطعه : " . $gatewayArray[$row->gateway] . " - پلاک : " . $row->license;
                     $issueInvoice = [
                         'userId' => (int)$ocrRecord['provider_id'],
@@ -166,7 +282,6 @@ class selfDeclaration extends Command
                             [
                                 'productId' => $ocrRecord['product_id'],
                                 'price' => (int)$ocrRecord['gateway_price'],
-                                //'price' => "auto",
                                 'quantity' => '1',
                                 'description' => $description
                             ]
@@ -181,8 +296,7 @@ class selfDeclaration extends Command
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
-                                        //'price' =>$invoiceShare['amount'],
-                                        'price' => 0,
+                                        'price' => $invoiceShare['amount']-$sepandarAmount,
                                         'quantity' => '1',
                                         'description' => $description
                                     ]
@@ -197,8 +311,7 @@ class selfDeclaration extends Command
                                 'invoiceItemVOs' => [
                                     [
                                         'productId' => $ocrRecord['product_id'],
-                                        'price' => $invoiceShare['amount'],
-                                        //'price' => "auto",
+                                        'price' => $invoiceShare['amount']-$gatewayAmount,
                                         'quantity' => '1',
                                         'description' => $description
                                     ]
@@ -206,18 +319,16 @@ class selfDeclaration extends Command
                             ];
                         }
                     }
+                    dd('no no no');
                     $usedSelf[$ocrRecord['ocr_id']] = false;
                     foreach ($ocrRecord['self_declarations'] as $self) {
                         try {
                             $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                         } catch (\Exception $e) {
-                            //dd($e->getMessage());
                         }
                     }
 
 
-                    //var_dump($ocrRecord);
-                    //dd($usedSelf[$ocrRecord['ocr_id']]);
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
                         $invoiceLog['user_id'] = $ocrRecord['provider_id'];
                         $invoiceLog['price'] = $ocrRecord['gateway_price'];
@@ -228,6 +339,9 @@ class selfDeclaration extends Command
                         $invoiceLog['share'] = json_encode($issueInvoice);
                         DB::table('invoice_logs')->insert($invoiceLog);
                         $this->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
+                        //discount
+                        DB::table('discount_package_gateways')->insert($discountBulkArray);
+                        //
                     }
                 }
             }

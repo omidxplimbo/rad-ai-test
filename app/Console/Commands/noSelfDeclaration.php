@@ -8,6 +8,7 @@ use Cms\Packages\issuer\Issuer;
 use Cms\Packages\pod_business\PodBusiness;
 use Cms\Packages\traverse_ocr\TraverseOcr;
 use Cms\Packages\traverser\TraverserDelegationUse;
+use Cms\Packages\gateway\Gateway;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
@@ -70,7 +71,7 @@ class noSelfDeclaration extends Command
         $ocrVersion = DB::table('traverse_ocr_versions')
             ->select('id', 'traverse_time')
             ->where('id', $row->id)
-            ->where('version', 1)
+            ->where('version', 0)
             ->first();
 
         $traverseTime = !empty($ocrVersion) ? $ocrVersion->traverse_time : $row->traverse_time;
@@ -144,11 +145,8 @@ class noSelfDeclaration extends Command
         $time = time();
         $log = "\n[" . date("Y/m/d H:i:s") . "] - ";
         $gatewayShares = GatewayShare::_()->gatewayShares();
-        $gateways = DB::table('gateways')->get();
-        $gatewayArray = [];
-        foreach ($gateways as $gateway) {
-            $gatewayArray[$gateway->serial] = $gateway->name;
-        }
+        $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
+
         $selects = [
             'traverse_ocrs.id',
             'traverse_ocrs.status',
@@ -258,7 +256,6 @@ class noSelfDeclaration extends Command
                             'invoiceItemVOs' => [
                                 [
                                     'productId' => $row->product_id,
-                                    //'price' => $invoiceShare['amount'],
                                     'price' => 0,
                                     'quantity' => '1',
                                     'description' => $description
@@ -274,7 +271,6 @@ class noSelfDeclaration extends Command
                             'invoiceItemVOs' => [
                                 [
                                     'productId' => $row->product_id,
-                                    //'price' => $invoiceShare['amount'],
                                     'price' => "auto",
                                     'quantity' => '1',
                                     'description' => $description

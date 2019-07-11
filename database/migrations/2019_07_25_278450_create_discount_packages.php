@@ -19,8 +19,9 @@ class CreateDiscountPackages extends Migration
             $table->integer('vehicle_class');
             $table->string('license_letter');
             $table->integer('license_number');
-            $table->integer('sepandar_share');
-            $table->integer('gateway_share');
+            $table->string('voucher_hash')->unique();
+            $table->float('sepandar_share',4,2);
+            $table->float('gateway_share',4,2);
             $table->integer('no_limit')->default(0);
             $table->integer('traverse_count')->default(0);
             $table->enum('traverse_from_date',['no_limit','first_traverse','from_date'])->nullable();
