@@ -1,0 +1,383 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Cms\Packages\gateway\Gateway;
+use Cms\Packages\discount_package\DiscountPackage;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Fanap\Platform\Fanapium;
+use Cms\Packages\gateway_share\GatewayShare;
+use Cms\Packages\pod_business\PodBusiness;
+use Cms\Packages\traverse_ocr\TraverseOcr;
+use App\BaseModel;
+
+class master extends Command
+
+{
+    const OCR_SELECT_TYPE = 'accept';
+    const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
+    const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
+    const SELF_DECLARATION_DEADLINE_FIRST = 2;
+    const SELF_DECLARATION_DEADLINE_SECOND = 10;
+    const SELF_DECLARATION_DEADLINE_THIRD = 12;
+    const SELF_DECLARATION_DEADLINE_FOURTH = 15;
+    const LIMITED = 20000;
+
+    private static $_instance = null;
+
+
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'master functions';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = '';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public static function _()
+    {
+        if (self::$_instance == null) {
+            self::$_instance = new master;
+        }
+        return self::$_instance;
+    }
+
+
+    /**
+     * Execute the console command.
+     *
+     * @return mixed
+     */
+    public function handle()
+    {
+        //dosent work !
+    }
+
+    function ocrChangeStatus($id, $status)
+    {
+        return TraverseOcr::where('id', $id)->update(['status' => $status]);
+    }
+
+    public function listAvailableDiscountPacakages($row)
+    {
+
+        $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
+        $discountPackages = [];
+        $gatewaysPackages = DB::table('discount_package_gateways')->get();
+        $pakages = DiscountPackage::where('status', 1)->get();
+        foreach ($pakages as $package) {
+            $gw = [];
+            foreach ($gatewaysPackages as $gatewaysPackage) {
+                if ($gatewaysPackage->discount_package_id == $package->id) {
+                    $gw[] = [
+                        'id' => $gatewaysPackage->gateway_serial,
+                        'name' => $gatewayArray[$gatewaysPackage->gateway_serial]
+                    ];
+                }
+            }
+            $package->gateways = [];
+            if (count($gw)) {
+                $package->gateways = $gw;
+            }
+            $discountPackages[] = $package->toArray();
+        }
+        $discounts = [];
+        foreach ($discountPackages as $discountPackage) {
+
+            $discountType = [];
+            $continue = false;
+            if ($discountPackage['no_limit'] == 1) {
+                if ($row['ocr_traverse_time'] >= $discountPackage['package_from_date'] && $row['ocr_traverse_time'] <= $discountPackage['package_to_date']) {
+                    $continue = true;
+                }
+            } else {
+                //if 'traverse_count' field is fill(set a number > 0) !!!!
+                if ($discountPackage['traverse_count'] > 0) {
+
+                    $packageDiscountUses = DB::table('discount_package_uses')
+                        ->where('discount_package_id', $discountPackage['id'])
+                        ->count();
+                    if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'no_limit') ||
+                        ($discountPackage['traverse_from_date'] == 'no_limit' && empty($discountPackage['traverse_to_state'])) ||
+                        ($discountPackage['traverse_to_state'] == 'no_limit' && empty($discountPackage['traverse_from_state']))) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count']) {
+                            $continue = true;
+                        }
+                    }
+                    if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'to_date') ||
+                        ($discountPackage['traverse_to_state'] == 'to_date' && empty($discountPackage['traverse_from_state']))) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] <= $discountPackage['traverse_to_date']) {
+                            $continue = true;
+                        }
+                    }
+                    if (($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'no_limit')
+                        || ($discountPackage['traverse_from_state'] == 'from_date' && empty($discountPackage['traverse_to_state']))) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] >= $discountPackage['traverse_from_date']) {
+                            $continue = true;
+                        }
+                    }
+                    if ($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'to_date') {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] <= $discountPackage['traverse_to_date'] && $row['ocr_traverse_time'] >= $discountPackage['traverse_from_date']) {
+                            $continue = true;
+                        }
+                    }
+                }
+            }
+            if ($continue) {
+                if (count($discountPackage['gateways'])) {
+                    foreach ($discountPackage['gateways'] as $discountPackageGateway) {
+                        if ($row->gateway == $discountPackageGateway['id']) {
+                            if (substr($row->license, -2) == $discountPackage['license_number']) {
+                                $discountType [] = 'license_number';
+                            }
+                            if (substr($row->license, 2, 2) == $discountPackage['license_letter']) {
+                                $discountType [] = 'license_letter';
+                            }
+                            if ($row->vehicle_class == $discountPackage['vehicle_class']) {
+                                $discountType [] = 'vehicle_class';
+                            }
+                            if (count($discountType)) {
+                                $discounts[$discountPackage['id']] = [
+                                    'gatewaySerial' => $discountPackageGateway['id'],
+                                    'voucherHash' => (array)$discountPackage['voucher_hash'],
+                                    'sepandarDiscount' => $discountPackage['sepandar_share'],
+                                    'gatewayDiscount' => $discountPackage['gateway_share']
+                                ];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return $discounts;
+    }
+
+    public function calculateDiscount($row)
+    {
+        $usesPacakagesBulkArray = [];
+        $sepandarAmount = 0;
+        $gatewayAmount = 0;
+        if (count($row['discounts'])) {
+            foreach ($row['discounts'] as $package_id => $discount) {
+                $usesPacakagesBulkArray[] = [
+                    'ocr_id' => $row['ocr_id'],
+                    'discount_package_id' => $package_id,
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now()
+                ];
+
+                $previewFactor = Fanapium::_()->issueInvoice([
+                    'products' => [[
+                        'id' => 0,//ToDO
+                        'price' => $row['gateway_price'],
+                        'count' => 1,
+                        'description' => 'تردد ' . $row['ocr_id']
+                    ]],
+                    'userId' => $row['issuer_user_id'],
+                    'verifyNeeded' => 'false',
+                    'guild_code' => 'TRANSPORTATION_GUILD',
+                    'voucherHash' => $discount['voucherHash'],
+                    'preferredTaxRate' => '0.0',
+                ]);
+                if ($previewFactor->hasError == true) {
+                    dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
+                }
+                if (empty($previewFactor->result)) {
+                    dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
+                }
+                if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
+                    $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                    $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                } else {
+                    if ($discount['sepandarDiscount'] > 0) {
+                        $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                    }
+                    if ($discount['gatewayDiscount'] > 0) {
+                        $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                    }
+                }
+            }
+        }
+
+        return [
+            'sepandarAmount' => $sepandarAmount,
+            'gatewayAmount' => $gatewayAmount,
+            'usesPacakages' => $usesPacakagesBulkArray
+        ];
+    }
+
+    public function usesDiscountPackages($usesPacakages)
+    {
+        if (count($usesPacakages)) {
+            DB::table('discount_package_uses')->insert($usesPacakages);
+        }
+    }
+
+    public function issueInvoice($row)
+    {
+        if (isset($row['gateway'])) {
+            $row['gateway_serial'] = $row['gateway'];
+        }
+        $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();
+        $gatewayShares = GatewayShare::_()->gatewayShares();
+        $totalPrice = 0;
+        $invoiceShares = [];
+
+        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
+            if ($share['type'] == 'price') {
+                $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
+                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
+                $totalPrice += $share['amount'];
+            }
+        }
+        $totalPercent = $row['gateway_price'] - $totalPrice;
+        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
+            if ($share['type'] == 'percent') {
+                $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
+                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
+            }
+        }
+        $calculateDiscount = $this->calculateDiscount($row);
+
+        $description = "قطعه : " . $gatewayArray[$row['gateway_serial']] . " - پلاک : " . $row['license'];
+        $issueInvoice = [
+            'userId' => (int)$row['issuer_user_id'],//(int)$row->issuer_user_id,
+            'currencyCode' => 'IRR',
+            'addressId' => '0',
+            'preferredTaxRate' => '0',
+            'verificationNeeded' => 'false',
+            'preview' => 'false',
+            'description' => $description,
+            'customerInvoiceItemVOs' => [
+                [
+                    'productId' => $row['product_id'],
+                    'price' => (int)$row['gateway_price'],
+                    'quantity' => '1',
+                    'description' => $description
+                ]
+            ]
+        ];
+        foreach ($invoiceShares as $is => $invoiceShare) {
+            if ($invoiceShare['type'] == 'sepandar') {
+                $issueInvoice['mainInvoice'] = [
+                    'guildCode' => 'TRANSPORTATION_GUILD',
+                    'billNumber' => $row['ocr_id'],
+                    'description' => $description,
+                    'invoiceItemVOs' => [
+                        [
+                            'productId' => $row['product_id'],
+                            'price' => $invoiceShare['amount'] - $calculateDiscount['sepandarAmount'],
+                            'quantity' => '1',
+                            'description' => $description
+                        ]
+                    ],
+                ];
+            } else {
+                $issueInvoice['subInvoices'][] = [
+                    'businessId' => $is,
+                    'guildCode' => 'TRANSPORTATION_GUILD',
+                    'billNumber' => $row['ocr_id'],
+                    'description' => $description,
+                    'invoiceItemVOs' => [
+                        [
+                            'productId' => $row['product_id'],
+                            'price' => $invoiceShare['type'] == 'freeway' ? $invoiceShare['amount'] - $calculateDiscount['gatewayAmount'] : $invoiceShare['amount'],
+                            'quantity' => '1',
+                            'description' => $description
+                        ]
+                    ],
+                ];
+            }
+        }
+        $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
+        $invoiceLog['user_id'] = $row['issuer_user_id'];//$row->issuer_user_id;
+        $invoiceLog['price'] = $row['gateway_price'];
+        $invoiceLog['ocr_id'] = $row['ocr_id'];
+        $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
+        $invoiceLog['created_at'] = Carbon::now();
+        $invoiceLog['updated_at'] = Carbon::now();
+        $invoiceLog['share'] = json_encode($issueInvoice);
+        return $invoiceLog;
+    }
+
+    function blackGrayStatus($row)
+    {
+        $ocrVersion = DB::table('traverse_ocrs_versions')
+            ->select('id', 'traverse_time')
+            ->where('id', $row->id)
+            ->where('version', 0)
+            ->first();
+
+        $traverseTime = !empty($ocrVersion) ? $ocrVersion->traverse_time : $row->ocr_traverse_time;
+        $first_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+        $second_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+        $third_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+        $fourth_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FOURTH . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+        $checkPassedDate = Carbon::now()->format('Y-m-d');
+        $status = '';
+
+        /*
+         *  from traverseTime sms1
+         * +48 hours sms2  from traverseTime
+         * +10 days from traverseTime  sms3
+         * +15 days from traverseTime =>black
+         */
+
+        $message = [
+//            'sso_id' => $row->sso_id ,
+            'ocr_id' => $row->id,
+            'license' => $row->license,
+            'message' => json_encode([
+                'license' => $row->license,
+                'vehicle_class' => $row->vehicle_class,
+                'event_id' => $row->event_id,
+                'price' => $row->gateway_price,
+                'traverse_time' => $traverseTime,
+                'gateway' => $row->gateway
+            ]),
+        ];
+        if (is_null($row->status)) {
+            $status = 'gray';
+            $message['type'] = 'sepandar1';
+        } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
+            if ($fourth_time <= $checkPassedDate) {//15 days
+                $status = 'black';
+            } elseif ($third_time <= $checkPassedDate) {//12 days
+                $status = 'purple';
+                $message['type'] = 'sepandar4';
+            } elseif ($second_time <= $checkPassedDate) {//10 days
+                $status = 'pink';
+                $message['type'] = 'sepandar3';
+            } elseif ($first_time <= $checkPassedDate) {//2 days
+                $status = 'brown';
+                $message['type'] = 'sepandar2';
+            }
+        }
+
+        if (!empty($status)) {
+            if ($row->status != $status) {
+                master::_()->ocrChangeStatus($row->id, $status);
+            }
+            if ($row->state !== 'yellow' && isset($message['type'])) {
+                $chkSms = DB::table('sms_message_queues')
+                    ->where(['ocr_id' => $row->id, 'type' => $message['type']])->first();
+                if (empty($chkSms)) {
+                    BaseModel::createSmsMessageQueues($message);
+                }
+            }
+        }
+    }
+}

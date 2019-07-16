@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDiscountPackageUses extends Migration
+class CreateDiscountPackageAssigned extends Migration
 {
     /**
      * Run the migrations.
@@ -18,6 +18,7 @@ class CreateDiscountPackageUses extends Migration
             $table->integer('discount_package_id');
             $table->integer('issuer_id');
             $table->unique(['discount_package_id','issuer_id']);
+//            $table->foreign('issuer_id')->references('sso_id')->on('pod_businesses');
             $table->timestamps();
         });
     }

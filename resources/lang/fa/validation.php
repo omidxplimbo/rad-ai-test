@@ -248,7 +248,22 @@ return [
         'event_id' => 'شناسه تردد',
         'captchaHash' => 'شناسه امنیتی',
         'captchaValue' => 'کد امنیتی',
-        'update' => 'ویرایش شده'
+        'update' => 'ویرایش شده',
+        'package_name' => 'نام بسته',
+        'license_letter' => 'حرف پلاک',
+        'license_number' => 'عدد پلاک (ایران)',
+        'voucher_hash' => 'کد تخفیف',
+        'sepandar_share' => 'سهم سپندار',
+        'gateway_share' => 'سهم ازاد راه',
+        'traverse_count' => 'تعداد راه',
+        'traverse_from_state' => 'وضعیت تاریخ تردد از',
+        'traverse_to_state'=> 'وضعیت تاریخ تردد تا',
+        'traverse from_date'=> 'تاریخ تردد از',
+        'traverse_to_date'=> 'تاریخ تردد تا',
+        'package_from_date' => 'تاریخ بسته از',
+        'package_to_date' => 'تاریخ بسته تا',
+        'gateway_share' => 'سهم ازاد راه',
+        'issuers' => 'صادر کننده ها'
     ]
 
 ];
