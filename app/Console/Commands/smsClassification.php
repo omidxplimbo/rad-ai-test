@@ -39,7 +39,7 @@ class smsClassification extends Command
      */
     public function handle()
     {
-        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000 ;
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') :5000 ;
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
@@ -54,8 +54,23 @@ class smsClassification extends Command
                 ->get();
             if($rows->isNotEmpty()){
                 foreach ($rows as $row){
-                    $bulkDivisions[$provider][] = $row->id;
+                    $haveProvider =  DB::table('sms_message_queues')
+                        ->where([
+                            'status' => 0,
+                        ])
+                        ->whereNotNull('provider_id')
+                        ->where('license',$row->license)
+                        ->orderBy('id', 'desc')
+                        ->first();
+                    if(empty($haveProvider)){
+                        $bulkDivisions[$provider][] = $row->id;
+                    }
+                    else{
+                        $bulkDivisions[$haveProvider->provider_id][] = $row->id;
+                    }
+
                 }
+
             }
             $division += $chunk  ;
         }

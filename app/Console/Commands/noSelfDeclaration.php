@@ -131,7 +131,6 @@ class noSelfDeclaration extends Command
                             master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
                         }
                         DB::table('invoice_logs')->insert($invoiceLog);
-
                         master::_()->ocrChangeStatus($row->id, 'white');
                         break;
                     case 'red' :
@@ -149,7 +148,7 @@ class noSelfDeclaration extends Command
                                 'id' => $row->id,
                                 'sso_id' => $row->sso_id,
                                 'issuer_id' => $row->issuer_id,
-                                'traverse_time' => $row->traverse_time,
+                                'traverse_time' => $row->ocr_traverse_time,
                                 'price' => $row->gateway_price,
                                 'gateway_serial' => $row->gateway_serial,
                             ]);
