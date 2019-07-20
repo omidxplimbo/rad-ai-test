@@ -263,7 +263,8 @@ return [
         'package_from_date' => 'تاریخ بسته از',
         'package_to_date' => 'تاریخ بسته تا',
         'gateway_share' => 'سهم ازاد راه',
-        'issuers' => 'صادر کننده ها'
+        'issuers' => 'صادر کننده ها',
+        'unlimit' => 'بدون محدودیت'
     ]
 
 ];

@@ -353,15 +353,15 @@ class master extends Command
             $status = 'gray';
             $message['type'] = 'sepandar1';
         } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
-            if ($fourth_time <= $checkPassedDate) {//15 days
+            if ($fourth_time < $checkPassedDate) {//15 days
                 $status = 'black';
-            } elseif ($third_time <= $checkPassedDate) {//12 days
+            } elseif ($third_time < $checkPassedDate) {//12 days
                 $status = 'purple';
                 $message['type'] = 'sepandar4';
-            } elseif ($second_time <= $checkPassedDate) {//10 days
+            } elseif ($second_time < $checkPassedDate) {//10 days
                 $status = 'pink';
                 $message['type'] = 'sepandar3';
-            } elseif ($first_time <= $checkPassedDate) {//2 days
+            } elseif ($first_time < $checkPassedDate) {//2 days
                 $status = 'brown';
                 $message['type'] = 'sepandar2';
             }

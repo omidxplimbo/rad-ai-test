@@ -150,7 +150,7 @@ class noSelfDeclaration extends Command
                                 'issuer_id' => $row->issuer_id,
                                 'traverse_time' => $row->ocr_traverse_time,
                                 'price' => $row->gateway_price,
-                                'gateway_serial' => $row->gateway_serial,
+                                'gateway_serial' => $row->gateway,
                             ]);
                             if (count($calculateDiscount)) {
                                 master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);

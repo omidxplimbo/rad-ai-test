@@ -22,7 +22,8 @@ class CreateDiscountPackages extends Migration
             $table->string('voucher_hash')->unique();
             $table->float('sepandar_share',4,2);
             $table->float('gateway_share',4,2);
-            $table->integer('no_limit')->nullable()->default(0);
+            $table->integer('unlimit')->nullable()->default(0);
+            $table->integer('traverse_count')->nullable()->default(0);
             $table->integer('traverse_count')->nullable()->default(0);
             $table->enum('traverse_from_state',['no_limit','from_date'])->nullable();
             $table->enum('traverse_to_state',['no_limit','to_date'])->nullable();
