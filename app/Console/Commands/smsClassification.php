@@ -40,6 +40,7 @@ class smsClassification extends Command
     public function handle()
     {
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') :5000 ;
+        dd($chunk);
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
@@ -67,6 +68,7 @@ class smsClassification extends Command
                     }
                     else{
                         $bulkDivisions[$haveProvider->provider_id][] = $row->id;
+                        dd($bulkDivisions);
                     }
 
                 }
