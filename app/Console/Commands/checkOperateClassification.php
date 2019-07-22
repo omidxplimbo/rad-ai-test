@@ -54,7 +54,6 @@ class checkOperateClassification extends Command
             $limit = ($provider['percent'] * $chunk) / 100;
             $rows = DB::table('traverse_ocrs')
                 ->where('state', 'check_operate')
-                ->where('status', 'white')
                 ->whereDate('traverse_time','>=', self::DATE )
                 ->whereNotIn('id', $checkOperateClassificationOcrs)
                 ->offset($division)
