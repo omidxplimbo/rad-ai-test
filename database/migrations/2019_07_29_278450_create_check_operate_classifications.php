@@ -20,6 +20,7 @@ class CreateCheckOperateClassifications extends Migration
             $table->enum('status',['accept','reject','pending'])->default('pending');
             $table->integer('delivered')->nullable()->default(0);
             $table->integer('changed')->nullable()->default(0);
+            $table->integer('license')->nullable();
             $table->timestamps();
             $table->foreign('sso_id')->references('sso_id')->on('check_operate_sharings');
         });

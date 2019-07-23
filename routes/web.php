@@ -55,4 +55,9 @@ Route::group(['prefix' => '/jobs/'], function () {
             'co' => $request->get('co')
         ]);
     });
+    Route::get('assgined_to_classification',function (\Illuminate\Http\Request $request){
+        Artisan::call('assginedToClassification:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
 });
