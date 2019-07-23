@@ -55,7 +55,7 @@ class assginedToClassification extends Command
                         'sso_id' => self::ITOLL_SSO_ID,
                         'ocr_id' => $ocr_id,
                         'status' => 'pending',
-                        'delivered' => 0,
+                        'delivered' => 1,
                         'changed' => 0,
                         'license' => '',
                         'created_at' => Carbon::now(),
