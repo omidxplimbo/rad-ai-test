@@ -44,9 +44,9 @@ class assginedToClassification extends Command
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
         $classificationOcrIds = DB::table('check_operate_classifications')->pluck('ocr_id')->toArray();
         $rows = DB::table('assigned_operator_packages')
-            ->whereRaw(" (( admin_check <> '1' and end_of_work= '1') or (admin_check <> '1' and end_of_work <> '1' and status <> 'unknown'))")
+            ->whereRaw(" (( admin_check <> '1' and end_of_work= '1' and  status <> 'unknown') or (admin_check <> '1' and end_of_work <> '1' and status <> 'unknown') )")
             ->where('send', 0)
-            ->whereNotIn('traverse_ocr_id',[40081607])
+            ->whereNotIn('traverse_ocr_id',$classificationOcrIds)
             ->limit($chunk)
             ->pluck('traverse_ocr_id')->toArray();
         if (count($rows)) {
