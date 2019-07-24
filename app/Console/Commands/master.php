@@ -99,7 +99,7 @@ class master extends Command
 
             $discountType = [];
             $continue = false;
-            if ($discountPackage['no_limit'] == 1) {
+            if ($discountPackage['unlimit'] == 1) {
                 if ($row['ocr_traverse_time'] >= $discountPackage['package_from_date'] && $row['ocr_traverse_time'] <= $discountPackage['package_to_date']) {
                     $continue = true;
                 }

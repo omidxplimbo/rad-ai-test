@@ -83,7 +83,6 @@ class assginedToClassificationStatus extends Command
                                             ->first();
 
                                         if (!empty($invoiceLogs)) {
-
                                             DB::table('invoice_logs')
                                                 ->where('ocr_id', $item->ocr_id)->delete();
                                         }
