@@ -96,11 +96,10 @@ class master extends Command
         }
         $discounts = [];
         foreach ($discountPackages as $discountPackage) {
-
             $discountType = [];
             $continue = false;
             if ($discountPackage['unlimit'] == 1) {
-                if ($row['ocr_traverse_time'] >= $discountPackage['package_from_date'] && $row['ocr_traverse_time'] <= $discountPackage['package_to_date']) {
+                if ($row->ocr_traverse_time >= $discountPackage['package_from_date'] && $row->ocr_traverse_time <= $discountPackage['package_to_date']) {
                     $continue = true;
                 }
             } else {
@@ -119,18 +118,18 @@ class master extends Command
                     }
                     if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'to_date') ||
                         ($discountPackage['traverse_to_state'] == 'to_date' && empty($discountPackage['traverse_from_state']))) {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] <= $discountPackage['traverse_to_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time <= $discountPackage['traverse_to_date']) {
                             $continue = true;
                         }
                     }
                     if (($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'no_limit')
                         || ($discountPackage['traverse_from_state'] == 'from_date' && empty($discountPackage['traverse_to_state']))) {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] >= $discountPackage['traverse_from_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time >= $discountPackage['traverse_from_date']) {
                             $continue = true;
                         }
                     }
                     if ($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'to_date') {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row['ocr_traverse_time'] <= $discountPackage['traverse_to_date'] && $row['ocr_traverse_time'] >= $discountPackage['traverse_from_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time <= $discountPackage['traverse_to_date'] && $row->ocr_traverse_time >= $discountPackage['traverse_from_date']) {
                             $continue = true;
                         }
                     }
