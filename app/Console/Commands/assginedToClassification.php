@@ -42,12 +42,13 @@ class assginedToClassification extends Command
     public function handle()
     {
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
+        $classificationOcrIds = DB::table('check_operate_classifications')->pluck('ocr_id')->toArray();
         $rows = DB::table('assigned_operator_packages')
-            ->whereRaw(" ( admin_check <> '1' and end_of_work= '1') or (admin_check <> '1' and end_of_work <> '1' and status <> 'unknown')")
+            ->whereRaw(" (( admin_check <> '1' and end_of_work= '1') or (admin_check <> '1' and end_of_work <> '1' and status <> 'unknown'))")
             ->where('send', 0)
+            ->whereNotIn('traverse_ocr_id',[40081607])
             ->limit($chunk)
             ->pluck('traverse_ocr_id')->toArray();
-
         if (count($rows)) {
             try {
                 foreach ($rows as $ocr_id) {
@@ -62,14 +63,11 @@ class assginedToClassification extends Command
                         'updated_at' => Carbon::now(),
                     ];
                     DB::table('assigned_operator_packages')
-                        ->where(['traverse_ocr_id
-                        ' => $ocr_id])
+                        ->where(['traverse_ocr_id' => $ocr_id])
                         ->update(['send' => 1]);
 
                 }
                 DB::table('check_operate_classifications')->insert($dataCheckOperateClassifications);
-
-
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollback();

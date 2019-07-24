@@ -17,7 +17,7 @@ class checkOperateClassification extends Command
      *
      * @var string
      */
-    protected $signature = 'checkOperateClassification:start {co}';
+    protected $signature = 'checkOperateClassification:start {counter}';
 
     /**
      * The console command description.
@@ -39,7 +39,7 @@ class checkOperateClassification extends Command
      */
     public function handle()
     {
-        $chunk = !empty($this->argument('co')) ? $this->argument('co') : 1000;
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
         $division = 0;
         $providers = CheckOperateSharing::where('percent', '<>', 0)->get()->toArray();
         $traverseOcrs = [];
