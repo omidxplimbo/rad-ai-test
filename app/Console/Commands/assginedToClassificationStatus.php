@@ -54,7 +54,7 @@ class assginedToClassificationStatus extends Command
             ->join("assigned_operator_packages", 'assigned_operator_packages.traverse_ocr_id', '=', 'check_operate_classifications.ocr_id')
             ->where('send', 1)
             ->where('check_operate_classifications.status', 'pending')
-            ->where('assigned_operator_packages.status', '<>','unknown')
+            ->where('assigned_operator_packages.status', '<>', 'unknown')
             ->limit($chunk)
             ->get();
         if (count($rows)) {
@@ -65,58 +65,85 @@ class assginedToClassificationStatus extends Command
                     $traverseOcr = TraverseOcr::where('id', $item->ocr_id)
                         ->where('state', 'check_operate')
                         ->first();
+                    if ($item->status == 'accept') {
+                        $validationLicense = CheckOperateClassification::_()->validationLicense($item->license);
+                        if ($validationLicense == 'valid') {
+                            $duplicateOcr = DB::table(DB::raw('V_DUPLICATE_TRAVERSE1'))
+                                ->where('license', $item->license)
+                                ->first();
+                            if (!empty($duplicateOcr)) {
+                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
+                            } else {
+                                if ($traverseOcr['status'] == 'white') {
+                                    $invoiceLogs = DB::table('invoice_logs')
+                                        ->where('ocr_id', $item->ocr_id)
+                                        ->first();
 
-
-                        if ($item->status == 'accept') {
-                            $validationLicense = CheckOperateClassification::_()->validationLicense($item->license);
-                            if ($validationLicense == 'valid') {
-                                $duplicateOcr = DB::table(DB::raw('V_DUPLICATE_TRAVERSE1'))
-                                    ->where('license', $item->license)
-                                    ->first();
-                                if (!empty($duplicateOcr)) {
-                                    TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
-                                } else {
-                                    if ($traverseOcr['status'] == 'white') {
-                                        TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null]);
-                                        $invoiceLogs = DB::table('invoice_logs')
-                                            ->where('ocr_id', $item->ocr_id)
-                                            ->first();
-
-                                        if (!empty($invoiceLogs)) {
-                                            DB::table('invoice_logs')
-                                                ->where('ocr_id', $item->ocr_id)->delete();
-                                        }
-                                    } else {
-                                        TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null]);
+                                    if (!empty($invoiceLogs)) {
+                                        DB::table('invoice_logs')
+                                            ->where('ocr_id', $item->ocr_id)->delete();
                                     }
+                                    $selfDeclaration = DB::table('self_declarations')
+                                        ->where('ocr_id', $item->ocr_id)
+                                        ->first();
+
+                                    if (!empty($selfDeclaration)) {
+                                        DB::table('self_declarations')
+                                            ->where('ocr_id', $item->ocr_id)->delete();
+                                    }
+                                    $traverserDelegationUses = DB::table('traverser_delegation_uses')
+                                        ->where('id', $item->ocr_id)
+                                        ->first();
+
+                                    if (!empty($traverserDelegationUses)) {
+                                        DB::table('traverser_delegation_uses')
+                                            ->where('id', $item->ocr_id)->delete();
+                                    }
+                                    TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null, 'traverse_time' => Carbon::now()]);
                                 }
                             }
-
-
                         }
 
-                        if ($item->status == 'reject') {
-                            if ($traverseOcr['status'] == 'white') {
-                                $invoiceLogs = DB::table('invoice_logs')
-                                    ->where('ocr_id', $item->ocr_id)
-                                    ->first();
-                                if (!empty($invoiceLogs)) {
 
-                                    DB::table('invoice_logs')
-                                        ->where('ocr_id', $item->ocr_id)->delete();
-                                }
+                    }
+
+                    if ($item->status == 'reject') {
+                        if ($traverseOcr['status'] == 'white') {
+                            $invoiceLogs = DB::table('invoice_logs')
+                                ->where('ocr_id', $item->ocr_id)
+                                ->first();
+                            if (!empty($invoiceLogs)) {
+
+                                DB::table('invoice_logs')
+                                    ->where('ocr_id', $item->ocr_id)->delete();
                             }
-                            TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
-                        }
+                            $selfDeclaration = DB::table('self_declarations')
+                                ->where('ocr_id', $item->ocr_id)
+                                ->first();
 
+                            if (!empty($selfDeclaration)) {
+                                DB::table('self_declarations')
+                                    ->where('ocr_id', $item->ocr_id)->delete();
+                            }
+                            $traverserDelegationUses = DB::table('traverser_delegation_uses')
+                                ->where('id', $item->ocr_id)
+                                ->first();
 
-                        if ($item->license != $traverseOcr['license']) {
-                            CheckOperateClassification::where(['ocr_id' => $item->ocr_id])->update(['changed' => 1,'license'=> $item->license]);
-                            if ($item->status == 'accept') {
-                                TraverseOcr::where('id', $item->ocr_id)->update(['license' =>  $item->license]);
+                            if (!empty($traverserDelegationUses)) {
+                                DB::table('traverser_delegation_uses')
+                                    ->where('id', $item->ocr_id)->delete();
                             }
                         }
-                        CheckOperateClassification::where(['ocr_id' => $item->ocr_id])->update(['status' => $item->status]);
+                        TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
+                    }
+
+                    if ($item->license != $traverseOcr['license']) {
+                        CheckOperateClassification::where(['ocr_id' => $item->ocr_id])->update(['changed' => 1, 'license' => $item->license]);
+                        if ($item->status == 'accept') {
+                            TraverseOcr::where('id', $item->ocr_id)->update(['license' => $item->license]);
+                        }
+                    }
+                    CheckOperateClassification::where(['ocr_id' => $item->ocr_id])->update(['status' => $item->status]);
 
                 }
                 DB::commit();
