@@ -10,7 +10,7 @@ use Carbon\Carbon;
 
 class checkOperateClassification extends Command
 {
-    const DATE = '2019-07-23';
+    const DATE = '2019-07-22';
 
     /**
      * The name and signature of the console command.
@@ -46,19 +46,17 @@ class checkOperateClassification extends Command
         /*
          * check if exists ocr, dosent need to check traverse_ocrs table
          */
-        $checkOperateClassificationOcrs = DB::table('check_operate_classifications')
-            ->pluck('ocr_id')
-            ->toArray();
 
         foreach ($providers as $xx => $provider) {
             $limit = ($provider['percent'] * $chunk) / 100;
             $rows = DB::table('traverse_ocrs')
-                ->where('state', 'check_operate')
-                ->whereDate('traverse_time','>=', self::DATE )
-                ->whereNotIn('id', $checkOperateClassificationOcrs)
+                ->leftJoin('check_operate_classifications', 'check_operate_classifications.ocr_id', '=', 'traverse_ocrs.id')
+                ->whereNull('check_operate_classifications.ocr_id')
+                ->where('traverse_ocrs.state', 'check_operate')
+                ->whereDate('traverse_time', '>=', self::DATE)
                 ->offset($division)
                 ->limit($limit)
-                ->pluck('id')
+                ->pluck('traverse_ocrs.id')
                 ->toArray();
             $traverseOcrs[$provider['sso_id']] = $rows;
             $division += $limit;
@@ -66,21 +64,22 @@ class checkOperateClassification extends Command
         if (!empty($traverseOcrs)) {
             DB::beginTransaction();
             try {
+                $data = [];
                 foreach ($traverseOcrs as $bussiness_id => $ocrs) {
                     if (!empty($ocrs)) {
-
                         foreach ($ocrs as $ocr) {
-                            DB::table('check_operate_classifications')->insert([
+                            $data[] = [
                                 'sso_id' => $bussiness_id,
                                 'ocr_id' => $ocr,
                                 'status' => 'pending',
                                 'created_at' => Carbon::now(),
                                 'updated_at' => Carbon::now()
-                            ]);
+                            ];
                         }
 
                     }
                 }
+                DB::table('check_operate_classifications')->insert($data);
                 DB::commit();
             } catch (\Exception $e) {
                 dd($e->getMessage());
