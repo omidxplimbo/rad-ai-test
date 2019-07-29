@@ -98,7 +98,6 @@ class selfDeclaration extends Command
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
-                $q->orWhere('traverse_ocrs.status', 'black');
             })
             ->orderBy('self_declarations.traverse_time', 'ASC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
@@ -136,7 +135,6 @@ class selfDeclaration extends Command
                         }
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
-
                         DB::table('invoice_logs')->insert($invoiceLog);
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
