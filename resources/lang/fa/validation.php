@@ -258,13 +258,15 @@ return [
         'traverse_count' => 'تعداد راه',
         'traverse_from_state' => 'وضعیت تاریخ تردد از',
         'traverse_to_state'=> 'وضعیت تاریخ تردد تا',
-        'traverse from_date'=> 'تاریخ تردد از',
+        'traverse_from_date'=> 'تاریخ تردد از',
         'traverse_to_date'=> 'تاریخ تردد تا',
         'package_from_date' => 'تاریخ بسته از',
         'package_to_date' => 'تاریخ بسته تا',
         'gateway_share' => 'سهم ازاد راه',
         'issuers' => 'صادر کننده ها',
-        'unlimit' => 'بدون محدودیت'
+        'unlimit' => 'بدون محدودیت',
+        'businesses.*.percent' => 'درصد سهم',
+        'businesses.*.sso_id' => 'شناسه sso',
     ]
 
 ];
