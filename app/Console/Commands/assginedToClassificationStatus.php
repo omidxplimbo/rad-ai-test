@@ -58,7 +58,6 @@ class assginedToClassificationStatus extends Command
             ->limit($chunk)
             ->get();
         if (count($rows)) {
-
             DB::beginTransaction();
             try {
                 foreach ($rows as $item) {
@@ -99,8 +98,8 @@ class assginedToClassificationStatus extends Command
                                         DB::table('traverser_delegation_uses')
                                             ->where('id', $item->ocr_id)->delete();
                                     }
-                                    TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null, 'traverse_time' => Carbon::now()]);
                                 }
+                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null, 'traverse_time' => Carbon::now()]);
                             }
                         }
 
