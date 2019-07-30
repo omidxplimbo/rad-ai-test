@@ -99,7 +99,7 @@ class assginedToClassificationStatus extends Command
                                             ->where('id', $item->ocr_id)->delete();
                                     }
                                 }
-                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null, 'traverse_time' => Carbon::now()]);
+                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null]);
                             }
                         }
 
