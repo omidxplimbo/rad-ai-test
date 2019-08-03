@@ -40,11 +40,11 @@ class smsClassification extends Command
     public function handle()
     {
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000;
-        $oldProvider = '';
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
         foreach ($providers as $provider) {
+            $oldProvider = '';// if assigned provider to license then other license get current provider
             $rows = DB::table('sms_message_queues')
                 ->where([
                     'status' => 0,
@@ -79,13 +79,13 @@ class smsClassification extends Command
                     }
                     if ($oldProvider == '') {
                         $bulkDivisions[$provider][] = [
-                            'id' => $row->id,
+                            'ocr_id' => $row->ocr_id,
                             'license' => $row->license,
                         ];
 
                     } else {
                         $bulkDivisions[$oldProvider][] = [
-                            'id' => $row->id,
+                            'ocr_id' => $row->ocr_id,
                             'license' => $row->license,
                         ];
 
@@ -96,24 +96,20 @@ class smsClassification extends Command
             }
             $division += $chunk;
         }
-        $data=[];
         if (!empty($bulkDivisions)) {
-                    try {
-            foreach ($bulkDivisions as $prov => $ocrs) {
-                foreach ($ocrs as $ocr) {
-                    dd($ocr['ocr_id']);
-                       $rrr= DB::table('sms_message_queues')->where(['ocr_id' => $ocr['ocr_id']])->update([
+            try {
+                foreach ($bulkDivisions as $prov => $ocrs) {
+                    foreach ($ocrs as $ocr) {
+                        DB::table('sms_message_queues')->where(['ocr_id' => $ocr['ocr_id']])->update([
                             'provider_id' => (int)$prov
                         ]);
-                    $data[]=$rrr;
-                }
-            }
-                        DB::commit();
-                    } catch (\Exception $e) {
-                        DB::rollback();
-                        dd($e->getMessage());
                     }
-                    dd($data);
+                }
+                DB::commit();
+            } catch (\Exception $e) {
+                DB::rollback();
+                dd($e->getMessage());
+            }
         }
     }
 }
