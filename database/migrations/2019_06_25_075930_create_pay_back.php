@@ -18,7 +18,7 @@ class CreatePayBack extends Migration
             $table->integer('license');
             $table->integer('amount');
             $table->integer('version')->default(1);
-            $table->unique('license');
+            $table->unique(['id','license']);
             $table->timestamps();
         });
     }

@@ -65,4 +65,12 @@ $jobby->add('sendSmsArtisan', [
     'enabled' => true
 ]);
 
+
+$jobby->add('checkOperateClassification', [
+    'command' => 'php artisan checkOperateClassification:start 1000',
+    'schedule' => '* * * * *',
+    'output' => 'logs/checkOperateClassification.log',
+    'enabled' => true
+]);
+
 $jobby->run();

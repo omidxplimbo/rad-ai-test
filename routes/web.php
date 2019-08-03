@@ -50,4 +50,19 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('pay_back', function () {
         Artisan::call('payBack:start');
     });
+    Route::get('check_operate_classification',function (\Illuminate\Http\Request $request){
+        Artisan::call('checkOperateClassification:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
+    Route::get('assgined_to_classification',function (\Illuminate\Http\Request $request){
+        Artisan::call('assginedToClassification:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
+    Route::get('assgined_to_classification_status',function (\Illuminate\Http\Request $request){
+        Artisan::call('assginedToClassificationStatus:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
 });

@@ -39,12 +39,13 @@ class smsClassification extends Command
      */
     public function handle()
     {
-        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000 ;
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000;
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
-        foreach ($providers as $provider){
-            $rows =  DB::table('sms_message_queues')
+        foreach ($providers as $provider) {
+            $oldProvider = '';// if assigned provider to license then other license get current provider
+            $rows = DB::table('sms_message_queues')
                 ->where([
                     'status' => 0,
                 ])
@@ -52,18 +53,62 @@ class smsClassification extends Command
                 ->offset($division)
                 ->limit($chunk)
                 ->get();
-            if($rows->isNotEmpty()){
-                foreach ($rows as $row){
-                    $bulkDivisions[$provider][] = $row->id;
+            if ($rows->isNotEmpty()) {
+                foreach ($rows as $row) {
+                    if (count($bulkDivisions)) {
+                        foreach ($bulkDivisions as $prov => $ocrs) {
+                            foreach ($ocrs as $ocr) {
+                                if ($row->license == $ocr['license']) {
+                                    $oldProvider = $prov;
+                                }
+                            }
+                        }
+                    }
+                    if ($oldProvider == '') {
+                        $haveProvider = DB::table('sms_message_queues')
+                            ->where([
+                                'status' => 0,
+                            ])
+                            ->whereNotNull('provider_id')
+                            ->where('license', $row->license)
+                            ->orderBy('id', 'desc')
+                            ->first();
+                        if (!empty($haveProvider)) {
+                            $oldProvider = $haveProvider->provider_id;
+                        }
+                    }
+                    if ($oldProvider == '') {
+                        $bulkDivisions[$provider][] = [
+                            'ocr_id' => $row->ocr_id,
+                            'license' => $row->license,
+                        ];
+
+                    } else {
+                        $bulkDivisions[$oldProvider][] = [
+                            'ocr_id' => $row->ocr_id,
+                            'license' => $row->license,
+                        ];
+
+                    }
+
                 }
+
             }
-            $division += $chunk  ;
+            $division += $chunk;
         }
-        if(!empty($bulkDivisions)){
-            foreach ($bulkDivisions as $p => $bulkDivision){
-                DB::table('sms_message_queues')->whereIn('id',$bulkDivision)->update([
-                    'provider_id' => $p
-                ]);
+        if (!empty($bulkDivisions)) {
+            try {
+                foreach ($bulkDivisions as $prov => $ocrs) {
+                    foreach ($ocrs as $ocr) {
+                        DB::table('sms_message_queues')->where(['ocr_id' => $ocr['ocr_id']])->update([
+                            'provider_id' => (int)$prov
+                        ]);
+                    }
+                }
+                DB::commit();
+            } catch (\Exception $e) {
+                DB::rollback();
+                dd($e->getMessage());
             }
         }
     }

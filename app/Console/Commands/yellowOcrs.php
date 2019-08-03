@@ -64,10 +64,10 @@ class yellowOcrs extends Command
 
     function blackGrayStatus($row)
     {
-        $ocrVersion = DB::table('traverse_ocr_versions')
+        $ocrVersion = DB::table('traverse_ocrs_versions')
             ->select('id', 'traverse_time')
             ->where('id', $row->id)
-            ->where('version', 1)
+            ->where('version', 0)
             ->first();
 
 

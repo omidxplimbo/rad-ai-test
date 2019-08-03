@@ -18,6 +18,7 @@ class CreateDiscountPackageGateways extends Migration
             $table->string('discount_package_id');
             $table->integer('gateway_serial');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
+            $table->unique(['discount_package_id','gateway_serial']);
             $table->timestamps();
         });
     }

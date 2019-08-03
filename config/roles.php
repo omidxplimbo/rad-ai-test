@@ -189,6 +189,8 @@ return [
                 'gateway_vehicle_edit' =>  'نمایش فرم ویرایش  تنظیمات کلاس خودرو TSP' ,
                 'gateway_vehicle_update' => 'ویرایش تنظیمات کلاس خودرو TSP' ,
 
+
+
                 'gateway_share_lists' => 'لیست تسهیم' ,
                 'gateway_share_store' =>  'ذخیره تسهیم' ,
                 'gateway_share_edit' =>  'نمایش فرم ویرایش تسهیم' ,
@@ -325,6 +327,7 @@ return [
                 'service_update' => 'ویرایش سرویس ها' ,
                 'vouchers' => 'کد تخفیف' ,
                 'voucher_lists' => 'لیست کد تخفیف',
+                'voucher_lists_items' => 'لیست کد تخفیف جهت اعمال' ,
                 'voucher_active_lists' => 'کد تخفیف های فعال' ,
                 'voucher_deactive_lists' => 'کد تخفیف های غیر فعال' ,
                 'voucher_store' => 'ذخیره کد تخفیف' ,
