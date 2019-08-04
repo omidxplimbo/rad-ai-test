@@ -54,6 +54,7 @@ return [
                 'tag_categories_edit' => 'نمایش فرم ویرایش دسته بندی' ,
                 'tag_categories_update' => 'ویرایش دسته بندی' ,
                 'movie_lists' => 'لیست فیلم' ,
+                'ticket_reprint' => 'چاپ مجدد بلیط' ,
                 'movie_store' => 'ذخیره فیلم',
                 'movie_status' => 'تغییر وضعیت فیلم',
                 'movie_edit' => 'نمایش فرم ویرایش فیلم' ,
