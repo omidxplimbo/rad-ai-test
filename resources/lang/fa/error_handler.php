@@ -158,6 +158,14 @@ return [
     //discount_package_gateways table
     'DISC_PAC_GATE_GAT_SE_FK' => 'سریال دروازه',
 
+    //freeways table
+    'FREEWAYS_SERIAL_UK' => 'سریال آزاد راه',
+    'FREEWAYS_NAME_UK' => 'نام آزاد راه',
+
+    //freeways table
+    'SEGMENTS_SERIAL_UK' => 'سریال قطعه',
+    'SEGMENTS_NAME_UK' => 'نام قطعه',
+
     /*
     * Exception
     */
