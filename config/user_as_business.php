@@ -2,6 +2,7 @@
 return [
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@verify',
