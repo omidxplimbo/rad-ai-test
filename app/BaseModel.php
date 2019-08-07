@@ -44,6 +44,7 @@ class BaseModel extends Model
         return (object)[
             'hasError' => !empty($messages) ? true : false,
             'message' => !empty($messages) ? $messages : [],
+            'aggregations' => !empty($data['aggregations']) ? $data['aggregations'] : 0,
             'count' => !empty($data['count']) ? $data['count'] : 0,
             'result' => !empty($data['data']) ? $data['data'] : []
         ];
