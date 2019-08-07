@@ -145,7 +145,7 @@ class noSelfDeclaration extends Command
                         } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
                             $this->addUsedTraverse([
-                                'id' => $row->id,
+                                'ocr_id' => $row->id,
                                 'sso_id' => $row->sso_id,
                                 'issuer_id' => $row->issuer_id,
                                 'traverse_time' => $row->ocr_traverse_time,
