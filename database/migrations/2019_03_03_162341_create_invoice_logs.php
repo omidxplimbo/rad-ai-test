@@ -21,6 +21,7 @@ class CreateInvoiceLogs extends Migration
             $table->string('bill_number')->nullable();
             $table->integer('payed')->nullable();
             $table->integer('price');
+            $table->integer('price_discount')->default(0);
             $table->text('payed_error_description')->nullable();
             $table->text('share');
             $table->integer('issuing')->default(0);

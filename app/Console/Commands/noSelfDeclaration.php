@@ -40,12 +40,6 @@ class noSelfDeclaration extends Command
         parent::__construct();
     }
 
-    function addUsedTraverse($data)
-    {
-        TraverserDelegationUse::_()->insertRow($data);
-        master::_()->ocrChangeStatus($data['id'], 'white');
-    }
-
     /**
      * Execute the console command.
      *
@@ -120,47 +114,49 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             foreach ($rows as $row) {
-                $discounts = master::_()->listAvailableDiscountPacakages($row);
-                $row->discounts = $discounts;
+                if ($row->id == 2381) {
+                    $discounts = master::_()->listAvailableDiscountPacakages($row);
+                    $row->discounts = $discounts;
 
-                $calculateDiscount = master::_()->calculateDiscount((array)$row);
-                $invoiceLog = master::_()->issueInvoice((array)$row);
-                switch ($row->state) {
-                    case 'green' :
-                        if (count($calculateDiscount)) {
-                            master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
-                        }
-                        DB::table('invoice_logs')->insert($invoiceLog);
-                        master::_()->ocrChangeStatus($row->id, 'white');
-                        break;
-                    case 'red' :
-                        master::_()->blackGrayStatus($row);
-                        break;
-                    case 'yellow' :
-                        if (!isset($usedAmount[$row->sso_id])) {
-                            @$usedAmount[$row->sso_id] = $row->used;
-                        }
-                        if ($row->delegation < ($row->gateway_price + (int)$usedAmount[$row->sso_id])) {
-                            master::_()->blackGrayStatus($row);
-                        } else {
-                            master::_()->ocrChangeStatus($row->id, 'white');
-                            $this->addUsedTraverse([
-                                'ocr_id' => $row->id,
-                                'sso_id' => $row->sso_id,
-                                'issuer_id' => $row->issuer_id,
-                                'traverse_time' => $row->ocr_traverse_time,
-                                'price' => $row->gateway_price,
-                                'gateway_serial' => $row->gateway,
-                            ]);
+                    $calculateDiscount = master::_()->calculateDiscount((array)$row);
+                    $invoiceLog = master::_()->issueInvoice((array)$row);
+                    switch ($row->state) {
+                        case 'green' :
                             if (count($calculateDiscount)) {
                                 master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
                             }
                             DB::table('invoice_logs')->insert($invoiceLog);
-                            @$usedAmount[$row->sso_id] += $row->gateway_price;
-                        }
-                        break;
-                    default :
-                        master::_()->blackGrayStatus($row);
+                            master::_()->ocrChangeStatus($row->id, 'white');
+                            break;
+                        case 'red' :
+                            master::_()->blackGrayStatus($row);
+                            break;
+                        case 'yellow' :
+                            if (!isset($usedAmount[$row->sso_id])) {
+                                @$usedAmount[$row->sso_id] = $row->used;
+                            }
+                            if ($row->delegation < ($row->gateway_price + (int)$usedAmount[$row->sso_id])) {
+                                master::_()->blackGrayStatus($row);
+                            } else {
+                                master::_()->ocrChangeStatus($row->id, 'white');
+                                TraverserDelegationUse::_()->insertRow([
+                                    'ocr_id' => $row->id,
+                                    'sso_id' => $row->sso_id,
+                                    'issuer_id' => $row->issuer_id,
+                                    'traverse_time' => $row->ocr_traverse_time,
+                                    'price' => $invoiceLog['price'] - $invoiceLog['price_discount'],
+                                    'gateway_serial' => $row->gateway,
+                                ]);
+                                if (count($calculateDiscount)) {
+                                    master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
+                                }
+                                DB::table('invoice_logs')->insert($invoiceLog);
+                                @$usedAmount[$row->sso_id] += $row->gateway_price;
+                            }
+                            break;
+                        default :
+                            master::_()->blackGrayStatus($row);
+                    }
                 }
             }
         }

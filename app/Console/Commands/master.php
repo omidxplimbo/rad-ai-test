@@ -220,9 +220,7 @@ class master extends Command
 
     public function usesDiscountPackages($usesPacakages)
     {
-        if (count($usesPacakages)) {
-            DB::table('discount_package_uses')->insert($usesPacakages);
-        }
+           DB::table('discount_package_uses')->insert($usesPacakages);
     }
 
     public function issueInvoice($row)
@@ -302,8 +300,9 @@ class master extends Command
             }
         }
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-        $invoiceLog['user_id'] = $row['issuer_user_id'];//$row->issuer_user_id;
+        $invoiceLog['user_id'] = $row['issuer_user_id'];
         $invoiceLog['price'] = $row['gateway_price'];
+        $invoiceLog['price_discount'] =$calculateDiscount['gatewayAmount']+ $calculateDiscount['sepandarAmount'];
         $invoiceLog['ocr_id'] = $row['ocr_id'];
         $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
         $invoiceLog['created_at'] = Carbon::now();
