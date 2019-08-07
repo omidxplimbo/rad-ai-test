@@ -37,76 +37,40 @@ class smsClassification extends Command
      *
      * @return mixed
      */
+
     public function handle()
     {
+        $validation = [];
+        $providerLicenses = DB::table('sms_message_queues')->whereNotNull('provider_id')->get();
+        foreach ($providerLicenses as $providerLicense){
+            $validation[$providerLicense->license] = $providerLicense->provider_id;
+        }
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 5000;
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
-
-        foreach ($providers as $provider) {
-            $localProvider = '';// if assigned provider to license then other license get current provider
-            $dbProvider = '';// if assigned provider to license then other license get current provider
-            $rows = DB::table('sms_message_queues')
-                ->where([
-                    'status' => 0,
-                ])
+        foreach ($providers as $provider){
+            $rows =  DB::table('sms_message_queues')
+                ->where(['status' => 0])
                 ->whereNull('provider_id')
                 ->offset($division)
                 ->limit($chunk)
                 ->get();
-            if ($rows->isNotEmpty()) {
-                foreach ($rows as $row) {
-                    if (count($bulkDivisions)) {
-                        foreach ($bulkDivisions as $prov => $ocrs) {
-                            foreach ($ocrs as $ocr) {
-                                if ($row->license == $ocr['license']) {
-                                    $localProvider = $prov;
-                                    $bulkDivisions[$localProvider][] = [
-                                        'ocr_id' => $row->ocr_id,
-                                        'license' => $row->license,
-                                    ];
-
-                                }
-                            }
-                        }
-                    }
-                    if ($localProvider == '') {
-                        $haveProvider = DB::table('sms_message_queues')
-                            ->whereNotNull('provider_id')
-                            ->where('license', $row->license)
-                            ->first();
-                        if (!empty($haveProvider)) {
-                            $dbProvider = $haveProvider->provider_id;
-                            $bulkDivisions[$dbProvider][] = [
-                                'ocr_id' => $row->ocr_id,
-                                'license' => $row->license,
-                            ];
-                        }
-                    }
-                    if ($localProvider == '' && $dbProvider == '') {
-                        $bulkDivisions[$provider][] = [
-                            'ocr_id' => $row->ocr_id,
-                            'license' => $row->license,
-                        ];
-                    }
+            if($rows->isNotEmpty()){
+                foreach ($rows as $row){
+                    $providerId = !empty($validation[$row->license]) ? $validation[$row->license] : $provider;
+                    $bulkDivisions[$providerId][] = $row->id;
                 }
             }
-            $division += $chunk;
+            $division += $chunk  ;
         }
-        if (!empty($bulkDivisions)) {
-            try {
-                foreach ($bulkDivisions as $prov => $ocrs) {
-                    foreach ($ocrs as $ocr) {
-                        DB::table('sms_message_queues')->where(['ocr_id' => $ocr['ocr_id']])->update([
-                            'provider_id' => (int)$prov
-                        ]);
-                    }
+        if(!empty($bulkDivisions)){
+            foreach ($bulkDivisions as $p => $bulkDivision){
+                foreach ($bulkDivision as $value){
+                    DB::table('sms_message_queues')->where('id',$value)->update([
+                        'provider_id' => $p
+                    ]);
                 }
-                DB::commit();
-            } catch (\Exception $e) {
-                DB::rollback();
-                dd($e->getMessage());
             }
         }
     }
