@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use Cms\Packages\pod_business\PodBusiness;
-use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Console\Command;
+use Cms\Packages\pod_business\PodBusiness;
 
 class smsClassification extends Command
 {
@@ -43,8 +43,10 @@ class smsClassification extends Command
         $division = 0;
         $bulkDivisions = [];
         $providers = PodBusiness::where('type', 'provider')->pluck('id')->toArray();
+
         foreach ($providers as $provider) {
-            $oldProvider = '';// if assigned provider to license then other license get current provider
+            $localProvider = '';// if assigned provider to license then other license get current provider
+            $dbProvider = '';// if assigned provider to license then other license get current provider
             $rows = DB::table('sms_message_queues')
                 ->where([
                     'status' => 0,
@@ -59,40 +61,36 @@ class smsClassification extends Command
                         foreach ($bulkDivisions as $prov => $ocrs) {
                             foreach ($ocrs as $ocr) {
                                 if ($row->license == $ocr['license']) {
-                                    $oldProvider = $prov;
+                                    $localProvider = $prov;
+                                    $bulkDivisions[$localProvider][] = [
+                                        'ocr_id' => $row->ocr_id,
+                                        'license' => $row->license,
+                                    ];
+
                                 }
                             }
                         }
                     }
-                    if ($oldProvider == '') {
+                    if ($localProvider == '') {
                         $haveProvider = DB::table('sms_message_queues')
-                            ->where([
-                                'status' => 0,
-                            ])
                             ->whereNotNull('provider_id')
                             ->where('license', $row->license)
-                            ->orderBy('id', 'desc')
                             ->first();
                         if (!empty($haveProvider)) {
-                            $oldProvider = $haveProvider->provider_id;
+                            $dbProvider = $haveProvider->provider_id;
+                            $bulkDivisions[$dbProvider][] = [
+                                'ocr_id' => $row->ocr_id,
+                                'license' => $row->license,
+                            ];
                         }
                     }
-                    if ($oldProvider == '') {
+                    if ($localProvider == '' && $dbProvider == '') {
                         $bulkDivisions[$provider][] = [
                             'ocr_id' => $row->ocr_id,
                             'license' => $row->license,
                         ];
-
-                    } else {
-                        $bulkDivisions[$oldProvider][] = [
-                            'ocr_id' => $row->ocr_id,
-                            'license' => $row->license,
-                        ];
-
                     }
-
                 }
-
             }
             $division += $chunk;
         }

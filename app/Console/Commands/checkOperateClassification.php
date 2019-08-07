@@ -76,7 +76,6 @@ class checkOperateClassification extends Command
                                 'updated_at' => Carbon::now()
                             ];
                         }
-
                     }
                 }
                 DB::table('check_operate_classifications')->insert($data);
