@@ -48,7 +48,7 @@ class checkOperateClassification extends Command
          */
 
         foreach ($providers as $xx => $provider) {
-            $limit = ($provider['percent'] * $chunk) / 100;
+            $limit = ceil(($provider['percent'] * $chunk) / 100);
             $rows = DB::table('traverse_ocrs')
                 ->leftJoin('check_operate_classifications', 'check_operate_classifications.ocr_id', '=', 'traverse_ocrs.id')
                 ->whereNull('check_operate_classifications.ocr_id')

@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Cms\Packages\gateway\Gateway;
 use Cms\Packages\discount_package\DiscountPackage;
+use Cms\Packages\toll_exemption\TollExemption;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Fanap\Platform\Fanapium;
@@ -24,6 +25,7 @@ class master extends Command
     const SELF_DECLARATION_DEADLINE_THIRD = 12;
     const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
+    const TOLL_EXEMPTION_DISCOUNT = '';//todo
 
     private static $_instance = null;
 
@@ -70,6 +72,21 @@ class master extends Command
     {
         return TraverseOcr::where('id', $id)->update(['status' => $status]);
     }
+
+
+    function haveTollExemption($license)
+    {
+        $haveTollExemption = false;
+        $tollExemption = TollExemption::select('license')
+            ->where('license', $license)
+            ->where('status', 'accept')
+            ->first();
+        if (!empty($tollExemption)) {
+            $haveTollExemption = true;
+        }
+        return $haveTollExemption;
+    }
+
 
     public function listAvailableDiscountPacakages($row)
     {
@@ -169,48 +186,77 @@ class master extends Command
         $usesPacakagesBulkArray = [];
         $sepandarAmount = 0;
         $gatewayAmount = 0;
-        if (count($row['discounts'])) {
-            foreach ($row['discounts'] as $package_id => $discount) {
-                $usesPacakagesBulkArray[] = [
-                    'ocr_id' => $row['ocr_id'],
-                    'discount_package_id' => $package_id,
-                    'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now()
-                ];
+        $haveTollExemption = $this->haveTollExemption($row['license']);
+        if ($haveTollExemption == true) {
+            $usesPacakagesBulkArray[] = [
+                'ocr_id' => $row['ocr_id'],
+                'discount_package_id' => 0,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now()
+            ];
 
-                $previewFactor = Fanapium::_()->issueInvoice([
-                    'products' => [[
-                        'id' => 0,//ToDO
-                        'price' => $row['gateway_price'],
-                        'count' => 1,
-                        'description' => 'تردد ' . $row['ocr_id']
-                    ]],
-                    'userId' => $row['issuer_user_id'],
-                    'verifyNeeded' => 'false',
-                    'guild_code' => 'TRANSPORTATION_GUILD',
-                    'voucherHash' => $discount['voucherHash'],
-                    'preferredTaxRate' => '0.0',
-                ]);
-                if ($previewFactor->hasError == true) {
-                    dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
-                }
-                if (empty($previewFactor->result)) {
-                    dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
-                }
-                if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
-                    $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
-                    $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
-                } else {
-                    if ($discount['sepandarDiscount'] > 0) {
-                        $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+            $previewFactor = Fanapium::_()->issueInvoice([
+                'products' => [[
+                    'id' => 0,//ToDO
+                    'price' => $row['gateway_price'],
+                    'count' => 1,
+                    'description' => 'تردد ' . $row['ocr_id']
+                ]],
+                'userId' => $row['issuer_user_id'],
+                'verifyNeeded' => 'false',
+                'guild_code' => 'TRANSPORTATION_GUILD',
+                'voucherHash' => self::TOLL_EXEMPTION_DISCOUNT,
+                'preferredTaxRate' => '0.0',
+            ]);
+            if ($previewFactor->hasError == true) {
+                dd('previewFactor result hasError true', $previewFactor);
+            }
+            if (empty($previewFactor->result)) {
+                dd('previewFactor dosent result', $previewFactor);
+            }
+        } else {
+            if (count($row['discounts'])) {
+                foreach ($row['discounts'] as $package_id => $discount) {
+                    $usesPacakagesBulkArray[] = [
+                        'ocr_id' => $row['ocr_id'],
+                        'discount_package_id' => $package_id,
+                        'created_at' => Carbon::now(),
+                        'updated_at' => Carbon::now()
+                    ];
+
+                    $previewFactor = Fanapium::_()->issueInvoice([
+                        'products' => [[
+                            'id' => 0,//ToDO
+                            'price' => $row['gateway_price'],
+                            'count' => 1,
+                            'description' => 'تردد ' . $row['ocr_id']
+                        ]],
+                        'userId' => $row['issuer_user_id'],
+                        'verifyNeeded' => 'false',
+                        'guild_code' => 'TRANSPORTATION_GUILD',
+                        'voucherHash' => $discount['voucherHash'],
+                        'preferredTaxRate' => '0.0',
+                    ]);
+                    if ($previewFactor->hasError == true) {
+                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
                     }
-                    if ($discount['gatewayDiscount'] > 0) {
-                        $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                    if (empty($previewFactor->result)) {
+                        dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
+                    }
+                    if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
+                        $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                        $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                    } else {
+                        if ($discount['sepandarDiscount'] > 0) {
+                            $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                        }
+                        if ($discount['gatewayDiscount'] > 0) {
+                            $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                        }
                     }
                 }
             }
         }
-
         return [
             'sepandarAmount' => $sepandarAmount,
             'gatewayAmount' => $gatewayAmount,
@@ -220,11 +266,12 @@ class master extends Command
 
     public function usesDiscountPackages($usesPacakages)
     {
-           DB::table('discount_package_uses')->insert($usesPacakages);
+        DB::table('discount_package_uses')->insert($usesPacakages);
     }
 
     public function issueInvoice($row)
     {
+        $haveTollExemption= $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
         }
@@ -251,7 +298,7 @@ class master extends Command
 
         $description = "قطعه : " . $gatewayArray[$row['gateway_serial']] . " - پلاک : " . $row['license'];
         $issueInvoice = [
-            'userId' => (int)$row['issuer_user_id'],//(int)$row->issuer_user_id,
+            'userId' => (int)$row['issuer_user_id'],
             'currencyCode' => 'IRR',
             'addressId' => '0',
             'preferredTaxRate' => '0',
@@ -276,7 +323,7 @@ class master extends Command
                     'invoiceItemVOs' => [
                         [
                             'productId' => $row['product_id'],
-                            'price' => $invoiceShare['amount'] - $calculateDiscount['sepandarAmount'],
+                            'price' => $invoiceShare['amount'] - $calculateDiscount['sepandarAmount'],//IF DOSENT DISCOUNT sepandarAmount=0
                             'quantity' => '1',
                             'description' => $description
                         ]
@@ -291,7 +338,7 @@ class master extends Command
                     'invoiceItemVOs' => [
                         [
                             'productId' => $row['product_id'],
-                            'price' => $invoiceShare['type'] == 'freeway' ? $invoiceShare['amount'] - $calculateDiscount['gatewayAmount'] : $invoiceShare['amount'],
+                            'price' => $invoiceShare['type'] == 'freeway' ? $invoiceShare['amount'] - $calculateDiscount['gatewayAmount'] : $invoiceShare['amount'],//IF DOSENT DISCOUNT gatewayAmount=0
                             'quantity' => '1',
                             'description' => $description
                         ]
@@ -302,7 +349,7 @@ class master extends Command
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
         $invoiceLog['user_id'] = $row['issuer_user_id'];
         $invoiceLog['price'] = $row['gateway_price'];
-        $invoiceLog['price_discount'] =$calculateDiscount['gatewayAmount']+ $calculateDiscount['sepandarAmount'];
+        $invoiceLog['price_discount'] = $haveTollExemption==true?  $row['gateway_price']:$calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
         $invoiceLog['ocr_id'] = $row['ocr_id'];
         $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
         $invoiceLog['created_at'] = Carbon::now();
