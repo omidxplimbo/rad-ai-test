@@ -149,22 +149,22 @@ class payBack extends Command
                         if (!$checkLicense) {
                             TraverserLicense::_()->insertRow(['license' => $row->license]);
                         }
-
+                        $charged=0;
                         $increaseCredit = Fanapium::_()->increaseCredit([
                             'amount' => $row->gateway_price,
-                            'userId' => $row->user_id,
+                            'userId' => $row->issuer_user_id,
                             'wallet' => 'SEPANDAR_WALLET',
                             'billNumber' => $payment_id,
                             'description' => 'Sepandar'
                         ]);
-                        if ($increaseCredit->hasError == true) {
-                            DB::rollback();
-                            dd('increase credit Error!!!', $increaseCredit);
+                        if ($increaseCredit->hasError == false) {
+                            $charged = 1;
                         }
+
                         $selfDeclaration = [
                             'provider_id' => (int)$row->user_id,
                             'bill_number' => $payment_id,
-                            'charged' => 1,
+                            'charged' => $charged,
                             'gateway_serial' => (int)$row->gateway,
                             'price' => $row->gateway_price,
                             'traverse_time' => $row->traverse_time,
