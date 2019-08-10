@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Console\Commands;
-
 use Illuminate\Console\Command;
 use Cms\Packages\gateway\Gateway;
 use Cms\Packages\discount_package\DiscountPackage;
@@ -25,7 +24,7 @@ class master extends Command
     const SELF_DECLARATION_DEADLINE_THIRD = 12;
     const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
-    const TOLL_EXEMPTION_DISCOUNT = '';//todo
+    const TOLL_EXEMPTION_DISCOUNT = 'T6DD2L4IMPNL';//todo
 
     private static $_instance = null;
 
@@ -214,7 +213,9 @@ class master extends Command
             if (empty($previewFactor->result)) {
                 dd('previewFactor dosent result', $previewFactor);
             }
+
         } else {
+
             if (count($row['discounts'])) {
                 foreach ($row['discounts'] as $package_id => $discount) {
                     $usesPacakagesBulkArray[] = [
@@ -237,8 +238,12 @@ class master extends Command
                         'voucherHash' => $discount['voucherHash'],
                         'preferredTaxRate' => '0.0',
                     ]);
-                    if ($previewFactor->hasError == true) {
 
+                    $voucher = Fanapium::_()->getVoucherList(['hash' => array_first($discount['voucherHash'])]);
+                    if( $voucher->hasError == true ) {
+                        return $voucher;
+                    }
+                    if ($previewFactor->hasError == true) {
                         dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor,$row);
                     }
                     if (empty($previewFactor->result)) {
@@ -296,7 +301,6 @@ class master extends Command
             }
         }
         $calculateDiscount = $this->calculateDiscount($row);
-
         $description = "قطعه : " . $gatewayArray[$row['gateway_serial']] . " - پلاک : " . $row['license'];
         $issueInvoice = [
             'userId' => (int)$row['issuer_user_id'],
