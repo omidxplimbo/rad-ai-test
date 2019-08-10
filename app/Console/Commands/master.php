@@ -209,7 +209,7 @@ class master extends Command
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
-                dd('previewFactor result hasError true', $previewFactor);
+                dd('previewFactor result hasError true', $previewFactor,$row);
             }
             if (empty($previewFactor->result)) {
                 dd('previewFactor dosent result', $previewFactor);
@@ -237,12 +237,9 @@ class master extends Command
                         'voucherHash' => $discount['voucherHash'],
                         'preferredTaxRate' => '0.0',
                     ]);
-                    $voucher = Fanapium::_()->getVoucherList(['hash' =>array_first(["UI3XADCUYJRQ"])]);
-                    if ($voucher->hasError == true) {
-                        return $voucher;
-                    }
                     if ($previewFactor->hasError == true) {
-                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
+
+                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor,$row);
                     }
                     if (empty($previewFactor->result)) {
                         dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);

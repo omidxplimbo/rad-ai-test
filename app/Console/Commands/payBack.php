@@ -138,12 +138,10 @@ class payBack extends Command
                         if (!empty($thingCreate->error) && $thingCreate->error != 'conflict_thing_username') {
                             $thingGet = Fanapium::_()->getThingsByIdenty('name', $row->license);
                             if (!empty($thingGet->error)) {
-                                if ($thingGet->error == 'conflict_thing_username') {
+                                if ($thingGet->error != 'conflict_thing_username') {
                                     DB::rollback();
                                     dd('things Error!!!', $thingCreate, $thingGet);
                                 }
-                                DB::rollback();
-                                dd('things Error!!!', $thingCreate, $thingGet);
                             }
                         }
 
