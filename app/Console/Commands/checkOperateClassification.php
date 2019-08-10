@@ -43,9 +43,6 @@ class checkOperateClassification extends Command
         $division = 0;
         $providers = CheckOperateSharing::where('percent', '<>', 0)->get()->toArray();
         $traverseOcrs = [];
-        /*
-         * check if exists ocr, dosent need to check traverse_ocrs table
-         */
         $query = DB::table('traverse_ocrs')
             ->leftJoin('check_operate_classifications', 'check_operate_classifications.ocr_id', '=', 'traverse_ocrs.id')
             ->whereNull('check_operate_classifications.ocr_id')

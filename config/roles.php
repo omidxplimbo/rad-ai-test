@@ -157,7 +157,7 @@ return [
                 'self_declaration_store' =>  'ذخیره خوداظهاری' ,
                 'self_declaration_edit' =>  'نمایش فرم ویرایش  خوداظهاری' ,
                 'self_declaration_update' => 'ویرایش خوداظهاری' ,
-                'gateway_lists' => 'لیست قطعه' ,
+                'gateway_lists' => 'لیست دروازه' ,
                 'gateway_store' =>  'ذخیره قطعه' ,
                 'gateway_edit' =>  'نمایش فرم ویرایش  قطعه' ,
                 'gateway_update' => 'ویرایش قطعه' ,

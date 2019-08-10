@@ -267,8 +267,7 @@ return [
         'unlimit' => 'بدون محدودیت',
         'businesses.*.percent' => 'درصد سهم',
         'businesses.*.sso_id' => 'شناسه sso',
-        'freewaySerial' => 'سریال آزاد راه',
-        'segment_serial' => 'سریال قطعه'
+        'freewaySerial' => 'سریال آزاد راه'
     ]
 
 ];
