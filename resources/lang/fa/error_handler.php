@@ -20,6 +20,7 @@ return [
     //gateway table
     'GATEWAYS_NAME_UK' => 'نام دروازه',
     'GATEWAYS_SERIAL_UK' => 'سریال دروازه',
+     'GATEWAYS_FREEWAY_SERIAL_FK'=>'سریال آزاد راه',
 
     //tsps table
     'TSPS_NAME_UK' => 'نام tsp',
@@ -164,10 +165,10 @@ return [
     'FREEWAYS_NAME_UK' => 'نام آزاد راه',
 
     //segments table
-    'SEGMENTS_SERIAL_UK' => 'سریال قطعه',
-    'SEGMENTS_NAME_UK' => 'نام قطعه',
-    'SEGMENT_FREEWA_SERIA_FK' =>'سریال آزاد راه',
-    'GATEW_SEGMENT_SERIA_FK' =>'سریال قطعه',
+//    'SEGMENTS_SERIAL_UK' => 'سریال قطعه',
+//    'SEGMENTS_NAME_UK' => 'نام قطعه',
+//    'SEGMENT_FREEWA_SERIA_FK' =>'سریال آزاد راه',
+//    'GATEW_SEGMENT_SERIA_FK' =>'سریال قطعه',
 //    ORETCS2_GATEWAYS_SERIAL_UK
 
     //toll_exemption table
