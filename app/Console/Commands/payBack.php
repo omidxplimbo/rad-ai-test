@@ -121,7 +121,7 @@ class payBack extends Command
                 if (!empty($row->pay_back_license)) {
                     $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
                     if (!empty($getAmount)) {
-                        $totalAmount=$getAmount->amount;
+                        $totalAmount = $getAmount->amount;
                     }
                     if ($totalAmount >= $row->gateway_price) {
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
@@ -138,6 +138,11 @@ class payBack extends Command
                         if (!empty($thingCreate->error) && $thingCreate->error != 'conflict_thing_username') {
                             $thingGet = Fanapium::_()->getThingsByIdenty('name', $row->license);
                             if (!empty($thingGet->error)) {
+                                if ($thingGet->error == 'conflict_thing_username') {
+                                    DB::rollback();
+                                    dd('things Error!!!', $thingCreate, $thingGet);
+                                }
+                                DB::rollback();
                                 dd('things Error!!!', $thingCreate, $thingGet);
                             }
                         }
@@ -147,7 +152,6 @@ class payBack extends Command
                             TraverserLicense::_()->insertRow(['license' => $row->license]);
                         }
 
-                        $charged = 0;
                         $increaseCredit = Fanapium::_()->increaseCredit([
                             'amount' => $row->gateway_price,
                             'userId' => $row->user_id,
@@ -155,13 +159,14 @@ class payBack extends Command
                             'billNumber' => $payment_id,
                             'description' => 'Sepandar'
                         ]);
-                        if ($increaseCredit->hasError == false) {
-                            $charged = 1;
+                        if ($increaseCredit->hasError == true) {
+                            DB::rollback();
+                            dd('increase credit Error!!!', $increaseCredit);
                         }
                         $selfDeclaration = [
                             'provider_id' => (int)$row->user_id,
                             'bill_number' => $payment_id,
-                            'charged' => $charged,
+                            'charged' => 1,
                             'gateway_serial' => (int)$row->gateway,
                             'price' => $row->gateway_price,
                             'traverse_time' => $row->traverse_time,

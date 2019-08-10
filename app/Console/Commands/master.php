@@ -237,11 +237,10 @@ class master extends Command
                         'voucherHash' => $discount['voucherHash'],
                         'preferredTaxRate' => '0.0',
                     ]);
-//                    $voucher = Fanapium::_()->getVoucherList(['hash' =>array_first($discount['voucherHash'])]);
-//                    dd($voucher);
-//                    if ($voucher->hasError == true) {
-//                        return $voucher;
-//                    }
+                    $voucher = Fanapium::_()->getVoucherList(['hash' =>array_first(["UI3XADCUYJRQ"])]);
+                    if ($voucher->hasError == true) {
+                        return $voucher;
+                    }
                     if ($previewFactor->hasError == true) {
                         dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor);
                     }
