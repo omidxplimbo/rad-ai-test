@@ -90,7 +90,6 @@ class master extends Command
 
     public function listAvailableDiscountPacakages($row)
     {
-
         $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
         $discountPackages = [];
         $gatewaysPackages = DB::table('discount_package_gateways')->get();
@@ -156,22 +155,51 @@ class master extends Command
                 if (count($discountPackage['gateways'])) {
                     foreach ($discountPackage['gateways'] as $discountPackageGateway) {
                         if ($row->gateway == $discountPackageGateway['id']) {
-                            if (substr($row->license, -2) == $discountPackage['license_number']) {
-                                $discountType [] = 'license_number';
+                            $flag = false;
+
+                            if (!empty($discountPackage['license_number']) && !empty($discountPackage['vehicle_class']) && !empty($discountPackage['license_letter'])) {
+                                if (substr($row->license, -2) == $discountPackage['license_number'] && $row->vehicle_class == $discountPackage['vehicle_class'] && substr($row->license, 2, 2) == $discountPackage['license_letter']) {
+                                    $flag = true;
+                                }
+                            } elseif (!empty($discountPackage['license_number']) && !empty($discountPackage['license_letter'])) {
+                                if (substr($row->license, -2) == $discountPackage['license_number'] && substr($row->license, 2, 2) == $discountPackage['license_letter']) {
+                                    $flag = true;
+                                }
+                            } elseif (!empty($discountPackage['license_letter']) && !empty($discountPackage['vehicle_class'])) {
+                                if (substr($row->license, 2, 2) == $discountPackage['license_letter'] && $row->vehicle_class == $discountPackage['vehicle_class']) {
+                                    $flag = true;
+                                }
+
+                            } elseif (!empty($discountPackage['license_number']) && !empty($discountPackage['vehicle_class'])) {
+                                if (substr($row->license, -2) == $discountPackage['license_number'] && $row->vehicle_class == $discountPackage['vehicle_class']) {
+                                    $flag = true;
+                                }
+                            } elseif (!empty($discountPackage['license_number'])) {
+                                if (substr($row->license, -2) == $discountPackage['license_number']) {
+                                    $flag = true;
+                                }
+                            } elseif (!empty($discountPackage['license_letter'])) {
+                                if (substr($row->license, 2, 2) == $discountPackage['license_letter']) {
+                                    $flag = true;
+                                }
+                            } elseif (!empty($discountPackage['vehicle_class'])) {
+                                if ($row->vehicle_class == $discountPackage['vehicle_class']) {
+                                    $flag = true;
+                                }
                             }
-                            if (substr($row->license, 2, 2) == $discountPackage['license_letter']) {
-                                $discountType [] = 'license_letter';
-                            }
-                            if ($row->vehicle_class == $discountPackage['vehicle_class']) {
-                                $discountType [] = 'vehicle_class';
-                            }
-                            if (count($discountType)) {
-                                $discounts[$discountPackage['id']] = [
-                                    'gatewaySerial' => $discountPackageGateway['id'],
-                                    'voucherHash' => (array)$discountPackage['voucher_hash'],
-                                    'sepandarDiscount' => $discountPackage['sepandar_share'],
-                                    'gatewayDiscount' => $discountPackage['gateway_share']
-                                ];
+
+                            if ($flag) {
+                                $packageIssuers = DB::table('discount_package_assigned')->where('discount_package_id', $discountPackage['id'])->get();
+                                foreach ($packageIssuers as $packageIssuers) {
+                                    if ($row->issuer_id == $packageIssuers->issuer_id) {
+                                        $discounts[$discountPackage['id']] = [
+                                            'gatewaySerial' => $discountPackageGateway['id'],
+                                            'voucherHash' => (array)$discountPackage['voucher_hash'],
+                                            'sepandarDiscount' => $discountPackage['sepandar_share'],
+                                            'gatewayDiscount' => $discountPackage['gateway_share']
+                                        ];
+                                    }
+                                }
                             }
                         }
                     }
@@ -202,7 +230,7 @@ class master extends Command
                     'count' => 1,
                     'description' => 'تردد ' . $row['ocr_id']
                 ]],
-                'userId' => $row['issuer_user_id'],
+//                'userId' => $row['issuer_user_id'],
                 'verifyNeeded' => 'false',
                 'guild_code' => 'TRANSPORTATION_GUILD',
                 'voucherHash' => self::TOLL_EXEMPTION_DISCOUNT,
@@ -245,7 +273,7 @@ class master extends Command
                     $previewFactor = Fanapium::_()->issueInvoice($issueData);
 
                     if ($previewFactor->hasError == true) {
-                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor, $row,$issueData);
+                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor, $row, $issueData);
                     }
                     if (empty($previewFactor->result)) {
                         dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
