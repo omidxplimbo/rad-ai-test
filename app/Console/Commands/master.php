@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Console\Commands;
+
 use Illuminate\Console\Command;
 use Cms\Packages\gateway\Gateway;
 use Cms\Packages\discount_package\DiscountPackage;
@@ -208,7 +209,7 @@ class master extends Command
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
-                dd('previewFactor result hasError true', $previewFactor,$row);
+                dd('previewFactor result hasError true', $previewFactor, $row);
             }
             if (empty($previewFactor->result)) {
                 dd('previewFactor dosent result', $previewFactor);
@@ -224,27 +225,27 @@ class master extends Command
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now()
                     ];
-
-                    $previewFactor = Fanapium::_()->issueInvoice([
+                    $voucher = Fanapium::_()->getVoucherList(['hash' => array_first($discount['voucherHash'])]);
+                    if ($voucher->hasError == true) {
+                        return $voucher;
+                    }
+                    $issueData = [
                         'products' => [[
                             'id' => 0,//ToDO
                             'price' => $row['gateway_price'],
                             'count' => 1,
                             'description' => 'تردد ' . $row['ocr_id']
                         ]],
-                        'userId' => $row['issuer_user_id'],
+//                        'userId' => $getUser->id,
                         'verifyNeeded' => 'false',
                         'guild_code' => 'TRANSPORTATION_GUILD',
                         'voucherHash' => $discount['voucherHash'],
                         'preferredTaxRate' => '0.0',
-                    ]);
+                    ];
+                    $previewFactor = Fanapium::_()->issueInvoice($issueData);
 
-                    $voucher = Fanapium::_()->getVoucherList(['hash' => array_first($discount['voucherHash'])]);
-                    if( $voucher->hasError == true ) {
-                        return $voucher;
-                    }
                     if ($previewFactor->hasError == true) {
-                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor,$row);
+                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor, $row,$issueData);
                     }
                     if (empty($previewFactor->result)) {
                         dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
@@ -277,7 +278,7 @@ class master extends Command
 
     public function issueInvoice($row)
     {
-        $haveTollExemption= $this->haveTollExemption($row['license']);
+        $haveTollExemption = $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
         }
@@ -354,7 +355,7 @@ class master extends Command
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
         $invoiceLog['user_id'] = $row['issuer_user_id'];
         $invoiceLog['price'] = $row['gateway_price'];
-        $invoiceLog['price_discount'] = $haveTollExemption==true?  $row['gateway_price']:$calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
+        $invoiceLog['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
         $invoiceLog['ocr_id'] = $row['ocr_id'];
         $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
         $invoiceLog['created_at'] = Carbon::now();
