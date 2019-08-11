@@ -116,6 +116,10 @@ class payBack extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
+        $user = Fanapium::_()->getUserProfile();
+        if ($user == null || $user->hasError == true) {
+            return $user;
+        }
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 if (!empty($row->pay_back_license)) {
@@ -152,7 +156,7 @@ class payBack extends Command
                         $charged=0;
                         $increaseCredit = Fanapium::_()->increaseCredit([
                             'amount' => $row->gateway_price,
-                            'userId' => $row->issuer_user_id,
+                            'userId' => (int)$user->result->userId,
                             'wallet' => 'SEPANDAR_WALLET',
                             'billNumber' => $payment_id,
                             'description' => 'Sepandar'
@@ -160,7 +164,6 @@ class payBack extends Command
                         if ($increaseCredit->hasError == false) {
                             $charged = 1;
                         }
-
                         $selfDeclaration = [
                             'provider_id' => (int)$row->user_id,
                             'bill_number' => $payment_id,
