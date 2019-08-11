@@ -179,7 +179,6 @@ class payBack extends Command
                             'updated_at' => Carbon::now()
                         ];
                         try {
-
                             SelfDeclaration::insert($selfDeclaration);
 
                             DB::table('payment_uniques')->insert([
