@@ -40,12 +40,6 @@ class noSelfDeclaration extends Command
         parent::__construct();
     }
 
-    function addUsedTraverse($data)
-    {
-        TraverserDelegationUse::_()->insertRow($data);
-        master::_()->ocrChangeStatus($data['id'], 'white');
-    }
-
     /**
      * Execute the console command.
      *
@@ -144,12 +138,14 @@ class noSelfDeclaration extends Command
                             master::_()->blackGrayStatus($row);
                         } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
-                            $this->addUsedTraverse([
+                            $haveTollExemption = master::_()->haveTollExemption($row->license);
+
+                            TraverserDelegationUse::_()->insertRow([
                                 'ocr_id' => $row->id,
                                 'sso_id' => $row->sso_id,
                                 'issuer_id' => $row->issuer_id,
                                 'traverse_time' => $row->ocr_traverse_time,
-                                'price' => $row->gateway_price,
+                                'price' => $haveTollExemption == true ? 0 : $invoiceLog['price'] - $invoiceLog['price_discount'],
                                 'gateway_serial' => $row->gateway,
                             ]);
                             if (count($calculateDiscount)) {
@@ -163,6 +159,7 @@ class noSelfDeclaration extends Command
                         master::_()->blackGrayStatus($row);
                 }
             }
+
         }
         echo $log . count($rows) . " time : " . (time() - $time) . " s";
     }

@@ -116,12 +116,16 @@ class payBack extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
+        $user = Fanapium::_()->getUserProfile();
+        if ($user == null || $user->hasError == true) {
+            return $user;
+        }
         if ($traverseOcrs->isNotEmpty()) {
             foreach ($traverseOcrs as $row) {
                 if (!empty($row->pay_back_license)) {
                     $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
                     if (!empty($getAmount)) {
-                        $totalAmount=$getAmount->amount;
+                        $totalAmount = $getAmount->amount;
                     }
                     if ($totalAmount >= $row->gateway_price) {
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
@@ -138,7 +142,10 @@ class payBack extends Command
                         if (!empty($thingCreate->error) && $thingCreate->error != 'conflict_thing_username') {
                             $thingGet = Fanapium::_()->getThingsByIdenty('name', $row->license);
                             if (!empty($thingGet->error)) {
-                                dd('things Error!!!', $thingCreate, $thingGet);
+                                if ($thingGet->error != 'conflict_thing_username') {
+                                    DB::rollback();
+                                    dd('things Error!!!', $thingCreate, $thingGet);
+                                }
                             }
                         }
 
@@ -146,11 +153,10 @@ class payBack extends Command
                         if (!$checkLicense) {
                             TraverserLicense::_()->insertRow(['license' => $row->license]);
                         }
-
-                        $charged = 0;
+                        $charged=0;
                         $increaseCredit = Fanapium::_()->increaseCredit([
                             'amount' => $row->gateway_price,
-                            'userId' => $row->user_id,
+                            'userId' => (int)$user->result->userId,
                             'wallet' => 'SEPANDAR_WALLET',
                             'billNumber' => $payment_id,
                             'description' => 'Sepandar'
@@ -173,7 +179,6 @@ class payBack extends Command
                             'updated_at' => Carbon::now()
                         ];
                         try {
-
                             SelfDeclaration::insert($selfDeclaration);
 
                             DB::table('payment_uniques')->insert([

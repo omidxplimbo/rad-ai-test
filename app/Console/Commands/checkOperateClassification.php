@@ -43,17 +43,22 @@ class checkOperateClassification extends Command
         $division = 0;
         $providers = CheckOperateSharing::where('percent', '<>', 0)->get()->toArray();
         $traverseOcrs = [];
-        /*
-         * check if exists ocr, dosent need to check traverse_ocrs table
-         */
+        $query = DB::table('traverse_ocrs')
+            ->leftJoin('check_operate_classifications', 'check_operate_classifications.ocr_id', '=', 'traverse_ocrs.id')
+            ->whereNull('check_operate_classifications.ocr_id')
+            ->where('traverse_ocrs.state', 'check_operate')
+            ->whereDate('traverse_time', '>=', self::DATE);
+
+        $countOcrs = $query
+            ->count();
+
+        if ($countOcrs <= $chunk) {
+            $chunk = $countOcrs;
+        }
 
         foreach ($providers as $xx => $provider) {
-            $limit = ($provider['percent'] * $chunk) / 100;
-            $rows = DB::table('traverse_ocrs')
-                ->leftJoin('check_operate_classifications', 'check_operate_classifications.ocr_id', '=', 'traverse_ocrs.id')
-                ->whereNull('check_operate_classifications.ocr_id')
-                ->where('traverse_ocrs.state', 'check_operate')
-                ->whereDate('traverse_time', '>=', self::DATE)
+            $limit = ceil(($provider['percent'] * $chunk) / 100);
+            $rows =$query
                 ->offset($division)
                 ->limit($limit)
                 ->pluck('traverse_ocrs.id')
