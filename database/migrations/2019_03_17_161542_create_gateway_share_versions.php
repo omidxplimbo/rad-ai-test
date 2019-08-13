@@ -19,6 +19,7 @@ class CreateGatewayShareVersions extends Migration
             $table->enum('type',['percent','price']);
             $table->integer('amount');
             $table->integer('gateway_serial');
+            $table->integer('freeway_amount');
             $table->integer('version')->default(1);
             $table->integer('author_id');
             $table->timestamps();

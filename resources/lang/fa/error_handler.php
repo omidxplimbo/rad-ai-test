@@ -10,6 +10,7 @@ return [
     'ORA-01400' => 'فیلد #field الزامیست' ,
     'ORA-01438' => 'تعداد کاراکتر وارد شده بیش از حد مجاز است' ,
     'ORA-01722' => 'مقدار وارد شده معتبر نمی باشد و می بایست عدد باشد' ,
+    'ORA-02292' =>  'فیلد #field نامعتبر می باشد' ,
 
     /*
      * Unique
@@ -19,6 +20,7 @@ return [
     //gateway table
     'GATEWAYS_NAME_UK' => 'نام دروازه',
     'GATEWAYS_SERIAL_UK' => 'سریال دروازه',
+     'GATEWAYS_FREEWAY_SERIAL_FK'=>'سریال آزاد راه',
 
     //tsps table
     'TSPS_NAME_UK' => 'نام tsp',
@@ -157,6 +159,20 @@ return [
 
     //discount_package_gateways table
     'DISC_PAC_GATE_GAT_SE_FK' => 'سریال دروازه',
+
+    //freeways table
+    'FREEWAYS_SERIAL_UK' => 'سریال آزاد راه',
+    'FREEWAYS_NAME_UK' => 'نام آزاد راه',
+
+    //segments table
+//    'SEGMENTS_SERIAL_UK' => 'سریال قطعه',
+//    'SEGMENTS_NAME_UK' => 'نام قطعه',
+//    'SEGMENT_FREEWA_SERIA_FK' =>'سریال آزاد راه',
+//    'GATEW_SEGMENT_SERIA_FK' =>'سریال قطعه',
+//    ORETCS2_GATEWAYS_SERIAL_UK
+
+    //toll_exemption table
+    'TOL_EXEMPTION_LICENS_UK' => 'پلاک',
 
     /*
     * Exception

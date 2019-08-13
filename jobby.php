@@ -73,4 +73,18 @@ $jobby->add('checkOperateClassification', [
     'enabled' => true
 ]);
 
+$jobby->add('assginedToClassification', [
+    'command' => 'php artisan assginedToClassification:start 1000',
+    'schedule' => '* * * * *',
+    'output' => 'logs/assginedToClassification.log',
+    'enabled' => true
+]);
+
+$jobby->add('assginedToClassificationStatus', [
+    'command' => 'php artisan assginedToClassificationStatus:start 1000',
+    'schedule' => '* * * * *',
+    'output' => 'logs/assginedToClassificationStatus.log',
+    'enabled' => true
+]);
+
 $jobby->run();

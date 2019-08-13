@@ -64,6 +64,7 @@ class assginedToClassificationStatus extends Command
                     $traverseOcr = TraverseOcr::where('id', $item->ocr_id)
                         ->where('state', 'check_operate')
                         ->first();
+                    CheckOperateClassification::where(['ocr_id' => $item->ocr_id])->update(['license' => $item->license]);
                     if ($item->status == 'accept') {
                         $validationLicense = CheckOperateClassification::_()->validationLicense($item->license);
                         if ($validationLicense == 'valid') {
@@ -99,7 +100,7 @@ class assginedToClassificationStatus extends Command
                                             ->where('id', $item->ocr_id)->delete();
                                     }
                                 }
-                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null]);
+                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null,'traverse_time'=>Carbon::now()]);
                             }
                         }
 

@@ -41,15 +41,17 @@ class assginedToClassification extends Command
      */
     public function handle()
     {
+        $prefix = config('database.connections.oracle.prefix');
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
-        $classificationOcrIds = DB::table('check_operate_classifications')->pluck('ocr_id')->toArray();
         $rows = DB::table('assigned_operator_packages')
-            ->whereRaw(" (( admin_check <> '1' and end_of_work= '1' and  status <> 'unknown') or (admin_check <> '1' and end_of_work <> '1' and status <> 'unknown') )")
+            ->leftJoin("check_operate_classifications","check_operate_classifications.ocr_id","=","assigned_operator_packages.traverse_ocr_id")
+            ->whereRaw(" (( admin_check <> '1' and end_of_work= '1' and  {$prefix}assigned_operator_packages.status <> 'unknown') or (admin_check <> '1' and end_of_work <> '1' and {$prefix}assigned_operator_packages.status <> 'unknown') )")
             ->where('send', 0)
-            ->whereNotIn('traverse_ocr_id',$classificationOcrIds)
+            ->whereNull('ocr_id')
             ->limit($chunk)
             ->pluck('traverse_ocr_id')->toArray();
         if (count($rows)) {
+            DB::beginTransaction();
             try {
                 foreach ($rows as $ocr_id) {
                     $dataCheckOperateClassifications[] = [
@@ -62,11 +64,10 @@ class assginedToClassification extends Command
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now(),
                     ];
-                    DB::table('assigned_operator_packages')
-                        ->where(['traverse_ocr_id' => $ocr_id])
-                        ->update(['send' => 1]);
-
                 }
+                DB::table('assigned_operator_packages')
+                    ->whereIn('traverse_ocr_id' , $rows)
+                    ->update(['send' => 1]);
                 DB::table('check_operate_classifications')->insert($dataCheckOperateClassifications);
                 DB::commit();
             } catch (\Exception $e) {

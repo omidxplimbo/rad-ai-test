@@ -39,12 +39,6 @@ class selfDeclaration extends Command
         parent::__construct();
     }
 
-    function addUsedTraverse($data)
-    {
-        TraverserDelegationUse::_()->insertRow($data);
-        $this->ocrChangeStatus($data['id'], 'white');
-    }
-
 
     /**
      * Execute the console command.
