@@ -155,7 +155,6 @@ return [
 
     //discount_package table
     'DISCO_PACKA_PACK_NA_UK' => 'نام بسته',
-    'DISCO_PACKA_VOUC_HA_UK' => 'کد تخفیف',
 
     //discount_package_gateways table
     'DISC_PAC_GATE_GAT_SE_FK' => 'سریال دروازه',
