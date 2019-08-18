@@ -255,7 +255,7 @@ return [
         'voucher_hash' => 'کد تخفیف',
         'sepandar_share' => 'سهم سپندار',
         'gateway_share' => 'سهم ازاد راه',
-        'traverse_count' => 'تعداد راه',
+        'traverse_count' => 'تعداد تردد',
         'traverse_from_state' => 'وضعیت تاریخ تردد از',
         'traverse_to_state'=> 'وضعیت تاریخ تردد تا',
         'traverse_from_date'=> 'تاریخ تردد از',
