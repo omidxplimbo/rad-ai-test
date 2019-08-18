@@ -318,6 +318,7 @@ return [
                 'service_set_lists' => 'لیست ساعت سانس ها' ,
                 'service_set_store' => 'ذخیره ساعت سانس ها' ,
                 'service_lists' => 'لیست سرویس ها',
+                'service_lists_options' => 'سرویس ها در فرم',
                 'service_store' => 'ذخیره سرویس ها',
                 'service_pdf_export' => 'خروجی PDF سرویس ها',
                 'service_deactive_section' => 'غیرفعال کردن جایگاه برای سرویس',
