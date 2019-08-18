@@ -233,7 +233,7 @@ class master extends Command
 //                'userId' => $row['issuer_user_id'],
                 'verifyNeeded' => 'false',
                 'guild_code' => 'TRANSPORTATION_GUILD',
-                'voucherHash' => self::TOLL_EXEMPTION_DISCOUNT,
+                'voucherHash' => [self::TOLL_EXEMPTION_DISCOUNT],
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
