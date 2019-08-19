@@ -144,6 +144,7 @@ return [
                 'user_edit' => 'نمایش فرم ویرایش کاربران' ,
                 'user_update' => 'ویرایش کاربران' ,
                 'user_business' => 'کسب و کارهای کاربر' ,
+                'user_handshake' => 'ورود با OTP با سرور',
                 'walls' => 'پیشخوان',
                 'wall_like' => 'لایک پیشخوان',
                 'admin_walls' => 'پیشخوان سازمانی',
