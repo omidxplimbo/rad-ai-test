@@ -18,6 +18,7 @@ class CreateTollPrices extends Migration
             $table->decimal('price');
             $table->integer('gateway_serial');
             $table->integer('vehicle_class');
+            $table->integer('weight');
             $table->integer('version')->default(1);
             $table->integer('product_id')->unique();
             $table->timestamps();
