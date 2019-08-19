@@ -59,6 +59,7 @@ class selfDeclaration extends Command
             'traverse_ocrs.license',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
+            'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
             'toll_prices.price as gateway_price',
             'toll_prices.gateway_serial as gateway'
         ];

@@ -61,6 +61,7 @@ class noSelfDeclaration extends Command
             'traverser_states.issuer_id',
             'traverser_states.issuer_user_id',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
+            'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
             'toll_prices.price as gateway_price',
             'toll_prices.gateway_serial as gateway',
             'traverser_states.delegation',
