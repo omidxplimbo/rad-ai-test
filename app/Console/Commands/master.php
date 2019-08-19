@@ -25,7 +25,7 @@ class master extends Command
     const SELF_DECLARATION_DEADLINE_THIRD = 12;
     const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
-    const TOLL_EXEMPTION_DISCOUNT = 'T6DD2L4IMPNL';//todo
+    const TOLL_EXEMPTION_DISCOUNT = 'RGQXTZOVO364';//todo
 
     private static $_instance = null;
 
