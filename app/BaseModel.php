@@ -41,8 +41,10 @@ class BaseModel extends Model
                 $messages
             ];
         }
-
-        $result =  !empty($data['data']) ? $data['data']->toArray() : [] ;
+        if(!is_array($data['data'])){
+            $data['data'] = $data['data']->toArray();
+        }
+        $result = !empty($data['data']) ? $data['data'] : [] ;
         if(!empty($result) && !is_array($result)){
             $result = [
                 $result
