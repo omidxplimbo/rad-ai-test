@@ -41,19 +41,12 @@ class BaseModel extends Model
                 $messages
             ];
         }
-
-        $result =  !empty($data['data']->toArray()) ? $data['data']->toArray() : [] ;
-        if(!empty($result) && !is_array($result)){
-            $result = [
-                $result
-            ];
-        }
         return (object)[
             'hasError' => !empty($messages) ? true : false,
             'message' => !empty($messages) ? $messages : [],
             'aggregations' => !empty($data['aggregations']) ? $data['aggregations'] : 0,
             'count' => !empty($data['count']) ? $data['count'] : 0,
-            'result' => $result
+            'result' => $data['data']
         ];
     }
 
