@@ -46,7 +46,7 @@ class BaseModel extends Model
             'message' => !empty($messages) ? $messages : [],
             'aggregations' => !empty($data['aggregations']) ? $data['aggregations'] : 0,
             'count' => !empty($data['count']) ? $data['count'] : 0,
-            'result' => $data['data']
+            'result' => (!empty($data['data'])) ? $data['data'] : []
         ];
     }
 
