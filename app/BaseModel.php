@@ -42,7 +42,7 @@ class BaseModel extends Model
             ];
         }
 
-        $result =  !empty($data['data']->toArray()) ? $data['data']->toArray() : [] ;
+        $result =  !empty($data['data']) ? $data['data']->toArray() : [] ;
         if(!empty($result) && !is_array($result)){
             $result = [
                 $result
