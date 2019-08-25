@@ -25,7 +25,7 @@ class master extends Command
     const SELF_DECLARATION_DEADLINE_THIRD = 12;
     const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
-    const TOLL_EXEMPTION_DISCOUNT = 'T6DD2L4IMPNL';//todo
+    const TOLL_EXEMPTION_DISCOUNT = 'RGQXTZOVO364';//todo
 
     private static $_instance = null;
 
@@ -394,13 +394,6 @@ class master extends Command
 
     function blackGrayStatus($row)
     {
-        $ocrVersion = DB::table('traverse_ocrs_versions')
-            ->select('id', 'traverse_time')
-            ->where('id', $row->id)
-            ->where('version', 0)
-            ->first();
-
-        $traverseTime = !empty($ocrVersion) ? $ocrVersion->traverse_time : $row->ocr_traverse_time;
         $first_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
         $second_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
         $third_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
@@ -424,7 +417,7 @@ class master extends Command
                 'vehicle_class' => $row->vehicle_class,
                 'event_id' => $row->event_id,
                 'price' => $row->gateway_price,
-                'traverse_time' => $traverseTime,
+                'traverse_time' => $row->ocr_orginal_traverse_time,
                 'gateway' => $row->gateway
             ]),
         ];

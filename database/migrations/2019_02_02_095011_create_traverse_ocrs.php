@@ -21,6 +21,7 @@ class CreateTraverseOcrs extends Migration
             $table->integer('license');
             $table->integer('license_validate')->default(0);
             $table->timestamp('traverse_time');
+            $table->timestamp('orginal_traverse_time')->nullable();
             $table->integer('gateway_serial');
             $table->string('event_id')->nullable(false)->unique();
             $table->integer('accuracy_front_license')->nullable();
