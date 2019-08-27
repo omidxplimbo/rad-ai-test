@@ -17,8 +17,8 @@ class CreateFreeways extends Migration
             $table->increments('id');
             $table->integer('serial')->unique();
             $table->string('name')->unique();
-            $table->string('tsp');
-            $table->string('company');
+            $table->string('tsp_sso_id');
+            $table->string('company_sso_id');
             $table->string('status')->nullable()->default(1);
             $table->timestamps();
             $table->foreign('tsp')->references('sso_id')->on('pod_businesses');

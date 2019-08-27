@@ -26,6 +26,7 @@ class CreatePodBusinesses extends Migration
             $table->integer('serial')->nullable()->unique();
             $table->string('client_secret')->nullable(false);
             $table->integer('minimum_price')->nullable(false);
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }

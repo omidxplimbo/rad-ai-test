@@ -14,12 +14,10 @@ class CreateGateways extends Migration
     {
         Schema::create('gateways', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('segment_serial');
             $table->string('name')->unique();
             $table->integer('serial')->unique();
             $table->string('latitude')->nullable(false);
             $table->string('longitude')->nullable(false);
-            $table->foreign('segment_serial')->references('serial')->on('segments');
             $table->timestamps();
         });
     }
