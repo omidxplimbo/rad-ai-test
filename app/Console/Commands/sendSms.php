@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Fanap\Platform\shared\Police;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class sendSms extends Command
 {
@@ -72,7 +73,8 @@ class sendSms extends Command
 		                if(!empty($policeResult->id)){
 				    //echo "\n " . ($n++) . " : " . $policeResult->id;
 		                    DB::table('sms_message_queues')->where('id',$policeResult->message_id)->update([
-		                        'status' => $policeResult->id
+		                        'status' => $policeResult->id,
+		                        'send_date' => Carbon::now()
 		                    ]);
 				    $inserted++;
 		                }else{

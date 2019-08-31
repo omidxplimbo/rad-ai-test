@@ -75,30 +75,14 @@ class assginedToClassificationStatus extends Command
                                 TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
                             } else {
                                 if ($traverseOcr['status'] == 'white') {
-                                    $invoiceLogs = DB::table('invoice_logs')
-                                        ->where('ocr_id', $item->ocr_id)
-                                        ->first();
+                                    DB::table('invoice_logs')
+                                        ->where('ocr_id',$item->ocr_id)->delete();
 
-                                    if (!empty($invoiceLogs)) {
-                                        DB::table('invoice_logs')
-                                            ->where('ocr_id', $item->ocr_id)->delete();
-                                    }
-                                    $selfDeclaration = DB::table('self_declarations')
-                                        ->where('ocr_id', $item->ocr_id)
-                                        ->first();
+                                    DB::table('self_declarations')
+                                        ->where('ocr_id',$item->ocr_id)->update(['ocr_id'=>null]);
 
-                                    if (!empty($selfDeclaration)) {
-                                        DB::table('self_declarations')
-                                            ->where('ocr_id', $item->ocr_id)->delete();
-                                    }
-                                    $traverserDelegationUses = DB::table('traverser_delegation_uses')
-                                        ->where('id', $item->ocr_id)
-                                        ->first();
-
-                                    if (!empty($traverserDelegationUses)) {
-                                        DB::table('traverser_delegation_uses')
-                                            ->where('id', $item->ocr_id)->delete();
-                                    }
+                                    DB::table('traverser_delegation_uses')
+                                        ->where('id', $item->ocr_id)->delete();
                                 }
                                 TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null,'traverse_time'=>Carbon::now()]);
                             }

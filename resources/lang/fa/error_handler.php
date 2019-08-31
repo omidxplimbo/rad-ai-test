@@ -80,6 +80,7 @@ return [
     //pod_business table
     'PO_BUSINESSE_SERIA_UK' => 'سریال کسب و کار',
     'PO_BUSINESS_BUSINE_ID_UK' => 'شناسه کسب و کار',
+    'PO_BUSINESS_SSO_ID' => 'شناسه sso',
 
 
     //license_tag table
@@ -162,6 +163,8 @@ return [
     //freeways table
     'FREEWAYS_SERIAL_UK' => 'سریال آزاد راه',
     'FREEWAYS_NAME_UK' => 'نام آزاد راه',
+    'FREEWAYS_TSP_FK' => 'سریال tsp',
+    'FREEWAYS_COMPANY_FK' => 'سریال شرکت آزادراهی',
 
     //segments table
 //    'SEGMENTS_SERIAL_UK' => 'سریال قطعه',
