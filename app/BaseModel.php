@@ -75,6 +75,7 @@ class BaseModel extends Model
 
     public function errorHandler($messages)
     {
+        dd($messages);
         $errorMessage = '';
         $errorCode = '';
         $prefix = strtoupper(config('database.connections.oracle.username'));
@@ -130,4 +131,29 @@ class BaseModel extends Model
         }
     }
 
+    function validationLicense($license)
+    {
+        $err = "valid";
+        if (strlen($license) != 9 || !is_numeric($license)) {
+            $err = "reject";
+        } else {
+            $part1 = substr($license, 0, 2);
+            $part2 = substr($license, 2, 2);
+            $part3 = substr($license, 4, 3);
+            $part4 = substr($license, 7, 2);
+            if (strpos($part1, '0') !== false) {
+                $err = "reject";
+            }
+            if (!($part2 >= 01 and $part2 <= 76)) {
+                $err = "reject";
+            }
+            if (strpos($part3, '0') !== false) {
+                $err = "reject";
+            }
+            if (!($part4 >= 10 and $part4 <= 99)) {
+                $err = "reject";
+            }
+        }
+        return $err;
+    }
 }
