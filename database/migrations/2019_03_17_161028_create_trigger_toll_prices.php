@@ -18,8 +18,8 @@ class CreateTriggerTollPrices extends Migration
 after update on ".$prefix."toll_prices
      for each row
         begin
-         insert into ".$prefix."toll_price_versions (id,price,gateway_serial,vehicle_class,weight,version,product_id,created_at,updated_at)  
-         values (:old.id,:old.price,:old.gateway_serial,:old.vehicle_class,:old.version,:old.weight,:old.product_id,:old.created_at,:old.updated_at) ;
+         insert into ".$prefix."toll_price_versions (id,price,gateway_serial,vehicle_class,weight,version,product_id,freeway_amount,created_at,updated_at)  
+         values (:old.id,:old.price,:old.gateway_serial,:old.vehicle_class,:old.version,:old.weight,:old.product_id,freeway_amount,:old.created_at,:old.updated_at) ;
     end;");
     }
 

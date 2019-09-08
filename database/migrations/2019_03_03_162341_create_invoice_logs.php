@@ -26,6 +26,7 @@ class CreateInvoiceLogs extends Migration
             $table->text('share');
             $table->integer('issuing')->default(0);
             $table->string('api_token');
+            $table->integer('version')->default(0);
             $table->timestamps();
         });
     }

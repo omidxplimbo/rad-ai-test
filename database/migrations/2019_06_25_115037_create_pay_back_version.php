@@ -17,7 +17,7 @@ class CreatePayBackVersion extends Migration
             $table->integer('id');
             $table->integer('license');
             $table->integer('amount');
-            $table->integer('version')->default(1);
+            $table->integer('version')->default(0);
             $table->unique(['id','version']);
             $table->timestamps();
         });

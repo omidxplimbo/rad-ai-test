@@ -179,8 +179,8 @@ return [
         App\Providers\AuthServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
+        App\Providers\TelescopeServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-
     ],
 
     /*
@@ -230,7 +230,9 @@ return [
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
         'PDF' => niklasravnsborg\LaravelPdf\Facades\Pdf::class,
-        'QRCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class
+        'QRCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
+
+
     ],
 
 ];

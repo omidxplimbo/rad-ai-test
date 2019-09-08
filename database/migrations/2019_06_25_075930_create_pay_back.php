@@ -16,8 +16,8 @@ class CreatePayBack extends Migration
         Schema::create('pay_back', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('license')->unique();
-            $table->integer('amount');
-            $table->integer('version')->default(1);
+            $table->integer('amount')->default(0);
+            $table->integer('version')->default(0);
             $table->unique(['id','license']);
             $table->timestamps();
         });
