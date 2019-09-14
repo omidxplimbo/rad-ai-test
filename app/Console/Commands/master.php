@@ -187,6 +187,8 @@ class master extends Command
                                 if ($row->vehicle_class == $discountPackage['vehicle_class']) {
                                     $includeDiscount = true;
                                 }
+                            }else{
+                                $includeDiscount = true;
                             }
                             if ($includeDiscount) {
                                 $includeIssuerDiscount = false;
@@ -236,12 +238,12 @@ class master extends Command
 
             $previewFactor = Fanapium::_()->issueInvoice([
                 'products' => [[
-                    'id' => $row['product_id'],//ToDO
+                    'id' => $row['product_id'],
                     'price' => $row['gateway_price'],
                     'count' => 1,
                     'description' => 'تردد ' . $row['ocr_id']
                 ]],
-//                'userId' => $row['issuer_user_id'],
+//                'userId' => $row['issuer_user_id'],//ToDO
                 'verifyNeeded' => 'false',
                 'guild_code' => 'TRANSPORTATION_GUILD',
                 'voucherHash' => [self::TOLL_EXEMPTION_DISCOUNT],
@@ -270,12 +272,12 @@ class master extends Command
                     }
                     $issueData = [
                         'products' => [[
-                            'id' => $row['product_id'],//ToDO
+                            'id' => $row['product_id'],
                             'price' => $row['gateway_price'],
                             'count' => 1,
                             'description' => 'تردد ' . $row['ocr_id']
                         ]],
-//                        'userId' => $getUser->id,
+//                        'userId' => $getUser->id,//ToDO
                         'verifyNeeded' => 'false',
                         'guild_code' => 'TRANSPORTATION_GUILD',
                         'voucherHash' => $discount['voucherHash'],
