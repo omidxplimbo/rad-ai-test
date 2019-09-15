@@ -444,6 +444,7 @@ class master extends Command
         } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
             if ($fourth_time < $checkPassedDate) {//15 days
                 $status = 'black';
+                $message['type'] = 'sepandar5';
             } elseif ($third_time < $checkPassedDate) {//12 days
                 $status = 'purple';
                 $message['type'] = 'sepandar4';

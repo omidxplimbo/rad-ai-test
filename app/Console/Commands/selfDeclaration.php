@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Cms\Packages\traverser\TraverserDelegationUse;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -101,6 +102,11 @@ class selfDeclaration extends Command
         $ocrRecords = [];
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
+                $user=Fanapium::_()->getUserById( $row->issuer_user_id);
+                if (!empty($user->error)) {
+                    dd('user_id invalid'.$row);
+                }
+                $row->issuer_id=$user->id;
                 $discounts = master::_()->listAvailableDiscountPacakages($row);
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
                 $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
@@ -109,6 +115,7 @@ class selfDeclaration extends Command
                 $ocrRecords[$row->ocr_id]['product_id'] = $row->product_id;
                 $ocrRecords[$row->ocr_id]['bill_number'] = $row->bill_number;
                 $ocrRecords[$row->ocr_id]['issuer_user_id'] = $row->issuer_user_id;
+                $ocrRecords[$row->ocr_id]['issuer_id'] = $row->issuer_id;
                 $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
                 $ocrRecords[$row->ocr_id]['gateway_serial'] = $row->gateway;
                 $ocrRecords[$row->ocr_id]['license'] = $row->license;
