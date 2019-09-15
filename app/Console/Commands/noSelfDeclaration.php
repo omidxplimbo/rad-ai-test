@@ -120,12 +120,12 @@ class noSelfDeclaration extends Command
 
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
                 $invoiceLog = master::_()->issueInvoice((array)$row);
+                DB::table('invoice_logs')->insert($invoiceLog);
                 switch ($row->state) {
                     case 'green' :
                         if (count($calculateDiscount)) {
                             master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
                         }
-                        DB::table('invoice_logs')->insert($invoiceLog);
                         master::_()->ocrChangeStatus($row->id, 'white');
                         break;
                     case 'red' :
@@ -152,7 +152,6 @@ class noSelfDeclaration extends Command
                             if (count($calculateDiscount)) {
                                 master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
                             }
-                            DB::table('invoice_logs')->insert($invoiceLog);
                             @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }
                         break;
