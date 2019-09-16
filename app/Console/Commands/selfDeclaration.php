@@ -134,7 +134,9 @@ class selfDeclaration extends Command
                 try {
                     foreach ($ocrRecord['self_declarations'] as $self) {
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
-                        break;
+                        if ($usedSelf[$ocrRecord['ocr_id']]) {
+                            break;
+                        }
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
                         DB::table('invoice_logs')->insert($invoiceLog);

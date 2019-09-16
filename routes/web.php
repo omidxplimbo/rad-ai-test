@@ -65,4 +65,9 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
+    Route::get('self_declaration_to_pay_back',function (\Illuminate\Http\Request $request){
+        Artisan::call('selfDeclarationToPayBack:start',[
+            'counter' => $request->get('counter')
+        ]);
+    });
 });

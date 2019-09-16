@@ -26,6 +26,7 @@ class CreateSelfDeclarations extends Migration
             $table->string('payment_id')->nullable(false);
             $table->integer('vehicle_class');
             $table->string('type')->nullable(false);
+            $table->string('pay_back')->nullable()->default(0);
             $table->timestamps();
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
