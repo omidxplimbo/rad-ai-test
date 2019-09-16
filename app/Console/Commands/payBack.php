@@ -131,7 +131,8 @@ class payBack extends Command
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
-                            dd('payment_id not unique!!!', $checkPaymentId);
+                            echo 'payment_id not unique!!!', $checkPaymentId. "\n";
+                            continue;
                         }
 
                         $thingCreate = Fanapium::_()->createThings([
@@ -144,7 +145,8 @@ class payBack extends Command
                             if (!empty($thingGet->error)) {
                                 if ($thingGet->error != 'conflict_thing_username') {
                                     DB::rollback();
-                                    dd('things Error!!!', $thingCreate, $thingGet);
+                                    echo 'things Error!!!'. "\n";
+                                    continue;
                                 }
                             }
                         }
@@ -153,7 +155,7 @@ class payBack extends Command
                         if (!$checkLicense) {
                             TraverserLicense::_()->insertRow(['license' => $row->license]);
                         }
-                        $charged=0;
+                        $charged = 0;
                         $increaseCredit = Fanapium::_()->increaseCredit([
                             'amount' => $row->gateway_price,
                             'userId' => (int)$user->result->userId,
@@ -193,7 +195,8 @@ class payBack extends Command
                             DB::commit();
                         } catch (\Exception $e) {
                             DB::rollback();
-                            dd('SelfDeclaration update Error!!!', $e->getMessage());
+                            echo 'SelfDeclaration update Error!!!'. json_encode($e->getMessage()). "\n";
+                            continue;
                         }
                     }
                 }

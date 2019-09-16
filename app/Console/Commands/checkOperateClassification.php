@@ -86,7 +86,6 @@ class checkOperateClassification extends Command
                 DB::table('check_operate_classifications')->insert($data);
                 DB::commit();
             } catch (\Exception $e) {
-                dd($e->getMessage());
                 DB::rollback();
             }
         }

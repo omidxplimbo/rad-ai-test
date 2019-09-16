@@ -85,7 +85,6 @@ class sendSms extends Command
 				var_dump($policeResults);
 			}
 		    } catch ( \Exception $e) {
-			//dd($e->getMessage());
 		    }
 		    $time = time() - $startTime;
 		    echo $log . "count : $count inserted ; $inserted time : $time s\n";

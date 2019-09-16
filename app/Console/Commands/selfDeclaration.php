@@ -100,14 +100,16 @@ class selfDeclaration extends Command
             ->get();
 
         $ocrRecords = [];
+
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                $user=Fanapium::_()->getUserById( $row->issuer_user_id);
+                $user = Fanapium::_()->getUserById($row->issuer_user_id);
                 if (!empty($user->error)) {
-                    dd('user_id invalid'.$row);
+                    echo 'user_id invalid' . json_encode($row);
+                    continue;
                 }
-                $row->issuer_id=$user->id;
-                $discounts = master::_()->listAvailableDiscountPacakages($row);
+                $row->issuer_id = $user->id;
+                $discounts = master::_()->listAvailableDiscountPackages($row);
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
                 $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
                 $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
@@ -131,22 +133,21 @@ class selfDeclaration extends Command
                 DB::beginTransaction();
                 try {
                     foreach ($ocrRecord['self_declarations'] as $self) {
-                        try {
-                            $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
-                        } catch (\Exception $e) {
-                        }
+                        $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
+                        break;
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
                         DB::table('invoice_logs')->insert($invoiceLog);
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
-                            master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
+                            master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                         }
                     }
                     DB::commit();
                 } catch (\Exception $e) {
                     DB::rollback();
-                    dd($e->getMessage(), $row);
+                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
+                    continue;
                 }
             }
         }

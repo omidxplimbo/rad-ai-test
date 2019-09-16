@@ -87,7 +87,7 @@ class master extends Command
     }
 
 
-    public function listAvailableDiscountPacakages($row)
+    public function listAvailableDiscountPackages($row)
     {
         $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
         $discountPackages = [];
@@ -223,13 +223,13 @@ class master extends Command
     public function calculateDiscount($row)
     {
         $maxDiscount = (60 * $row['gateway_price']) / 100;
-        $usesPacakagesBulkArray = [];
+        $usesPackagesBulkArray = [];
         $sepandarAmount = 0;
         $gatewayAmount = 0;
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if ($haveTollExemption == true) {
 
-            $usesPacakagesBulkArray[] = [
+            $usesPackagesBulkArray[] = [
                 'ocr_id' => $row['ocr_id'],
                 'discount_package_id' => 0,
                 'created_at' => Carbon::now(),
@@ -250,17 +250,16 @@ class master extends Command
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
-                dd('previewFactor result hasError true', $previewFactor, $row);
+                echo 'previewFactor result hasError true',json_encode($previewFactor),json_encode($row). "\n";
             }
             if (empty($previewFactor->result)) {
-                dd('previewFactor dosent result', $previewFactor);
+                echo 'previewFactor dosent result',json_encode($previewFactor),json_encode($row). "\n";
             }
-
         } else {
 
             if (count($row['discounts'])) {
                 foreach ($row['discounts'] as $package_id => $discount) {
-                    $usesPacakagesBulkArray[] = [
+                    $usesPackagesBulkArray[] = [
                         'ocr_id' => $row['ocr_id'],
                         'discount_package_id' => $package_id,
                         'created_at' => Carbon::now(),
@@ -285,10 +284,12 @@ class master extends Command
                     ];
                     $previewFactor = Fanapium::_()->issueInvoice($issueData);
                     if ($previewFactor->hasError == true) {
-                        dd('previewFactor result hasError true', $discount['voucherHash'], $previewFactor, $row, $issueData);
+                        echo 'previewFactor result hasError true',json_encode($previewFactor),json_encode($row). "\n";
+                        continue;
                     }
                     if (empty($previewFactor->result)) {
-                        dd('previewFactor dosent result', $discount['voucherHash'], $previewFactor);
+                        echo 'previewFactor dosent result',json_encode($previewFactor),json_encode($row). "\n";
+                        continue;
                     }
 
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
@@ -312,13 +313,13 @@ class master extends Command
         return [
             'sepandarAmount' => $sepandarAmount,
             'gatewayAmount' => $gatewayAmount,
-            'usesPacakages' => $usesPacakagesBulkArray
+            'usesPackages' => $usesPackagesBulkArray
         ];
     }
 
-    public function usesDiscountPackages($usesPacakages)
+    public function usesDiscountPackages($usesPackages)
     {
-        DB::table('discount_package_uses')->insert($usesPacakages);
+        DB::table('discount_package_uses')->insert($usesPackages);
     }
 
     public function issueInvoice($row)

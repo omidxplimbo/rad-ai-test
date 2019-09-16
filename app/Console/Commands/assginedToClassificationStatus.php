@@ -76,15 +76,18 @@ class assginedToClassificationStatus extends Command
                             } else {
                                 if ($traverseOcr['status'] == 'white') {
                                     DB::table('invoice_logs')
-                                        ->where('ocr_id',$item->ocr_id)->delete();
+                                        ->where('ocr_id', $item->ocr_id)->update(['deleted' => 1]);
 
                                     DB::table('self_declarations')
-                                        ->where('ocr_id',$item->ocr_id)->update(['ocr_id'=>null]);
+                                        ->where('ocr_id', $item->ocr_id)->update(['ocr_id' => null]);
 
                                     DB::table('traverser_delegation_uses')
                                         ->where('id', $item->ocr_id)->delete();
+
+                                    DB::table('discount_package_uses')
+                                        ->where('ocr_id', $item->ocr_id)->delete();
                                 }
-                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null,'traverse_time'=>Carbon::now()]);
+                                TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'accept', 'status' => null, 'traverse_time' => Carbon::now()]);
                             }
                         }
 
@@ -93,30 +96,17 @@ class assginedToClassificationStatus extends Command
 
                     if ($item->status == 'reject') {
                         if ($traverseOcr['status'] == 'white') {
-                            $invoiceLogs = DB::table('invoice_logs')
-                                ->where('ocr_id', $item->ocr_id)
-                                ->first();
-                            if (!empty($invoiceLogs)) {
+                            DB::table('invoice_logs')
+                                ->where('ocr_id', $item->ocr_id)->update(['deleted' => 1]);
 
-                                DB::table('invoice_logs')
-                                    ->where('ocr_id', $item->ocr_id)->delete();
-                            }
-                            $selfDeclaration = DB::table('self_declarations')
-                                ->where('ocr_id', $item->ocr_id)
-                                ->first();
+                            DB::table('self_declarations')
+                                ->where('ocr_id', $item->ocr_id)->delete();
 
-                            if (!empty($selfDeclaration)) {
-                                DB::table('self_declarations')
-                                    ->where('ocr_id', $item->ocr_id)->delete();
-                            }
-                            $traverserDelegationUses = DB::table('traverser_delegation_uses')
-                                ->where('id', $item->ocr_id)
-                                ->first();
+                            DB::table('traverser_delegation_uses')
+                                ->where('id', $item->ocr_id)->delete();
 
-                            if (!empty($traverserDelegationUses)) {
-                                DB::table('traverser_delegation_uses')
-                                    ->where('id', $item->ocr_id)->delete();
-                            }
+                            DB::table('discount_package_uses')
+                                ->where('ocr_id', $item->ocr_id)->delete();
                         }
                         TraverseOcr::where('id', $item->ocr_id)->update(['state' => 'reject', 'status' => 'reject']);
                     }
@@ -133,7 +123,6 @@ class assginedToClassificationStatus extends Command
                 DB::commit();
             } catch (\Exception $e) {
                 DB::rollback();
-                dd($e->getMessage());
             }
         }
     }

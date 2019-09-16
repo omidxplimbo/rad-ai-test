@@ -194,7 +194,8 @@ class checkOperate extends Command
                             DB::commit();
                         } catch (\Exception $e) {
                             DB::rollback();
-                            dd($e->getMessage());
+                            echo 'exception => '.json_encode($e->getMessage()).' row => '.json_encode($row). "\n";
+                            continue;
                         }
                     }
                 }

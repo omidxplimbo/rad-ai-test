@@ -115,7 +115,7 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             foreach ($rows as $row) {
-                $discounts = master::_()->listAvailableDiscountPacakages($row);
+                $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
 
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
@@ -124,7 +124,7 @@ class noSelfDeclaration extends Command
                 switch ($row->state) {
                     case 'green' :
                         if (count($calculateDiscount)) {
-                            master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
+                            master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                         }
                         master::_()->ocrChangeStatus($row->id, 'white');
                         break;
@@ -150,7 +150,7 @@ class noSelfDeclaration extends Command
                                 'gateway_serial' => $row->gateway,
                             ]);
                             if (count($calculateDiscount)) {
-                                master::_()->usesDiscountPackages($calculateDiscount['usesPacakages']);
+                                master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                             }
                             @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }

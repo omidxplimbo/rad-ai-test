@@ -68,7 +68,7 @@ return [
     'TRAVER_LICEN_SS_ID_LICE_UK' => 'شناسه کاربر یا پلاک',//compand 2 column
 
     //tsp_configs table
-    'TS_CO_CA_SE_TS_SE_GA_SE_UK' => 'سریال دوربین یا tsp یا سریال دروازه ',//compand 3 column
+    'TS_CO_CA_SE_TS_SE_GA_SE_UK' => 'سریال دوربین',//compand 3 column
 
     //unassigned_tags table
     'UNASSIGNE_TAG_LICENS_UK' => 'پلاک',

@@ -55,7 +55,6 @@ class podInvoice extends Command
             ->join('invoice_logs', 'invoice_logs.ocr_id', '=', 'traverse_ocrs.id')
             ->where('traverse_ocrs.status','reject')
             ->get();
-            //dd(count($rows));
             $num = 0;
                 if ($rows->isNotEmpty()) {
                     foreach ($rows as $row) {
@@ -104,7 +103,6 @@ class podInvoice extends Command
 
             echo "\n " . json_encode($invoiceIdArray) . " \n";
 
-            dd(count($invoiceIdArray));
             */
 
 
@@ -124,8 +122,6 @@ class podInvoice extends Command
             $invoiceCount = 0;
             $payCount = 0;
             foreach ($podInvoices as $podInvoice) {
-//		dd(isset($podInvoice->invoice_id));
-//		dd($podInvoice->invoice_id);
                 $invoiceId = 0;
                 $bill_number = 0;
                 if (!isset($podInvoice->invoice_id)) {
