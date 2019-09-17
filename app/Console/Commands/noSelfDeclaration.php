@@ -79,7 +79,10 @@ class noSelfDeclaration extends Command
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
-            ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
+            ->join('gateway_shares', function ($join){
+                $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('gateway_shares.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
             ->join('pod_businesses', function ($join) {
                 $join->on('gateway_shares.business_id', '=', 'pod_businesses.business_id');
                 $join->where('pod_businesses.type', 'sepandar');
