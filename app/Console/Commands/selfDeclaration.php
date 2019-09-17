@@ -139,7 +139,10 @@ class selfDeclaration extends Command
                         }
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
+                     $invoiceLogs =  DB::table('invoice_logs')->where('ocr_id',$ocrRecord['ocr_id'])->first();
+                     if(empty($invoiceLogs)){
                         DB::table('invoice_logs')->insert($invoiceLog);
+                     }
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
                             master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);

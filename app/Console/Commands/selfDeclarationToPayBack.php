@@ -49,29 +49,33 @@ class selfDeclarationToPayBack extends Command
      */
     public function handle()
     {
+        $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
         $prefix = config('database.connections.oracle.prefix');
 
         $selects = [
             'id',
             'license',
-            'price'
+            'price',
+            'traverse_time'
         ];
 
         $rows = SelfDeclaration::select($selects)
             ->where('pay_back', 0)
             ->whereNull('ocr_id')
-            ->where('traverse_time', '<', Carbon::createFromTimestamp(strtotime('+ 2 days', strtotime(Carbon::now())))->format('Y-m-d 00:00:00'))
+            ->limit($chunk)
             ->get();
 
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
-                $payBack = PayBack::where('license', $row['license'])->first();
-                if (empty($payBack)) {
-                    PayBack::create(['license' => $row['license'], 'amount' => $row['price']]);
-                } else {
-                    PayBack::where('license', $row['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$row['price']}")]);
+                if (Carbon::createFromTimestamp(strtotime('+ 10 days', strtotime($row['traverse_time'])))->format('Y-m-d 00:00:00') < Carbon::now()->format('Y-m-d 00:00:00')) {
+                    $payBack = PayBack::where('license', $row['license'])->first();
+                    if (empty($payBack)) {
+                        PayBack::create(['license' => $row['license'], 'amount' => $row['price']]);
+                    } else {
+                        PayBack::where('license', $row['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$row['price']}")]);
+                    }
+                    SelfDeclaration::where('id', $row['id'])->update(['pay_back' => 1]);
                 }
-                SelfDeclaration::where('id', $row['id'])->update(['pay_back'=>1]);
             }
         }
     }

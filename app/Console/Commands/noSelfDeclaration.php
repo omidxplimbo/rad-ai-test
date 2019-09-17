@@ -120,7 +120,11 @@ class noSelfDeclaration extends Command
 
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
                 $invoiceLog = master::_()->issueInvoice((array)$row);
-                DB::table('invoice_logs')->insert($invoiceLog);
+
+                $invoiceLogs =  DB::table('invoice_logs')->where('ocr_id',$row->id)->first();
+                if(empty($invoiceLogs)){
+                    DB::table('invoice_logs')->insert($invoiceLog);
+                }
                 switch ($row->state) {
                     case 'green' :
                         if (count($calculateDiscount)) {

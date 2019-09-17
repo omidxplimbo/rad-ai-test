@@ -92,7 +92,7 @@ class master extends Command
         $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();;
         $discountPackages = [];
         $gatewaysPackages = DB::table('discount_package_gateways')->get();
-        $pakages = DiscountPackage::where('status', 1)->get();
+        $pakages = DiscountPackage::where('status', 'active')->get();
         foreach ($pakages as $package) {
             $gw = [];
             foreach ($gatewaysPackages as $gatewaysPackage) {
@@ -111,7 +111,6 @@ class master extends Command
         }
         $discounts = [];
         foreach ($discountPackages as $discountPackage) {
-            $discountType = [];
             $continue = false;
             if ($discountPackage['unlimit'] == 1) {
                 if ($row->ocr_traverse_time >= $discountPackage['package_from_date'] && $row->ocr_traverse_time <= $discountPackage['package_to_date']) {
@@ -151,11 +150,9 @@ class master extends Command
                 }
             }
 
-
             if ($continue) {
                 if (count($discountPackage['gateways'])) {
                     foreach ($discountPackage['gateways'] as $discountPackageGateway) {
-
                         if ($row->gateway == $discountPackageGateway['id']) {
                             $includeDiscount = false;
                             if (!empty($discountPackage['license_number']) && !empty($discountPackage['vehicle_class']) && !empty($discountPackage['license_letter'])) {
@@ -187,9 +184,10 @@ class master extends Command
                                 if ($row->vehicle_class == $discountPackage['vehicle_class']) {
                                     $includeDiscount = true;
                                 }
-                            }else{
+                            } else {
                                 $includeDiscount = true;
                             }
+
                             if ($includeDiscount) {
                                 $includeIssuerDiscount = false;
                                 if ($discountPackage['issuers_all'] == 0) {
@@ -228,7 +226,6 @@ class master extends Command
         $gatewayAmount = 0;
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if ($haveTollExemption == true) {
-
             $usesPackagesBulkArray[] = [
                 'ocr_id' => $row['ocr_id'],
                 'discount_package_id' => 0,
@@ -250,13 +247,21 @@ class master extends Command
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
-                echo 'previewFactor result hasError true',json_encode($previewFactor),json_encode($row). "\n";
+                echo 'previewFactor result hasError true | '.
+                    ' errorCode=> ' . $previewFactor->errorCode .
+                    ' errorMessage=> ' . $previewFactor->message.
+                    ' ocrId=> ' . $row['ocr_id']
+                    ."\n";
             }
             if (empty($previewFactor->result)) {
-                echo 'previewFactor dosent result',json_encode($previewFactor),json_encode($row). "\n";
+                echo
+                    'previewFactor dosent result | ' .
+                    ' errorCode=> ' . $previewFactor->errorCode .
+                    ' errorMessage=> ' . $previewFactor->message.
+                    ' ocrId=> ' . $row['ocr_id']
+                    ."\n";
             }
         } else {
-
             if (count($row['discounts'])) {
                 foreach ($row['discounts'] as $package_id => $discount) {
                     $usesPackagesBulkArray[] = [
@@ -284,14 +289,25 @@ class master extends Command
                     ];
                     $previewFactor = Fanapium::_()->issueInvoice($issueData);
                     if ($previewFactor->hasError == true) {
-                        echo 'previewFactor result hasError true',json_encode($previewFactor),json_encode($row). "\n";
+                        echo 'previewFactor result hasError true | '.
+                        ' errorCode=> ' . $previewFactor->errorCode .
+                        ' errorMessage=> ' . $previewFactor->message.
+                        ' packageId=> ' . $package_id.
+                        ' ocrId=> ' . $row['ocr_id']
+                        ."\n";
                         continue;
                     }
                     if (empty($previewFactor->result)) {
-                        echo 'previewFactor dosent result',json_encode($previewFactor),json_encode($row). "\n";
+                        echo
+                            'previewFactor dosent result | ' .
+                            ' errorCode=> ' . $previewFactor->errorCode .
+                            ' errorMessage=> ' . $previewFactor->message.
+                            ' packageId=> ' . $package_id.
+                            ' ocrId=> ' . $row['ocr_id']
+                             ."\n";
+
                         continue;
                     }
-
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
                         $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
@@ -304,7 +320,7 @@ class master extends Command
                         }
                     }
 
-                    if ($maxDiscount > ($sepandarAmount + $gatewayAmount)) {
+                    if ($maxDiscount< ($sepandarAmount + $gatewayAmount)) {
                         break;
                     }
                 }

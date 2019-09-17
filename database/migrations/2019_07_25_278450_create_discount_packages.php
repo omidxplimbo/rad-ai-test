@@ -31,7 +31,7 @@ class CreateDiscountPackages extends Migration
             $table->timestamp('traverse_to_date')->nullable();
             $table->timestamp('package_from_date')->nullable();
             $table->timestamp('package_to_date')->nullable();
-            $table->integer('status')->default(0);
+            $table->enum('status',['active','deactive'])->default('active');
             $table->integer('issuers_all')->default(0);
             $table->integer('version')->default(0);
             $table->timestamps();
