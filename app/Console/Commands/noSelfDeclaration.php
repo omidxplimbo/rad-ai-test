@@ -79,7 +79,7 @@ class noSelfDeclaration extends Command
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
-            ->join('gateway_shares', function ($join){
+            ->join('gateway_shares', function ($join) {
                 $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('gateway_shares.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
@@ -124,15 +124,24 @@ class noSelfDeclaration extends Command
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
                 $invoiceLog = master::_()->issueInvoice((array)$row);
 
-                $invoiceLogs =  DB::table('invoice_logs')->where('ocr_id',$row->id)->first();
-                if(empty($invoiceLogs)){
+                $invoiceLogs = DB::table('invoice_logs')->where('ocr_id', $row->id)->first();
+                if (empty($invoiceLogs)) {
                     DB::table('invoice_logs')->insert($invoiceLog);
+                } else {
+                    if ($row->status == 'gray' || $row->status == 'white') {
+                        DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
+                            'user_id' => $invoiceLog['user_id'],
+                            'api_token' => $invoiceLog['api_token'],
+                            'share' => $invoiceLog['share']
+                        ]);
+                    }
+                }
+                if (count($calculateDiscount)) {
+                    master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                 }
                 switch ($row->state) {
                     case 'green' :
-                        if (count($calculateDiscount)) {
-                            master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
-                        }
+
                         master::_()->ocrChangeStatus($row->id, 'white');
                         break;
                     case 'red' :
@@ -156,9 +165,7 @@ class noSelfDeclaration extends Command
                                 'price' => $haveTollExemption == true ? 0 : $invoiceLog['price'] - $invoiceLog['price_discount'],
                                 'gateway_serial' => $row->gateway,
                             ]);
-                            if (count($calculateDiscount)) {
-                                master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
-                            }
+
                             @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }
                         break;

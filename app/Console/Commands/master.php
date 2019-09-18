@@ -19,9 +19,6 @@ class master extends Command
     const OCR_SELECT_TYPE = 'accept';
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
-    const SELF_DECLARATION_DEADLINE_FIRST = 2;
-    const SELF_DECLARATION_DEADLINE_SECOND = 4;
-    const SELF_DECLARATION_DEADLINE_THIRD = 12;
     const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
     const TOLL_EXEMPTION_DISCOUNT = 'RGQXTZOVO364';//todo
@@ -220,7 +217,9 @@ class master extends Command
 
     public function calculateDiscount($row)
     {
-        $maxDiscount = (60 * $row['gateway_price']) / 100;
+        $config = DB::table('configs')->first();
+        $maximumDiscount = empty($config) ? 60 : $config->maximum_discount;
+        $maxDiscount = ($maximumDiscount * $row['gateway_price']) / 100;
         $usesPackagesBulkArray = [];
         $sepandarAmount = 0;
         $gatewayAmount = 0;
@@ -247,19 +246,19 @@ class master extends Command
                 'preferredTaxRate' => '0.0',
             ]);
             if ($previewFactor->hasError == true) {
-                echo 'previewFactor result hasError true | '.
+                echo 'previewFactor result hasError true | ' .
                     ' errorCode=> ' . $previewFactor->errorCode .
-                    ' errorMessage=> ' . $previewFactor->message.
+                    ' errorMessage=> ' . $previewFactor->message .
                     ' ocrId=> ' . $row['ocr_id']
-                    ."\n";
+                    . "\n";
             }
             if (empty($previewFactor->result)) {
                 echo
                     'previewFactor dosent result | ' .
                     ' errorCode=> ' . $previewFactor->errorCode .
-                    ' errorMessage=> ' . $previewFactor->message.
+                    ' errorMessage=> ' . $previewFactor->message .
                     ' ocrId=> ' . $row['ocr_id']
-                    ."\n";
+                    . "\n";
             }
         } else {
             if (count($row['discounts'])) {
@@ -289,22 +288,22 @@ class master extends Command
                     ];
                     $previewFactor = Fanapium::_()->issueInvoice($issueData);
                     if ($previewFactor->hasError == true) {
-                        echo 'previewFactor result hasError true | '.
-                        ' errorCode=> ' . $previewFactor->errorCode .
-                        ' errorMessage=> ' . $previewFactor->message.
-                        ' packageId=> ' . $package_id.
-                        ' ocrId=> ' . $row['ocr_id']
-                        ."\n";
+                        echo 'previewFactor result hasError true | ' .
+                            ' errorCode=> ' . $previewFactor->errorCode .
+                            ' errorMessage=> ' . $previewFactor->message .
+                            ' packageId=> ' . $package_id .
+                            ' ocrId=> ' . $row['ocr_id']
+                            . "\n";
                         continue;
                     }
                     if (empty($previewFactor->result)) {
                         echo
                             'previewFactor dosent result | ' .
                             ' errorCode=> ' . $previewFactor->errorCode .
-                            ' errorMessage=> ' . $previewFactor->message.
-                            ' packageId=> ' . $package_id.
+                            ' errorMessage=> ' . $previewFactor->message .
+                            ' packageId=> ' . $package_id .
                             ' ocrId=> ' . $row['ocr_id']
-                             ."\n";
+                            . "\n";
 
                         continue;
                     }
@@ -320,7 +319,7 @@ class master extends Command
                         }
                     }
 
-                    if ($maxDiscount< ($sepandarAmount + $gatewayAmount)) {
+                    if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
                         break;
                     }
                 }
@@ -415,11 +414,11 @@ class master extends Command
             }
         }
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-        $invoiceLog['user_id'] = $row['issuer_user_id'];
+        $invoiceLog['user_id'] =empty( $row['issuer_user_id'])?0: $row['issuer_user_id'];
         $invoiceLog['price'] = $row['gateway_price'];
         $invoiceLog['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
         $invoiceLog['ocr_id'] = $row['ocr_id'];
-        $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : '';
+        $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
         $invoiceLog['created_at'] = Carbon::now();
         $invoiceLog['updated_at'] = Carbon::now();
         $invoiceLog['share'] = json_encode($issueInvoice);
@@ -428,22 +427,18 @@ class master extends Command
 
     function blackGrayStatus($row)
     {
-        $first_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FIRST . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
-        $second_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_SECOND . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
-        $third_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_THIRD . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+
+        $config = DB::table('configs')->first();
+        $config=json_decode($config->messages);
+        $states=[];
+            foreach ($config->messages as $message){
+                $states[$message->name]=$message->time_limit;
+            }
         $fourth_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FOURTH . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
         $checkPassedDate = Carbon::now()->format('Y-m-d');
         $status = '';
 
-        /*
-         *  from traverseTime sms1
-         * +48 hours sms2  from traverseTime
-         * +10 days from traverseTime  sms3
-         * +15 days from traverseTime =>black
-         */
-
         $message = [
-//            'sso_id' => $row->sso_id ,
             'ocr_id' => $row->id,
             'license' => $row->license,
             'message' => json_encode([
@@ -453,27 +448,39 @@ class master extends Command
                 'price' => $row->gateway_price,
                 'traverse_time' => $row->ocr_orginal_traverse_time,
                 'gateway' => $row->gateway
-            ]),
+            ])
         ];
         if (is_null($row->status)) {
             $status = 'gray';
             $message['type'] = 'sepandar1';
         } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
-            if ($fourth_time < $checkPassedDate) {//15 days
+
+            if ($fourth_time < $checkPassedDate) {
                 $status = 'black';
                 $message['type'] = 'sepandar5';
-            } elseif ($third_time < $checkPassedDate) {//12 days
-                $status = 'purple';
-                $message['type'] = 'sepandar4';
-            } elseif ($second_time < $checkPassedDate) {//10 days
-                $status = 'pink';
-                $message['type'] = 'sepandar3';
-            } elseif ($first_time < $checkPassedDate) {//2 days
-                $status = 'brown';
-                $message['type'] = 'sepandar2';
             }
-        }
+            if (strpos($config->state, 'purple')!== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' .  $states ['purple']. ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+                    $status = 'purple';
+                    $message['type'] = 'sepandar4';
+                }
+            }
 
+            if (strpos($config->state, 'pink')!== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' . $states ['pink'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+                    $status = 'pink';
+                    $message['type'] = 'sepandar3';
+                }
+            }
+
+            if (strpos($config->state, 'brown')!== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' .$states ['brown']. ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+                    $status = 'brown';
+                    $message['type'] = 'sepandar2';
+                }
+            }
+
+        }
         if (!empty($status)) {
             if ($row->status != $status) {
                 master::_()->ocrChangeStatus($row->id, $status);
@@ -487,4 +494,6 @@ class master extends Command
             }
         }
     }
+
+
 }
