@@ -19,7 +19,6 @@ class master extends Command
     const OCR_SELECT_TYPE = 'accept';
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
-    const SELF_DECLARATION_DEADLINE_FOURTH = 15;
     const LIMITED = 20000;
     const TOLL_EXEMPTION_DISCOUNT = 'RGQXTZOVO364';//todo
 
@@ -414,7 +413,7 @@ class master extends Command
             }
         }
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-        $invoiceLog['user_id'] =empty( $row['issuer_user_id'])?0: $row['issuer_user_id'];
+        $invoiceLog['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
         $invoiceLog['price'] = $row['gateway_price'];
         $invoiceLog['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
         $invoiceLog['ocr_id'] = $row['ocr_id'];
@@ -429,12 +428,11 @@ class master extends Command
     {
 
         $config = DB::table('configs')->first();
-        $config=json_decode($config->messages);
-        $states=[];
-            foreach ($config->messages as $message){
-                $states[$message->name]=$message->time_limit;
-            }
-        $fourth_time = Carbon::createFromTimestamp(strtotime('+' . self::SELF_DECLARATION_DEADLINE_FOURTH . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d');
+        $config = json_decode($config->messages);
+        $states = [];
+        foreach ($config->messages as $message) {
+            $states[$message->name] = $message->time_limit;
+        }
         $checkPassedDate = Carbon::now()->format('Y-m-d');
         $status = '';
 
@@ -454,32 +452,27 @@ class master extends Command
             $status = 'gray';
             $message['type'] = 'sepandar1';
         } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
-
-            if ($fourth_time < $checkPassedDate) {
-                $status = 'black';
-                $message['type'] = 'sepandar5';
-            }
-            if (strpos($config->state, 'purple')!== false) {
-                if (Carbon::createFromTimestamp(strtotime('+' .  $states ['purple']. ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+            if (strpos($config->state, 'black') !== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' . $states ['black'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+                    $status = 'black';
+                    $message['type'] = 'sepandar5';
+                }
+            } elseif (strpos($config->state, 'purple') !== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' . $states ['purple'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'purple';
                     $message['type'] = 'sepandar4';
                 }
-            }
-
-            if (strpos($config->state, 'pink')!== false) {
+            } elseif (strpos($config->state, 'pink') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['pink'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'pink';
                     $message['type'] = 'sepandar3';
                 }
-            }
-
-            if (strpos($config->state, 'brown')!== false) {
-                if (Carbon::createFromTimestamp(strtotime('+' .$states ['brown']. ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
+            } elseif (strpos($config->state, 'brown') !== false) {
+                if (Carbon::createFromTimestamp(strtotime('+' . $states ['brown'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'brown';
                     $message['type'] = 'sepandar2';
                 }
             }
-
         }
         if (!empty($status)) {
             if ($row->status != $status) {
