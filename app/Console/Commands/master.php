@@ -145,7 +145,6 @@ class master extends Command
                     }
                 }
             }
-
             if ($continue) {
                 if (count($discountPackage['gateways'])) {
                     foreach ($discountPackage['gateways'] as $discountPackageGateway) {
@@ -309,18 +308,29 @@ class master extends Command
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
                         $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                        if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
+                            $sepandarAmount=$maxDiscount/2;
+                            $gatewayAmount=$maxDiscount/2;
+                            break;
+                        }
                     } else {
                         if ($discount['sepandarDiscount'] > 0) {
                             $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            if ($maxDiscount < $sepandarAmount ) {
+                                $sepandarAmount=$maxDiscount;
+                                break;
+                            }
                         }
                         if ($discount['gatewayDiscount'] > 0) {
                             $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            if ($maxDiscount < $gatewayAmount ) {
+                                $gatewayAmount=$maxDiscount;
+                                break;
+                            }
                         }
                     }
 
-                    if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
-                        break;
-                    }
+
                 }
             }
         }
