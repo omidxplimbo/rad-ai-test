@@ -137,7 +137,10 @@ class noSelfDeclaration extends Command
                     }
                 }
                 if (count($calculateDiscount)) {
-                    master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
+                    $traverserDelegationUse = DB::table('traverser_delegation_use')->where('ocr_id', $row->id)->first();
+                    if (empty($traverserDelegationUse)) {
+                        master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
+                    }
                 }
                 switch ($row->state) {
                     case 'green' :

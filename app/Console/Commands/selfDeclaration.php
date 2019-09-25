@@ -103,7 +103,6 @@ class selfDeclaration extends Command
             ->get();
 
         $ocrRecords = [];
-
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
                 $user = Fanapium::_()->getUserById($row->issuer_user_id);
@@ -111,6 +110,7 @@ class selfDeclaration extends Command
                     echo 'user_id invalid' . json_encode($row);
                     continue;
                 }
+
                 $row->issuer_id = $user->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
@@ -134,6 +134,7 @@ class selfDeclaration extends Command
             foreach ($ocrRecords as $oc => $ocrRecord) {
                 $calculateDiscount = master::_()->calculateDiscount($ocrRecord);
                 $invoiceLog = master::_()->issueInvoice($ocrRecord);
+
                 $usedSelf[$ocrRecord['ocr_id']] = false;
                 DB::beginTransaction();
                 try {
@@ -150,7 +151,10 @@ class selfDeclaration extends Command
                      }
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
-                            master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
+                            $traverserDelegationUse = DB::table('traverser_delegation_use')->where('ocr_id', $ocrRecord['ocr_id'])->first();
+                            if (empty($traverserDelegationUse)) {
+                                master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
+                            }
                         }
                     }
                     DB::commit();

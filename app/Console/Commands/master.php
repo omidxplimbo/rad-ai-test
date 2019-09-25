@@ -356,14 +356,15 @@ class master extends Command
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $totalPrice = 0;
         $invoiceShares = [];
-
         foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
             if ($share['type'] == 'price') {
                 $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
+
                 $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
                 $totalPrice += $share['amount'];
             }
         }
+
         $totalPercent = $row['gateway_price'] - $totalPrice;
         foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
             if ($share['type'] == 'percent') {
