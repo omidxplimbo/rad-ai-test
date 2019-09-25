@@ -467,17 +467,20 @@ class master extends Command
                     $status = 'black';
                     $message['type'] = 'sepandar5';
                 }
-            } elseif (strpos($config->state, 'purple') !== false) {
+            }
+            if (strpos($config->state, 'purple') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['purple'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'purple';
                     $message['type'] = 'sepandar4';
                 }
-            } elseif (strpos($config->state, 'pink') !== false) {
+            }
+            if (strpos($config->state, 'pink') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['pink'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'pink';
                     $message['type'] = 'sepandar3';
                 }
-            } elseif (strpos($config->state, 'brown') !== false) {
+            }
+            if (strpos($config->state, 'brown') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['brown'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'brown';
                     $message['type'] = 'sepandar2';
