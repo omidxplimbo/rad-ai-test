@@ -124,11 +124,11 @@ class selfDeclaration extends Command
                 $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
                 $ocrRecords[$row->ocr_id]['gateway_serial'] = $row->gateway;
                 $ocrRecords[$row->ocr_id]['license'] = $row->license;
+                $ocrRecords[$row->ocr_id]['vehicle_class'] = $row->vehicle_class;
                 $ocrRecords[$row->ocr_id]['self_declarations'][$row->self_id] = (array)$row;
                 $ocrRecords[$row->ocr_id]['discounts'] = $discounts;
             }
         }
-
 
         if (!empty($ocrRecords)) {
             foreach ($ocrRecords as $oc => $ocrRecord) {
@@ -151,7 +151,7 @@ class selfDeclaration extends Command
                      }
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
-                            $traverserDelegationUse = DB::table('traverser_delegation_use')->where('ocr_id', $ocrRecord['ocr_id'])->first();
+                            $traverserDelegationUse = DB::table('traverser_delegation_uses')->where('ocr_id', $ocrRecord['ocr_id'])->first();
                             if (empty($traverserDelegationUse)) {
                                 master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                             }
