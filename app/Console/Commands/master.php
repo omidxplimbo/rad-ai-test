@@ -309,27 +309,26 @@ class master extends Command
                         $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
                         if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
-                            $sepandarAmount=$maxDiscount/2;
-                            $gatewayAmount=$maxDiscount/2;
+                            $sepandarAmount = $maxDiscount / 2;
+                            $gatewayAmount = $maxDiscount / 2;
                             break;
                         }
                     } else {
                         if ($discount['sepandarDiscount'] > 0) {
                             $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
-                            if ($maxDiscount < $sepandarAmount ) {
-                                $sepandarAmount=$maxDiscount;
+                            if ($maxDiscount < $sepandarAmount) {
+                                $sepandarAmount = $maxDiscount;
                                 break;
                             }
                         }
                         if ($discount['gatewayDiscount'] > 0) {
                             $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
-                            if ($maxDiscount < $gatewayAmount ) {
-                                $gatewayAmount=$maxDiscount;
+                            if ($maxDiscount < $gatewayAmount) {
+                                $gatewayAmount = $maxDiscount;
                                 break;
                             }
                         }
                     }
-
 
                 }
             }
@@ -356,7 +355,7 @@ class master extends Command
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $totalPrice = 0;
         $invoiceShares = [];
-        foreach ($gatewayShares[$row['gateway'].'_'.$row['vehicle_class']]['business'] as $share) {
+        foreach ($gatewayShares[$row['gateway'] . '_' . $row['vehicle_class']]['business'] as $share) {
             if ($share['type'] == 'price') {
                 $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
 
@@ -366,7 +365,7 @@ class master extends Command
         }
 
         $totalPercent = $row['gateway_price'] - $totalPrice;
-        foreach ($gatewayShares[$row['gateway'].'_'.$row['vehicle_class']]['business'] as $share) {
+        foreach ($gatewayShares[$row['gateway'] . '_' . $row['vehicle_class']]['business'] as $share) {
             if ($share['type'] == 'percent') {
                 $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
                 $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
@@ -437,7 +436,6 @@ class master extends Command
 
     function blackGrayStatus($row)
     {
-
         $config = DB::table('configs')->first();
         $config = json_decode($config->messages);
         $states = [];
@@ -446,7 +444,6 @@ class master extends Command
         }
         $checkPassedDate = Carbon::now()->format('Y-m-d');
         $status = '';
-
         $message = [
             'ocr_id' => $row->id,
             'license' => $row->license,
@@ -468,20 +465,17 @@ class master extends Command
                     $status = 'black';
                     $message['type'] = 'sepandar5';
                 }
-            }
-            if (strpos($config->state, 'purple') !== false) {
+            } elseif (strpos($config->state, 'purple') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['purple'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'purple';
                     $message['type'] = 'sepandar4';
                 }
-            }
-            if (strpos($config->state, 'pink') !== false) {
+            } elseif (strpos($config->state, 'pink') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['pink'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'pink';
                     $message['type'] = 'sepandar3';
                 }
-            }
-            if (strpos($config->state, 'brown') !== false) {
+            } elseif (strpos($config->state, 'brown') !== false) {
                 if (Carbon::createFromTimestamp(strtotime('+' . $states ['brown'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                     $status = 'brown';
                     $message['type'] = 'sepandar2';
