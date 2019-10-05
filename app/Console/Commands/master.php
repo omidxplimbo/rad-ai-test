@@ -355,7 +355,7 @@ class master extends Command
         $gatewayShares = GatewayShare::_()->gatewayShares();
         $totalPrice = 0;
         $invoiceShares = [];
-        foreach ($gatewayShares[$row['gateway'] . '_' . $row['vehicle_class']]['business'] as $share) {
+        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
             if ($share['type'] == 'price') {
                 $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
 
@@ -365,7 +365,7 @@ class master extends Command
         }
 
         $totalPercent = $row['gateway_price'] - $totalPrice;
-        foreach ($gatewayShares[$row['gateway'] . '_' . $row['vehicle_class']]['business'] as $share) {
+        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
             if ($share['type'] == 'percent') {
                 $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
                 $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
