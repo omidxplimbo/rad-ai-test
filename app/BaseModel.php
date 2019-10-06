@@ -5,7 +5,7 @@ namespace App;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Input;
+use Fanap\Platform\shared\Input;
 use Illuminate\Support\Facades\Lang;
 
 class BaseModel extends Model

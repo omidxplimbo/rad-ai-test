@@ -162,15 +162,15 @@ return [
         Illuminate\Validation\ValidationServiceProvider::class,
         Illuminate\View\ViewServiceProvider::class,
 
-        Cms\System\CmsServiceProvider::class,
-        Fanap\Platform\FanapiumServiceProvider::class,
-        Yajra\Oci8\Oci8ServiceProvider::class,
-        Anetwork\Validation\PersianValidationServiceProvider::class,
-        SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
-
         /*
          * Package Service Providers...
          */
+
+        Cms\System\CmsServiceProvider::class,
+        Fanap\Platform\FanapiumServiceProvider::class,
+        SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+        Yajra\Oci8\Oci8ServiceProvider::class,
+        
 
         /*
          * Application Service Providers...
@@ -179,8 +179,8 @@ return [
         App\Providers\AuthServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
-//        App\Providers\TelescopeServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+
     ],
 
     /*
@@ -197,6 +197,7 @@ return [
     'aliases' => [
 
         'App' => Illuminate\Support\Facades\App::class,
+        'Arr' => Illuminate\Support\Arr::class,
         'Artisan' => Illuminate\Support\Facades\Artisan::class,
         'Auth' => Illuminate\Support\Facades\Auth::class,
         'Blade' => Illuminate\Support\Facades\Blade::class,
@@ -226,12 +227,13 @@ return [
         'Schema' => Illuminate\Support\Facades\Schema::class,
         'Session' => Illuminate\Support\Facades\Session::class,
         'Storage' => Illuminate\Support\Facades\Storage::class,
+        'Str' => Illuminate\Support\Str::class,
         'URL' => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
+
         'PDF' => niklasravnsborg\LaravelPdf\Facades\Pdf::class,
         'QRCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
-
 
     ],
 

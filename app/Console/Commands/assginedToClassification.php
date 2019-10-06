@@ -41,6 +41,7 @@ class assginedToClassification extends Command
      */
     public function handle()
     {
+        $dataCheckOperateClassifications = [];
         $prefix = config('database.connections.oracle.prefix');
         $chunk = !empty($this->argument('counter')) ? $this->argument('counter') : 1000;
         $rows = DB::table('assigned_operator_packages')
