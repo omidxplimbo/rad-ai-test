@@ -22,6 +22,7 @@ class CreateTollPriceVersions extends Migration
             $table->integer('version')->default(0);
             $table->integer('product_id');
             $table->integer('freeway_amount')->default(0);
+            $table->timestamp('start_date');
             $table->timestamps();
             $table->unique(['id','version']);
         });
