@@ -137,7 +137,7 @@ class noSelfDeclaration extends Command
                     }
                 }
                 if (count($calculateDiscount)) {
-                    $traverserDelegationUse = DB::table('traverser_delegation_uses')->where('ocr_id', $row->id)->first();
+                    $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();
                     if (empty($traverserDelegationUse)) {
                         master::_()->usesDiscountPackages($calculateDiscount['usesPackages']);
                     }
@@ -151,6 +151,7 @@ class noSelfDeclaration extends Command
                         master::_()->blackGrayStatus($row);
                         break;
                     case 'yellow' :
+
                         if (!isset($usedAmount[$row->sso_id])) {
                             @$usedAmount[$row->sso_id] = $row->used;
                         }
@@ -159,7 +160,6 @@ class noSelfDeclaration extends Command
                         } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
                             $haveTollExemption = master::_()->haveTollExemption($row->license);
-
                             TraverserDelegationUse::_()->insertRow([
                                 'ocr_id' => $row->id,
                                 'sso_id' => $row->sso_id,

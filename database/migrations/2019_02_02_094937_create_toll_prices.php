@@ -24,7 +24,7 @@ class CreateTollPrices extends Migration
             $table->integer('freeway_amount')->default(0);
             $table->timestamp('start_date');
             $table->timestamps();
-            $table->unique(['gateway_serial','vehicle_class']);
+            $table->unique(['gateway_serial','vehicle_class','start_date']);
             $table->foreign('gateway_serial')->references('serial')->on('gateways');
             $table->foreign('vehicle_class')->references('vehicle_class')->on('vehicles');
         });
