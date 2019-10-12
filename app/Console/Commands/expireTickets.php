@@ -46,7 +46,7 @@ class expireTickets extends Command
         $compareDateTime = Carbon::now()->timezone('Asia/Tehran')->getTimestamp() ;
         $rows = Fanapium::_()->searchTimelineByMetadata(4096,[
             'field' => 'ticket.state' ,
-            'is' => 'expired' ,
+            'is' => 'active' ,
             'and' => [
                 [
                     'field' => 'ticket.unix_endTime',
