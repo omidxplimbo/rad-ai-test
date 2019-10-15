@@ -54,24 +54,28 @@ class selfDeclaration extends Command
             'self_declarations.id as self_id',
             'self_declarations.provider_id as issuer_user_id',
             'self_declarations.bill_number',
-            'toll_prices.product_id',
             'pod_businesses.api_token',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
-            'toll_prices.price as gateway_price',
-            'toll_prices.gateway_serial as gateway'
+            DB::raw('p.product_id'),
+            DB::raw('p.price as gateway_price'),
+            DB::raw('p.gateway_serial as gateway')
         ];
         $prefix = config('database.connections.oracle.prefix');
+        $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
+                    from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
-            ->join('toll_prices', function ($join) {
-                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
-                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
-            })
-            ->join('gateway_shares', function ($join){
+            ->join(DB::raw("({$tollPrices}) p"),
+                function ($join) {
+                    $join->on('traverse_ocrs.gateway_serial', '=', DB::raw('p.gateway_serial'));
+                    $join->on('traverse_ocrs.vehicle_class', '=', DB::raw('p.vehicle_class'));
+                }
+            )
+            ->join('gateway_shares', function ($join) {
                 $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('gateway_shares.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
@@ -93,6 +97,7 @@ class selfDeclaration extends Command
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
             ->where('self_declarations.charged', 1)
+            ->where(DB::raw('p.rn'), 1)
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -101,7 +106,6 @@ class selfDeclaration extends Command
             ->orderBy('self_declarations.traverse_time', 'ASC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-
         $ocrRecords = [];
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
@@ -145,10 +149,10 @@ class selfDeclaration extends Command
                         }
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
-                     $invoiceLogs =  DB::table('invoice_logs')->where('ocr_id',$ocrRecord['ocr_id'])->first();
-                     if(empty($invoiceLogs)){
-                        DB::table('invoice_logs')->insert($invoiceLog);
-                     }
+                        $invoiceLogs = DB::table('invoice_logs')->where('ocr_id', $ocrRecord['ocr_id'])->first();
+                        if (empty($invoiceLogs)) {
+                            DB::table('invoice_logs')->insert($invoiceLog);
+                        }
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
                         if (count($calculateDiscount)) {
                             $traverserDelegationUse = DB::table('traverser_delegation_uses')->where('ocr_id', $ocrRecord['ocr_id'])->first();

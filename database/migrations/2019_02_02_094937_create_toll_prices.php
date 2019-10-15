@@ -20,7 +20,7 @@ class CreateTollPrices extends Migration
             $table->integer('vehicle_class');
             $table->integer('weight')->nullable()->default(0);
             $table->integer('version')->default(1);
-            $table->integer('product_id')->unique();
+            $table->integer('product_id');
             $table->integer('freeway_amount')->default(0);
             $table->timestamp('start_date');
             $table->timestamps();
