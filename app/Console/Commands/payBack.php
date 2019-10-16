@@ -62,14 +62,14 @@ class payBack extends Command
             'pod_businesses.api_token',
             'pod_businesses.user_id',
             'traverse_ocrs.id as ocr_id',
-            'traverser_states.issuer_id',
-            'traverser_states.issuer_user_id',
             'traverse_ocrs.traverse_time',
             DB::raw('p.product_id'),
             DB::raw('p.price as gateway_price'),
             DB::raw('p.gateway_serial as gateway'),
-            'traverser_states.delegation',
-            'traverser_states.state',
+            DB::raw('l.delegation'),
+            DB::raw('l.state'),
+            DB::raw('l.issuer_id'),
+            DB::raw('l.issuer_user_id'),
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
             DB::raw('du.used')
@@ -78,6 +78,11 @@ class payBack extends Command
         $subQuery = DB::table('traverser_delegation_uses')->select('sso_id', DB::raw('SUM(price) as used'))->groupBy('sso_id');
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
                     from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
+
+        $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
+                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from oretcs2_traverser_states
+                            where state = 'green' or (state = 'yellow')";
+
         $traverseOcrs = DB::table('traverse_ocrs')
             ->select($selects)
             ->join(DB::raw("({$tollPrices}) p"),
@@ -104,10 +109,14 @@ class payBack extends Command
                 $join->whereNull('self_declarations.ocr_id');
             })
             ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
-            ->leftJoin('traverser_states', 'traverser_states.sso_id', '=', 'traverser_licenses.sso_id')
+            ->join(DB::raw("({$traverserStates}) l"),
+                function ($join) {
+                    $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
+                }
+            )
             ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
                 function ($join) use ($subQuery) {
-                    $join->on('traverser_states.sso_id', '=', DB::raw('du.sso_id'));
+                    $join->on(DB::raw('l.sso_id'), '=', DB::raw('du.sso_id'));
                 }
             )
             ->whereNull('self_declarations.traverse_time')
@@ -118,10 +127,11 @@ class payBack extends Command
                 $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
             })
             ->where(DB::raw('p.rn'), 1)
+            ->where(DB::raw('l.tl'), 1)
+            ->where(DB::raw('l.delegation'), '>=',DB::raw('p.price'))
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-
         $user = Fanapium::_()->getUserProfile();
         if ($user == null || $user->hasError == true) {
             return $user;
