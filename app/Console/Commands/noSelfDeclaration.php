@@ -79,8 +79,7 @@ class noSelfDeclaration extends Command
 
 
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
-                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from oretcs2_traverser_states
-                            where state = 'green' or (state = 'yellow')";
+                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from oretcs2_traverser_states ";
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
@@ -124,7 +123,7 @@ class noSelfDeclaration extends Command
             ->whereNull('self_declarations.traverse_time')
             ->where(DB::raw('p.rn'), 1)
             ->where(DB::raw('l.tl'), 1)
-            ->where(DB::raw('l.delegation'), '>=',DB::raw('p.price'))
+            ->whereRaw("  l.state = 'green' or (l.state = 'yellow' and  l.delegation >= p.price) ")
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
