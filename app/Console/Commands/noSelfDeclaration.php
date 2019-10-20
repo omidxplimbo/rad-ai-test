@@ -110,7 +110,7 @@ class noSelfDeclaration extends Command
                 $join->whereNull('self_declarations.ocr_id');
             })
             ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
-            ->join(DB::raw("({$traverserStates}) l"),
+            ->leftJoin(DB::raw("({$traverserStates}) l"),
                 function ($join) {
                     $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
                 }
