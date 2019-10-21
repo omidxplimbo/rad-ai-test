@@ -123,7 +123,7 @@ class noSelfDeclaration extends Command
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
             ->where(DB::raw('p.rn'), 1)
-            ->whereRaw(" l.state = 'green' or (l.state = 'yellow' and  l.delegation >= (p.price+du.used)) ")
+            ->whereRaw(" l.state = 'green' or (l.state = 'yellow' and  l.delegation >= (p.price+du.used)) or   l.state='red' or l.state is null")
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
