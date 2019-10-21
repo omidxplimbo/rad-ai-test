@@ -68,7 +68,8 @@ class noSelfDeclaration extends Command
             DB::raw('l.issuer_user_id'),
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
-            DB::raw('du.used')
+            DB::raw('du.used'),
+            DB::raw('l.tl as index_issuer'),
         ];
 
         $prefix = config('database.connections.oracle.prefix');
@@ -77,9 +78,8 @@ class noSelfDeclaration extends Command
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
                        from {$prefix}TOLL_PRICES aa where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
 
-
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
-                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from oretcs2_traverser_states ";
+                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at desc) as tl  from {$prefix}traverser_states ";
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
@@ -121,9 +121,9 @@ class noSelfDeclaration extends Command
                 }
             )
             ->whereNull('self_declarations.traverse_time')
+            ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
             ->where(DB::raw('p.rn'), 1)
-            ->where(DB::raw('l.tl'), 1)
-            ->whereRaw("  l.state = 'green' or (l.state = 'yellow' and  l.delegation >= p.price) ")
+            ->whereRaw(" l.state = 'green' or (l.state = 'yellow' and  l.delegation >= (p.price+du.used)) ")
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -134,7 +134,12 @@ class noSelfDeclaration extends Command
             ->get();
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
+            $ocrs=[];
             foreach ($rows as $row) {
+                if(in_array($row->id,$ocrs)){
+                    continue;
+                }
+                $ocrs[]=$row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
 
@@ -167,7 +172,6 @@ class noSelfDeclaration extends Command
                         master::_()->blackGrayStatus($row);
                         break;
                     case 'yellow' :
-
                         if (!isset($usedAmount[$row->sso_id])) {
                             @$usedAmount[$row->sso_id] = $row->used;
                         }
