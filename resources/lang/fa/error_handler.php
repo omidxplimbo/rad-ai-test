@@ -52,7 +52,7 @@ return [
 
     //toll_prices table
     'TO_PRI_GATE_SER_VEHI_CL_UK' => 'سریال در وازه یا کلاس خودرو',//compand 2 column
-    'TO_PR_GAT_SE_VEH_CL_UK' => 'سریال در وازه یا کلاس خودرو',//compand 2 column ////////////////
+    'TO_PR_GAT_SE_VEH_CL_UK' => ' سریال در وازه یا کلاس خودرو  یا تاریخ اعمال',//compand 2 column ////////////////
     'TOL_PRICE_PRODUC_ID_UK' => 'شناسه محصول',
 
     //traverser_issuers table

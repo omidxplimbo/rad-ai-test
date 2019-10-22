@@ -113,6 +113,7 @@ class noSelfDeclaration extends Command
             ->leftJoin(DB::raw("({$traverserStates}) l"),
                 function ($join) {
                     $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
+//                    $join->on('traverser_licenses.issuer_id', '=', DB::raw('l.issuer_id'));
                 }
             )
             ->leftJoin(DB::raw('(' . $traverserDelegationUses->toSql() . ') du'),
@@ -123,7 +124,6 @@ class noSelfDeclaration extends Command
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
             ->where(DB::raw('p.rn'), 1)
-            ->whereRaw(" l.state = 'green' or (l.state = 'yellow' and  l.delegation >= (p.price+du.used)) or   l.state='red' or l.state is null")
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -131,18 +131,32 @@ class noSelfDeclaration extends Command
             })
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
+            ->orderBy(DB::raw('l.tl'), 'ASC')
             ->get();
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
-            $ocrs=[];
+            $ocrs = [];
             foreach ($rows as $row) {
-                if(in_array($row->id,$ocrs)){
+                if (in_array($row->id, $ocrs)) {
                     continue;
                 }
-                $ocrs[]=$row->id;
+                if ($row->state == 'yellow') {
+                    foreach ($rows as $rowYellow) {
+                        if ($rowYellow->id == $row->id) {
+                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation > ($row->gateway_price + $row->used))) {
+                                $row->issuer_user_id = $rowYellow->issuer_user_id;
+                                $row->issuer_id = $rowYellow->issuer_id;
+                                $row->delegation = $rowYellow->delegation;
+                                $row->state = $rowYellow->state;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
-
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
                 $invoiceLog = master::_()->issueInvoice((array)$row);
 
@@ -201,3 +215,4 @@ class noSelfDeclaration extends Command
         echo $log . count($rows) . " time : " . (time() - $time) . " s";
     }
 }
+
