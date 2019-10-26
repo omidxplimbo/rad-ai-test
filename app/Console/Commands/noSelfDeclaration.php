@@ -79,7 +79,7 @@ class noSelfDeclaration extends Command
                        from {$prefix}TOLL_PRICES aa where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
 
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,updated_at, row_number() over (partition by sso_id  order by   case 
-                                when state = 'green' then 1 when state = 'yellow' then 2 when state = 'red' then 3 else 4 end,updated_at asc) as tl  from {$prefix}traverser_states ";
+                             when state = 'green' then 1 when state = 'yellow' then 2 when state = 'red' then 3 else 4 end,updated_at asc) as tl  from {$prefix}traverser_states ";
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
@@ -113,7 +113,6 @@ class noSelfDeclaration extends Command
             ->leftJoin(DB::raw("({$traverserStates}) l"),
                 function ($join) {
                     $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
-//                    $join->on('traverser_licenses.issuer_id', '=', DB::raw('l.issuer_id'));
                 }
             )
             ->leftJoin(DB::raw('(' . $traverserDelegationUses->toSql() . ') du'),
@@ -123,16 +122,14 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
-            ->whereIn('traverse_ocrs.id', [2921,2922,2923,2924])
             ->where(DB::raw('p.rn'), 1)
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
             })
-//            ->orderBy('traverse_ocrs.status', 'DESC')
-//            ->orderBy(DB::raw('l.updated_at'), 'ASC')
-//            ->orderBy('traverse_ocrs.traverse_time', 'ASC')
+            ->orderBy('traverse_ocrs.status', 'DESC')
+            ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
 
         if ($rows->isNotEmpty()) {
@@ -144,10 +141,20 @@ class noSelfDeclaration extends Command
 //                if (in_array($row->id, $ocrs)) {
 //                    continue;
 //                }
+//                foreach ($rows as $rowOrder) {
+//                    if ($rowOrder->index_issuer==1 ) {
+//                            $row->issuer_user_id = $rowOrder->issuer_user_id;
+//                            $row->issuer_id = $rowOrder->issuer_id;
+//                            $row->delegation = $rowOrder->delegation;
+//                            $row->state = $rowOrder->state;
+//                            break;
+//                    }
+//                }
+//
 //                if ($row->state == 'yellow') {
 //                    foreach ($rows as $rowYellow) {
 //                        if ($rowYellow->id == $row->id) {
-//                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation > ($row->gateway_price + $row->used))) {
+//                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
 //                                $row->issuer_user_id = $rowYellow->issuer_user_id;
 //                                $row->issuer_id = $rowYellow->issuer_id;
 //                                $row->delegation = $rowYellow->delegation;
@@ -162,15 +169,24 @@ class noSelfDeclaration extends Command
 //                $ocrs3[]=$row;
 //            }
 //dd($ocrs3);
-
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
+                foreach ($rows as $rowOrder) {
+                    if ($rowOrder->index_issuer==1 ) {
+                        $row->issuer_user_id = $rowOrder->issuer_user_id;
+                        $row->issuer_id = $rowOrder->issuer_id;
+                        $row->delegation = $rowOrder->delegation;
+                        $row->state = $rowOrder->state;
+                        break;
+                    }
+                }
+
                 if ($row->state == 'yellow') {
                     foreach ($rows as $rowYellow) {
                         if ($rowYellow->id == $row->id) {
-                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation > ($row->gateway_price + $row->used))) {
+                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
                                 $row->issuer_user_id = $rowYellow->issuer_user_id;
                                 $row->issuer_id = $rowYellow->issuer_id;
                                 $row->delegation = $rowYellow->delegation;
@@ -215,6 +231,7 @@ class noSelfDeclaration extends Command
                         if (!isset($usedAmount[$row->sso_id])) {
                             @$usedAmount[$row->sso_id] = $row->used;
                         }
+
                         if ($row->delegation < ($row->gateway_price + (int)$usedAmount[$row->sso_id])) {
                             master::_()->blackGrayStatus($row);
                         } else {
@@ -228,7 +245,6 @@ class noSelfDeclaration extends Command
                                 'price' => $haveTollExemption == true ? 0 : $invoiceLog['price'] - $invoiceLog['price_discount'],
                                 'gateway_serial' => $row->gateway,
                             ]);
-
                             @$usedAmount[$row->sso_id] += $row->gateway_price;
                         }
                         break;
