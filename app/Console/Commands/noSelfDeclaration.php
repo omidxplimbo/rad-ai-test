@@ -135,63 +135,111 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
-            $ocrs3 = [];
-
+//            $ocrs3 = [];
+//
 //            foreach ($rows as $row) {
+//                $f = false;
 //                if (in_array($row->id, $ocrs)) {
 //                    continue;
 //                }
-//                foreach ($rows as $rowOrder) {
-//                    if ($rowOrder->index_issuer==1 ) {
-//                            $row->issuer_user_id = $rowOrder->issuer_user_id;
-//                            $row->issuer_id = $rowOrder->issuer_id;
-//                            $row->delegation = $rowOrder->delegation;
-//                            $row->state = $rowOrder->state;
-//                            break;
-//                    }
-//                }
-//
-//                if ($row->state == 'yellow') {
-//                    foreach ($rows as $rowYellow) {
-//                        if ($rowYellow->id == $row->id) {
-//                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
-//                                $row->issuer_user_id = $rowYellow->issuer_user_id;
-//                                $row->issuer_id = $rowYellow->issuer_id;
-//                                $row->delegation = $rowYellow->delegation;
-//                                $row->state = $rowYellow->state;
+//                if ($row->state == 'green') {
+//                    foreach ($rows as $rowGreen) {
+//                        if ($row->id == $rowGreen->id) {
+//                            if ($rowGreen->index_issuer == 1) {
+//                                $row->issuer_user_id = $rowGreen->issuer_user_id;
+//                                $row->issuer_id = $rowGreen->issuer_id;
+//                                $row->delegation = $rowGreen->delegation;
+//                                $row->state = $rowGreen->state;
+//                                $f = true;
 //                                break;
 //                            }
 //                        }
 //                    }
 //                }
-//                $ocrs[] = $row->id;
+//                if ($f == false) {
+//                    if ($row->state == 'yellow') {
+//                        foreach ($rows as $rowYellow) {
+//                            if ($rowYellow->id == $row->id) {
+//                                if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
+//                                    $row->issuer_user_id = $rowYellow->issuer_user_id;
+//                                    $row->issuer_id = $rowYellow->issuer_id;
+//                                    $row->delegation = $rowYellow->delegation;
+//                                    $row->state = $rowYellow->state;
+//                                    $f = true;
+//                                    break;
+//                                }
+//                            }
+//                        }
+//                    }
+//                }
+//                if ($f == false) {
+//                    if ($row->state == 'red') {
+//                        foreach ($rows as $rowRed) {
+//                            if ($row->id == $rowRed->id) {
+//                                if ($rowRed->index_issuer == 1) {
+//                                    $row->issuer_user_id = $rowRed->issuer_user_id;
+//                                    $row->issuer_id = $rowRed->issuer_id;
+//                                    $row->delegation = $rowRed->delegation;
+//                                    $row->state = $rowRed->state;
+//                                    //   $f = true;
+//                                    break;
+//                                }
+//                            }
+//                        }
+//                    }
+//                }
 //
-//                $ocrs3[]=$row;
+//                $ocrs[] = $row->id;
+//                $ocrs3[] = $row;
 //            }
-//dd($ocrs3);
+//            dd($ocrs3);
             foreach ($rows as $row) {
+                $f = false;
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
-                foreach ($rows as $rowOrder) {
-                    if ($rowOrder->index_issuer==1 ) {
-                        $row->issuer_user_id = $rowOrder->issuer_user_id;
-                        $row->issuer_id = $rowOrder->issuer_id;
-                        $row->delegation = $rowOrder->delegation;
-                        $row->state = $rowOrder->state;
-                        break;
+                if ($row->state == 'green') {
+                    foreach ($rows as $rowRed) {
+                        if ($row->id == $rowRed->id) {
+                            if ($rowRed->index_issuer == 1) {
+                                $row->issuer_user_id = $rowRed->issuer_user_id;
+                                $row->issuer_id = $rowRed->issuer_id;
+                                $row->delegation = $rowRed->delegation;
+                                $row->state = $rowRed->state;
+                                $f = true;
+                                break;
+                            }
+                        }
                     }
                 }
-
-                if ($row->state == 'yellow') {
-                    foreach ($rows as $rowYellow) {
-                        if ($rowYellow->id == $row->id) {
-                            if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
-                                $row->issuer_user_id = $rowYellow->issuer_user_id;
-                                $row->issuer_id = $rowYellow->issuer_id;
-                                $row->delegation = $rowYellow->delegation;
-                                $row->state = $rowYellow->state;
-                                break;
+                if ($f == false) {
+                    if ($row->state == 'yellow') {
+                        foreach ($rows as $rowYellow) {
+                            if ($rowYellow->id == $row->id) {
+                                if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($row->gateway_price + $row->used))) {
+                                    $row->issuer_user_id = $rowYellow->issuer_user_id;
+                                    $row->issuer_id = $rowYellow->issuer_id;
+                                    $row->delegation = $rowYellow->delegation;
+                                    $row->state = $rowYellow->state;
+                                    $f = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if ($f == false) {
+                    if ($row->state == 'red') {
+                        foreach ($rows as $rowRed) {
+                            if ($row->id == $rowRed->id) {
+                                if ($rowRed->index_issuer == 1) {
+                                    $row->issuer_user_id = $rowRed->issuer_user_id;
+                                    $row->issuer_id = $rowRed->issuer_id;
+                                    $row->delegation = $rowRed->delegation;
+                                    $row->state = $rowRed->state;
+                                    //   $f = true;
+                                    break;
+                                }
                             }
                         }
                     }

@@ -460,12 +460,10 @@ class master extends Command
             $status = 'gray';
             $message['type'] = 'sepandar1';
         } elseif (in_array($row->status, ['gray', 'purple', 'pink', 'brown']) == true) {
-
             $flag = false;
             if (Carbon::createFromTimestamp(strtotime('+' . $states ['black'] . ' days', strtotime($row->ocr_traverse_time)))->format('Y-m-d') < $checkPassedDate) {
                 $status = 'black';
                 $message['type'] = 'sepandar5';
-
             } else {
                 if (strpos($config->state, 'purple') !== false) {
                     if ($flag == false) {
