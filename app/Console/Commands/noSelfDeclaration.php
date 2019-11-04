@@ -45,6 +45,8 @@ class noSelfDeclaration extends Command
      *
      * @return mixed
      */
+
+
     public function handle()
     {
         $time = time();
@@ -243,7 +245,7 @@ class noSelfDeclaration extends Command
                                     $row->delegation = $rowRed->delegation;
                                     $row->state = $rowRed->state;
                                     $row->used = $rowRed->used;
-                                    //   $f = true;
+                                    $f = true;
                                     break;
                                 }
                             }
