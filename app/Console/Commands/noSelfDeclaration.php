@@ -68,19 +68,19 @@ class noSelfDeclaration extends Command
             DB::raw('l.state'),
             DB::raw('l.issuer_id'),
             DB::raw('l.issuer_user_id'),
+            DB::raw('l.tl as index_issuer'),
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
-            DB::raw('du.used'),
-            DB::raw('l.tl as index_issuer'),
+            DB::raw('du.used')
         ];
 
         $prefix = config('database.connections.oracle.prefix');
-        $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id','issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id','issuer_id']);
+        $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
                        from {$prefix}TOLL_PRICES aa where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
 
-        $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,updated_at, row_number() over (partition by sso_id  order by   case 
-                             when state = 'green' then 1 when state = 'yellow' then 2 when state = 'red' then 3 else 4 end,updated_at asc) as tl  from {$prefix}traverser_states ";
+        $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
+                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states where state is not null";
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
@@ -136,122 +136,12 @@ class noSelfDeclaration extends Command
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
-//           $ocrs3 = [];
-//            $rows=  $rows->sortBy('index_issuer');
-//            foreach ($rows as $row) {
-//                $f = false;
-//                if (in_array($row->id, $ocrs)) {
-//                    continue;
-//                }
-//                if ($row->state == 'green') {
-//                    foreach ($rows as $rowGreen) {
-//                        if ($row->id == $rowGreen->id) {
-//                            if ($rowGreen->index_issuer == 1) {
-//                                $row->issuer_user_id = $rowGreen->issuer_user_id;
-//                                $row->issuer_id = $rowGreen->issuer_id;
-//                                $row->delegation = $rowGreen->delegation;
-//                                $row->state = $rowGreen->state;
-//                                $row->used = $rowGreen->used;
-//                                $f = true;
-//                                break;
-//                            }
-//                        }
-//                    }
-//                }
-//                if ($f == false) {
-//                    if ($row->state == 'yellow') {
-//                        foreach ($rows as $rowYellow) {
-//                            if ($rowYellow->id == $row->id) {
-//                                if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($rowYellow->gateway_price + $rowYellow->used))) {
-//                                    $row->issuer_user_id = $rowYellow->issuer_user_id;
-//                                    $row->issuer_id = $rowYellow->issuer_id;
-//                                    $row->delegation = $rowYellow->delegation;
-//                                    $row->state = $rowYellow->state;
-//                                    $row->used = $rowYellow->used;
-//                                    $f = true;
-//                                    break;
-//                                }
-//                            }
-//                        }
-//                    }
-//                }
-//                if ($f == false) {
-//                    if ($row->state == 'red') {
-//                        foreach ($rows as $rowRed) {
-//                            if ($row->id == $rowRed->id) {
-//                                if ($rowRed->index_issuer == 1) {
-//                                    $row->issuer_user_id = $rowRed->issuer_user_id;
-//                                    $row->issuer_id = $rowRed->issuer_id;
-//                                    $row->delegation = $rowRed->delegation;
-//                                    $row->state = $rowRed->state;
-//                                    $row->used = $rowRed->used;
-//                                    //   $f = true;
-//                                    break;
-//                                }
-//                            }
-//                        }
-//                    }
-//                }
-//
-//                $ocrs[] = $row->id;
-//                $ocrs3[] = $row;
-//            }
-//            dd($ocrs3);
-            $rows=  $rows->sortBy('index_issuer');
+            $rows = $rows->sortBy('index_issuer');
             foreach ($rows as $row) {
-                $f = false;
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
-                if ($row->state == 'green') {
-                    foreach ($rows as $rowGreen) {
-                        if ($row->id == $rowGreen->id) {
-                            if ($rowGreen->index_issuer == 1) {
-                                $row->issuer_user_id = $rowGreen->issuer_user_id;
-                                $row->issuer_id = $rowGreen->issuer_id;
-                                $row->delegation = $rowGreen->delegation;
-                                $row->state = $rowGreen->state;
-                                $row->used = $rowGreen->used;
-                                $f = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if ($f == false) {
-                    if ($row->state == 'yellow') {
-                        foreach ($rows as $rowYellow) {
-                            if ($rowYellow->id == $row->id) {
-                                if ($rowYellow->state == 'yellow' and ($rowYellow->delegation >= ($rowYellow->gateway_price + $rowYellow->used))) {
-                                    $row->issuer_user_id = $rowYellow->issuer_user_id;
-                                    $row->issuer_id = $rowYellow->issuer_id;
-                                    $row->delegation = $rowYellow->delegation;
-                                    $row->state = $rowYellow->state;
-                                    $row->used = $rowYellow->used;
-                                    $f = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                if ($f == false) {
-                    if ($row->state == 'red') {
-                        foreach ($rows as $rowRed) {
-                            if ($row->id == $rowRed->id) {
-                                if ($rowRed->index_issuer == 1) {
-                                    $row->issuer_user_id = $rowRed->issuer_user_id;
-                                    $row->issuer_id = $rowRed->issuer_id;
-                                    $row->delegation = $rowRed->delegation;
-                                    $row->state = $rowRed->state;
-                                    $row->used = $rowRed->used;
-                                    $f = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
+                $row = master::_()->multiIssuers($rows, $row);
                 $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
@@ -262,11 +152,11 @@ class noSelfDeclaration extends Command
                 if (empty($invoiceLogs)) {
                     DB::table('invoice_logs')->insert($invoiceLog);
                 } else {
-                        DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
-                            'user_id' => $invoiceLog['user_id'],
-                            'api_token' => $invoiceLog['api_token'],
-                            'share' => $invoiceLog['share']
-                        ]);
+                    DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
+                        'user_id' => $invoiceLog['user_id'],
+                        'api_token' => $invoiceLog['api_token'],
+                        'share' => $invoiceLog['share']
+                    ]);
                 }
                 if (count($calculateDiscount)) {
                     $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();

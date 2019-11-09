@@ -27,6 +27,10 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('no_self_declaration', function () {
         Artisan::call('traverser:noSelfDeclaration');
     });
+
+    Route::get('repair_invoice', function () {
+        Artisan::call('repair:invoice');
+    });
     Route::get('add_things', function () {
         Artisan::call('addThings:start', [
             'apiToken' => '1752efd76f184713a477ad9437369e97'
