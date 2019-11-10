@@ -562,5 +562,22 @@ class master extends Command
         }
         return $row;
     }
+    function multiTollPrice($rows, $row)
+    {
+        $cc=[];
+        $rows = $rows->sortByDesc('start_date');
+        foreach ($rows as $rowPrice) {
+            if ($row->id == $rowPrice->id) {
+                if($rowPrice->start_date<=$rowPrice->ocr_orginal_traverse_time){
+                    $row->start_date = $rowPrice->start_date;
+                    $row->product_id = $rowPrice->product_id;
+                    $row->gateway_price = $rowPrice->gateway_price;
+                    $row->gateway = $rowPrice->gateway;
+                    break;
+                }
+            }
+        }
+        return $row;
+    }
 
 }

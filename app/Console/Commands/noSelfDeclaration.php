@@ -61,6 +61,7 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            DB::raw('p.start_date'),
             DB::raw('p.product_id'),
             DB::raw('p.price as gateway_price'),
             DB::raw('p.gateway_serial as gateway'),
@@ -77,7 +78,7 @@ class noSelfDeclaration extends Command
         $prefix = config('database.connections.oracle.prefix');
         $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
-                       from {$prefix}TOLL_PRICES aa";
+                       from {$prefix}TOLL_PRICES ";
 
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
                                 when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states where state is not null";
@@ -124,8 +125,7 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
-            ->where(DB::raw("TO_CHAR(p.start_date , 'YYYYMMDD')"),'<=',DB::raw("TO_CHAR({$prefix}traverse_ocrs.orginal_traverse_time , 'YYYYMMDD')" ))
-            ->where(DB::raw('p.rn'), 1)
+//            ->where(DB::raw("TO_CHAR(p.start_date , 'YYYYMMDD')"),'<=',DB::raw("TO_CHAR({$prefix}traverse_ocrs.orginal_traverse_time , 'YYYYMMDD')" ))
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -138,6 +138,15 @@ class noSelfDeclaration extends Command
             $usedAmount = [];
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
+            foreach ($rows as $row) {
+                if (in_array($row->id, $ocrs)) {
+                    continue;
+                }
+                $row = master::_()->multiIssuers($rows, $row);
+                $row = master::_()->multiTollPrice($rows, $row);
+                $ocrs[] = $row->id;
+                $ocrs3[] = $row;
+            }
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
