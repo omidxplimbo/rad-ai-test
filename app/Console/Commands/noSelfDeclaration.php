@@ -138,20 +138,21 @@ class noSelfDeclaration extends Command
             $usedAmount = [];
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
+//            foreach ($rows as $row) {
+//                if (in_array($row->id, $ocrs)) {
+//                    continue;
+//                }
+//                $row = master::_()->multiIssuers($rows, $row);
+//                $row = master::_()->multiTollPrice($rows, $row);
+//                $ocrs[] = $row->id;
+//                $ocrs3[] = $row;
+//            }
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
                 $row = master::_()->multiIssuers($rows, $row);
                 $row = master::_()->multiTollPrice($rows, $row);
-                $ocrs[] = $row->id;
-                $ocrs3[] = $row;
-            }
-            foreach ($rows as $row) {
-                if (in_array($row->id, $ocrs)) {
-                    continue;
-                }
-                $row = master::_()->multiIssuers($rows, $row);
                 $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
