@@ -55,18 +55,20 @@ class selfDeclaration extends Command
             'self_declarations.provider_id as issuer_user_id',
             'self_declarations.bill_number',
             'pod_businesses.api_token',
+            'traverse_ocrs.id',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            DB::raw('p.start_date'),
             DB::raw('p.product_id'),
             DB::raw('p.price as gateway_price'),
             DB::raw('p.gateway_serial as gateway')
         ];
         $prefix = config('database.connections.oracle.prefix');
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
-                    from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
+                    from {$prefix}TOLL_PRICES";
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
             ->join(DB::raw("({$tollPrices}) p"),
@@ -97,7 +99,6 @@ class selfDeclaration extends Command
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
             ->where('self_declarations.charged', 1)
-            ->where(DB::raw('p.rn'), 1)
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
@@ -108,7 +109,14 @@ class selfDeclaration extends Command
             ->get();
         $ocrRecords = [];
         if ($rows->isNotEmpty()) {
+            $ocrs=[];
             foreach ($rows as $row) {
+                if (in_array($row->id, $ocrs)) {
+                    continue;
+                }
+                $row = master::_()->multiTollPrice($rows, $row);
+                $ocrs[] = $row->id;
+
                 $user = Fanapium::_()->getUserById($row->issuer_user_id);
                 if (!empty($user->error)) {
                     echo 'user_id invalid' . json_encode($row);

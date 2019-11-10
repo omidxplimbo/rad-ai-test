@@ -564,7 +564,6 @@ class master extends Command
     }
     function multiTollPrice($rows, $row)
     {
-        $cc=[];
         $rows = $rows->sortByDesc('start_date');
         foreach ($rows as $rowPrice) {
             if ($row->id == $rowPrice->id) {
