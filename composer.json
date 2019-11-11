@@ -10,12 +10,14 @@
     "require": {
         "php": "^7.2",
         "cms/system": "@dev",
+        "digiaonline/graphql": "^1.1",
         "facade/ignition": "^1.4",
         "fanap/platform": "@dev",
         "fideloper/proxy": "^4.0",
         "laravel/framework": "^6.0",
         "laravel/helpers": "^1.1",
-        "laravel/tinker": "^1.0"
+        "laravel/tinker": "^1.0",
+        "leocavalcante/siler": "^1.6"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.4",
