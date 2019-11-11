@@ -97,7 +97,6 @@ class blackTraverseInvoice extends Command
             ->orderBy('traverse_ocrs.status','DESC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
-
         if ($rows->isNotEmpty()) {
             foreach ($rows as $row) {
                 $totalPrice = 0 ;

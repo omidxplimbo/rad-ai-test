@@ -19,16 +19,20 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('self_declaration', function () {
         Artisan::call('traverser:selfDeclaration');
     });
-    Route::get('sms_classification', function (\Illuminate\Http\Request $request){
-        Artisan::call('smsClassification:start',[
+    Route::get('sms_classification', function (\Illuminate\Http\Request $request) {
+        Artisan::call('smsClassification:start', [
             'counter' => $request->get('counter')
         ]);
     });
     Route::get('no_self_declaration', function () {
         Artisan::call('traverser:noSelfDeclaration');
     });
+
+    Route::get('repair_invoice', function () {
+        Artisan::call('repair:invoice');
+    });
     Route::get('add_things', function () {
-        Artisan::call('addThings:start',[
+        Artisan::call('addThings:start', [
             'apiToken' => '1752efd76f184713a477ad9437369e97'
         ]);
     });
@@ -50,24 +54,28 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('pay_back', function () {
         Artisan::call('payBack:start');
     });
-    Route::get('check_operate_classification',function (\Illuminate\Http\Request $request){
-        Artisan::call('checkOperateClassification:start',[
+    Route::get('check_operate_classification', function (\Illuminate\Http\Request $request) {
+        Artisan::call('checkOperateClassification:start', [
             'counter' => $request->get('counter')
         ]);
     });
-    Route::get('assgined_to_classification',function (\Illuminate\Http\Request $request){
-        Artisan::call('assginedToClassification:start',[
+    Route::get('assgined_to_classification', function (\Illuminate\Http\Request $request) {
+        Artisan::call('assginedToClassification:start', [
             'counter' => $request->get('counter')
         ]);
     });
-    Route::get('assgined_to_classification_status',function (\Illuminate\Http\Request $request){
-        Artisan::call('assginedToClassificationStatus:start',[
+    Route::get('assgined_to_classification_status', function (\Illuminate\Http\Request $request) {
+        Artisan::call('assginedToClassificationStatus:start', [
             'counter' => $request->get('counter')
         ]);
     });
-    Route::get('self_declaration_to_pay_back',function (\Illuminate\Http\Request $request){
-        Artisan::call('selfDeclarationToPayBack:start',[
+    Route::get('self_declaration_to_pay_back', function (\Illuminate\Http\Request $request) {
+        Artisan::call('selfDeclarationToPayBack:start', [
             'counter' => $request->get('counter')
         ]);
     });
+});
+
+Route::get('swagger', function () {
+    return file_get_contents(base_path('spod_cms_services/swagger.json'));
 });

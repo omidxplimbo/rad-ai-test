@@ -70,19 +70,20 @@ class payBack extends Command
             DB::raw('l.state'),
             DB::raw('l.issuer_id'),
             DB::raw('l.issuer_user_id'),
+            DB::raw('l.tl as index_issuer'),
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
             DB::raw('du.used')
         ];
         $prefix = config('database.connections.oracle.prefix');
-        $subQuery = DB::table('traverser_delegation_uses')->select('sso_id', DB::raw('SUM(price) as used'))->groupBy('sso_id');
+        $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
         $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
                     from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
 
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
-                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states";
+                                when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states where state is not null";
 
-        $traverseOcrs = DB::table('traverse_ocrs')
+        $rows = DB::table('traverse_ocrs')
             ->select($selects)
             ->join(DB::raw("({$tollPrices}) p"),
                 function ($join) {
@@ -113,9 +114,10 @@ class payBack extends Command
                     $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
                 }
             )
-            ->leftJoin(DB::raw('(' . $subQuery->toSql() . ') du'),
-                function ($join) use ($subQuery) {
+            ->leftJoin(DB::raw('(' . $traverserDelegationUses->toSql() . ') du'),
+                function ($join) {
                     $join->on(DB::raw('l.sso_id'), '=', DB::raw('du.sso_id'));
+                    $join->on(DB::raw('l.issuer_id'), '=', DB::raw('du.issuer_id'));
                 }
             )
             ->whereNull('self_declarations.traverse_time')
@@ -126,7 +128,6 @@ class payBack extends Command
                 $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
             })
             ->where(DB::raw('p.rn'), 1)
-            ->whereRaw(" l.tl=1 and (l.state = 'green' or (l.state = 'yellow' and  l.delegation >= p.price)) ")
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
@@ -134,8 +135,23 @@ class payBack extends Command
         if ($user == null || $user->hasError == true) {
             return $user;
         }
-        if ($traverseOcrs->isNotEmpty()) {
-            foreach ($traverseOcrs as $row) {
+        if ($rows->isNotEmpty()) {
+            $ocrs = [];
+            $rows = $rows->sortBy('index_issuer');
+//            foreach ($rows as $row) {
+//                if (in_array($row->id, $ocrs)) {
+//                    continue;
+//                }
+//                $row = master::_()->multiIssuers($rows, $row);
+//                $ocrs[] = $row->id;
+//                $ocrs3[] = $row;
+//            }
+            foreach ($rows as $row) {
+                if (in_array($row->id, $ocrs)) {
+                    continue;
+                }
+                $row = master::_()->multiIssuers($rows, $row);
+                $ocrs[] = $row->id;
                 if (!empty($row->pay_back_license)) {
                     $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
                     if (!empty($getAmount)) {
