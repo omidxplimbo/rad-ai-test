@@ -67,21 +67,19 @@ class blackTraverseInvoice extends Command
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time',
-            DB::raw('p.product_id'),
-            DB::raw('p.price as gateway_price'),
-            DB::raw('p.gateway_serial as gateway'),
+            'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            'toll_prices.product_id',
+            'toll_prices.start_date',
+            'toll_prices.price as gateway_price',
+            'toll_prices.gateway_serial as gateway',
             'traverser_licenses.sso_id'
         ];
-        $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
-                    from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
-            ->join(DB::raw("({$tollPrices}) p"),
-                function ($join) {
-                    $join->on('traverse_ocrs.gateway_serial', '=', DB::raw('p.gateway_serial'));
-                    $join->on('traverse_ocrs.vehicle_class', '=', DB::raw('p.vehicle_class'));
-                }
-            )
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
             ->join('pod_businesses', function($join){
@@ -93,12 +91,17 @@ class blackTraverseInvoice extends Command
                 'traverse_ocrs.status' =>'black'
             ])
             ->limit(self::LIMITED)
-            ->where(DB::raw('p.rn'), 1)
             ->orderBy('traverse_ocrs.status','DESC')
             ->orderBy('traverse_ocrs.traverse_time','ASC')
             ->get();
         if ($rows->isNotEmpty()) {
+            $ocrs=[];
             foreach ($rows as $row) {
+                if (in_array($row->id, $ocrs)) {
+                    continue;
+                }
+                $row = master::_()->multiTollPrice($rows, $row);
+                $ocrs[] = $row->id;
                 $totalPrice = 0 ;
                 $invoiceShares = [] ;
                 foreach ($gatewayShares[$row->gateway]['business'] as $share){

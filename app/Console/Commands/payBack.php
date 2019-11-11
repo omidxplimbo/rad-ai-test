@@ -63,9 +63,11 @@ class payBack extends Command
             'pod_businesses.user_id',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.traverse_time',
-            DB::raw('p.product_id'),
-            DB::raw('p.price as gateway_price'),
-            DB::raw('p.gateway_serial as gateway'),
+            'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            'toll_prices.product_id',
+            'toll_prices.start_date',
+            'toll_prices.price as gateway_price',
+            'toll_prices.gateway_serial as gateway',
             DB::raw('l.delegation'),
             DB::raw('l.state'),
             DB::raw('l.issuer_id'),
@@ -77,20 +79,15 @@ class payBack extends Command
         ];
         $prefix = config('database.connections.oracle.prefix');
         $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
-        $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
-                    from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
-
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
                                 when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states where state is not null";
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
-            ->join(DB::raw("({$tollPrices}) p"),
-                function ($join) {
-                    $join->on('traverse_ocrs.gateway_serial', '=', DB::raw('p.gateway_serial'));
-                    $join->on('traverse_ocrs.vehicle_class', '=', DB::raw('p.vehicle_class'));
-                }
-            )
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->join('gateway_shares', 'gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial')
             ->join('pod_businesses', function ($join) {
@@ -127,7 +124,6 @@ class payBack extends Command
                 $q->whereNull('traverse_ocrs.status');
                 $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
             })
-            ->where(DB::raw('p.rn'), 1)
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
@@ -138,19 +134,12 @@ class payBack extends Command
         if ($rows->isNotEmpty()) {
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
-//            foreach ($rows as $row) {
-//                if (in_array($row->id, $ocrs)) {
-//                    continue;
-//                }
-//                $row = master::_()->multiIssuers($rows, $row);
-//                $ocrs[] = $row->id;
-//                $ocrs3[] = $row;
-//            }
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
                 $row = master::_()->multiIssuers($rows, $row);
+                $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
                 if (!empty($row->pay_back_license)) {
                     $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
@@ -161,7 +150,7 @@ class payBack extends Command
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
-                            echo 'payment_id not unique!!!', $checkPaymentId. "\n";
+                            echo 'payment_id not unique!!!', $checkPaymentId . "\n";
                             continue;
                         }
 
@@ -175,7 +164,7 @@ class payBack extends Command
                             if (!empty($thingGet->error)) {
                                 if ($thingGet->error != 'conflict_thing_username') {
                                     DB::rollback();
-                                    echo 'things Error!!!'. "\n";
+                                    echo 'things Error!!!' . "\n";
                                     continue;
                                 }
                             }
@@ -225,7 +214,7 @@ class payBack extends Command
                             DB::commit();
                         } catch (\Exception $e) {
                             DB::rollback();
-                            echo 'SelfDeclaration update Error!!!'. json_encode($e->getMessage()). "\n";
+                            echo 'SelfDeclaration update Error!!!' . json_encode($e->getMessage()) . "\n";
                             continue;
                         }
                     }

@@ -40,23 +40,40 @@ class repairInvoicePrice extends Command
     {
         $prefix = config('database.connections.oracle.prefix');
 
-        $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
-                    from {$prefix}TOLL_PRICES where TO_CHAR(start_date , 'YYYYMMDD') <= TO_CHAR(SYSDATE, 'YYYYMMDD')";
         $invoiceLogs = DB::table('invoice_logs')
             ->select([
+                'traverse_ocrs.id as ocr_id',
+                'traverse_ocrs.orginal_traverse_time',
                 'invoice_logs.*',
-                DB::raw('p.price')
+                'toll_prices.start_date',
+                'toll_prices.price'
             ])
             ->join('traverse_ocrs', 'traverse_ocrs.id', '=', 'invoice_logs.ocr_id')
-            ->join(DB::raw("({$tollPrices}) p"),
-                function ($join) {
-                    $join->on('traverse_ocrs.gateway_serial', '=', DB::raw('p.gateway_serial'));
-                    $join->on('traverse_ocrs.vehicle_class', '=', DB::raw('p.vehicle_class'));
-                }
-            )
-            ->where(DB::raw('p.rn'), 1)
-            ->get();
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })->orderBy('start_date','desc')->get();
+        /*
+    * multi prices
+    */
+
+        /*
+       * end multi prices
+       */
+        $ocrs=[];
         foreach ($invoiceLogs as $il => $invoiceLog) {
+            if (in_array($invoiceLog->ocr_id, $ocrs)) {
+                continue;
+            }
+            foreach ($invoiceLogs as $rowPrice) {
+                if ($invoiceLog->ocr_id == $rowPrice->ocr_id) {
+                    if($rowPrice->start_date<=$rowPrice->orginal_traverse_time){
+                        $invoiceLog->price = $rowPrice->price;
+                        break;
+                    }
+                }
+            }
+            $ocrs[] = $invoiceLog->ocr_id;
             $sharing = json_decode($invoiceLog->share);
             $sharing->customerInvoiceItemVOs[0]->price = $invoiceLog->price;
             $sharing->subInvoices[0]->invoiceItemVOs[0]->price = $invoiceLog->price;
