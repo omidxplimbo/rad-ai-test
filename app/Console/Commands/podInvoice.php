@@ -43,128 +43,32 @@ class podInvoice extends Command
      */
     public function handle()
     {
-
-
-        /*
-            $selects = [
-                "invoice_logs.invoice_id"
-            ];
-
-            $rows = DB::table('traverse_ocrs')
-            ->select($selects)
-            ->join('invoice_logs', 'invoice_logs.ocr_id', '=', 'traverse_ocrs.id')
-            ->where('traverse_ocrs.status','reject')
-            ->get();
-            $num = 0;
-                if ($rows->isNotEmpty()) {
-                    foreach ($rows as $row) {
-                $num++;
-                $attributes['invoice_id'] = $row->invoice_id;
-                $res = Fanapium::_()->cancelInvoice($attributes);
-                echo "\n num : $num ";
-                if($res->hasError){
-                    echo "errorCode : " . $res->errorCode . " invoiceId : " . $row->invoice_id . json_encode($res);
-                }
-                }
+        $multiServicesSameTX = [];
+        $podInvoices = DB::table('invoice_logs')->get();
+        if($podInvoices->isNotEmpty()){
+            foreach($podInvoices as $p => $podInvoice){
+                $response = Fanapium::_()->addDealerProductPermission(['productId' => $podInvoice->product_id, 'dealerBizId' => $podInvoice->business_id]);
+                dd($response);
+                $multiServicesSameTX[$podInvoice->ocr_id][$p] = json_decode($podInvoice->share); 
             }
-
-            $tmpArray = file_get_contents("nspay.txt");
-            $tmpArray = json_decode($tmpArray);
-            $invoiceArray = [];
-            foreach($tmpArray as $invoiceId => $v){
-                $invoiceArray[] = $invoiceId;
-            }
-
-            foreach($invoiceArray as $v){
-                $attributes['invoice_id'] = $v;
-                $res = Fanapium::_()->cancelInvoice($attributes);
-                if($res->hasError){
-                    echo "\nerrorCode : " . $res->errorCode . " invoiceId : $v " . json_encode($res);
-                }
-            }
-
-            /*
-            $invoiceIdArray = [];
-            $time = time();
-            for($i=0;$i<1000;$i++){
-                echo "\n $i \n";
-                $filter['offset'] = $i * 50 ;
-                $filter['size'] = 50 ;
-                $rows = Fanapium::_()->getInvoiceList($filter);
-                if(empty($rows->result)){
-                    break;
-                }
-                foreach ($rows->result as $r => $row){
-                    $invoiceIdArray[$row->id] = 1;
-                }
-            }
-            $time = time() - $time;
-            echo "\n $time \n";
-
-            echo "\n " . json_encode($invoiceIdArray) . " \n";
-
-            */
-
-
-        $podInvoices = DB::table('invoice_logs')
-            ->where('issuing', 0)
-            ->orWhereNotNull('payed_error_description')
-//			->WhereNotNull('payed_error_description')
-            ->limit(self::LIMITED)
-            ->get();
-
-        if ($podInvoices->isNotEmpty()) {
-            $log = "\n[" . date("Y/m/d H:i:s") . "] - ";
-            $count = count($podInvoices);
-            $startTime = microtime(true);
-            $invoiceTime = 0;
-            $payTime = 0;
-            $invoiceCount = 0;
-            $payCount = 0;
-            foreach ($podInvoices as $podInvoice) {
-                $invoiceId = 0;
-                $bill_number = 0;
-                if (!isset($podInvoice->invoice_id)) {
-                    $invoiceStartTime = microtime(true);
-                    $invoice = Fanapium::_()->issueMultiInvoice(json_decode($podInvoice->share));
-                    $invoiceTime += microtime(true) - $invoiceStartTime;
-                    if ($invoice->hasError == false) {
-                        $invoiceId = $invoice->result->customerInvoice->id;
-                        $bill_number = $invoice->result->paymentBillNumber;
-                    }
-                    $invoiceCount++;
-                } else {
-                    $invoiceId = $podInvoice->invoice_id;
-                    $bill_number = $podInvoice->bill_number;
-                }
-                if ($invoiceId) {
-                    $payStartTime = microtime(true);
-                    $payCredit = Fanapium::_()->payCredit([
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                        '_token_' => $podInvoice->api_token,
-                        'invoiceId' => $invoiceId,
-                        'wallet' => 'SEPANDAR_WALLET'
-                    ]);
-                    $payTime += microtime(true) - $payStartTime;
-                    $payCount++;
-                    if ($payCredit->hasError == true && $payCredit->errorCode != 24) {
-                        $invoiceLog['payed_error_description'] = $payCredit->message;
-                        $invoiceLog['payed'] = 0;
-                    } else {
-                        $invoiceLog['payed_error_description'] = null;
-                        $invoiceLog['payed'] = 1;
-                    }
-                    $invoiceLog['invoice_id'] = $invoiceId;
-                    $invoiceLog['bill_number'] = $bill_number;
-                    $invoiceLog['issuing'] = 1;
-                    DB::table('invoice_logs')->where('id', $podInvoice->id)->update($invoiceLog);
-                } else {
-                    var_dump($invoice);
-                }
-            }
-            $time = microtime(true) - $startTime;
-            echo $log . "count : $count invoiceCount : $invoiceCount invoiceTime : $invoiceTime payCount : $payCount payTime : $payTime time : $time s\n";
         }
+        if(!empty($multiServicesSameTX)){
+            foreach($multiServicesSameTX as $issueInvoice){
+                $ott = Fanapium::_()->getOtt();
+                $curl = curl_init();
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://sandbox.pod.land:8080/nzh/multiServicesSameTX",
+                CURLOPT_POSTFIELDS => 'data='. json_encode($issueInvoice),
+                CURLOPT_HTTPHEADER => [
+                    "_ott_:".$ott->ott,
+                    "_token_: 1752efd76f184713a477ad9437369e97",
+                    "_token_issuer_: 1"
+                ]
+                ));
+                $response = curl_exec($curl);
+                dd($response);
+            }
+        }
+
     }
 }
