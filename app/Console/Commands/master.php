@@ -457,8 +457,12 @@ class master extends Command
         $config = DB::table('configs')->first();
         $config = json_decode($config->messages);
         $states = [];
+        $counter=0;
         foreach ($config->messages as $message) {
-            $states[$message->name] = $message->time_limit;
+            if ($message->name != 'gray') {
+                $counter+= $message->time_limit;
+                $states[$message->name] = $counter;
+            }
         }
         $checkPassedDate = Carbon::now()->format('Y-m-d');
         $status = '';
@@ -580,12 +584,13 @@ class master extends Command
         }
         return $row;
     }
+
     function multiTollPrice($rows, $row)
     {
         $rows = $rows->sortByDesc('start_date');
         foreach ($rows as $rowPrice) {
             if ($row->id == $rowPrice->id) {
-                if($rowPrice->start_date<=$rowPrice->ocr_orginal_traverse_time){
+                if ($rowPrice->start_date <= $rowPrice->ocr_orginal_traverse_time) {
                     $row->start_date = $rowPrice->start_date;
                     $row->product_id = $rowPrice->product_id;
                     $row->gateway_price = $rowPrice->gateway_price;

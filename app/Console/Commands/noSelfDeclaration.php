@@ -61,11 +61,11 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
-            DB::raw('p.freeway_amount'),
-            DB::raw('p.start_date'),
-            DB::raw('p.product_id'),
-            DB::raw('p.price as gateway_price'),
-            DB::raw('p.gateway_serial as gateway'),
+            'toll_prices.freeway_amount',
+            'toll_prices.product_id',
+            'toll_prices.start_date',
+            'toll_prices.price as gateway_price',
+            'toll_prices.gateway_serial as gateway',
             DB::raw('l.delegation'),
             DB::raw('l.state'),
             DB::raw('l.issuer_id'),
@@ -86,12 +86,10 @@ class noSelfDeclaration extends Command
 
         $rows = DB::table('traverse_ocrs')
             ->select($selects)
-            ->join(DB::raw("({$tollPrices}) p"),
-                function ($join) {
-                    $join->on('traverse_ocrs.gateway_serial', '=', DB::raw('p.gateway_serial'));
-                    $join->on('traverse_ocrs.vehicle_class', '=', DB::raw('p.vehicle_class'));
-                }
-            )
+            ->join('toll_prices', function ($join) {
+                $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
+                $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
+            })
             ->join('traverser_licenses', 'traverse_ocrs.license', '=', 'traverser_licenses.license')
             ->join('gateway_shares', function ($join) {
                 $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
@@ -139,15 +137,6 @@ class noSelfDeclaration extends Command
             $usedAmount = [];
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
-//            foreach ($rows as $row) {
-//                if (in_array($row->id, $ocrs)) {
-//                    continue;
-//                }
-//                $row = master::_()->multiIssuers($rows, $row);
-//                $row = master::_()->multiTollPrice($rows, $row);
-//                $ocrs[] = $row->id;
-//                $ocrs3[] = $row;
-//            }
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
