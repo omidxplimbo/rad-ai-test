@@ -345,93 +345,111 @@ class master extends Command
         DB::table('discount_package_uses')->insert($usesPackages);
     }
 
+
+
     public function issueInvoice($row)
     {
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
         }
-        $gatewayArray = Gateway::all()->pluck('name', 'serial')->toArray();
-        $gatewayShares = GatewayShare::_()->gatewayShares();
-        $totalPrice = 0;
-        $invoiceShares = [];
-        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
-            if ($share['type'] == 'price') {
-                $invoiceShares[$share['business_id']]['amount'] = $share['amount'];
-
-                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
-                $totalPrice += $share['amount'];
-            }
-        }
-
-        $totalPercent = $row['gateway_price'] - $totalPrice;
-        foreach ($gatewayShares[$row['gateway']]['business'] as $share) {
-            if ($share['type'] == 'percent') {
-                $invoiceShares[$share['business_id']]['amount'] = ($totalPercent * $share['amount']) / 100;
-                $invoiceShares[$share['business_id']]['type'] = $share['business_type'];
-            }
-        }
         $calculateDiscount = $this->calculateDiscount($row);
-        $description = "قطعه : " . $gatewayArray[$row['gateway_serial']] . " - پلاک : " . $row['license'];
-        $issueInvoice = [
-            'userId' => (int)$row['issuer_user_id'],
-            'currencyCode' => 'IRR',
-            'addressId' => '0',
-            'preferredTaxRate' => '0',
-            'verificationNeeded' => 'false',
-            'preview' => 'false',
-            'description' => $description,
-            'customerInvoiceItemVOs' => [
-                [
-                    'productId' => $row['product_id'],
-                    'price' => (int)$row['gateway_price'],
-                    'quantity' => '1',
-                    'description' => $description
-                ]
-            ]
+        $gatewayShares = GatewayShare::with('business')->where(['vehicle_class' => $row['vehicle_class'] , 'gateway_serial' =>$row['gateway']])->get()->toArray();
+        $gatewaySharesBusinesses = [] ;
+        foreach($gatewayShares as $gatewayShare){
+            $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
+                'business_id' => $gatewayShare['business_id'],
+                'gateway_serial' => (int) $row['gateway'],
+                'vehicle_class' => (int) $row['vehicle_class'],
+                'amount' => (int) $gatewayShare['amount']
+            ];
+        }
+        $freewayBusiness = PodBusiness::where(['serial' => $row['gateway']])->first();
+        $gatewaySharesBusinesses['freeway'] = [
+            'business_id' => $freewayBusiness->business_id,
+            'gateway_serial' => (int) $row['gateway'],
+            'vehicle_class' => (int)   $row['vehicle_class'],
+            'amount' => (int)   $row['freeway_amount']
         ];
-        foreach ($invoiceShares as $is => $invoiceShare) {
-            if ($invoiceShare['type'] == 'sepandar') {
-                $issueInvoice['mainInvoice'] = [
+        $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'];
+        $invoiceLog = [] ;
+        $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
+        foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness){
+            $issueInvoice[$keyBusiness] = [
+                'currencyCode' => 'IRR',
+                'addressId' => '0',
+                'preferredTaxRate' => '0',
+                'verificationNeeded' => 'false',
+                'preview' => 'false',
+                'description' => $description,
+                'customerInvoiceItemVOs' => [
+                    [
+                        'productId' => $row['product_id'],
+                        'price' => (int)$row['gateway_price'],
+                        'quantity' => '1',
+                        'description' => $description
+                    ]
+                ],
+                'mainInvice' => [
                     'guildCode' => 'TRANSPORTATION_GUILD',
                     'billNumber' => $row['ocr_id'],
                     'description' => $description,
                     'invoiceItemVOs' => [
                         [
                             'productId' => $row['product_id'],
-                            'price' => $invoiceShare['amount'] - $calculateDiscount['sepandarAmount'],//IF DOSENT DISCOUNT sepandarAmount=0
+                            'price' => ( $keyBusiness == 'sepandar' ) ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
                             'quantity' => '1',
                             'description' => $description
                         ]
-                    ],
-                ];
-            } else {
-                $issueInvoice['subInvoices'][] = [
-                    'businessId' => $is,
-                    'guildCode' => 'TRANSPORTATION_GUILD',
-                    'billNumber' => $row['ocr_id'],
-                    'description' => $description,
-                    'invoiceItemVOs' => [
-                        [
-                            'productId' => $row['product_id'],
-                            'price' => $invoiceShare['type'] == 'freeway' ? $invoiceShare['amount'] - $calculateDiscount['gatewayAmount'] : $invoiceShare['amount'],//IF DOSENT DISCOUNT gatewayAmount=0
-                            'quantity' => '1',
-                            'description' => $description
-                        ]
-                    ],
+                    ] 
+                ]
+            ];
+            if( $keyBusiness != 'sepandar' ){
+                $issueInvoice[$keyBusiness]['subInvoices'] = [
+                    [
+                        'businessId' => $gatewayShareBusiness['business_id'],
+                        'guildCode' => 'TRANSPORTATION_GUILD',
+                        'billNumber' => $row['ocr_id'],
+                        'description' => $description,
+                        'invoiceItemVOs' => [
+                            [
+                                'productId' => $row['product_id'],
+                                'price' => $gatewayShareBusiness['amount'],
+                                'quantity' => '1',
+                                'description' => $description
+                            ]
+                        ],
+                    ]
                 ];
             }
+            $issueMultiInvoice[$keyBusiness]['uri'] = 'nzh/biz/issueMultiInvoice';
+            $issueMultiInvoice[$keyBusiness]['parameters'] = [
+                'data' => [json_encode($issueInvoice[$keyBusiness])]
+            ];   
         }
-        $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-        $invoiceLog['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
-        $invoiceLog['price'] = $row['gateway_price'];
-        $invoiceLog['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
-        $invoiceLog['ocr_id'] = $row['ocr_id'];
-        $invoiceLog['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
-        $invoiceLog['created_at'] = Carbon::now();
-        $invoiceLog['updated_at'] = Carbon::now();
-        $invoiceLog['share'] = json_encode($issueInvoice);
-        return $invoiceLog;
+        sort($issueMultiInvoice);
+        $ott = Fanapium::_()->getOtt();
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => "http://sandbox.pod.land:8080/nzh/multiServicesSameTX",
+        CURLOPT_POSTFIELDS => 'data='. json_encode($issueMultiInvoice),
+        CURLOPT_HTTPHEADER => [
+                "_ott_:".$ott->ott,
+                "_token_: 1752efd76f184713a477ad9437369e97",
+                "_token_issuer_: 1"
+            ]
+        ));
+        $response = curl_exec($curl);
+        dd($response);
+        // DB::beginTransaction();
+        // try{
+        //     $response = DB::table('invoice_logs')->insert($invoiceLog);
+        //     DB::commit();
+        //     return $response;
+        // }catch(\Exception $e){
+        //     DB::rollBack();
+        //     return false;
+        // }
     }
 
     function blackGrayStatus($row)

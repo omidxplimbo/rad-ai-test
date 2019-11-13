@@ -62,6 +62,7 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
             'traverse_ocrs.version',
             'pod_businesses.api_token',
+            'toll_prices.freeway_amount',
             'toll_prices.product_id',
             'toll_prices.start_date',
             'toll_prices.price as gateway_price',
@@ -77,6 +78,8 @@ class noSelfDeclaration extends Command
 
         $prefix = config('database.connections.oracle.prefix');
         $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
+        $tollPrices = "select GATEWAY_SERIAL, VEHICLE_CLASS,freeway_amount, START_DATE,PRICE,PRODUCT_ID, row_number() over (partition by GATEWAY_SERIAL,VEHICLE_CLASS order by START_DATE desc ) as rn
+                       from {$prefix}TOLL_PRICES ";
 
         $traverserStates = "select sso_id,issuer_id, issuer_user_id, delegation,state,created_at, row_number() over (partition by sso_id  order by   case 
                                 when state = 'green' then 1 when state = 'yellow' then 2 else 3 end, updated_at asc) as tl  from {$prefix}traverser_states where state is not null";
@@ -145,17 +148,17 @@ class noSelfDeclaration extends Command
                 $row->discounts = $discounts;
                 $calculateDiscount = master::_()->calculateDiscount((array)$row);
                 $invoiceLog = master::_()->issueInvoice((array)$row);
-
-                $invoiceLogs = DB::table('invoice_logs')->where('ocr_id', $row->id)->first();
-                if (empty($invoiceLogs)) {
-                    DB::table('invoice_logs')->insert($invoiceLog);
-                } else {
-                    DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
-                        'user_id' => $invoiceLog['user_id'],
-                        'api_token' => $invoiceLog['api_token'],
-                        'share' => $invoiceLog['share']
-                    ]);
-                }
+                $invoiceLogs = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
+                // @toDO
+                // if (empty($invoiceLogs)) {
+                //     DB::table('invoice_logs')->insert($invoiceLog);
+                // } else {
+                //     DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
+                //         'user_id' => $invoiceLog['user_id'],
+                //         'api_token' => $invoiceLog['api_token'],
+                //         'share' => $invoiceLog['share']
+                //     ]);
+                // }
                 if (count($calculateDiscount)) {
                     $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();
                     if (empty($traverserDelegationUse)) {
