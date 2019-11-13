@@ -56,11 +56,12 @@ class noSelfDeclaration extends Command
             'traverse_ocrs.status',
             'traverse_ocrs.event_id',
             'traverse_ocrs.license',
-            'pod_businesses.api_token',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            'traverse_ocrs.version',
+            'pod_businesses.api_token',
             'toll_prices.product_id',
             'toll_prices.start_date',
             'toll_prices.price as gateway_price',
@@ -71,7 +72,6 @@ class noSelfDeclaration extends Command
             DB::raw('l.issuer_user_id'),
             DB::raw('l.tl as index_issuer'),
             'traverser_licenses.sso_id',
-            'traverse_ocrs.version',
             DB::raw('du.used')
         ];
 
