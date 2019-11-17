@@ -68,14 +68,14 @@ class payBack extends Command
             'toll_prices.start_date',
             'toll_prices.price as gateway_price',
             'toll_prices.gateway_serial as gateway',
-            DB::raw('l.delegation'),
-            DB::raw('l.state'),
-            DB::raw('l.issuer_id'),
-            DB::raw('l.issuer_user_id'),
-            DB::raw('l.tl as index_issuer'),
+//            DB::raw('l.delegation'),
+//            DB::raw('l.state'),
+//            DB::raw('l.issuer_id'),
+//            DB::raw('l.issuer_user_id'),
+//            DB::raw('l.tl as index_issuer'),
             'traverser_licenses.sso_id',
             'traverse_ocrs.version',
-            DB::raw('du.used')
+//            DB::raw('du.used')
         ];
         $prefix = config('database.connections.oracle.prefix');
         $traverserDelegationUses = DB::table('traverser_delegation_uses')->select('sso_id', 'issuer_id', DB::raw('SUM(price) as used'))->groupBy(['sso_id', 'issuer_id']);
@@ -106,17 +106,17 @@ class payBack extends Command
                 $join->whereNull('self_declarations.ocr_id');
             })
             ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
-            ->leftJoin(DB::raw("({$traverserStates}) l"),
-                function ($join) {
-                    $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
-                }
-            )
-            ->leftJoin(DB::raw('(' . $traverserDelegationUses->toSql() . ') du'),
-                function ($join) {
-                    $join->on(DB::raw('l.sso_id'), '=', DB::raw('du.sso_id'));
-                    $join->on(DB::raw('l.issuer_id'), '=', DB::raw('du.issuer_id'));
-                }
-            )
+//            ->leftJoin(DB::raw("({$traverserStates}) l"),
+//                function ($join) {
+//                    $join->on('traverser_licenses.sso_id', '=', DB::raw('l.sso_id'));
+//                }
+//            )
+//            ->leftJoin(DB::raw('(' . $traverserDelegationUses->toSql() . ') du'),
+//                function ($join) {
+//                    $join->on(DB::raw('l.sso_id'), '=', DB::raw('du.sso_id'));
+//                    $join->on(DB::raw('l.issuer_id'), '=', DB::raw('du.issuer_id'));
+//                }
+//            )
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', self::OCR_SELECT_TYPE)
             ->limit(self::LIMITED)
@@ -138,7 +138,7 @@ class payBack extends Command
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
-                $row = master::_()->multiIssuers($rows, $row);
+//                $row = master::_()->multiIssuers($rows, $row);
                 $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
                 if (!empty($row->pay_back_license)) {

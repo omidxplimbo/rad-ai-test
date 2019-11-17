@@ -184,17 +184,17 @@ class master extends Command
                             }
 
                             if ($includeDiscount) {
-                                $includeIssuerDiscount = false;
-                                if ($discountPackage['issuers_all'] == 0) {
-                                    $packageIssuers = DB::table('discount_package_assigned')->where('discount_package_id', $discountPackage['id'])->get();
-                                    foreach ($packageIssuers as $packageIssuers) {
-                                        if ($row->issuer_id == $packageIssuers->issuer_id) {
-                                            $includeIssuerDiscount = true;
-                                        }
-                                    }
-                                } else {
+//                                $includeIssuerDiscount = false;
+//                                if ($discountPackage['issuers_all'] == 0) {
+//                                    $packageIssuers = DB::table('discount_package_assigned')->where('discount_package_id', $discountPackage['id'])->get();
+//                                    foreach ($packageIssuers as $packageIssuers) {
+//                                        if ($row->issuer_id == $packageIssuers->issuer_id) {
+//                                            $includeIssuerDiscount = true;
+//                                        }
+//                                    }
+//                                } else {
                                     $includeIssuerDiscount = true;
-                                }
+//                                }
                                 if ($includeIssuerDiscount) {
                                     $discounts[$discountPackage['id']] = [
                                         'gatewaySerial' => $discountPackageGateway['id'],
