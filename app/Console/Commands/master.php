@@ -340,9 +340,12 @@ class master extends Command
         ];
     }
 
-    public function usesDiscountPackages($usesPackages)
+    public function usesDiscountPackages($row,$usesPackages)
     {
-        DB::table('discount_package_uses')->insert($usesPackages);
+        $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();
+        if (empty($traverserDelegationUse)) {
+            DB::table('discount_package_uses')->insert($usesPackages);
+        }
     }
 
 
@@ -384,6 +387,35 @@ class master extends Command
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
             $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
+            $issueInvoice[$keyBusiness] = [
+                'currencyCode' => 'IRR',
+                'addressId' => '0',
+                'preferredTaxRate' => '0',
+                'verificationNeeded' => 'false',
+                'preview' => 'false',
+                'description' => $description,
+                'customerInvoiceItemVOs' => [
+                    [
+                        'productId' => $row['product_id'],
+                        'price' => (int)$row['gateway_price'],
+                        'quantity' => '1',
+                        'description' => $description
+                    ]
+                ],
+                'mainInvoice' => [
+                    'guildCode' => 'TRANSPORTATION_GUILD',
+                    'billNumber' => $row['ocr_id'],
+                    'description' => $description,
+                    'invoiceItemVOs' => [
+                        [
+                            'productId' => $row['product_id'],
+                            'price' => ( $keyBusiness == 'sepandar' ) ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
+                            'quantity' => '1',
+                            'description' => $description
+                        ]
+                    ]
+                ]
+            ];
             if( $keyBusiness != 'sepandar' ){
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters'] = [
