@@ -47,9 +47,9 @@ class podInvoice extends Command
         $podInvoices = DB::table('invoice_logs')->get();
         if($podInvoices->isNotEmpty()){
             foreach($podInvoices as $p => $podInvoice){
-                $response = Fanapium::_()->addDealerProductPermission(['productId' => $podInvoice->product_id, 'dealerBizId' => $podInvoice->business_id]);
-                dd($response);
-                $multiServicesSameTX[$podInvoice->ocr_id][$p] = json_decode($podInvoice->share); 
+                Fanapium::_()->addDealer(['dealerBizId' => $podInvoice->business_id]);
+                Fanapium::_()->addDealerProductPermission(['productId' => $podInvoice->product_id, 'dealerBizId' => $podInvoice->business_id]);
+                $multiServicesSameTX[$podInvoice->ocr_id][$p] = json_decode($podInvoice->share);
             }
         }
         if(!empty($multiServicesSameTX)){
@@ -57,13 +57,13 @@ class podInvoice extends Command
                 $ott = Fanapium::_()->getOtt();
                 $curl = curl_init();
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://sandbox.pod.land:8080/nzh/multiServicesSameTX",
-                CURLOPT_POSTFIELDS => 'data='. json_encode($issueInvoice),
-                CURLOPT_HTTPHEADER => [
-                    "_ott_:".$ott->ott,
-                    "_token_: 1752efd76f184713a477ad9437369e97",
-                    "_token_issuer_: 1"
-                ]
+                    CURLOPT_URL => "https://sandbox.pod.land/srv/basic-platform/nzh/multiServicesSameTX",
+                    CURLOPT_POSTFIELDS => 'data='. json_encode($issueInvoice),
+                    CURLOPT_HTTPHEADER => [
+                        "_ott_:".$ott->ott,
+                        "_token_: 980b80a08f8241029055fd2260f1ad7c",
+                        "_token_issuer_: 1"
+                    ]
                 ));
                 $response = curl_exec($curl);
                 dd($response);

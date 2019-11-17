@@ -20,3 +20,4 @@ libocci.so
 composer.lock
 composer.json
 public/vendor/
+.vscode/
