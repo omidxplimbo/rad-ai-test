@@ -340,9 +340,12 @@ class master extends Command
         ];
     }
 
-    public function usesDiscountPackages($usesPackages)
+    public function usesDiscountPackages($row,$usesPackages)
     {
-        DB::table('discount_package_uses')->insert($usesPackages);
+        $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();
+        if (empty($traverserDelegationUse)) {
+            DB::table('discount_package_uses')->insert($usesPackages);
+        }
     }
 
 
@@ -401,7 +404,7 @@ class master extends Command
                             'quantity' => '1',
                             'description' => $description
                         ]
-                    ] 
+                    ]
                 ]
             ];
             if( $keyBusiness != 'sepandar' ){
@@ -425,7 +428,7 @@ class master extends Command
             $issueMultiInvoice[$keyBusiness]['uri'] = 'nzh/biz/issueMultiInvoice';
             $issueMultiInvoice[$keyBusiness]['parameters'] = [
                 'data' => [json_encode($issueInvoice[$keyBusiness])]
-            ];   
+            ];
         }
         sort($issueMultiInvoice);
         $ott = Fanapium::_()->getOtt();
