@@ -378,6 +378,15 @@ class master extends Command
         $invoiceLog = [] ;
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
         foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness){
+            $invoiceLog[$keyBusiness]['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
+            $invoiceLog[$keyBusiness]['price'] = $row['gateway_price'];
+            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
+            $invoiceLog[$keyBusiness]['ocr_id'] = $row['ocr_id'];
+            $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
+            $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
+            $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
+            $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
+            $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
             $issueInvoice[$keyBusiness] = [
                 'currencyCode' => 'IRR',
                 'addressId' => '0',
@@ -393,7 +402,7 @@ class master extends Command
                         'description' => $description
                     ]
                 ],
-                'mainInvice' => [
+                'mainInvoice' => [
                     'guildCode' => 'TRANSPORTATION_GUILD',
                     'billNumber' => $row['ocr_id'],
                     'description' => $description,
@@ -408,51 +417,78 @@ class master extends Command
                 ]
             ];
             if( $keyBusiness != 'sepandar' ){
-                $issueInvoice[$keyBusiness]['subInvoices'] = [
-                    [
-                        'businessId' => $gatewayShareBusiness['business_id'],
-                        'guildCode' => 'TRANSPORTATION_GUILD',
-                        'billNumber' => $row['ocr_id'],
+                $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
+                $issueMultiInvoice[$keyBusiness]['parameters'] = [
+                    'data' => [json_encode([
+                        'currencyCode' => 'IRR',
+                        'addressId' => '0',
+                        'preferredTaxRate' => '0',
+                        'verificationNeeded' => 'false',
+                        'preview' => 'false',
                         'description' => $description,
-                        'invoiceItemVOs' => [
+                        'mainInvoice' => [
+                            'guildCode' => 'TRANSPORTATION_GUILD',
+                            'billNumber' => $row['ocr_id'],
+                            'description' => $description,
+                            'invoiceItemVOs' => [
+                                [
+                                    'productId' => $row['product_id'],
+                                    'price' => ( $keyBusiness == 'sepandar' ) ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
+                                    'quantity' => '1',
+                                    'description' => $description
+                                ]
+                            ] 
+                        ],
+                        'subInvoices' => [
+                            [
+                                'businessId' => $gatewayShareBusiness['business_id'],
+                                'guildCode' => 'TRANSPORTATION_GUILD',
+                                'billNumber' => $row['ocr_id'],
+                                'description' => $description,
+                                'invoiceItemVOs' => [
+                                    [
+                                        'productId' => $row['product_id'],
+                                        'price' => $gatewayShareBusiness['amount'],
+                                        'quantity' => '1',
+                                        'description' => $description
+                                    ]
+                                ],
+                            ]
+                        ],
+                        'customerInvoiceItemVOs' => [
                             [
                                 'productId' => $row['product_id'],
-                                'price' => $gatewayShareBusiness['amount'],
+                                'price' => (int)$row['gateway_price'],
                                 'quantity' => '1',
                                 'description' => $description
                             ]
                         ],
-                    ]
+                    ])]
+                ];  
+            }else{
+                $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueInvoice';
+                $issueMultiInvoice[$keyBusiness]['parameters']  = [
+                    'description' => [$description],
+                    'productId[]' => [$row['product_id']],
+                    'quantity[]' => ['1'],
+                    'productDescription[]' => [$description],
+                    'price[]' => [ $gatewayShareBusiness['amount']],
+                    'guildCode' => ['TRANSPORTATION_GUILD'],
+                    'preferredTaxRate' => [0]
                 ];
             }
-            $issueMultiInvoice[$keyBusiness]['uri'] = 'nzh/biz/issueMultiInvoice';
-            $issueMultiInvoice[$keyBusiness]['parameters'] = [
-                'data' => [json_encode($issueInvoice[$keyBusiness])]
-            ];
+            $invoiceLog[$keyBusiness]['share'] = json_encode($issueMultiInvoice[$keyBusiness]);
         }
-        sort($issueMultiInvoice);
-        $ott = Fanapium::_()->getOtt();
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
-        CURLOPT_URL => "http://sandbox.pod.land:8080/nzh/multiServicesSameTX",
-        CURLOPT_POSTFIELDS => 'data='. json_encode($issueMultiInvoice),
-        CURLOPT_HTTPHEADER => [
-                "_ott_:".$ott->ott,
-                "_token_: 1752efd76f184713a477ad9437369e97",
-                "_token_issuer_: 1"
-            ]
-        ));
-        $response = curl_exec($curl);
-        dd($response);
-        // DB::beginTransaction();
-        // try{
-        //     $response = DB::table('invoice_logs')->insert($invoiceLog);
-        //     DB::commit();
-        //     return $response;
-        // }catch(\Exception $e){
-        //     DB::rollBack();
-        //     return false;
-        // }
+        sort($invoiceLog);
+        DB::beginTransaction();
+        try{
+            $response = DB::table('invoice_logs')->insert($invoiceLog);
+            DB::commit();
+            return $response;
+        }catch(\Exception $e){
+            DB::rollBack();
+            return false;
+        }
     }
 
     function blackGrayStatus($row)
