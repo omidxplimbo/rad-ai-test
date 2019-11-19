@@ -118,6 +118,7 @@ class master extends Command
 
                     $packageDiscountUses = DB::table('discount_package_uses')
                         ->where('discount_package_id', $discountPackage['id'])
+                        ->where('license', $row->license)
                         ->count();
                     if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'no_limit') ||
                         ($discountPackage['traverse_from_date'] == 'no_limit' && empty($discountPackage['traverse_to_state'])) ||
@@ -225,6 +226,7 @@ class master extends Command
         if ($haveTollExemption == true) {
             $usesPackagesBulkArray[] = [
                 'ocr_id' => $row['ocr_id'],
+                'license' => $row['license'],
                 'discount_package_id' => 0,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
@@ -263,6 +265,7 @@ class master extends Command
                 foreach ($row['discounts'] as $package_id => $discount) {
                     $usesPackagesBulkArray[] = [
                         'ocr_id' => $row['ocr_id'],
+                        'license' => $row['license'],
                         'discount_package_id' => $package_id,
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now()
@@ -437,7 +440,7 @@ class master extends Command
                                     'quantity' => '1',
                                     'description' => $description
                                 ]
-                            ] 
+                            ]
                         ],
                         'subInvoices' => [
                             [
@@ -464,7 +467,7 @@ class master extends Command
                             ]
                         ],
                     ])]
-                ];  
+                ];
             }else{
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters']  = [

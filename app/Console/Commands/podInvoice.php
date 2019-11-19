@@ -66,7 +66,6 @@ class podInvoice extends Command
                     ]
                 ));
                 $response = curl_exec($curl);
-                dd($response);
             }
         }
 
