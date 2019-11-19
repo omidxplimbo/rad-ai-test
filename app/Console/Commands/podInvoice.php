@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Carbon\Carbon;
+use Cms\Packages\pod_business\PodBusiness;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -44,29 +45,22 @@ class podInvoice extends Command
     public function handle()
     {
         $multiServicesSameTX = [];
-        $podInvoices = DB::table('invoice_logs')->get();
+        $podInvoices = DB::table('invoice_logs')->where('inovice_reference',0)->get();
         if($podInvoices->isNotEmpty()){
             foreach($podInvoices as $p => $podInvoice){
-                Fanapium::_()->addDealer(['dealerBizId' => $podInvoice->business_id]);
+                $addDealer = Fanapium::_()->addDealer(['_token_' => '39ba22a802a94d7abddb71ebb6948429' , 'dealerBizId' => 5664]);
                 Fanapium::_()->addDealerProductPermission(['productId' => $podInvoice->product_id, 'dealerBizId' => $podInvoice->business_id]);
                 $multiServicesSameTX[$podInvoice->ocr_id][$p] = json_decode($podInvoice->share);
             }
         }
         if(!empty($multiServicesSameTX)){
-            foreach($multiServicesSameTX as $issueInvoice){
-                $ott = Fanapium::_()->getOtt();
-                $curl = curl_init();
-                curl_setopt_array($curl, array(
-                    CURLOPT_URL => "https://sandbox.pod.land/srv/basic-platform/nzh/multiServicesSameTX",
-                    CURLOPT_POSTFIELDS => 'data='. json_encode($issueInvoice),
-                    CURLOPT_HTTPHEADER => [
-                        "_ott_:".$ott->ott,
-                        "_token_: 980b80a08f8241029055fd2260f1ad7c",
-                        "_token_issuer_: 1"
-                    ]
-                ));
-                $response = curl_exec($curl);
-                dd($response);
+            foreach($multiServicesSameTX as $ocrId => $issueInvoice){
+                $response = Fanapium::_()->multiServicesSameTX($issueInvoice);
+                if(!empty($response->referenceNumber)){
+                    $findInvoices = DB::table('invoice_logs')->where('ocr_id',$ocrId)->update([
+                        'inovice_reference' => $response->referenceNumber
+                    ]);
+                }
             }
         }
 

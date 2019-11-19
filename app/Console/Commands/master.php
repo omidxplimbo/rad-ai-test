@@ -387,35 +387,7 @@ class master extends Command
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
             $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
-            $issueInvoice[$keyBusiness] = [
-                'currencyCode' => 'IRR',
-                'addressId' => '0',
-                'preferredTaxRate' => '0',
-                'verificationNeeded' => 'false',
-                'preview' => 'false',
-                'description' => $description,
-                'customerInvoiceItemVOs' => [
-                    [
-                        'productId' => $row['product_id'],
-                        'price' => (int)$row['gateway_price'],
-                        'quantity' => '1',
-                        'description' => $description
-                    ]
-                ],
-                'mainInvoice' => [
-                    'guildCode' => 'TRANSPORTATION_GUILD',
-                    'billNumber' => $row['ocr_id'],
-                    'description' => $description,
-                    'invoiceItemVOs' => [
-                        [
-                            'productId' => $row['product_id'],
-                            'price' => ( $keyBusiness == 'sepandar' ) ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
-                            'quantity' => '1',
-                            'description' => $description
-                        ]
-                    ]
-                ]
-            ];
+            $billNumber = $row['ocr_id'] ;
             if( $keyBusiness != 'sepandar' ){
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters'] = [
@@ -428,7 +400,7 @@ class master extends Command
                         'description' => $description,
                         'mainInvoice' => [
                             'guildCode' => 'TRANSPORTATION_GUILD',
-                            'billNumber' => $row['ocr_id'],
+                            'billNumber' => $billNumber,
                             'description' => $description,
                             'invoiceItemVOs' => [
                                 [
@@ -443,7 +415,7 @@ class master extends Command
                             [
                                 'businessId' => $gatewayShareBusiness['business_id'],
                                 'guildCode' => 'TRANSPORTATION_GUILD',
-                                'billNumber' => $row['ocr_id'],
+                                'billNumber' => $billNumber,
                                 'description' => $description,
                                 'invoiceItemVOs' => [
                                     [
@@ -458,7 +430,7 @@ class master extends Command
                         'customerInvoiceItemVOs' => [
                             [
                                 'productId' => $row['product_id'],
-                                'price' => (int)$row['gateway_price'],
+                                'price' => (int)$gatewayShareBusiness['amount'],
                                 'quantity' => '1',
                                 'description' => $description
                             ]
