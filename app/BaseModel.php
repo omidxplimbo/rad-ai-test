@@ -75,7 +75,6 @@ class BaseModel extends Model
 
     public function errorHandler($messages)
     {
-        dd($messages);
         $errorMessage = '';
         $errorCode = '';
         $prefix = strtoupper(config('database.connections.oracle.username'));
