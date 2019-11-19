@@ -107,7 +107,7 @@ class selfDeclaration extends Command
             ->get();
         $ocrRecords = [];
         if ($rows->isNotEmpty()) {
-            $ocrs=[];
+            $ocrs = [];
             foreach ($rows as $row) {
                 if (in_array($row->id, $ocrs)) {
                     continue;
@@ -125,6 +125,7 @@ class selfDeclaration extends Command
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
                 $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
+                $ocrRecords[$row->ocr_id]['self_price'] = $row->self_price;
                 $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
                 $ocrRecords[$row->ocr_id]['gateway'] = $row->gateway;
                 $ocrRecords[$row->ocr_id]['product_id'] = $row->product_id;
@@ -145,10 +146,21 @@ class selfDeclaration extends Command
             foreach ($ocrRecords as $oc => $ocrRecord) {
                 $calculateDiscount = master::_()->calculateDiscount($ocrRecord);
                 $invoiceLog = master::_()->issueInvoice($ocrRecord);
-
                 $usedSelf[$ocrRecord['ocr_id']] = false;
                 DB::beginTransaction();
                 try {
+                    if ($ocrRecord['self_price'] > $ocrRecord['gateway_price']) {
+                        $haveTollExemption = $this->haveTollExemption($row['license']);
+                        $discountPrice = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];;
+                        $payBackAmount = $ocrRecord['self_price'] - $ocrRecord['gateway_price']+$discountPrice;
+                        $payBack = PayBack::where('license', $ocrRecord['license'])->first();
+                        if (empty($payBack)) {
+                            PayBack::create(['license' => $ocrRecord['license'], 'amount' => $payBackAmount]);
+                        } else {
+                            PayBack::where('license', $ocrRecord['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$payBackAmount}")]);
+                        }
+                    }
+
                     foreach ($ocrRecord['self_declarations'] as $self) {
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                         if ($usedSelf[$ocrRecord['ocr_id']]) {
@@ -164,7 +176,7 @@ class selfDeclaration extends Command
                         if (count($calculateDiscount)) {
                             $traverserDelegationUse = DB::table('traverser_delegation_uses')->where('ocr_id', $ocrRecord['ocr_id'])->first();
                             if (empty($traverserDelegationUse)) {
-                                master::_()->usesDiscountPackages($row,$calculateDiscount['usesPackages']);
+                                master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
                             }
                         }
                     }
