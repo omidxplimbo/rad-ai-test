@@ -57,9 +57,12 @@ class podInvoice extends Command
             foreach($multiServicesSameTX as $ocrId => $issueInvoice){
                 $response = Fanapium::_()->multiServicesSameTX($issueInvoice);
                 if(!empty($response->referenceNumber)){
-                    $findInvoices = DB::table('invoice_logs')->where('ocr_id',$ocrId)->update([
-                        'inovice_reference' => $response->referenceNumber
-                    ]);
+                    if(!empty($response->result) && is_array($response->result)){
+                        foreach($response->result as $invoice){
+                            $invoiceJson = json_decode($invoice);
+                            DB::table('invoice_logs')->where(['bill_number'=>$invoiceJson->result->billNumber])->update(['invoice_id' =>  $invoiceJson->result->id,'inovice_reference' => $response->referenceNumber]);
+                        }
+                    }
                 }
             }
         }

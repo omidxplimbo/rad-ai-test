@@ -387,7 +387,9 @@ class master extends Command
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
             $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
-            $billNumber = $row['ocr_id'] ;
+            $invoiceLog[$keyBusiness]['business_share'] = $gatewayShareBusiness['amount'];
+            $billNumber = $row['ocr_id'].'_'. $gatewayShareBusiness['business_id'] . uniqid() ;
+            $invoiceLog[$keyBusiness]['bill_number'] = $billNumber;
             if( $keyBusiness != 'sepandar' ){
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters'] = [
@@ -440,6 +442,7 @@ class master extends Command
             }else{
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters']  = [
+                    'billNumber' => [$billNumber],
                     'description' => [$description],
                     'productId[]' => [$row['product_id']],
                     'quantity[]' => ['1'],
