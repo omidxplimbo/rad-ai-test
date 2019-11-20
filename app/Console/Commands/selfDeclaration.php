@@ -7,6 +7,8 @@ use Cms\Packages\traverse_ocr\TraverseOcr;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Cms\Packages\toll_exemption\TollExemption;
+use Cms\Packages\pay_back\PayBack;
 
 class selfDeclaration extends Command
 {
@@ -149,10 +151,10 @@ class selfDeclaration extends Command
                 $usedSelf[$ocrRecord['ocr_id']] = false;
                 DB::beginTransaction();
                 try {
-                    if ($ocrRecord['self_price'] > $ocrRecord['gateway_price']) {
-                        $haveTollExemption = $this->haveTollExemption($row['license']);
-                        $discountPrice = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];;
-                        $payBackAmount = $ocrRecord['self_price'] - $ocrRecord['gateway_price']+$discountPrice;
+
+                    $discountPrice =$calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
+                    if ($ocrRecord['self_price']+$discountPrice > $ocrRecord['gateway_price']) {
+                        $payBackAmount = $ocrRecord['self_price'] +$discountPrice- $ocrRecord['gateway_price'];
                         $payBack = PayBack::where('license', $ocrRecord['license'])->first();
                         if (empty($payBack)) {
                             PayBack::create(['license' => $ocrRecord['license'], 'amount' => $payBackAmount]);
