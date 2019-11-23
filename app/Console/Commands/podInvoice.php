@@ -45,7 +45,7 @@ class podInvoice extends Command
     public function handle()
     {
         $multiServicesSameTX = [];
-        $podInvoices = DB::table('invoice_logs')->where('inovice_reference',0)->get();
+        $podInvoices = DB::table('invoice_logs')->where('invoice_reference',0)->get();
         if($podInvoices->isNotEmpty()){
             foreach($podInvoices as $p => $podInvoice){
                 $addDealer = Fanapium::_()->addDealer(['_token_' => '39ba22a802a94d7abddb71ebb6948429' , 'dealerBizId' => 5664]);
@@ -60,7 +60,7 @@ class podInvoice extends Command
                     if(!empty($response->result) && is_array($response->result)){
                         foreach($response->result as $invoice){
                             $invoiceJson = json_decode($invoice);
-                            DB::table('invoice_logs')->where(['bill_number'=>$invoiceJson->result->billNumber])->update(['invoice_id' =>  $invoiceJson->result->id,'inovice_reference' => $response->referenceNumber]);
+                            DB::table('invoice_logs')->where(['bill_number'=>$invoiceJson->result->billNumber])->update(['invoice_id' =>  $invoiceJson->result->id,'invoice_reference' => $response->referenceNumber]);
                         }
                     }
                 }
