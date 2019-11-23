@@ -376,7 +376,10 @@ return [
                 'service_collection_lists' => 'لیست پکیج ها',
                 'service_collection_store' => 'ذخیره پکیج ها',
                 'service_collection_edit' => 'نمایش فرم ویرایش پکیج ها',
-                'service_collection_update' => 'ویرایش پکیج ها'
+                'service_collection_update' => 'ویرایش پکیج ها',
+
+
+                'checkout_inquiry' => 'استعلام برای تسویه'
             ]
         ]
     ]
