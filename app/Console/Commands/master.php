@@ -118,6 +118,7 @@ class master extends Command
 
                     $packageDiscountUses = DB::table('discount_package_uses')
                         ->where('discount_package_id', $discountPackage['id'])
+                        ->where('license', $row->license)
                         ->count();
                     if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'no_limit') ||
                         ($discountPackage['traverse_from_date'] == 'no_limit' && empty($discountPackage['traverse_to_state'])) ||
@@ -184,26 +185,12 @@ class master extends Command
                             }
 
                             if ($includeDiscount) {
-//                                $includeIssuerDiscount = false;
-//                                if ($discountPackage['issuers_all'] == 0) {
-//                                    $packageIssuers = DB::table('discount_package_assigned')->where('discount_package_id', $discountPackage['id'])->get();
-//                                    foreach ($packageIssuers as $packageIssuers) {
-//                                        if ($row->issuer_id == $packageIssuers->issuer_id) {
-//                                            $includeIssuerDiscount = true;
-//                                        }
-//                                    }
-//                                } else {
-                                    $includeIssuerDiscount = true;
-//                                }
-                                if ($includeIssuerDiscount) {
-                                    $discounts[$discountPackage['id']] = [
-                                        'gatewaySerial' => $discountPackageGateway['id'],
-                                        'voucherHash' => (array)$discountPackage['voucher_hash'],
-                                        'sepandarDiscount' => $discountPackage['sepandar_share'],
-                                        'gatewayDiscount' => $discountPackage['gateway_share']
-                                    ];
-                                }
-
+                                $discounts[$discountPackage['id']] = [
+                                    'gatewaySerial' => $discountPackageGateway['id'],
+                                    'voucherHash' => (array)$discountPackage['voucher_hash'],
+                                    'sepandarDiscount' => $discountPackage['sepandar_share'],
+                                    'gatewayDiscount' => $discountPackage['gateway_share']
+                                ];
                             }
                         }
                     }
@@ -225,6 +212,7 @@ class master extends Command
         if ($haveTollExemption == true) {
             $usesPackagesBulkArray[] = [
                 'ocr_id' => $row['ocr_id'],
+                'license' => $row['license'],
                 'discount_package_id' => 0,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
@@ -263,6 +251,7 @@ class master extends Command
                 foreach ($row['discounts'] as $package_id => $discount) {
                     $usesPackagesBulkArray[] = [
                         'ocr_id' => $row['ocr_id'],
+                        'license' => $row['license'],
                         'discount_package_id' => $package_id,
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now()
@@ -340,14 +329,13 @@ class master extends Command
         ];
     }
 
-    public function usesDiscountPackages($row,$usesPackages)
+    public function usesDiscountPackages($row, $usesPackages)
     {
         $traverserDelegationUse = DB::table('discount_package_uses')->where('ocr_id', $row->id)->first();
         if (empty($traverserDelegationUse)) {
             DB::table('discount_package_uses')->insert($usesPackages);
         }
     }
-
 
 
     public function issueInvoice($row)
@@ -357,27 +345,27 @@ class master extends Command
             $row['gateway_serial'] = $row['gateway'];
         }
         $calculateDiscount = $this->calculateDiscount($row);
-        $gatewayShares = GatewayShare::with('business')->where(['vehicle_class' => $row['vehicle_class'] , 'gateway_serial' =>$row['gateway']])->get()->toArray();
-        $gatewaySharesBusinesses = [] ;
-        foreach($gatewayShares as $gatewayShare){
+        $gatewayShares = GatewayShare::with('business')->where(['vehicle_class' => $row['vehicle_class'], 'gateway_serial' => $row['gateway']])->get()->toArray();
+        $gatewaySharesBusinesses = [];
+        foreach ($gatewayShares as $gatewayShare) {
             $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
                 'business_id' => $gatewayShare['business_id'],
-                'gateway_serial' => (int) $row['gateway'],
-                'vehicle_class' => (int) $row['vehicle_class'],
-                'amount' => (int) $gatewayShare['amount']
+                'gateway_serial' => (int)$row['gateway'],
+                'vehicle_class' => (int)$row['vehicle_class'],
+                'amount' => (int)$gatewayShare['amount']
             ];
         }
         $freewayBusiness = PodBusiness::where(['serial' => $row['gateway']])->first();
         $gatewaySharesBusinesses['freeway'] = [
             'business_id' => $freewayBusiness->business_id,
-            'gateway_serial' => (int) $row['gateway'],
-            'vehicle_class' => (int)   $row['vehicle_class'],
-            'amount' => (int)   $row['freeway_amount']
+            'gateway_serial' => (int)$row['gateway'],
+            'vehicle_class' => (int)$row['vehicle_class'],
+            'amount' => (int)$row['freeway_amount']
         ];
         $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'];
-        $invoiceLog = [] ;
+        $invoiceLog = [];
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-        foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness){
+        foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness) {
             $invoiceLog[$keyBusiness]['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
             $invoiceLog[$keyBusiness]['price'] = $row['gateway_price'];
             $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
@@ -387,6 +375,7 @@ class master extends Command
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
             $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
+
             $invoiceLog[$keyBusiness]['business_share'] = $gatewayShareBusiness['amount'];
             $billNumber = $row['ocr_id'].'_'. $gatewayShareBusiness['business_id'] . uniqid() ;
             $invoiceLog[$keyBusiness]['bill_number'] = $billNumber;
@@ -407,11 +396,11 @@ class master extends Command
                             'invoiceItemVOs' => [
                                 [
                                     'productId' => $row['product_id'],
-                                    'price' => ( $keyBusiness == 'sepandar' ) ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
+                                    'price' => ($keyBusiness == 'sepandar') ? $gatewaySharesBusinesses['sepandar']['amount'] : 0,
                                     'quantity' => '1',
                                     'description' => $description
                                 ]
-                            ] 
+                            ]
                         ],
                         'subInvoices' => [
                             [
@@ -438,16 +427,16 @@ class master extends Command
                             ]
                         ],
                     ])]
-                ];  
-            }else{
+                ];
+            } else {
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueInvoice';
-                $issueMultiInvoice[$keyBusiness]['parameters']  = [
+                $issueMultiInvoice[$keyBusiness]['parameters'] = [
                     'billNumber' => [$billNumber],
                     'description' => [$description],
                     'productId[]' => [$row['product_id']],
                     'quantity[]' => ['1'],
                     'productDescription[]' => [$description],
-                    'price[]' => [ $gatewayShareBusiness['amount']],
+                    'price[]' => [$gatewayShareBusiness['amount']],
                     'guildCode' => ['TRANSPORTATION_GUILD'],
                     'preferredTaxRate' => [0]
                 ];
@@ -456,11 +445,11 @@ class master extends Command
         }
         sort($invoiceLog);
         DB::beginTransaction();
-        try{
+        try {
             $response = DB::table('invoice_logs')->insert($invoiceLog);
             DB::commit();
             return $response;
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             DB::rollBack();
             return false;
         }
@@ -471,10 +460,10 @@ class master extends Command
         $config = DB::table('configs')->first();
         $config = json_decode($config->messages);
         $states = [];
-        $counter=0;
+        $counter = 0;
         foreach ($config->messages as $message) {
             if ($message->name != 'gray') {
-                $counter+= $message->time_limit;
+                $counter += $message->time_limit;
                 $states[$message->name] = $counter;
             }
         }

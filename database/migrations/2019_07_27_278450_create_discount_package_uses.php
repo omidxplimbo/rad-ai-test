@@ -17,6 +17,7 @@ class CreateDiscountPackageUses extends Migration
             $table->increments('id');
             $table->integer('discount_package_id');
             $table->integer('ocr_id');
+            $table->string('license');
             $table->unique(['discount_package_id','ocr_id']);
             $table->foreign('ocr_id')->references('id')->on('traverse_ocrs');
             $table->timestamps();

@@ -46,15 +46,15 @@ class podInvoice extends Command
     {
         $multiServicesSameTX = [];
         $podInvoices = DB::table('invoice_logs')->where('invoice_reference',0)->get();
-        if($podInvoices->isNotEmpty()){
-            foreach($podInvoices as $p => $podInvoice){
-                $addDealer = Fanapium::_()->addDealer(['_token_' => '39ba22a802a94d7abddb71ebb6948429' , 'dealerBizId' => 5664]);
+        if ($podInvoices->isNotEmpty()) {
+            foreach ($podInvoices as $p => $podInvoice) {
+               // $addDealer = Fanapium::_()->addDealer(['_token_' => '39ba22a802a94d7abddb71ebb6948429', 'dealerBizId' => 5664]);
                 Fanapium::_()->addDealerProductPermission(['productId' => $podInvoice->product_id, 'dealerBizId' => $podInvoice->business_id]);
                 $multiServicesSameTX[$podInvoice->ocr_id][$p] = json_decode($podInvoice->share);
             }
         }
-        if(!empty($multiServicesSameTX)){
-            foreach($multiServicesSameTX as $ocrId => $issueInvoice){
+        if (!empty($multiServicesSameTX)) {
+            foreach ($multiServicesSameTX as $ocrId => $issueInvoice) {
                 $response = Fanapium::_()->multiServicesSameTX($issueInvoice);
                 if(!empty($response->referenceNumber)){
                     if(!empty($response->result) && is_array($response->result)){
