@@ -122,7 +122,6 @@ class noSelfDeclaration extends Command
             )
             ->whereNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
-//            ->where(DB::raw("TO_CHAR(p.start_date , 'YYYYMMDD')"),'<=',DB::raw("TO_CHAR({$prefix}traverse_ocrs.orginal_traverse_time , 'YYYYMMDD')" ))
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
