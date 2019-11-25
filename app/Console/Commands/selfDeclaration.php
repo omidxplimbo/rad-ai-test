@@ -95,6 +95,7 @@ class selfDeclaration extends Command
                 $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix . 'traverse_ocrs.traverse_time + ' . master::SELF_DECLARATION_DEADLINE_AFTER_DAY));
                 $join->on('self_declarations.traverse_time', '>=', DB::raw($prefix . 'traverse_ocrs.traverse_time - ' . master::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
                 $join->whereNull('self_declarations.ocr_id');
+                $join->where('self_declarations.pay_back', 0);
             })
             ->whereNotNull('self_declarations.traverse_time')
             ->where('traverse_ocrs.state', master::OCR_SELECT_TYPE)
@@ -116,7 +117,6 @@ class selfDeclaration extends Command
                 }
                 $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
-
                 $user = Fanapium::_()->getUserById($row->issuer_user_id);
                 if (!empty($user->error)) {
                     echo 'user_id invalid' . json_encode($row);
@@ -127,6 +127,7 @@ class selfDeclaration extends Command
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $ocrRecords[$row->ocr_id]['ocr_traverse_time'] = $row->ocr_traverse_time;
                 $ocrRecords[$row->ocr_id]['ocr_id'] = $row->ocr_id;
+                $ocrRecords[$row->ocr_id]['self_id'] = $row->self_id;
                 $ocrRecords[$row->ocr_id]['self_price'] = $row->self_price;
                 $ocrRecords[$row->ocr_id]['api_token'] = $row->api_token;
                 $ocrRecords[$row->ocr_id]['gateway'] = $row->gateway;
@@ -152,15 +153,25 @@ class selfDeclaration extends Command
                 DB::beginTransaction();
                 try {
 
-                    $discountPrice =$calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
-                    if ($ocrRecord['self_price']+$discountPrice > $ocrRecord['gateway_price']) {
-                        $payBackAmount = $ocrRecord['self_price'] +$discountPrice- $ocrRecord['gateway_price'];
+                    $discountPrice = $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
+                    if ($ocrRecord['self_price'] + $discountPrice > $ocrRecord['gateway_price']) {
+                        $payBackAmount = $ocrRecord['self_price'] + $discountPrice - $ocrRecord['gateway_price'];
                         $payBack = PayBack::where('license', $ocrRecord['license'])->first();
                         if (empty($payBack)) {
                             PayBack::create(['license' => $ocrRecord['license'], 'amount' => $payBackAmount]);
                         } else {
                             PayBack::where('license', $ocrRecord['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$payBackAmount}")]);
                         }
+                    } else {
+                        $payBack = PayBack::where('license', $ocrRecord['license'])->first();
+                        if (empty($payBack)) {
+                            PayBack::create(['license' => $ocrRecord['license'], 'amount' => $ocrRecord['self_price']]);
+                        } else {
+                            PayBack::where('license', $ocrRecord['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$ocrRecord['self_price']}")]);
+                        }
+                        DB::table('self_declarations')->where(['id' => $ocrRecord['self_id'], 'ocr_id' => null])->update(['pay_back' => 1]);
+                        DB::commit();
+                        continue;
                     }
 
                     foreach ($ocrRecord['self_declarations'] as $self) {
