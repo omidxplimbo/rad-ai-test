@@ -64,6 +64,7 @@ class noSelfDeclaration extends Command
             'gateways.freeway_serial',
             'pod_businesses.api_token',
             'toll_prices.freeway_amount',
+            'toll_prices.id as toll_price_id',
             'toll_prices.product_id',
             'toll_prices.start_date',
             'toll_prices.price as gateway_price',

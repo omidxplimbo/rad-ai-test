@@ -59,6 +59,7 @@ class selfDeclaration extends Command
             'self_declarations.price as self_price',
             'pod_businesses.api_token',
             'traverse_ocrs.id',
+            'toll_prices.id as toll_price_id',
             'gateways.freeway_serial',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
