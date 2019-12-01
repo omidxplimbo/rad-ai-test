@@ -355,7 +355,11 @@ class master extends Command
                 'amount' => (int)$gatewayShare['amount']
             ];
         }
-        $freewayBusiness = PodBusiness::where(['serial' => $row['gateway']])->first();
+        $freewayBusiness = DB::table('freeways')
+            ->select('pod_businesses.*')
+            ->join('pod_businesses', 'pod_businesses.sso_id', '=' , 'freeways.company_sso_id')
+            ->where('freeways.serial', $row['freeway_serial'])
+            ->first();
         $gatewaySharesBusinesses['freeway'] = [
             'business_id' => $freewayBusiness->business_id,
             'gateway_serial' => (int)$row['gateway'],
