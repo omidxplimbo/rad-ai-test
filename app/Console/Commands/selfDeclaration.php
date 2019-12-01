@@ -59,6 +59,8 @@ class selfDeclaration extends Command
             'self_declarations.price as self_price',
             'pod_businesses.api_token',
             'traverse_ocrs.id',
+            'toll_prices.id as toll_price_id',
+            'gateways.freeway_serial',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
             'traverse_ocrs.vehicle_class',
@@ -77,6 +79,7 @@ class selfDeclaration extends Command
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
+            ->join('gateways','gateways.serial','=','traverse_ocrs.gateway_serial')
             ->join('gateway_shares', function ($join) {
                 $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('gateway_shares.vehicle_class', '=', 'traverse_ocrs.vehicle_class');

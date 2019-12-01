@@ -16,7 +16,7 @@ class CheckoutInvoices extends Migration
         Schema::create('checkout_invoices', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('invoice_id');
-            $table->integer('checkout_inqury_id');
+            $table->integer('checkout_inquiry_id');
             $table->timestamps();
         });
     }

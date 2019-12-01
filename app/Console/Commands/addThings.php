@@ -99,7 +99,7 @@ class addThings extends Command
 
     public function createThingsJob($thing)
     {
-        //$requestUrl = 'https://accounts.pod.land/things';
+        //$requestUrl = 'https://accounts.pod.ir/things';
 	$requestUrl = 'http://10.20.17.42:8080/things';
         $ch = curl_init($requestUrl);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");

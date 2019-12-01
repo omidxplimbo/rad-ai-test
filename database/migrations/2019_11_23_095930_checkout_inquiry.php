@@ -13,7 +13,7 @@ class CheckoutInquiry extends Migration
      */
     public function up()
     {
-        Schema::create('checkout_inquries', function (Blueprint $table) {
+        Schema::create('checkout_inquiries', function (Blueprint $table) {
             $table->increments('id');
             $table->decimal('total_inquiry_price');
             $table->integer('business_id');
@@ -32,6 +32,6 @@ class CheckoutInquiry extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('checkout_inquries');
+        Schema::dropIfExists('checkout_inquiries');
     }
 }

@@ -345,7 +345,11 @@ class master extends Command
             $row['gateway_serial'] = $row['gateway'];
         }
         $calculateDiscount = $this->calculateDiscount($row);
-        $gatewayShares = GatewayShare::with('business')->where(['vehicle_class' => $row['vehicle_class'], 'gateway_serial' => $row['gateway']])->get()->toArray();
+        $gatewayShares = GatewayShare::with('business')
+            ->where(['toll_price_id' => $row['toll_price_id']])
+            ->get()
+            ->toArray();
+
         $gatewaySharesBusinesses = [];
         foreach ($gatewayShares as $gatewayShare) {
             $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
@@ -355,7 +359,12 @@ class master extends Command
                 'amount' => (int)$gatewayShare['amount']
             ];
         }
-        $freewayBusiness = PodBusiness::where(['serial' => $row['gateway']])->first();
+
+        $freewayBusiness = DB::table('freeways')
+            ->select('pod_businesses.*')
+            ->join('pod_businesses', 'pod_businesses.sso_id', '=' , 'freeways.company_sso_id')
+            ->where('freeways.serial', $row['freeway_serial'])
+            ->first();
         $gatewaySharesBusinesses['freeway'] = [
             'business_id' => $freewayBusiness->business_id,
             'gateway_serial' => (int)$row['gateway'],
