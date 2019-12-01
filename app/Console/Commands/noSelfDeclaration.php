@@ -106,6 +106,7 @@ class noSelfDeclaration extends Command
                 */
                 $join->on('self_declarations.traverse_time', '<=', DB::raw($prefix . 'traverse_ocrs.traverse_time + ' . master::SELF_DECLARATION_DEADLINE_AFTER_DAY));
                 $join->on('self_declarations.traverse_time', '>=', DB::raw($prefix . 'traverse_ocrs.traverse_time - ' . master::SELF_DECLARATION_DEADLINE_BEFORE_DAY));
+                $join->where('self_declarations.pay_back', 0);
                 $join->whereNull('self_declarations.ocr_id');
             })
             ->leftJoin('pay_back', 'pay_back.license', '=', 'traverse_ocrs.license')
