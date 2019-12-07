@@ -453,15 +453,8 @@ class master extends Command
             $invoiceLog[$keyBusiness]['share'] = json_encode($issueMultiInvoice[$keyBusiness]);
         }
         sort($invoiceLog);
-        DB::beginTransaction();
-        try {
-            $response = DB::table('invoice_logs')->insert($invoiceLog);
-            DB::commit();
-            return $response;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return false;
-        }
+        $response = DB::table('invoice_logs')->insert($invoiceLog);
+        return $response;
     }
 
     function blackGrayStatus($row)
