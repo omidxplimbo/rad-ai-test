@@ -139,8 +139,8 @@ class noSelfDeclaration extends Command
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
             foreach ($rows as $row) {
-                DB::beginTransaction();
-                try {
+//                DB::beginTransaction();
+//                try {
                     if (in_array($row->id, $ocrs)) {
                         continue;
                     }
@@ -150,6 +150,7 @@ class noSelfDeclaration extends Command
                     $discounts = master::_()->listAvailableDiscountPackages($row);
                     $row->discounts = $discounts;
                     $calculateDiscount = master::_()->calculateDiscount((array)$row);
+
                     $invoiceLog = master::_()->issueInvoice((array)$row);
                     $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
                     // @toDO
@@ -202,11 +203,11 @@ class noSelfDeclaration extends Command
                         default :
                             master::_()->blackGrayStatus($row);
                     }
-                    DB::commit();
-                } catch (\Exception $e) {
-                    DB::rollback();
-                    continue;
-                }
+//                    DB::commit();
+//                } catch (\Exception $e) {
+//                    dd($e->getMessage());
+//                    DB::rollback();
+//                }
             }
 
         }
