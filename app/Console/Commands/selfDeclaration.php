@@ -79,7 +79,7 @@ class selfDeclaration extends Command
                 $join->on('toll_prices.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('toll_prices.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
             })
-            ->join('gateways','gateways.serial','=','traverse_ocrs.gateway_serial')
+            ->join('gateways', 'gateways.serial', '=', 'traverse_ocrs.gateway_serial')
             ->join('gateway_shares', function ($join) {
                 $join->on('gateway_shares.gateway_serial', '=', 'traverse_ocrs.gateway_serial');
                 $join->on('gateway_shares.vehicle_class', '=', 'traverse_ocrs.vehicle_class');
@@ -150,11 +150,11 @@ class selfDeclaration extends Command
         if (!empty($ocrRecords)) {
 
             foreach ($ocrRecords as $oc => $ocrRecord) {
-                $calculateDiscount = master::_()->calculateDiscount($ocrRecord);
-                $invoiceLog = master::_()->issueInvoice($ocrRecord);
-                $usedSelf[$ocrRecord['ocr_id']] = false;
                 DB::beginTransaction();
                 try {
+                    $calculateDiscount = master::_()->calculateDiscount($ocrRecord);
+                    $issueInvoice = master::_()->issueInvoice($ocrRecord);
+                    $usedSelf[$ocrRecord['ocr_id']] = false;
                     $discountPrice = $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
                     if ($ocrRecord['self_price'] + $discountPrice != $ocrRecord['gateway_price']) {
                         if ($ocrRecord['self_price'] + $discountPrice > $ocrRecord['gateway_price']) {
@@ -187,11 +187,10 @@ class selfDeclaration extends Command
                         }
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
-                        $invoiceLogs = DB::table('invoice_logs')->where('ocr_id', $ocrRecord['ocr_id'])->first();
-                        if (empty($invoiceLogs)) {
-                            DB::table('invoice_logs')->insert($invoiceLog);
-                        }
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
+                        if ($issueInvoice!=false) {
+                            DB::table('invoice_logs')->where('ocr_id', $ocrRecord['ocr_id'])->update(['state' => 'white']);
+                        }
                         if (count($calculateDiscount)) {
                             $traverserDelegationUse = DB::table('traverser_delegation_uses')->where('ocr_id', $ocrRecord['ocr_id'])->first();
                             if (empty($traverserDelegationUse)) {
