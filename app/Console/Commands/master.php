@@ -340,6 +340,7 @@ class master extends Command
 
     public function issueInvoice($row)
     {
+
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
@@ -359,12 +360,14 @@ class master extends Command
                 'amount' => (int)$gatewayShare['amount']
             ];
         }
-
         $freewayBusiness = DB::table('freeways')
             ->select('pod_businesses.*')
             ->join('pod_businesses', 'pod_businesses.sso_id', '=' , 'freeways.company_sso_id')
             ->where('freeways.serial', $row['freeway_serial'])
             ->first();
+
+
+
         $gatewaySharesBusinesses['freeway'] = [
             'business_id' => $freewayBusiness->business_id,
             'gateway_serial' => (int)$row['gateway'],
@@ -382,11 +385,10 @@ class master extends Command
             $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
-            $invoiceLog[$keyBusiness]['product_id'] = $row['product_id'];
-            $invoiceLog[$keyBusiness]['business_id'] = $gatewayShareBusiness['business_id'];
-
+            $invoiceLog[$keyBusiness]['product_id'] = (int) $row['product_id'];
+            $invoiceLog[$keyBusiness]['business_id'] = (int) $gatewayShareBusiness['business_id'];
             $invoiceLog[$keyBusiness]['business_share'] = $gatewayShareBusiness['amount'];
-            $billNumber = $row['ocr_id'].'_'. $gatewayShareBusiness['business_id'] . uniqid() ;
+            $billNumber = $row['ocr_id'].'_'. $gatewayShareBusiness['business_id'];
             $invoiceLog[$keyBusiness]['bill_number'] = $billNumber;
             if( $keyBusiness != 'sepandar' ){
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
