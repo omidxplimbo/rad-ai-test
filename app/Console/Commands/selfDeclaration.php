@@ -134,6 +134,7 @@ class selfDeclaration extends Command
                 $ocrRecords[$row->ocr_id]['product_id'] = $row->product_id;
                 $ocrRecords[$row->ocr_id]['bill_number'] = $row->bill_number;
                 $ocrRecords[$row->ocr_id]['toll_price_id'] = $row->toll_price_id;
+                $ocrRecords[$row->ocr_id]['freeway_serial'] = $row->freeway_serial;
                 $ocrRecords[$row->ocr_id]['issuer_user_id'] = $row->issuer_user_id;
                 $ocrRecords[$row->ocr_id]['issuer_id'] = $row->issuer_id;
                 $ocrRecords[$row->ocr_id]['gateway_price'] = $row->gateway_price;
