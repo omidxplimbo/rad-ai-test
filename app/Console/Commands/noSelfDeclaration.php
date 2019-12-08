@@ -141,73 +141,71 @@ class noSelfDeclaration extends Command
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
 
-$x=[];
-foreach ($rows as $row) {
+            foreach ($rows as $row) {
 //                DB::beginTransaction();
 //                try {
-                    if (in_array($row->id, $ocrs)) {
-                        continue;
-                    }
-                    $row = master::_()->multiIssuers($rows, $row);
-                    $row = master::_()->multiTollPrice($rows, $row);
-                   $ocrs[] = $row->id;
-    $x [] =$row;
-                    $discounts = master::_()->listAvailableDiscountPackages($row);
-                    $row->discounts = $discounts;
-                    $calculateDiscount = master::_()->calculateDiscount((array)$row);
+                if (in_array($row->id, $ocrs)) {
+                    continue;
+                }
+                $row = master::_()->multiIssuers($rows, $row);
+                $row = master::_()->multiTollPrice($rows, $row);
+                $ocrs[] = $row->id;
+                $discounts = master::_()->listAvailableDiscountPackages($row);
+                $row->discounts = $discounts;
+                $calculateDiscount = master::_()->calculateDiscount((array)$row);
 
-                    $invoiceLog = master::_()->issueInvoice((array)$row);
-                    $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
-                    // @toDO
-                    // if (empty($invoiceLogs)) {
-                    //     DB::table('invoice_logs')->insert($invoiceLog);
-                    // } else {
-                    //     DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
-                    //         'user_id' => $invoiceLog['user_id'],
-                    //         'api_token' => $invoiceLog['api_token'],
-                    //         'share' => $invoiceLog['share']
-                    //     ]);
-                    // }
-                    if (count($calculateDiscount)) {
-                        master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
-                    }
-                    switch ($row->state) {
-                        case 'green' :
+                $invoiceLog = master::_()->issueInvoice((array)$row);
+                $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
+                // @toDO
+                // if (empty($invoiceLogs)) {
+                //     DB::table('invoice_logs')->insert($invoiceLog);
+                // } else {
+                //     DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
+                //         'user_id' => $invoiceLog['user_id'],
+                //         'api_token' => $invoiceLog['api_token'],
+                //         'share' => $invoiceLog['share']
+                //     ]);
+                // }
+                if (count($calculateDiscount)) {
+                    master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
+                }
+                switch ($row->state) {
+                    case 'green' :
+                        master::_()->ocrChangeStatus($row->id, 'white');
+                        if ($issueInvoice != false) {
+                            DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
+                        }
+                        break;
+                    case 'red' :
+                        master::_()->blackGrayStatus($row);
+                        break;
+                    case 'yellow' :
+                        if (!isset($usedAmount[$row->sso_id])) {
+                            @$usedAmount[$row->sso_id] = $row->used;
+                        }
+
+                        if ($row->delegation < ($row->gateway_price + (int)$usedAmount[$row->sso_id])) {
+                            master::_()->blackGrayStatus($row);
+                        } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
-                            if ($issueInvoice!=false) {
+                            if ($issueInvoice != false) {
                                 DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
                             }
-                            break;
-                        case 'red' :
-                            master::_()->blackGrayStatus($row);
-                            break;
-                        case 'yellow' :
-                            if (!isset($usedAmount[$row->sso_id])) {
-                                @$usedAmount[$row->sso_id] = $row->used;
-                            }
-
-                            if ($row->delegation < ($row->gateway_price + (int)$usedAmount[$row->sso_id])) {
-                                master::_()->blackGrayStatus($row);
-                            } else {
-                                master::_()->ocrChangeStatus($row->id, 'white');
-                                if ($issueInvoice!=false) {
-                                    DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
-                                }
-                                $haveTollExemption = master::_()->haveTollExemption($row->license);
-                                TraverserDelegationUse::_()->insertRow([
-                                    'ocr_id' => $row->id,
-                                    'sso_id' => $row->sso_id,
-                                    'issuer_id' => $row->issuer_id,
-                                    'traverse_time' => $row->ocr_traverse_time,
-                                    'price' => $haveTollExemption == true ? 0 : $invoiceLog['price'] - $invoiceLog['price_discount'],
-                                    'gateway_serial' => $row->gateway,
-                                ]);
-                                @$usedAmount[$row->sso_id] += $row->gateway_price;
-                            }
-                            break;
-                        default :
-                            master::_()->blackGrayStatus($row);
-                    }
+                            $haveTollExemption = master::_()->haveTollExemption($row->license);
+                            TraverserDelegationUse::_()->insertRow([
+                                'ocr_id' => $row->id,
+                                'sso_id' => $row->sso_id,
+                                'issuer_id' => $row->issuer_id,
+                                'traverse_time' => $row->ocr_traverse_time,
+                                'price' => $haveTollExemption == true ? 0 : $invoiceLog['price'] - $invoiceLog['price_discount'],
+                                'gateway_serial' => $row->gateway,
+                            ]);
+                            @$usedAmount[$row->sso_id] += $row->gateway_price;
+                        }
+                        break;
+                    default :
+                        master::_()->blackGrayStatus($row);
+                }
 //                    DB::commit();
 //                } catch (\Exception $e) {
 //                    dd($e->getMessage());
@@ -216,7 +214,6 @@ foreach ($rows as $row) {
             }
 
         }
-        dd($x);
 
         echo $log . count($rows) . " time : " . (time() - $time) . " s";
     }

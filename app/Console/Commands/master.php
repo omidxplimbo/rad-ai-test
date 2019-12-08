@@ -606,6 +606,7 @@ class master extends Command
                     $row->product_id = $rowPrice->product_id;
                     $row->gateway_price = $rowPrice->gateway_price;
                     $row->gateway = $rowPrice->gateway;
+                    $row->freeway_amount = $rowPrice->freeway_amount;
                     break;
                 }
             }
