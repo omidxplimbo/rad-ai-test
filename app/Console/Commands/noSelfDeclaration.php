@@ -49,6 +49,7 @@ class noSelfDeclaration extends Command
 
     public function handle()
     {
+
         $time = time();
         $log = "\n[" . date("Y/m/d H:i:s") . "] - ";
         $selects = [
@@ -134,11 +135,14 @@ class noSelfDeclaration extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
+
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
             $rows = $rows->sortBy('index_issuer');
-            foreach ($rows as $row) {
+
+$x=[];
+foreach ($rows as $row) {
 //                DB::beginTransaction();
 //                try {
                     if (in_array($row->id, $ocrs)) {
@@ -146,7 +150,8 @@ class noSelfDeclaration extends Command
                     }
                     $row = master::_()->multiIssuers($rows, $row);
                     $row = master::_()->multiTollPrice($rows, $row);
-                    $ocrs[] = $row->id;
+                   $ocrs[] = $row->id;
+    $x [] =$row;
                     $discounts = master::_()->listAvailableDiscountPackages($row);
                     $row->discounts = $discounts;
                     $calculateDiscount = master::_()->calculateDiscount((array)$row);
@@ -211,6 +216,8 @@ class noSelfDeclaration extends Command
             }
 
         }
+        dd($x);
+
         echo $log . count($rows) . " time : " . (time() - $time) . " s";
     }
 }

@@ -340,7 +340,6 @@ class master extends Command
 
     public function issueInvoice($row)
     {
-
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
@@ -603,6 +602,7 @@ class master extends Command
             if ($row->id == $rowPrice->id) {
                 if ($rowPrice->start_date <= $rowPrice->ocr_orginal_traverse_time) {
                     $row->start_date = $rowPrice->start_date;
+                    $row->toll_price_id = $rowPrice->toll_price_id;
                     $row->product_id = $rowPrice->product_id;
                     $row->gateway_price = $rowPrice->gateway_price;
                     $row->gateway = $rowPrice->gateway;
