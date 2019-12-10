@@ -58,16 +58,11 @@ class master extends Command
      *
      * @return mixed
      */
-    public function handle()
-    {
-        //dosent work !
-    }
 
     function ocrChangeStatus($id, $status)
     {
         return TraverseOcr::where('id', $id)->update(['status' => $status]);
     }
-
 
     function haveTollExemption($license)
     {
@@ -81,7 +76,6 @@ class master extends Command
         }
         return $haveTollExemption;
     }
-
 
     public function listAvailableDiscountPackages($row)
     {
@@ -336,7 +330,6 @@ class master extends Command
             DB::table('discount_package_uses')->insert($usesPackages);
         }
     }
-
 
     public function issueInvoice($row)
     {
@@ -614,4 +607,7 @@ class master extends Command
         return $row;
     }
 
+    function updateInvoice($issuerUserId){
+        //todo
+    }
 }

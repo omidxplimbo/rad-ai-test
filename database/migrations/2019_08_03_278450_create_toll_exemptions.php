@@ -19,6 +19,7 @@ class CreateTollExemptions extends Migration
             $table->integer('admin_sso_id')->nullable();
             $table->integer('license')->unique();
             $table->enum('status',['pending','accept','reject'])->nullable()->default('pending');
+            $table->text('comments')->nullable();
             $table->text('description')->nullable();
             $table->timestamps();
         });

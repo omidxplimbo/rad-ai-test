@@ -22,6 +22,7 @@ class noSelfDeclaration extends Command
      * @var string
      */
     protected $signature = 'traverser:noSelfDeclaration';
+    private $ocr_status=  ['gray', 'purple', 'pink', 'brown'];
 
     /**
      * The console command description.
@@ -130,7 +131,7 @@ class noSelfDeclaration extends Command
             ->limit(master::LIMITED)
             ->where(function ($q) {
                 $q->whereNull('traverse_ocrs.status');
-                $q->orWhereIn('traverse_ocrs.status', ['gray', 'purple', 'pink', 'brown']);
+                $q->orWhereIn('traverse_ocrs.status', $this->ocr_status);
             })
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
@@ -156,22 +157,15 @@ class noSelfDeclaration extends Command
 
                 $invoiceLog = master::_()->issueInvoice((array)$row);
                 $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
-                // @toDO
-                // if (empty($invoiceLogs)) {
-                //     DB::table('invoice_logs')->insert($invoiceLog);
-                // } else {
-                //     DB::table('invoice_logs')->where('ocr_id', $row->id)->update([
-                //         'user_id' => $invoiceLog['user_id'],
-                //         'api_token' => $invoiceLog['api_token'],
-                //         'share' => $invoiceLog['share']
-                //     ]);
-                // }
                 if (count($calculateDiscount)) {
                     master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
                 }
                 switch ($row->state) {
                     case 'green' :
                         master::_()->ocrChangeStatus($row->id, 'white');
+                        if(in_array($row->status,$this->ocr_status )){
+                            master::_()->updateInvoice($row['issuer_user_id']);
+                        }
                         if ($issueInvoice != false) {
                             DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
                         }
@@ -188,6 +182,9 @@ class noSelfDeclaration extends Command
                             master::_()->blackGrayStatus($row);
                         } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
+                            if(in_array($row->status,$this->ocr_status )){
+                                master::_()->updateInvoice($row['issuer_user_id']);
+                            }
                             if ($issueInvoice != false) {
                                 DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
                             }
