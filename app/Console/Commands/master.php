@@ -607,7 +607,31 @@ class master extends Command
         return $row;
     }
 
-    function updateInvoice($issuerUserId){
-        //todo
+    public function updateInvoice($ocrId, $userId){
+        $podBusiness = PodBusiness::where('user_id', $userId)->first();
+        if(!empty($podBusiness->api_token)){
+            $invoices = DB::table('invoice_logs')->where('ocr_id', $ocrId)->get();
+            if($invoices->isNotEmpty()){
+                foreach($invoices as $in => $invoice){
+                    $checkJson = json_decode($invoice->share);
+                    if(!empty($checkJson->parameters)){
+                        if(!empty($checkJson->parameters->data)){
+                            $invoice->share = preg_replace('/"description":\s*"[^"]+?([^\/"]+)/', '"description":"apiToken-'.$podBusiness->api_token.'"', str_replace('\\', '', $invoice->share));
+                        }else{
+                            $invoice->share = preg_replace('/"productDescription\[\]":\[.*?\]/', '"productDescription[]":"apiToken-'.$podBusiness->api_token.'"', str_replace('\\', '', $invoice->share));
+                        }
+                    }
+                    try{
+                        DB::table('invoice_logs')->where('ocr_id', $ocrId)->update([
+                            'api_token' => $podBusiness->api_token,
+                            'user_id' => $userId,
+                            'share' =>  $invoice->share
+                        ]);
+                    }catch(\Exception $e){
+                       return false;
+                    }
+                }
+            }
+        }
     }
 }
