@@ -168,7 +168,11 @@ class noSelfDeclaration extends Command
                     case 'green' :
                         master::_()->ocrChangeStatus($row->id, 'white');
                         if (in_array($row->status, $this->ocr_status)) {
-                            master::_()->updateInvoice($row['issuer_user_id']);
+                            $updateInvoice=master::_()->updateInvoice($row['issuer_user_id'], $row->id);
+                            if ($updateInvoice == false) {
+                                DB::rollback();
+                                continue;
+                            }
                         }
                         if ($issueInvoice != false) {
                             DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
@@ -187,7 +191,11 @@ class noSelfDeclaration extends Command
                         } else {
                             master::_()->ocrChangeStatus($row->id, 'white');
                             if (in_array($row->status, $this->ocr_status)) {
-                                master::_()->updateInvoice($row['issuer_user_id']);
+                                $updateInvoice= master::_()->updateInvoice($row['issuer_user_id'], $row->id);
+                                if ($updateInvoice == false) {
+                                    DB::rollback();
+                                    continue;
+                                }
                             }
                             if ($issueInvoice != false) {
                                 DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
@@ -211,6 +219,7 @@ class noSelfDeclaration extends Command
                 } catch (\Exception $e) {
                     echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
                     DB::rollback();
+                    continue;
                 }
             }
 
