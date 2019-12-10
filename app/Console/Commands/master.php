@@ -12,6 +12,7 @@ use Fanap\Platform\Fanapium;
 use Cms\Packages\gateway_share\GatewayShare;
 use Cms\Packages\pod_business\PodBusiness;
 use Cms\Packages\traverse_ocr\TraverseOcr;
+use Cms\Packages\pay_back\PayBack;
 use App\BaseModel;
 
 class master extends Command
@@ -354,10 +355,9 @@ class master extends Command
         }
         $freewayBusiness = DB::table('freeways')
             ->select('pod_businesses.*')
-            ->join('pod_businesses', 'pod_businesses.sso_id', '=' , 'freeways.company_sso_id')
+            ->join('pod_businesses', 'pod_businesses.sso_id', '=', 'freeways.company_sso_id')
             ->where('freeways.serial', $row['freeway_serial'])
             ->first();
-
 
 
         $gatewaySharesBusinesses['freeway'] = [
@@ -377,12 +377,12 @@ class master extends Command
             $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
-            $invoiceLog[$keyBusiness]['product_id'] = (int) $row['product_id'];
-            $invoiceLog[$keyBusiness]['business_id'] = (int) $gatewayShareBusiness['business_id'];
+            $invoiceLog[$keyBusiness]['product_id'] = (int)$row['product_id'];
+            $invoiceLog[$keyBusiness]['business_id'] = (int)$gatewayShareBusiness['business_id'];
             $invoiceLog[$keyBusiness]['business_share'] = $gatewayShareBusiness['amount'];
-            $billNumber = $row['ocr_id'].'_'. $gatewayShareBusiness['business_id'];
+            $billNumber = $row['ocr_id'] . '_' . $gatewayShareBusiness['business_id'];
             $invoiceLog[$keyBusiness]['bill_number'] = $billNumber;
-            if( $keyBusiness != 'sepandar' ){
+            if ($keyBusiness != 'sepandar') {
                 $issueMultiInvoice[$keyBusiness]['uri'] = '/nzh/biz/issueMultiInvoice';
                 $issueMultiInvoice[$keyBusiness]['parameters'] = [
                     'data' => [json_encode([
@@ -607,7 +607,15 @@ class master extends Command
         return $row;
     }
 
-    function updateInvoice($issuerUserId){
-        //todo
+    function increasePayBack($license, $amount)
+    {
+        $prefix = config('database.connections.oracle.prefix');
+        $payBack = PayBack::where('license', $license)->first();
+        if (empty($payBack)) {
+            PayBack::create(['license' => $license, 'amount' => $amount]);
+        } else {
+            PayBack::where('license', $license)->update(['amount' => DB::raw($prefix . "pay_back.amount + {$amount}")]);
+        }
     }
+
 }

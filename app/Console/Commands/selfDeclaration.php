@@ -50,7 +50,6 @@ class selfDeclaration extends Command
      */
     public function handle()
     {
-
         $selects = [
             'self_declarations.traverse_time as self_traverse_time',
             'self_declarations.id as self_id',
@@ -111,9 +110,19 @@ class selfDeclaration extends Command
             ->orderBy('self_declarations.traverse_time', 'ASC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-        $ocrRecords = [];
         if ($rows->isNotEmpty()) {
             $ocrs = [];
+            $ocrRecords = [];
+            $selfIdPayBack = [];
+
+//           $x=[];
+//            foreach ($rows as $row) {
+//                $row = master::_()->multiTollPrice($rows, $row);
+//                $x[]=[
+//                    $row->id =>$row->gateway_price
+//                ];
+//            }
+//            dd($x);
             foreach ($rows as $row) {
                 $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
@@ -159,22 +168,14 @@ class selfDeclaration extends Command
                     if ($ocrRecord['self_price'] + $discountPrice != $ocrRecord['gateway_price']) {
                         if ($ocrRecord['self_price'] + $discountPrice > $ocrRecord['gateway_price']) {
                             $payBackAmount = $ocrRecord['self_price'] + $discountPrice - $ocrRecord['gateway_price'];
-
-                            $payBack = PayBack::where('license', $ocrRecord['license'])->first();
-                            if (empty($payBack)) {
-                                PayBack::create(['license' => $ocrRecord['license'], 'amount' => $payBackAmount]);
-                            } else {
-                                PayBack::where('license', $ocrRecord['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$payBackAmount}")]);
-                            }
-
+                            master::_()->increasePayBack($ocrRecord['license'], $payBackAmount);
                         } else {
-                            $payBack = PayBack::where('license', $ocrRecord['license'])->first();
-                            if (empty($payBack)) {
-                                PayBack::create(['license' => $ocrRecord['license'], 'amount' => $ocrRecord['self_price']]);
-                            } else {
-                                PayBack::where('license', $ocrRecord['license'])->update(['amount' => DB::raw($prefix . "pay_back.amount + {$ocrRecord['self_price']}")]);
+                            if (in_array($ocrRecord['self_id'], $selfIdPayBack) == false) {
+                                master::_()->increasePayBack($ocrRecord['license'], $ocrRecord['self_price']);
+
+                                DB::table('self_declarations')->where(['id' => $ocrRecord['self_id'], 'ocr_id' => null])->update(['pay_back' => 1]);
+                                $selfIdPayBack[] = $ocrRecord['self_id'];
                             }
-                            DB::table('self_declarations')->where(['id' => $ocrRecord['self_id'], 'ocr_id' => null])->update(['pay_back' => 1]);
                             DB::commit();
                             continue;
                         }
@@ -188,7 +189,7 @@ class selfDeclaration extends Command
                     }
                     if ($usedSelf[$ocrRecord['ocr_id']] == true) {
                         master::_()->ocrChangeStatus($ocrRecord['ocr_id'], 'white');
-                        if ($issueInvoice!=false) {
+                        if ($issueInvoice != false) {
                             DB::table('invoice_logs')->where('ocr_id', $ocrRecord['ocr_id'])->update(['state' => 'white']);
                         }
                         if (count($calculateDiscount)) {
