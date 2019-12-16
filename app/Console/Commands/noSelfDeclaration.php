@@ -136,15 +136,22 @@ class noSelfDeclaration extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
+            $x=[];
+//            foreach ($rows as $row) {
+//                $row = master::_()->multiTollPrice($rows, $row);
+//                $x[]=[
+//                    $row->id =>$row->gateway_price
+//                ];
+//            }
+//            dd($x);
             $rows = $rows->sortBy('index_issuer');
 
             foreach ($rows as $row) {
-                DB::beginTransaction();
-                try {
+//                DB::beginTransaction();
+//                try {
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
@@ -215,12 +222,12 @@ class noSelfDeclaration extends Command
                     default :
                         master::_()->blackGrayStatus($row);
                 }
-                    DB::commit();
-                } catch (\Exception $e) {
-                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
-                    DB::rollback();
-                    continue;
-                }
+//                    DB::commit();
+//                } catch (\Exception $e) {
+//                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
+//                    DB::rollback();
+//                    continue;
+//                }
             }
 
         }

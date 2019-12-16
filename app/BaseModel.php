@@ -81,19 +81,7 @@ class BaseModel extends Model
         $errorMessageHandler = Lang::get('error_handler');
         $errorCodeHandler = Lang::get('error_code');
         $splitFields = explode("\n", $messages);
-
-        if (!isset($splitFields[1]) && isset($splitFields[0])) {
-            return (object)[
-                'hasError' => true,
-                'errorCode' => 0,
-                'message' => $splitFields[0],
-                'count' => '',
-                'result' => []
-            ];
-        }
         $splitFields[1] = str_replace('"', '', $splitFields[1]);
-
-
         preg_match('#ORA\-[0-9]+#', $messages, $code);
         if (!empty($code)) {
             $errorMessage = $errorMessageHandler[array_first($code)];
