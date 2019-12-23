@@ -160,13 +160,13 @@ class noSelfDeclaration extends Command
                 $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
-                $calculateDiscount = master::_()->calculateDiscount((array)$row);
-
                 $invoiceLog = master::_()->issueInvoice((array)$row);
                 if ($invoiceLog == false) {
-                    DB::rollback();
+//                    DB::rollback();
                     continue;
                 }
+                $calculateDiscount = master::_()->calculateDiscount((array)$row);
+
                 $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
                 if (count($calculateDiscount)) {
                     master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
@@ -177,7 +177,7 @@ class noSelfDeclaration extends Command
                         if (in_array($row->status, $this->ocr_status)) {
                             $updateInvoice=master::_()->updateInvoice($row['issuer_user_id'], $row->id);
                             if ($updateInvoice == false) {
-                                DB::rollback();
+//                                DB::rollback();
                                 continue;
                             }
                         }
@@ -200,7 +200,7 @@ class noSelfDeclaration extends Command
                             if (in_array($row->status, $this->ocr_status)) {
                                 $updateInvoice= master::_()->updateInvoice($row['issuer_user_id'], $row->id);
                                 if ($updateInvoice == false) {
-                                    DB::rollback();
+//                                    DB::rollback();
                                     continue;
                                 }
                             }

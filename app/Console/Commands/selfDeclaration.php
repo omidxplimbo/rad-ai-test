@@ -58,13 +58,13 @@ class selfDeclaration extends Command
             'self_declarations.price as self_price',
             'pod_businesses.api_token',
             'traverse_ocrs.id',
-            'toll_prices.id as toll_price_id',
             'gateways.freeway_serial',
             'traverse_ocrs.id as ocr_id',
             'traverse_ocrs.license',
             'traverse_ocrs.vehicle_class',
             'traverse_ocrs.traverse_time as ocr_traverse_time',
             'traverse_ocrs.orginal_traverse_time as ocr_orginal_traverse_time',
+            'toll_prices.id as toll_price_id',
             'toll_prices.freeway_amount',
             'toll_prices.product_id',
             'toll_prices.start_date',
@@ -122,9 +122,12 @@ class selfDeclaration extends Command
 //                    $row->id =>$row->gateway_price
 //                ];
 //            }
+//
 //            dd($x);
+
+
             foreach ($rows as $row) {
-                $row = master::_()->multiTollPrice($rows, $row);
+                $row = master::_()->multiTollPrice ($rows, $row);
                 $ocrs[] = $row->id;
                 $user = Fanapium::_()->getUserById($row->issuer_user_id);
                 if (!empty($user->error)) {
@@ -157,7 +160,6 @@ class selfDeclaration extends Command
         }
 
         if (!empty($ocrRecords)) {
-
             foreach ($ocrRecords as $oc => $ocrRecord) {
                 DB::beginTransaction();
                 try {
@@ -172,7 +174,6 @@ class selfDeclaration extends Command
                         } else {
                             if (in_array($ocrRecord['self_id'], $selfIdPayBack) == false) {
                                 master::_()->increasePayBack($ocrRecord['license'], $ocrRecord['self_price']);
-
                                 DB::table('self_declarations')->where(['id' => $ocrRecord['self_id'], 'ocr_id' => null])->update(['pay_back' => 1]);
                                 $selfIdPayBack[] = $ocrRecord['self_id'];
                             }
@@ -180,10 +181,11 @@ class selfDeclaration extends Command
                             continue;
                         }
                     }
-
                     foreach ($ocrRecord['self_declarations'] as $self) {
+                        $ocrsUpdate[] = $self['id'];
                         $usedSelf[$ocrRecord['ocr_id']] = DB::table('self_declarations')->where(['id' => $self['self_id'], 'ocr_id' => null])->update(['ocr_id' => $ocrRecord['ocr_id']]);
                         if ($usedSelf[$ocrRecord['ocr_id']]) {
+                            $selfIdPayBack[] = $ocrRecord['self_id'];
                             break;
                         }
                     }

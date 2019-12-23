@@ -203,6 +203,8 @@ class master extends Command
         $usesPackagesBulkArray = [];
         $sepandarAmount = 0;
         $gatewayAmount = 0;
+        $gatewayDiscount = 0;
+        $sepandarDiscount = 0;
         $haveTollExemption = $this->haveTollExemption($row['license']);
         if ($haveTollExemption == true) {
             $usesPackagesBulkArray[] = [
@@ -292,6 +294,8 @@ class master extends Command
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
                         $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                        $sepandarDiscount += $discount['sepandarDiscount'];
+                        $gatewayDiscount += $discount['gatewayDiscount'];
                         if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
                             $sepandarAmount = $maxDiscount / 2;
                             $gatewayAmount = $maxDiscount / 2;
@@ -300,6 +304,7 @@ class master extends Command
                     } else {
                         if ($discount['sepandarDiscount'] > 0) {
                             $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            $sepandarDiscount += $discount['sepandarDiscount'];
                             if ($maxDiscount < $sepandarAmount) {
                                 $sepandarAmount = $maxDiscount;
                                 break;
@@ -307,6 +312,7 @@ class master extends Command
                         }
                         if ($discount['gatewayDiscount'] > 0) {
                             $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            $gatewayDiscount += $discount['gatewayDiscount'];
                             if ($maxDiscount < $gatewayAmount) {
                                 $gatewayAmount = $maxDiscount;
                                 break;
@@ -320,6 +326,8 @@ class master extends Command
         return [
             'sepandarAmount' => $sepandarAmount,
             'gatewayAmount' => $gatewayAmount,
+            'sepandarDiscount' => $sepandarDiscount,
+            'gatewayDiscount' => $gatewayDiscount,
             'usesPackages' => $usesPackagesBulkArray
         ];
     }
@@ -369,10 +377,27 @@ class master extends Command
         $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'];
         $invoiceLog = [];
         $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
+
         foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness) {
             $invoiceLog[$keyBusiness]['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
             $invoiceLog[$keyBusiness]['price'] = $row['gateway_price'];
-            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
+
+            $discount = 0;
+            if ($calculateDiscount['sepandarDiscount'] > 0 && $calculateDiscount['gatewayDiscount'] > 0) {
+                $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'] + $calculateDiscount['gatewayDiscount'])) / 100;
+            } else {
+                if ($calculateDiscount['sepandarDiscount'] > 0) {
+                    if ($keyBusiness != 'freeway') {
+                        $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * $calculateDiscount['sepandarDiscount']) / 100;
+                    }
+                }
+                if ($calculateDiscount['gatewayDiscount'] > 0) {
+                    if ($keyBusiness == 'freeway') {
+                        $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * $calculateDiscount['gatewayDiscount']) / 100;
+                    }
+                }
+            }
+            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : (int)$discount;
             $invoiceLog[$keyBusiness]['ocr_id'] = $row['ocr_id'];
             $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
