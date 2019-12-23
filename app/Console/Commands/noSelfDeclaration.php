@@ -136,15 +136,22 @@ class noSelfDeclaration extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
+            $x=[];
+//            foreach ($rows as $row) {
+//                $row = master::_()->multiTollPrice($rows, $row);
+//                $x[]=[
+//                    $row->id =>$row->gateway_price
+//                ];
+//            }
+//            dd($x);
             $rows = $rows->sortBy('index_issuer');
 
             foreach ($rows as $row) {
-                DB::beginTransaction();
-                try {
+//                DB::beginTransaction();
+//                try {
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
@@ -153,13 +160,13 @@ class noSelfDeclaration extends Command
                 $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
-                $calculateDiscount = master::_()->calculateDiscount((array)$row);
-
                 $invoiceLog = master::_()->issueInvoice((array)$row);
                 if ($invoiceLog == false) {
-                    DB::rollback();
+//                    DB::rollback();
                     continue;
                 }
+                $calculateDiscount = master::_()->calculateDiscount((array)$row);
+
                 $issueInvoice = DB::table('invoice_logs')->where('ocr_id', $row->id)->get();
                 if (count($calculateDiscount)) {
                     master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
@@ -170,7 +177,7 @@ class noSelfDeclaration extends Command
                         if (in_array($row->status, $this->ocr_status)) {
                             $updateInvoice=master::_()->updateInvoice($row['issuer_user_id'], $row->id);
                             if ($updateInvoice == false) {
-                                DB::rollback();
+//                                DB::rollback();
                                 continue;
                             }
                         }
@@ -193,7 +200,7 @@ class noSelfDeclaration extends Command
                             if (in_array($row->status, $this->ocr_status)) {
                                 $updateInvoice= master::_()->updateInvoice($row['issuer_user_id'], $row->id);
                                 if ($updateInvoice == false) {
-                                    DB::rollback();
+//                                    DB::rollback();
                                     continue;
                                 }
                             }
@@ -215,12 +222,12 @@ class noSelfDeclaration extends Command
                     default :
                         master::_()->blackGrayStatus($row);
                 }
-                    DB::commit();
-                } catch (\Exception $e) {
-                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
-                    DB::rollback();
-                    continue;
-                }
+//                    DB::commit();
+//                } catch (\Exception $e) {
+//                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
+//                    DB::rollback();
+//                    continue;
+//                }
             }
 
         }
