@@ -256,6 +256,11 @@ return [
                 'check_operates' => 'چک اپراتوری' ,
                 'gateway_vehicles' => 'تنظیمات کلاس خودرو TSP' ,
 
+
+                'blockcredits' => 'مسدودی' ,
+                'blockcredit_store' => 'افزودن مبلغ مسدودی',
+                'blockcredit_list' => 'لیست مسدودی ها',
+
                 'universals' => 'عمومی' ,
                 'universal_current_date' => 'تاریخ امروز' ,
 
