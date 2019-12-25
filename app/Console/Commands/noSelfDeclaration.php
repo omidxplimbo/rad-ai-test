@@ -136,16 +136,18 @@ class noSelfDeclaration extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
+
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
-            $x=[];
+//            $x=[];
 //            foreach ($rows as $row) {
 //                $row = master::_()->multiTollPrice($rows, $row);
 //                $x[]=[
 //                    $row->id =>$row->gateway_price
 //                ];
 //            }
+//
 //            dd($x);
             $rows = $rows->sortBy('index_issuer');
 
