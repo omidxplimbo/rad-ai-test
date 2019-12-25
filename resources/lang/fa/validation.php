@@ -270,6 +270,7 @@ return [
         'freewaySerial' => 'سریال آزاد راه',
         'tsp' => 'شناسه tsp',
         'company' => 'شناسه شرکت آزادراهی',
+        'voucher_percent' => 'درصد تخفیف'
     ]
 
 ];

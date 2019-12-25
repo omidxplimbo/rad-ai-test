@@ -21,7 +21,6 @@ class master extends Command
     const SELF_DECLARATION_DEADLINE_AFTER_DAY = 2;
     const SELF_DECLARATION_DEADLINE_BEFORE_DAY = 10;
     const LIMITED = 20000;
-    const TOLL_EXEMPTION_DISCOUNT = 'RGQXTZOVO364';//todo
 
     private static $_instance = null;
 
@@ -182,7 +181,6 @@ class master extends Command
                             if ($includeDiscount) {
                                 $discounts[$discountPackage['id']] = [
                                     'gatewaySerial' => $discountPackageGateway['id'],
-                                    'voucherHash' => (array)$discountPackage['voucher_hash'],
                                     'sepandarDiscount' => $discountPackage['sepandar_share'],
                                     'gatewayDiscount' => $discountPackage['gateway_share']
                                 ];
@@ -206,6 +204,8 @@ class master extends Command
         $gatewayDiscount = 0;
         $sepandarDiscount = 0;
         $haveTollExemption = $this->haveTollExemption($row['license']);
+
+
         if ($haveTollExemption == true) {
             $usesPackagesBulkArray[] = [
                 'ocr_id' => $row['ocr_id'],
@@ -214,35 +214,6 @@ class master extends Command
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ];
-
-            $previewFactor = Fanapium::_()->issueInvoice([
-                'products' => [[
-                    'id' => $row['product_id'],
-                    'price' => $row['gateway_price'],
-                    'count' => 1,
-                    'description' => 'تردد ' . $row['ocr_id']
-                ]],
-//                'userId' => $row['issuer_user_id'],//ToDO
-                'verifyNeeded' => 'false',
-                'guild_code' => 'TRANSPORTATION_GUILD',
-                'voucherHash' => [self::TOLL_EXEMPTION_DISCOUNT],
-                'preferredTaxRate' => '0.0',
-            ]);
-            if ($previewFactor->hasError == true) {
-                echo 'previewFactor result hasError true | ' .
-                    ' errorCode=> ' . $previewFactor->errorCode .
-                    ' errorMessage=> ' . $previewFactor->message .
-                    ' ocrId=> ' . $row['ocr_id']
-                    . "\n";
-            }
-            if (empty($previewFactor->result)) {
-                echo
-                    'previewFactor dosent result | ' .
-                    ' errorCode=> ' . $previewFactor->errorCode .
-                    ' errorMessage=> ' . $previewFactor->message .
-                    ' ocrId=> ' . $row['ocr_id']
-                    . "\n";
-            }
         } else {
             if (count($row['discounts'])) {
                 foreach ($row['discounts'] as $package_id => $discount) {
@@ -253,47 +224,13 @@ class master extends Command
                         'created_at' => Carbon::now(),
                         'updated_at' => Carbon::now()
                     ];
-                    $voucher = Fanapium::_()->getVoucherList(['hash' => array_first($discount['voucherHash'])]);
-                    if ($voucher->hasError == true) {
-                        return $voucher;
-                    }
-                    $issueData = [
-                        'products' => [[
-                            'id' => $row['product_id'],
-                            'price' => $row['gateway_price'],
-                            'count' => 1,
-                            'description' => 'تردد ' . $row['ocr_id']
-                        ]],
-//                        'userId' => $getUser->id,//ToDO
-                        'verifyNeeded' => 'false',
-                        'guild_code' => 'TRANSPORTATION_GUILD',
-                        'voucherHash' => $discount['voucherHash'],
-                        'preferredTaxRate' => '0.0',
-                    ];
-                    $previewFactor = Fanapium::_()->issueInvoice($issueData);
-                    if ($previewFactor->hasError == true) {
-                        echo 'previewFactor result hasError true | ' .
-                            ' errorCode=> ' . $previewFactor->errorCode .
-                            ' errorMessage=> ' . $previewFactor->message .
-                            ' packageId=> ' . $package_id .
-                            ' ocrId=> ' . $row['ocr_id']
-                            . "\n";
-                        continue;
-                    }
-                    if (empty($previewFactor->result)) {
-                        echo
-                            'previewFactor dosent result | ' .
-                            ' errorCode=> ' . $previewFactor->errorCode .
-                            ' errorMessage=> ' . $previewFactor->message .
-                            ' packageId=> ' . $package_id .
-                            ' ocrId=> ' . $row['ocr_id']
-                            . "\n";
 
-                        continue;
-                    }
+                    $discountAmount = $discount['sepandarDiscount']>0? $discount['sepandarDiscount'] : $discount['gatewayDiscount'];
+                    $payableAmount =(integer) ($row['gateway_price'] - (($row['gateway_price'] * $discountAmount / 100)));
+
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
-                        $sepandarAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
-                        $gatewayAmount += ($row['gateway_price'] - $previewFactor->result->payableAmount) / 2;
+                        $sepandarAmount += ($row['gateway_price'] - $payableAmount) / 2;
+                        $gatewayAmount += ($row['gateway_price'] - $payableAmount) / 2;
                         $sepandarDiscount += $discount['sepandarDiscount'];
                         $gatewayDiscount += $discount['gatewayDiscount'];
                         if ($maxDiscount < ($sepandarAmount + $gatewayAmount)) {
@@ -303,7 +240,7 @@ class master extends Command
                         }
                     } else {
                         if ($discount['sepandarDiscount'] > 0) {
-                            $sepandarAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            $sepandarAmount += $row['gateway_price'] - $payableAmount;
                             $sepandarDiscount += $discount['sepandarDiscount'];
                             if ($maxDiscount < $sepandarAmount) {
                                 $sepandarAmount = $maxDiscount;
@@ -311,7 +248,7 @@ class master extends Command
                             }
                         }
                         if ($discount['gatewayDiscount'] > 0) {
-                            $gatewayAmount += $row['gateway_price'] - $previewFactor->result->payableAmount;
+                            $gatewayAmount += $row['gateway_price'] - $payableAmount;
                             $gatewayDiscount += $discount['gatewayDiscount'];
                             if ($maxDiscount < $gatewayAmount) {
                                 $gatewayAmount = $maxDiscount;
