@@ -264,6 +264,11 @@ return [
                 'universals' => 'عمومی' ,
                 'universal_current_date' => 'تاریخ امروز' ,
 
+
+                'user_favorite_store' => 'ذخیره علاقه مندی ها',
+                'user_favorite_list' => 'لیست علاقه مندی ها',
+                'user_favorite_remove' => 'حذف علاقه مندی ها',
+
                 'wall_view'=> 'نمایش پیشخوان' ,
                 'wall_user_lists' => 'لیست پیشخوان کاربر',
                 'dealerpermission_lists' => 'لیست اجازه فروش' ,
