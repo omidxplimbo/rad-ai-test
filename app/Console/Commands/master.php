@@ -291,11 +291,15 @@ class master extends Command
 
         $gatewaySharesBusinesses = [];
         foreach ($gatewayShares as $gatewayShare) {
+            $amount = $gatewayShare['amount'];
+            if( $gatewayShare['type'] == 'percent' ){
+                $amount = ( $row['gateway_price'] * $gatewayShare['amount'] ) / 100;
+            }
             $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
                 'business_id' => $gatewayShare['business_id'],
                 'gateway_serial' => (int)$row['gateway'],
                 'vehicle_class' => (int)$row['vehicle_class'],
-                'amount' => (int)$gatewayShare['amount']
+                'amount' => (int) $amount
             ];
         }
         $freewayBusiness = DB::table('freeways')
