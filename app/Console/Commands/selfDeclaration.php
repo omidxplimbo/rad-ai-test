@@ -164,7 +164,8 @@ class selfDeclaration extends Command
                 DB::beginTransaction();
                 try {
                     $calculateDiscount = master::_()->calculateDiscount($ocrRecord);
-                    $issueInvoice = master::_()->issueInvoice($ocrRecord);
+                    $haveTollExemption = master::_()->haveTollExemption($ocrRecord['license']);
+                    $issueInvoice = master::_()->issueInvoice($haveTollExemption,$ocrRecord);
                     $usedSelf[$ocrRecord['ocr_id']] = false;
                     $discountPrice = $calculateDiscount['gatewayAmount'] + $calculateDiscount['sepandarAmount'];
                     if ($ocrRecord['self_price'] + $discountPrice != $ocrRecord['gateway_price']) {

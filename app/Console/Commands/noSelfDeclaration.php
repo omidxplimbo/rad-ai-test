@@ -136,19 +136,17 @@ class noSelfDeclaration extends Command
             ->orderBy('traverse_ocrs.status', 'DESC')
             ->orderBy('traverse_ocrs.traverse_time', 'ASC')
             ->get();
-
         if ($rows->isNotEmpty()) {
             $usedAmount = [];
             $ocrs = [];
-//            $x=[];
-//            foreach ($rows as $row) {
-//                $row = master::_()->multiTollPrice($rows, $row);
-//                $x[]=[
-//                    $row->id =>$row->gateway_price
-//                ];
-//            }
-//
-//            dd($x);
+            $x=[];
+            foreach ($rows as $row) {
+                $row = master::_()->multiTollPrice($rows, $row);
+                $x[]=[
+                    $row->id =>$row->gateway_price
+                ];
+            }
+
             $rows = $rows->sortBy('index_issuer');
 
             foreach ($rows as $row) {
@@ -162,7 +160,8 @@ class noSelfDeclaration extends Command
                 $ocrs[] = $row->id;
                 $discounts = master::_()->listAvailableDiscountPackages($row);
                 $row->discounts = $discounts;
-                $invoiceLog = master::_()->issueInvoice((array)$row);
+                $haveTollExemption = master::_()->haveTollExemption($row->license);
+                $invoiceLog = master::_()->issueInvoice($haveTollExemption,(array)$row);
                 if ($invoiceLog == false) {
 //                    DB::rollback();
                     continue;
@@ -173,6 +172,7 @@ class noSelfDeclaration extends Command
                 if (count($calculateDiscount)) {
                     master::_()->usesDiscountPackages($row, $calculateDiscount['usesPackages']);
                 }
+
                 switch ($row->state) {
                     case 'green' :
                         master::_()->ocrChangeStatus($row->id, 'white');
@@ -209,7 +209,6 @@ class noSelfDeclaration extends Command
                             if ($issueInvoice != false) {
                                 DB::table('invoice_logs')->where('ocr_id', $row->id)->update(['state' => 'white']);
                             }
-                            $haveTollExemption = master::_()->haveTollExemption($row->license);
                             TraverserDelegationUse::_()->insertRow([
                                 'ocr_id' => $row->id,
                                 'sso_id' => $row->sso_id,
@@ -224,6 +223,10 @@ class noSelfDeclaration extends Command
                     default :
                         master::_()->blackGrayStatus($row);
                 }
+                if ($haveTollExemption == true) {
+                    master::_()->ocrChangeStatus($row->id, 'white');
+                }
+
 //                    DB::commit();
 //                } catch (\Exception $e) {
 //                    echo 'exception => ' . json_encode($e->getMessage()) . ' data => ' . json_encode($row) . "\n";
