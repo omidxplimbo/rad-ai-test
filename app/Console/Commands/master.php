@@ -277,9 +277,8 @@ class master extends Command
         }
     }
 
-    public function issueInvoice($row)
+    public function issueInvoice($haveTollExemption,$row)
     {
-        $haveTollExemption = $this->haveTollExemption($row['license']);
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
         }

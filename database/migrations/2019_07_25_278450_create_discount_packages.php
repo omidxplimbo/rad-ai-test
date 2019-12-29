@@ -23,7 +23,6 @@ class CreateDiscountPackages extends Migration
             $table->integer('gateway_share');
             $table->integer('unlimit')->nullable()->default(0);
             $table->integer('traverse_count')->nullable()->default(0);
-            $table->integer('traverse_count')->nullable()->default(0);
             $table->enum('traverse_from_state',['no_limit','from_date'])->nullable();
             $table->enum('traverse_to_state',['no_limit','to_date'])->nullable();
             $table->timestamp('traverse_from_date')->nullable();
