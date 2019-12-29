@@ -74,6 +74,7 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
+
 });
 
 Route::get('swagger', function () {
@@ -91,4 +92,16 @@ Route::get('swagger', function () {
 //    exec("vendor/zircote/swagger-php/bin/swagger spod_cms_services/");
 //    file_get_contents("vendor/zircote/swagger-php/bin/swagger spod_cms_services/");
 //    return file_get_contents(base_path('spod_cms_services/swagger.json'));
+});
+
+
+Route::get('police', function (\Illuminate\Http\Request $request) {
+    Artisan::call('police:start', [
+        'license' => $request->get('license')
+    ]);
+});
+Route::get('text', function (\Illuminate\Http\Request $request) {
+    Artisan::call('text:start', [
+        'license' => $request->get('license')
+    ]);
 });
