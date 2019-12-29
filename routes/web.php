@@ -77,5 +77,18 @@ Route::group(['prefix' => '/jobs/'], function () {
 });
 
 Route::get('swagger', function () {
-    return file_get_contents(base_path('spod_cms_services/swagger.json'));
+    $process = new Process(['ls', '-lsa']);
+    $process->start();
+
+    foreach ($process as $type => $data) {
+        if ($process::OUT === $type) {
+            echo "\nRead from stdout: ".$data;
+        } else { // $process::ERR === $type
+            echo "\nRead from stderr: ".$data;
+        }
+    }
+//    dd(exec('vendor/zircote/swagger-php/bin/swagger spod_cms_services/'));
+//    exec("vendor/zircote/swagger-php/bin/swagger spod_cms_services/");
+//    file_get_contents("vendor/zircote/swagger-php/bin/swagger spod_cms_services/");
+//    return file_get_contents(base_path('spod_cms_services/swagger.json'));
 });
