@@ -2,6 +2,7 @@
 
 return [
     'path_set_cache' => [
+/*
         '/api/cms/tickets/issuing' => [
             'type' => 'redis',
             'ttl' => 28800
@@ -22,8 +23,10 @@ return [
 //            'type' => 'redis',
 //            'ttl' => 28800
 //        ],
+*/
     ],
     'path_del_cache' => [
+/*
         '/api/cms/services' => [
             '/api/cms/services' ,
             '/api/cms/tickets/issuing',
@@ -45,6 +48,7 @@ return [
 //        'api/cms/tickets/invoice/cancel' => [
 //            '/api/cms/tickets/issuing'
 //        ]
+*/
     ],
     'unlimited_ttl' => 8640000
 ];
