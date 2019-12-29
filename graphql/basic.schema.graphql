@@ -1,5 +1,5 @@
 type Business{
-    id: ID! 
+    id: ID!
     agent: Agent
     city: String
     country: String
@@ -14,7 +14,7 @@ type Business{
     longitude: Float
     rate: Rate
     name: String
-    tagTrees: [String]
+    tagTrees: [TagTrees]
     tags: [String]
     userId: Int
     ssoId: Int
@@ -40,7 +40,7 @@ type Post{
     longitude: Float
     tags: [String]
     version: Int
-    tagTrees: [String]
+    tagTrees: [TagTrees]
     rate: Rate
     timestamp: Boolean
     uniqid: String
@@ -87,8 +87,8 @@ type Invoice{
     totalAmountWithoutDiscount: Int
     uniqueNumber: String
     vat: Int
-    verificationNeeded: Boolean  
-    waiting: Boolean     
+    verificationNeeded: Boolean
+    waiting: Boolean
     exporterSrv: exporterSrvData
     issuancePersianDate: String
     customerInvoice: Invoice
@@ -264,4 +264,10 @@ type UserClientMetadata{
     ip: String
     businessId: Int
     roleId: [Int]
+}
+
+type TagTrees{
+    name: String
+    code: Int
+    id: Int
 }
