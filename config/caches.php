@@ -1,7 +1,10 @@
 <?php
 
 return [
-    'path_set_cache' => [
+	'path_set_cache' => [
+
+
+
 /*
         '/api/cms/tickets/issuing' => [
             'type' => 'redis',
