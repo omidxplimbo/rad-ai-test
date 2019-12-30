@@ -227,9 +227,8 @@ class master extends Command
                         'updated_at' => Carbon::now()
                     ];
 
-
+                    $payableAmount = (integer)($row['gateway_price'] - (($row['gateway_price'] * $discount['voucherPercent'] / 100)));
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
-                        $payableAmount =(integer) ($row['gateway_price'] - (($row['gateway_price'] * $discount['voucherPercent'] / 100)));
                         $sepandarAmount += ($row['gateway_price'] - $payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $payableAmount) / 2;
                         $sepandarDiscount += $discount['sepandarDiscount'];
@@ -241,7 +240,6 @@ class master extends Command
                         }
                     } else {
                         if ($discount['sepandarDiscount'] > 0) {
-                            $payableAmount =(integer) ($row['gateway_price'] - (($row['gateway_price'] * $discount['voucherPercent'] / 100)));
                             $sepandarAmount += $row['gateway_price'] - $payableAmount;
                             $sepandarDiscount += $discount['sepandarDiscount'];
                             if ($maxDiscount < $sepandarAmount) {
@@ -279,7 +277,7 @@ class master extends Command
         }
     }
 
-    public function issueInvoice($haveTollExemption,$row)
+    public function issueInvoice($haveTollExemption, $row)
     {
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
@@ -293,14 +291,14 @@ class master extends Command
         $gatewaySharesBusinesses = [];
         foreach ($gatewayShares as $gatewayShare) {
             $amount = $gatewayShare['amount'];
-            if( $gatewayShare['type'] == 'percent' ){
-                $amount = ( $row['gateway_price'] * $gatewayShare['amount'] ) / 100;
+            if ($gatewayShare['type'] == 'percent') {
+                $amount = ($row['gateway_price'] * $gatewayShare['amount']) / 100;
             }
             $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
                 'business_id' => $gatewayShare['business_id'],
                 'gateway_serial' => (int)$row['gateway'],
                 'vehicle_class' => (int)$row['vehicle_class'],
-                'amount' => (int) $amount
+                'amount' => (int)$amount
             ];
         }
         $freewayBusiness = DB::table('freeways')
@@ -326,7 +324,7 @@ class master extends Command
 
             $discount = 0;
             if ($calculateDiscount['sepandarDiscount'] > 0 && $calculateDiscount['gatewayDiscount'] > 0) {
-                $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'] + $calculateDiscount['gatewayDiscount'])) / 100;
+                $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'])) / 100;// or  + $calculateDiscount['gatewayDiscount']
             } else {
                 if ($calculateDiscount['sepandarDiscount'] > 0) {
                     if ($keyBusiness != 'freeway') {
