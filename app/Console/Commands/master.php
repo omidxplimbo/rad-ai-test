@@ -337,7 +337,7 @@ class master extends Command
                     }
                 }
             }
-            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : (int)$discount;
+            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $gatewayShareBusiness['amount'] : (int)$discount;
             $invoiceLog[$keyBusiness]['ocr_id'] = $row['ocr_id'];
             $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
