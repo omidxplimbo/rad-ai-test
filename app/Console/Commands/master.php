@@ -103,7 +103,7 @@ class master extends Command
         foreach ($discountPackages as $discountPackage) {
             $continue = false;
             if ($discountPackage['unlimit'] == 1) {
-                if ($row->ocr_traverse_time >= $discountPackage['package_from_date'] && $row->ocr_traverse_time <= $discountPackage['package_to_date']) {
+                if ($row->ocr_orginal_traverse_time >= $discountPackage['package_from_date'] && $row->ocr_orginal_traverse_time <= $discountPackage['package_to_date']) {
                     $continue = true;
                 }
             } else {
@@ -123,18 +123,18 @@ class master extends Command
                     }
                     if (($discountPackage['traverse_from_state'] == 'no_limit' && $discountPackage['traverse_to_state'] == 'to_date') ||
                         ($discountPackage['traverse_to_state'] == 'to_date' && empty($discountPackage['traverse_from_state']))) {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time <= $discountPackage['traverse_to_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_orginal_traverse_time <= $discountPackage['traverse_to_date']) {
                             $continue = true;
                         }
                     }
                     if (($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'no_limit')
                         || ($discountPackage['traverse_from_state'] == 'from_date' && empty($discountPackage['traverse_to_state']))) {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time >= $discountPackage['traverse_from_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_orginal_traverse_time >= $discountPackage['traverse_from_date']) {
                             $continue = true;
                         }
                     }
                     if ($discountPackage['traverse_from_state'] == 'from_date' && $discountPackage['traverse_to_state'] == 'to_date') {
-                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_traverse_time <= $discountPackage['traverse_to_date'] && $row->ocr_traverse_time >= $discountPackage['traverse_from_date']) {
+                        if ($packageDiscountUses < $discountPackage['traverse_count'] && $row->ocr_orginal_traverse_time <= $discountPackage['traverse_to_date'] && $row->ocr_orginal_traverse_time >= $discountPackage['traverse_from_date']) {
                             $continue = true;
                         }
                     }
@@ -182,7 +182,8 @@ class master extends Command
                                 $discounts[$discountPackage['id']] = [
                                     'gatewaySerial' => $discountPackageGateway['id'],
                                     'sepandarDiscount' => $discountPackage['sepandar_share'],
-                                    'gatewayDiscount' => $discountPackage['gateway_share']
+                                    'gatewayDiscount' => $discountPackage['gateway_share'],
+                                    'voucherPercent' => $discountPackage['voucher_percent']
                                 ];
                             }
                         }
@@ -217,6 +218,7 @@ class master extends Command
         } else {
             if (count($row['discounts'])) {
                 foreach ($row['discounts'] as $package_id => $discount) {
+
                     $usesPackagesBulkArray[] = [
                         'ocr_id' => $row['ocr_id'],
                         'license' => $row['license'],
@@ -225,9 +227,7 @@ class master extends Command
                         'updated_at' => Carbon::now()
                     ];
 
-                    $discountAmount = $discount['sepandarDiscount']>0? $discount['sepandarDiscount'] : $discount['gatewayDiscount'];
-                    $payableAmount =(integer) ($row['gateway_price'] - (($row['gateway_price'] * $discountAmount / 100)));
-
+                    $payableAmount = (integer)($row['gateway_price'] - (($row['gateway_price'] * $discount['voucherPercent'] / 100)));
                     if ($discount['sepandarDiscount'] > 0 && $discount['gatewayDiscount'] > 0) {
                         $sepandarAmount += ($row['gateway_price'] - $payableAmount) / 2;
                         $gatewayAmount += ($row['gateway_price'] - $payableAmount) / 2;
@@ -277,7 +277,7 @@ class master extends Command
         }
     }
 
-    public function issueInvoice($haveTollExemption,$row)
+    public function issueInvoice($haveTollExemption, $row)
     {
         if (isset($row['gateway'])) {
             $row['gateway_serial'] = $row['gateway'];
@@ -291,14 +291,14 @@ class master extends Command
         $gatewaySharesBusinesses = [];
         foreach ($gatewayShares as $gatewayShare) {
             $amount = $gatewayShare['amount'];
-            if( $gatewayShare['type'] == 'percent' ){
-                $amount = ( $row['gateway_price'] * $gatewayShare['amount'] ) / 100;
+            if ($gatewayShare['type'] == 'percent') {
+                $amount = ($row['gateway_price'] * $gatewayShare['amount']) / 100;
             }
             $gatewaySharesBusinesses[$gatewayShare['business']['type']] = [
                 'business_id' => $gatewayShare['business_id'],
                 'gateway_serial' => (int)$row['gateway'],
                 'vehicle_class' => (int)$row['vehicle_class'],
-                'amount' => (int) $amount
+                'amount' => (int)$amount
             ];
         }
         $freewayBusiness = DB::table('freeways')
@@ -324,7 +324,7 @@ class master extends Command
 
             $discount = 0;
             if ($calculateDiscount['sepandarDiscount'] > 0 && $calculateDiscount['gatewayDiscount'] > 0) {
-                $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'] + $calculateDiscount['gatewayDiscount'])) / 100;
+                $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'])) / 100;// or  + $calculateDiscount['gatewayDiscount']
             } else {
                 if ($calculateDiscount['sepandarDiscount'] > 0) {
                     if ($keyBusiness != 'freeway') {
@@ -337,7 +337,7 @@ class master extends Command
                     }
                 }
             }
-            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $row['gateway_price'] : (int)$discount;
+            $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $gatewayShareBusiness['amount'] : (int)$discount;
             $invoiceLog[$keyBusiness]['ocr_id'] = $row['ocr_id'];
             $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();

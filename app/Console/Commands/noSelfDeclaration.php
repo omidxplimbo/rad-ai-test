@@ -146,7 +146,6 @@ class noSelfDeclaration extends Command
                     $row->id =>$row->gateway_price
                 ];
             }
-
             $rows = $rows->sortBy('index_issuer');
 
             foreach ($rows as $row) {
@@ -155,6 +154,7 @@ class noSelfDeclaration extends Command
                 if (in_array($row->id, $ocrs)) {
                     continue;
                 }
+
                 $row = master::_()->multiIssuers($rows, $row);
                 $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
@@ -162,6 +162,7 @@ class noSelfDeclaration extends Command
                 $row->discounts = $discounts;
                 $haveTollExemption = master::_()->haveTollExemption($row->license);
                 $invoiceLog = master::_()->issueInvoice($haveTollExemption,(array)$row);
+
                 if ($invoiceLog == false) {
 //                    DB::rollback();
                     continue;

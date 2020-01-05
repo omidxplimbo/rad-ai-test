@@ -19,6 +19,8 @@ class CreateDiscountPackages extends Migration
             $table->integer('vehicle_class')->nullable();
             $table->string('license_letter')->nullable();
             $table->integer('license_number')->nullable();
+            $table->integer('voucher_percent')->default(0);
+
             $table->integer('sepandar_share');
             $table->integer('gateway_share');
             $table->integer('unlimit')->nullable()->default(0);
