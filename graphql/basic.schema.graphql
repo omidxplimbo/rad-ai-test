@@ -53,6 +53,7 @@ type Tag{
     createDate: Int
     enable: Boolean
     level: Int
+    code: String
     parent:Int
     metadata: TagTreeMetadata
 }
