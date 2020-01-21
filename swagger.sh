@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 
 
-echo "Please enter a project name(sepandar => s,avand => a):"
+echo "Please enter a project name(sepandar => s,avand => a,all => all):"
 read type
 case $type in
+	    "all")
+    /var/www/html/radapi/vendor/zircote/swagger-php/bin/swagger \
+--output /var/www/html \
+
+	;;
     "s" | "S")
     /var/www/html/radapi/vendor/zircote/swagger-php/bin/swagger \
 /var/www/html/radapi/spod_cms_services/packages/traverser_state \
@@ -41,3 +46,23 @@ mv /var/www/html/swagger.json /var/www/html/swagger_sepandar.json
 mv /var/www/html/swagger.json /var/www/html/swagger_avand.json
 	;;
 esac
+
+#    "swagger": "2.0",
+#    "info": {
+#        "title": "RAD API",
+#        "description": "",
+#        "termsOfService": "",
+#        "version": ""
+#    },
+#    "host": "api.radapi.test",
+#    "basePath": "/api/cms",
+#    "schemes": [
+#        "http"
+#    ],
+#    "consumes": [
+#        "application/json"
+#    ],
+#    "produces": [
+#        "application/json"
+#    ],
+#    "paths": {
