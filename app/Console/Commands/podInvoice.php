@@ -74,8 +74,8 @@ class podInvoice extends Command
                             $invoiceJson = json_decode($invoice);
                             DB::table('invoice_logs')->where([
                                 'bill_number'=>$invoiceJson->result->billNumber])->update([
-                                    'invoice_id' =>  $invoiceJson->result->id,
-                                    'invoice_reference' => $response->referenceNumber
+                                'invoice_id' =>  $invoiceJson->result->id,
+                                'invoice_reference' => $response->referenceNumber
                             ]);
                         }
                     }
