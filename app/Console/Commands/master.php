@@ -312,7 +312,8 @@ class master extends Command
             'vehicle_class' => (int)$row['vehicle_class'],
             'amount' => (int)$row['freeway_amount']
         ];
-        $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'];
+        $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'] .
+            " - زمان تردد : " . $row['ocr_orginal_traverse_time'] . " -  تاریخ ایجاد فاکتور : " .Carbon::now();
         $invoiceLog = [];
         foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness) {
             $businessToken = PodBusiness::_()->where('id', $gatewayShareBusiness['business_id'])->first();
