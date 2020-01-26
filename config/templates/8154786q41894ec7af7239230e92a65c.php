@@ -4,6 +4,8 @@ $config = [
     'business_id' => '4139',
     'tree' => [
         'root' => '261',
+	'rootName' => 'دسته بندی پیش فرض',
+
         'business' => '521',
         'product' => '524',
         'service' => '525',
@@ -12,7 +14,7 @@ $config = [
     "elasticIndex" => "bank_eram_index",
     "elasticNode" => "bank_eram_node",
     "service" => "http://91.208.165.80/srv/core/",
-    //"service" => "http://10.20.17.15:8003/srv/core/",
+    /// "service" => "http://10.20.17.15:8003/srv/core/",
     "sso" => "http://10.20.17.12:8080/oauth2/",
     "sso_service" => "http://10.20.17.12:8080/",
     "client_id" => $client_id,
