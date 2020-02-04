@@ -53,7 +53,7 @@ class coreRequest extends Command
 		$ch = curl_init($requestUrl);
 		//curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_TIMEOUT_MS, 60000);
+		curl_setopt($ch, CURLOPT_TIMEOUT_MS, 20000);
 		//curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($thing));
 		//curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization:Bearer {$this->argument('apiToken')}"]);
 		curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
