@@ -61,9 +61,9 @@ class coreRequest extends Command
 		$err = curl_error($ch);
 		curl_close($ch);
 		if ($err) {
-		    echo "\n[" . date("Y/m/d H:i:s") . "] $err";
+		    echo "[" . date("Y/m/d H:i:s") . "] $err\n";
 		} else {
-		    echo "\n[" . date("Y/m/d H:i:s") . "] $response";
+		    echo "[" . date("Y/m/d H:i:s") . "] $response\n";
 		}
 		if ($x < 3){
 			sleep(20);
