@@ -48,12 +48,12 @@ class coreRequest extends Command
      */
     public function handle()
     {
-	for ($x = 1; $x <= 3; $x++) {
+	for ($x = 1; $x <= 5; $x++) {
 		$requestUrl = "http://91.208.165.80/srv/core/nzh/getUserProfile/";
 		$ch = curl_init($requestUrl);
 		//curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_TIMEOUT_MS, 60000);
+		curl_setopt($ch, CURLOPT_TIMEOUT_MS, 20000);
 		//curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($thing));
 		//curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization:Bearer {$this->argument('apiToken')}"]);
 		curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
@@ -65,8 +65,8 @@ class coreRequest extends Command
 		} else {
 		    echo "[" . date("Y/m/d H:i:s") . "] $response\n";
 		}
-		if ($x < 3){
-			sleep(20);
+		if ($x < 5){
+			sleep(12);
 		}
 	}
     }
