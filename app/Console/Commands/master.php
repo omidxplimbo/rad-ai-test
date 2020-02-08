@@ -306,8 +306,6 @@ class master extends Command
             ->join('pod_businesses', 'pod_businesses.sso_id', '=', 'freeways.company_sso_id')
             ->where('freeways.serial', $row['freeway_serial'])
             ->first();
-
-
         $gatewaySharesBusinesses['freeway'] = [
             'business_id' => $freewayBusiness->business_id,
             'gateway_serial' => (int)$row['gateway'],
@@ -317,12 +315,10 @@ class master extends Command
         $description = "قطعه : " . $row['gateway_serial'] . " - پلاک : " . $row['license'] .
             " - زمان تردد : " . $row['ocr_orginal_traverse_time'] . " -  تاریخ ایجاد فاکتور : " .Carbon::now();
         $invoiceLog = [];
-        $issuerToken = PodBusiness::_()->where(['user_id' => $row['issuer_user_id']])->first();
-
         foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness) {
-            $invoiceLog[$keyBusiness]['user_id'] = empty($row['issuer_user_id']) ? 0 : $row['issuer_user_id'];
+            $businessToken = PodBusiness::_()->where('id', $gatewayShareBusiness['business_id'])->first();
+            $invoiceLog[$keyBusiness]['user_id'] = $businessToken->user_id;
             $invoiceLog[$keyBusiness]['price'] = $row['gateway_price'];
-
             $discount = 0;
             if ($calculateDiscount['sepandarDiscount'] > 0 && $calculateDiscount['gatewayDiscount'] > 0) {
                 $discount = ($gatewaySharesBusinesses[$keyBusiness]['amount'] * ($calculateDiscount['sepandarDiscount'])) / 100;// or  + $calculateDiscount['gatewayDiscount']
@@ -340,7 +336,7 @@ class master extends Command
             }
             $invoiceLog[$keyBusiness]['price_discount'] = $haveTollExemption == true ? $gatewayShareBusiness['amount'] : (int)$discount;
             $invoiceLog[$keyBusiness]['ocr_id'] = $row['ocr_id'];
-            $invoiceLog[$keyBusiness]['api_token'] = !empty($issuerToken->api_token) ? $issuerToken->api_token : 0;
+            $invoiceLog[$keyBusiness]['api_token'] = $businessToken->api_token;
             $invoiceLog[$keyBusiness]['created_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['updated_at'] = Carbon::now();
             $invoiceLog[$keyBusiness]['product_id'] = (int)$row['product_id'];
