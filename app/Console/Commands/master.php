@@ -316,7 +316,7 @@ class master extends Command
             " - زمان تردد : " . $row['ocr_orginal_traverse_time'] . " -  تاریخ ایجاد فاکتور : " .Carbon::now();
         $invoiceLog = [];
         foreach ($gatewaySharesBusinesses as $keyBusiness => $gatewayShareBusiness) {
-            $businessToken = PodBusiness::_()->where('id', $gatewayShareBusiness['business_id'])->first();
+            $businessToken = PodBusiness::_()->where('business_id', $gatewayShareBusiness['business_id'])->first();
             $invoiceLog[$keyBusiness]['user_id'] = $businessToken->user_id;
             $invoiceLog[$keyBusiness]['price'] = $row['gateway_price'];
             $discount = 0;
