@@ -15,5 +15,7 @@ return [
     'Cms\Packages\receiver\src\controllers\ReceiverPackageController@guilds',
     'Cms\Packages\bizproduct\src\controllers\BizProductPackageController@lists',
     'Cms\Packages\mybusiness\src\controllers\MyBusinessPackageController@edit',
-    'Cms\Packages\user\src\controllers\UserPackageController@handshake'
+    'Cms\Packages\user\src\controllers\UserPackageController@handshake',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@cancel',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel'
 ];
