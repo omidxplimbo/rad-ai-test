@@ -272,3 +272,25 @@ type TagTrees{
     code: Int
     id: Int
 }
+
+type ServiceListPostMetadata{
+    boxTitle: String
+    businessId: Int
+    condition: String
+    preview: String
+    sans:[Sans]
+    sections: [Section]
+    status: Int
+}
+
+type Sans {
+    duration: Int
+    edit: Boolean
+    startTime: String
+    status: Int
+}
+
+type Section{
+    name: String
+    uniqid: String
+}
