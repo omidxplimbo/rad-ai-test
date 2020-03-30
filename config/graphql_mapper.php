@@ -1,6 +1,7 @@
 <?php
     return [
         'tickets' => 'ticket/graphql/ticket.schema.graphql',
+        'universals' => 'universal/graphql/universal.schema.graphql',
         'businesses' => 'business/graphql/business.schema.graphql',
         'business_levels' => 'business_level/graphql/business_level.schema.graphql',
         'business_types' => 'business_type/graphql/business_type.schema.graphql',
