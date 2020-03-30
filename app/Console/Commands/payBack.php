@@ -54,6 +54,7 @@ class payBack extends Command
         $selects = [
             'pay_back.license as pay_back_license',
             'pay_back.id as pay_back_id',
+            'pay_back.amount as pay_back_amount',
             'traverse_ocrs.id',
             'traverse_ocrs.status',
             'traverse_ocrs.event_id',
@@ -142,11 +143,8 @@ class payBack extends Command
                 $row = master::_()->multiTollPrice($rows, $row);
                 $ocrs[] = $row->id;
                 if (!empty($row->pay_back_license)) {
-                    $getAmount = DB::table('pay_back')->where('id', $row->pay_back_id)->first();
-                    if (!empty($getAmount)) {
-                        $totalAmount = $getAmount->amount;
-                    }
-                    if ($totalAmount >= $row->gateway_price) {
+
+                    if ($row->pay_back_amount >= $row->gateway_price) {
                         $payment_id = $row->pay_back_id . '_' . $row->ocr_id . '_' . Carbon::now()->timestamp;
                         $checkPaymentId = DB::table('payment_uniques')->where(['payment_id' => $payment_id, 'provider_id' => (int)$row->user_id])->exists();
                         if ($checkPaymentId == true) {
@@ -208,7 +206,7 @@ class payBack extends Command
                             ]);
 
                             DB::table('pay_back')->where('id', $row->pay_back_id)->update([
-                                'amount' => $totalAmount - $row->gateway_price,
+                                'amount' => $row->pay_back_amount - $row->gateway_price,
                             ]);
 
                             DB::commit();
