@@ -1,6 +1,6 @@
 <html style="background-color:#091834">
     <head>
-        <title>سپندار</title>
+        <title>error-404</title>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=Edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,7 +59,7 @@
                     لطفا آدرس صفحه را مرور نمایید و یا از طریق دکمه زیر وارد سایت شوید.
                 </div>
                 <div style="margin-top: 30px">
-                    <a href="https://config.sepandaar.com" class="btn btn-success btn-pill">ورود به سایت</a>
+                    <a href="/" class="btn btn-success btn-pill">ورود به سایت</a>
                 </div>
             </div>
         </div>
