@@ -12,5 +12,6 @@
         'users' =>  'user/graphql/user.schema.graphql',
         'roles' =>  'role/graphql/role.schema.graphql',
         'entertainments' =>  'entertainment/graphql/entertainment.schema.graphql',
-        'vouchers' =>  'voucher/graphql/voucher.schema.graphql'
+        'vouchers' =>  'voucher/graphql/voucher.schema.graphql',
+        'configurations' =>  'configuration/graphql/configuration.schema.graphql'
     ];
