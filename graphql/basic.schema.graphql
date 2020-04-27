@@ -281,6 +281,8 @@ type ServiceListPostMetadata{
     sans:[Sans]
     sections: [Section]
     status: Int
+    multiInvoice: MultiInvoicePercent
+    cancel: CancelPercent
 }
 
 type Sans {
@@ -293,4 +295,18 @@ type Sans {
 type Section{
     name: String
     uniqid: String
+}
+
+type MultiInvoicePercent{
+    business: Int
+    merchant: Int
+    businessLevel: Int
+    businessLevelValue: Int
+}
+
+type CancelPercent{
+    businessLevel: Int
+    amounts: [Int]
+    types: [String]
+    owners: [String]
 }
