@@ -282,7 +282,7 @@ type ServiceListPostMetadata{
     sections: [Section]
     status: Int
     multiInvoice: [MultiInvoicePercent]
-    cancel: CancelPercent
+    cancel: [CancelPercent]
 }
 
 type Sans {
