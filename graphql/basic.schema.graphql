@@ -300,7 +300,7 @@ type Section{
 type MultiInvoicePercent{
     business: Int
     merchant: Int
-    businessLevel: Int
+    businessLevel: String
     businessLevelValue: Int
 }
 
