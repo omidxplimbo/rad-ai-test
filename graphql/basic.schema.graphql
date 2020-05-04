@@ -305,7 +305,7 @@ type MultiInvoicePercent{
 }
 
 type CancelPercent{
-    businessLevel: Int
+    businessLevel: String
     amounts: [Int]
     types: [String]
     owners: [String]
