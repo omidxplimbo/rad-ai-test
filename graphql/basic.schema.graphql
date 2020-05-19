@@ -225,6 +225,7 @@ type Voucher{
     type: Int
     used: Boolean
     usedAmount: Int
+    creditAmount: Int
     canceled: Boolean
     active: Boolean
     usageList: [VoucherUsageList]
