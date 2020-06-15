@@ -1,4 +1,4 @@
 <?php
 return [
-//    'Cms\Packages\traverser\src\controllers\TraverserPackageController@financial_report',
+    'ticket_multi_factor_secure',
 ];
