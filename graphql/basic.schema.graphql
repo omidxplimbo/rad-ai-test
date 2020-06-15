@@ -42,7 +42,7 @@ type Post{
     version: Int
     tagTrees: [TagTrees]
     rate: Rate
-    timestamp: Boolean
+    timestamp: Int
     uniqid: String
 }
 
