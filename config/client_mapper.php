@@ -17,6 +17,8 @@ return [
         'username' => 'fanappayment'
     ],
     '17960963l232b4ba699bf0df3e7b2b696' => [
+        'client_secret' => 'd953c670',
+        'api_token' => '0400126c852147bdbe31c1eda1e5a66b',
         'businessId' => 17699 ,
         'username' => 'test.ticket'
     ]
