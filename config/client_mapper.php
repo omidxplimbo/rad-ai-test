@@ -1,6 +1,8 @@
 <?php
 return [
     '9459758g7f3248a186c73048f525ed9d' => [
+        'api_token' => '51f132093cc34fa39668480b96002a14',
+        'client_secret' => '47a40dea',
         'businessId' => 4396 ,
         'username' => 'eramwebsiteseller'
     ],
