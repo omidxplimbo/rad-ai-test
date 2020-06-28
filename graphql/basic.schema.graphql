@@ -270,7 +270,7 @@ type UserClientMetadata{
 
 type TagTrees{
     name: String
-    code: Int
+    code: String
     id: Int
 }
 
