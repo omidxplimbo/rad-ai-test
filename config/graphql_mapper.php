@@ -13,5 +13,6 @@
         'roles' =>  'role/graphql/role.schema.graphql',
         'entertainments' =>  'entertainment/graphql/entertainment.schema.graphql',
         'vouchers' =>  'voucher/graphql/voucher.schema.graphql',
-        'configurations' =>  'configuration/graphql/configuration.schema.graphql'
+        'configurations' =>  'configuration/graphql/configuration.schema.graphql',
+        'blockedcredits' => 'blockedcredit/graphql/blockedcredit.schema.graphql'
     ];

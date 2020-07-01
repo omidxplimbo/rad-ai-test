@@ -249,6 +249,7 @@ return [
         'captchaHash' => 'شناسه امنیتی',
         'captchaValue' => 'کد امنیتی',
         'update' => 'ویرایش شده',
+        'amount' => 'مقدار',
         'package_name' => 'نام بسته',
         'license_letter' => 'حرف پلاک',
         'license_number' => 'عدد پلاک (ایران)',
