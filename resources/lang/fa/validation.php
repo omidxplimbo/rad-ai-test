@@ -271,7 +271,10 @@ return [
         'freewaySerial' => 'سریال آزاد راه',
         'tsp' => 'شناسه tsp',
         'company' => 'شناسه شرکت آزادراهی',
-        'voucher_percent' => 'درصد تخفیف'
+        'voucher_percent' => 'درصد تخفیف',
+        'distributor' => 'شرکت پخش',
+        'duration' => 'مدت زمان',
+        'website' => 'وب سایت'
     ]
 
 ];
