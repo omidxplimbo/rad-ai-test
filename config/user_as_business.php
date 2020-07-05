@@ -19,5 +19,7 @@ return [
     'Cms\Packages\mybusiness\src\controllers\MyBusinessPackageController@edit',
     'Cms\Packages\user\src\controllers\UserPackageController@handshake',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@cancel',
-    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel'
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel',
+    'Cms\Packages\movie\src\controllers\MoviePackageController@options',
+    'Cms\Packages\entertainment\src\controllers\EntertainmentPackageController@options'
 ];
