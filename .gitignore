@@ -8,7 +8,7 @@
 .phpunit.result.cache
 /spod_cms_services
 /spod_fanapium
-/rad_core
+/rad-core
 Homestead.json
 Homestead.yaml
 npm-debug.log
