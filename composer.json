@@ -10,6 +10,7 @@
     "require": {
         "php": "^7.2",
         "cms/system": "@dev",
+        "core/system": "@dev",
         "digiaonline/graphql": "^1.1",
         "facade/ignition": "^1.4",
         "fanap/platform": "@dev",
@@ -69,6 +70,13 @@
         {
             "type": "path",
             "url": "./spod_cms_services",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "./rad_core",
             "options": {
                 "symlink": true
             }
