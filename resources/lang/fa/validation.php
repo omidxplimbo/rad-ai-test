@@ -275,7 +275,7 @@ return [
         'distributor' => 'شرکت پخش',
         'duration' => 'مدت زمان',
         'website' => 'وب سایت',
-        'code' => 'شناسه',
+        'code' => 'کد',
         'entity_ids' => 'شناسه های نوع محتوا'
     ]
 
