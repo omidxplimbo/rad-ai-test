@@ -274,7 +274,9 @@ return [
         'voucher_percent' => 'درصد تخفیف',
         'distributor' => 'شرکت پخش',
         'duration' => 'مدت زمان',
-        'website' => 'وب سایت'
+        'website' => 'وب سایت',
+        'code' => 'شناسه',
+        'entity_ids' => 'شناسه های نوع محتوا'
     ]
 
 ];
