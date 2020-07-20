@@ -277,7 +277,8 @@ return [
         'website' => 'وب سایت',
         'code' => 'کد',
         'entity_ids' => 'شناسه های نوع محتوا',
-        'conditions' => 'شرط ها'
+        'conditions' => 'شرط ها',
+        'fields.*.type' => 'type'
     ]
 
 ];
