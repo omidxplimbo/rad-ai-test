@@ -276,7 +276,8 @@ return [
         'duration' => 'مدت زمان',
         'website' => 'وب سایت',
         'code' => 'کد',
-        'entity_ids' => 'شناسه های نوع محتوا'
+        'entity_ids' => 'شناسه های نوع محتوا',
+        'conditions' => 'شرط ها'
     ]
 
 ];
