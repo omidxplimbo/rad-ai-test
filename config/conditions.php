@@ -11,6 +11,7 @@ return [
         'name' => 'تاریخ',
         'type' => 'date',
     ],
+
     [
         'id' => 3,
         'name' => 'عددی',
@@ -110,5 +111,30 @@ return [
         'id' => 23,
         'name' => 'خالی',
         'type' => 'nullable'
+    ],
+    [
+        'id' => 24,
+        'name' => 'ساعت و تاریخ',
+        'type' => 'datatime'
+    ],
+    [
+        'id' => 25,
+        'name' => 'زمان',
+        'type' => 'time',
+    ],
+    [
+        'id' => 26,
+        'name' => 'ویدیو',
+        'type' => 'video',
+    ],
+    [
+        'id' => 27,
+        'name' => 'تصویر',
+        'type' => 'image',
+    ],
+    [
+        'id' => 28,
+        'name' => 'سند',
+        'type' => 'document',
     ],
 ];
