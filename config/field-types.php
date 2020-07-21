@@ -5,8 +5,7 @@ return [
         'TextArea',
         'Editor',
     ],
-    'NUMBER_MEASURE_TYPE
-    ' => [
+    'NUMBER_MEASURE_TYPE' => [
         'NonCommaSeperator',
         'CommaSeparator'
     ] ,
