@@ -1,140 +1,132 @@
 <?php
 
 return [
-    [
-        'id' => 1,
+    'email' => [
         'name' => 'ایمیل',
-        'type' => 'email',
+        'type' => 'function',
     ],
-    [
-        'id' => 2,
+    'date' => [
         'name' => 'تاریخ',
-        'type' => 'date',
+        'type' => 'function'
     ],
-
-    [
-        'id' => 3,
-        'name' => 'عددی',
-        'type' => 'integer',
-    ],
-    [
-        'id' => 4,
-        'name' => 'رشته',
-        'type' => 'string',
-    ],
-    [
-        'id' => 5,
-        'name' => 'آدرس',
-        'type' => 'url',
-    ],
-    [
-        'id' => 6,
-        'name' => 'ایمیل',
-        'type' => 'email',
-    ],
-    [
-        'id' => 7,
-        'name' => 'درست و نادرست',
-        'type' => 'boolean'
-    ],
-    [
-        'id' => 8,
-        'name' => 'اندازه',
-        'type' => 'size'
-    ],
-    [
-        'id' => 9,
-        'name' => 'آرایه',
-        'type' => 'array'
-    ],
-    [
-        'id' => 10,
-        'name' => 'نامساوی',
-        'type' => 'not'
-    ],
-    [
-        'id' => 11,
-        'name' => 'بزرگتر',
-        'type' => 'gt'
-    ],
-    [
-        'id' => 12,
-        'name' => 'بزرگتر مساوی',
-        'type' => 'gte'
-    ],
-    [
-        'id' => 13,
-        'name' => 'کوچکتر',
-        'type' => 'lt'
-    ],
-    [
-        'id' => 14,
-        'name' => 'کوچکتر مساوی',
-        'type' => 'lte'
-    ],
-    [
-        'id' => 15,
-        'name' => 'مساوی',
-        'type' => 'eq'
-    ],
-    [
-        'id' => 16,
-        'name' => 'در مقادیر',
-        'type' => 'in'
-    ],
-    [
-        'id' => 17,
-        'name' => 'حداکثر',
-        'type' => 'max'
-    ],
-    [
-        'id' => 18,
-        'name' => 'حداقل',
-        'type' => 'min'
-    ],
-    [
-        'id' => 20,
-        'name' => 'الگویی',
-        'type' => 'regex'
-    ],
-    [
-        'id' => 21,
-        'name' => 'در مقادیر آرایه ای',
-        'type' => 'inArray'
-    ],
-    [
-        'id' => 22,
-        'name' => 'بین مقادیر',
-        'type' => 'between'
-    ],
-    [
-        'id' => 23,
-        'name' => 'خالی',
-        'type' => 'nullable'
-    ],
-    [
-        'id' => 24,
+    'datatime' => [
         'name' => 'ساعت و تاریخ',
-        'type' => 'datatime'
+        'type' => 'function'
     ],
-    [
-        'id' => 25,
+    'time' => [
         'name' => 'زمان',
-        'type' => 'time',
+        'type' => 'function'
     ],
-    [
-        'id' => 26,
+    'integer' => [
+        'name' => 'عددی',
+        'type' => 'function'
+    ],
+    'string' => [
+        'name' => 'رشته',
+        'type' => 'function'
+    ],
+    'url' => [
+        'name' => 'آدرس وب',
+        'type' => 'function'
+    ],
+    'domain' => [
+        'name' => 'دامنه',
+        'type' => 'function'
+    ],
+    'boolean' => [
+        'name' => 'درست و نادرست',
+        'type' => 'function'
+    ],
+    'size' => [
+        'name' => 'اندازه',
+        'type' => 'value'
+    ],
+    'array' => [
+        'name' => 'آرایه',
+        'type' => 'function'
+    ],
+    'not_in' => [
+        'name' => 'نامساوی',
+        'type' => 'value'
+    ],
+    'get' => [
+        'name' => 'بزرگتر',
+        'type' => 'value'
+    ],
+    'gte' => [
+        'name' => 'بزرگتر مساوی',
+        'type' => 'value'
+    ],
+    'lt' => [
+        'name' => 'کوچکتر',
+        'type' => 'value'
+    ],
+    'lte' => [
+        'name' => 'کوچکتر مساوی',
+        'type' => 'value'
+    ],
+    'in' => [
+        'name' => 'شامل مقادیر',
+        'type' => 'value'
+    ],
+    'max' => [
+        'name' => 'حداکثر',
+        'type' => 'value'
+    ],
+    'min' => [
+        'name' => 'حداقل',
+        'type' => 'value'
+    ],
+    'regex' => [
+        'name' => 'الگویی',
+        'type' => 'pattern'
+    ],
+    'between' => [
+        'name' => 'بین مقادیر',
+        'type' => 'value'
+    ],
+    'nullable' => [
+        'name' => 'خالی',
+        'type' => 'fucntion'
+    ],
+    'video' => [
         'name' => 'ویدیو',
-        'type' => 'video',
+        'type' => 'fucntion'
     ],
-    [
-        'id' => 27,
+    'audio' => [
+        'name' => 'صدا',
+        'type' => 'fucntion'
+    ],
+    'image' => [
         'name' => 'تصویر',
-        'type' => 'image',
+        'type' => 'fucntion'
     ],
-    [
-        'id' => 28,
+    'document' => [
         'name' => 'سند',
-        'type' => 'document',
+        'type' => 'fucntion'
     ],
+    'persian_integer' => [
+        'name' => 'عدد فارسی',
+        'type' => 'fucntion'
+    ],
+    'mobile' => [
+        'name' => 'موبایل',
+        'type' => 'fucntion'
+    ],
+    'persian_string' => [
+        'name' => 'رشته فارسی',
+        'type' => 'fucntion'
+    ],
+    'sheba' => [
+        'name' => 'شبا',
+        'type' => 'fucntion'
+    ],
+    'national_code' => [
+        'name' => 'کدملی',
+        'type' => 'fucntion'
+    ],
+    'tell' => [
+        'name' => 'تلفن',
+        'type' => 'fucntion'
+    ]
 ];
