@@ -8,7 +8,7 @@ return [
         |--------------------------------------------------------------------------
         */
 
-        'title' => 'RAD Team Swagger UI',
+        'title' => 'RAD API Swagger UI',
     ],
 
     'routes' => [
