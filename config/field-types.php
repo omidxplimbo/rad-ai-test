@@ -2,7 +2,7 @@
 return [
     'STRING_VALUE_TYPE' => [
         'TextBox',
-        'Textarea',
+        'TextArea',
         'Editor',
     ],
     'NUMBER_MEASURE_TYPE' => [
