@@ -1,41 +1,42 @@
 <?php
 return [
-    'String' => [
+    'STRING_VALUE_TYPE' => [
         'TextBox',
         'TextArea',
         'Editor',
     ],
-    'Number' => [
+    'NUMBER_MEASURE_TYPE
+    ' => [
         'NonCommaSeperator',
         'CommaSeparator'
     ] ,
-    'Control_Value' => [
+    'CONTROLLED_VALUE_TYPE' => [
         'DropdownList',
         'CheckBox',
         'RadioButton',
     ] ,
-    'Image' => [
+    'IMAGE_TYPE' => [
         'Image'
     ] ,
-    'Video' => [
+    'VIDEO_TYPE' => [
         'Video'
     ] ,
-    'Audio' => [
+    'AUDIO_TYPE' => [
         'Audio'
     ] ,
-    'Document' => [
+    'DOCUMENT_TYPE' => [
         'Document'
     ] ,
-    'File' => [
+    'FILE_TYPE' => [
         'File'
     ] ,
-    'Date' => [
+    'DATE_TYPE' => [
         'Date'
     ],
-    'Time' => [
+    'TIME_TYPE' => [
         'Time'
     ],
-    'DateTime' => [
+    'DATE_TIME_TYPE' => [
         'DateTime',
     ],
 ];
