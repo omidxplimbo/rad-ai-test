@@ -277,7 +277,10 @@ return [
         'website' => 'وب سایت',
         'code' => 'کد',
         'entity_ids' => 'شناسه های نوع محتوا',
-        'conditions' => 'شرط ها'
+        'conditions' => 'شرط ها',
+        'field_code' => 'کد فیلد',
+        'field_value' => 'مقدار فیلد',
+
     ]
 
 ];
