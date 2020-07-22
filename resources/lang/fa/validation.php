@@ -278,8 +278,8 @@ return [
         'code' => 'کد',
         'entity_ids' => 'شناسه های نوع محتوا',
         'conditions' => 'شرط ها',
-        'field_code' => 'کد فیلد',
-        'field_value' => 'مقدار فیلد',
+        'fieldCode' => 'کد',
+        'fieldValue' => 'مقدار',
         'fields.*.type' => 'type'
     ]
 
