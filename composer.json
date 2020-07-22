@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^7.2",
+        "anetwork/validation": "^2.2",
         "cms/system": "@dev",
         "core/system": "@dev",
         "darkaonline/l5-swagger": "6.*",

@@ -5,11 +5,11 @@ return [
         'TextArea',
         'Editor',
     ],
-    'CONTROLLED_VALUE_TYPE' => [
+    'NUMBER_MEASURE_TYPE' => [
         'NonCommaSeperator',
         'CommaSeparator'
     ] ,
-    'NUMBER_MEASURE_TYPE' => [
+    'CONTROLLED_VALUE_TYPE' => [
         'DropdownList',
         'CheckBox',
         'RadioButton',
@@ -29,11 +29,15 @@ return [
     'FILE_TYPE' => [
         'File'
     ] ,
+    'DATE_TYPE' => [
+        'Date'
+    ],
+    'TIME_TYPE' => [
+        'Time'
+    ],
     'DATE_TIME_TYPE' => [
-        'Date',
-        'Time',
         'DateTime',
-    ] ,
+    ],
 ];
 
 
