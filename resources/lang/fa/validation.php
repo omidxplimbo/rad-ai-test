@@ -280,9 +280,9 @@ return [
         'conditions' => 'شرط ها',
         'fieldCode' => 'کد',
         'fieldValue' => 'مقدار',
-        'fields.*.type' => 'type'
+        'fields.*.type' => 'type',
         'fields.*.ui_type' => 'ui_type',
-        'ig' => 'کد قالب'
+        'ig' => 'کد قالب',
     ]
 
 ];
