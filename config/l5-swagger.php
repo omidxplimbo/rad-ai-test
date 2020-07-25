@@ -8,7 +8,7 @@ return [
         |--------------------------------------------------------------------------
         */
 
-        'title' => 'L5 Swagger UI',
+        'title' => 'RAD API Swagger UI',
     ],
 
     'routes' => [
@@ -82,6 +82,7 @@ return [
 
         'annotations' => [
             base_path('app'),
+            base_path('rad-core'),
         ],
 
         /*
@@ -114,7 +115,9 @@ return [
         |--------------------------------------------------------------------------
         */
 
-        'excludes' => [],
+        'excludes' => [
+
+        ],
     ],
 
     /*
@@ -172,7 +175,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'generate_always' => env('L5_SWAGGER_GENERATE_ALWAYS', true),
+    'generate_always' => env('L5_SWAGGER_GENERATE_ALWAYS', false),
 
     /*
     |--------------------------------------------------------------------------
