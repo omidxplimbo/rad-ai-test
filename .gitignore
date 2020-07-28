@@ -20,7 +20,6 @@ libocci.so
 /config/database.php
 /config/templates/*
 composer.lock
-composer.json
 public/vendor/
 .vscode/
 /storage/api-docs
