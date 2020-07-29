@@ -311,3 +311,51 @@ type CancelPercent{
     types: [String]
     owners: [String]
 }
+
+type Field{
+    code: String
+    title: String
+    definition: String
+    id: Int
+    values:[FieldValues]
+    dimension: UnitField
+    regex: String
+    parentId: Int
+    order: Int
+    type: String
+    mandatory: Boolean
+    multiValue: Boolean
+    placeholder: String
+    requiredMessage: String
+    conditional: Boolean
+    isHomat: Boolean
+    default_value: String
+    guide: String
+}
+
+type Condition{
+    code: String
+    rule: String
+}
+
+type RecursiveConditon{
+    code: String
+    rule: String
+    and:[Condition]
+    or: [Condition]
+}
+
+type FieldValues {
+  code: String
+  title: String
+  definition: String
+  id: Int
+  parentId: Int
+  order: Int
+}
+
+type UnitField{
+    code: String
+    title: String
+    definition: String
+}
