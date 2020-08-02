@@ -280,9 +280,18 @@ return [
         'conditions' => 'شرط ها',
         'fieldCode' => 'کد',
         'fieldValue' => 'مقدار',
-        'fields.*.type' => 'type',
-        'fields.*.ui_type' => 'ui_type',
+        'fields.*.title' => 'عنوان',
+        'fields.*.code' => 'کد',
+        'fields.*.type' => 'نوع',
+        'fields.*.placeholder' => 'placeholder',
+        'fields.*.mandatory' => 'اجباری',
+        'fields.*.requiredMessage' => 'پیام اجباری بودن',
+        'fields.*.default_value' => 'مقدار پیش فرض',
+        'fields.*.ui_type' => 'نوع نمایش',
         'ig' => 'کد قالب',
+        'postIds' => 'شناسه پست',
+        'entity_ids' => 'شناسه موجودیت',
+        'parentHash' => 'کد والد'
     ]
 
 ];
