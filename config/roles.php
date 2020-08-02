@@ -21,6 +21,13 @@ return [
         ],
         'translate' => [
             'pages' => [
+                'lists' => 'لیست' ,
+                'store' => 'ذخیره',
+                'status' => 'تغییر وضعیت',
+                'edit' => 'نمایش فرم ویرایش ' ,
+                'update' => 'ویرایش' ,
+                'publish' => 'انتشار' ,
+                'unpublish' => 'عدم انتشار' ,
                 'suggestion_lists' => 'لیست پیشنهادات' ,
                 'suggestion_store' => 'ذخیره پیشنهادات',
                 'suggestion_status' => 'تغییر وضعیت پیشنهادات',
