@@ -279,7 +279,9 @@ return [
         'entity_ids' => 'شناسه های نوع محتوا',
         'conditions' => 'شرط ها',
         'fieldCode' => 'کد',
+        'fieldCode.*' => 'کد',
         'fieldValue' => 'مقدار',
+        'fieldValue.*' => 'مقدار',
         'fields.*.title' => 'عنوان',
         'fields.*.code' => 'کد',
         'fields.*.type' => 'نوع',
@@ -289,6 +291,7 @@ return [
         'fields.*.default_value' => 'مقدار پیش فرض',
         'fields.*.ui_type' => 'نوع نمایش',
         'ig' => 'کد قالب',
+        'uniqueId' => 'شناسه یکتا',
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
         'parentHash' => 'کد والد'
