@@ -255,7 +255,6 @@ return [
         'license_number' => 'عدد پلاک (ایران)',
         'voucher_hash' => 'کد تخفیف',
         'sepandar_share' => 'سهم سپندار',
-        'gateway_share' => 'سهم ازاد راه',
         'traverse_count' => 'تعداد تردد',
         'traverse_from_state' => 'وضعیت تاریخ تردد از',
         'traverse_to_state' => 'وضعیت تاریخ تردد تا',
@@ -280,9 +279,16 @@ return [
         'conditions' => 'شرط ها',
         'fieldCode' => 'کد',
         'fieldValue' => 'مقدار',
-        'fields.*.type' => 'type',
-        'fields.*.ui_type' => 'ui_type',
+        'fields.*.type' => 'نوع',
+        'fields.*.ui_type' => 'نوع رابط کاربری',
         'ig' => 'کد قالب',
+        'fields.*.title' => 'عنوان',
+        'fields.*.code' => 'کد',
+        'fields.*.placeholder' => 'پلیس هلدر',
+        'fields.*.mandatory'  => 'اجباری',
+        'fields.*.requiredMessage' => 'پیام اجباری',
+        'fields.*.default_value' => 'مقدار پیش فرض',
+        'fields.*.guide' => 'راهنما',
     ]
 
 ];
