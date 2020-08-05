@@ -109,56 +109,56 @@ return [
     'nullable' => [
         'rule' => 'nullable',
         'name' => 'خالی',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'video' => [
         'rule' => 'video',
         'name' => 'ویدیو',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'audio' => [
         'rule' => 'audio',
         'name' => 'صدا',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'image' => [
         'rule' => 'image',
         'name' => 'تصویر',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'document' => [
         'rule' => 'document',
         'name' => 'سند',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'persian_integer' => [
         'rule' => 'persian_integer',
         'name' => 'عدد فارسی',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'mobile' => [
         'rule' => 'mobile',
         'name' => 'موبایل',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'persian_string' => [
         'rule' => 'persian_string',
         'name' => 'رشته فارسی',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'sheba' => [
         'rule' => 'sheba',
         'name' => 'شبا',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'national_code' => [
         'rule' => 'national_code',
         'name' => 'کدملی',
-        'type' => 'fucntion'
+        'type' => 'function'
     ],
     'tell' => [
         'rule' => 'tell',
         'name' => 'تلفن',
-        'type' => 'fucntion'
+        'type' => 'function'
     ]
 ];
