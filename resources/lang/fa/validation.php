@@ -293,7 +293,8 @@ return [
         'uniqueId' => 'شناسه یکتا',
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
-        'parentHash' => 'کد والد',
+        'parentId' => 'کد والد',
+        'enable' => 'وضعیت فعال بودن',
     ]
 
 ];
