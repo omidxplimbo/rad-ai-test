@@ -294,7 +294,9 @@ return [
         'uniqueId' => 'شناسه یکتا',
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
-        'parentHash' => 'کد والد'
+        'parentHash' => 'کد والد',
+        'enable' => 'وضعیت فعال بودن',
+
     ]
 
 ];
