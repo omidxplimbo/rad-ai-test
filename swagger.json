@@ -1,0 +1,1320 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "RAD API",
+        "version": "0.1"
+    },
+    "paths": {
+        "/api/core/actions": {
+            "get": {
+                "tags": [
+                    "Action"
+                ],
+                "summary": "Get list of all actions.",
+                "operationId": "core\\Packages\\Action\\src\\controllers\\ActionPackageController::lists",
+                "parameters": [
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "uniqueId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/actions/{entityId}": {
+            "get": {
+                "tags": [
+                    "Action"
+                ],
+                "summary": "Show action",
+                "operationId": "core\\Packages\\Action\\src\\controllers\\ActionPackageController::edit",
+                "parameters": [
+                    {
+                        "name": "entityId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/actions/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Action"
+                ],
+                "summary": "Create action",
+                "operationId": "core\\Packages\\Action\\src\\controllers\\ActionPackageController::store",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "uniqueId",
+                        "in": "query",
+                        "description": "regex:/^[0-9a-zA-Z]+$/u",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "conditions",
+                        "in": "query",
+                        "description": "should be json",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/conditions": {
+            "get": {
+                "tags": [
+                    "Condition"
+                ],
+                "summary": "Cet list of all conditions.",
+                "operationId": "core\\Packages\\condition\\src\\controllers\\ConditionPackageController::lists",
+                "parameters": [
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/conditions/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Condition"
+                ],
+                "summary": "Create conditions",
+                "operationId": "core\\Packages\\condition\\src\\controllers\\ConditionPackageController::store",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "conditions",
+                        "in": "query",
+                        "description": "should be array",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/contents": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Get all contents",
+                "operationId": "core\\Packages\\content\\src\\controllers\\ContentPackageController::lists",
+                "parameters": [
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/contents/{contentTypeUniqueId}/{entityId}": {
+            "get": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Show content",
+                "operationId": "core\\Packages\\content\\src\\controllers\\ContentPackageController::edit",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "entityId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Update content.",
+                "operationId": "core\\Packages\\content\\src\\controllers\\ContentPackageController::update",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "entityId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fieldCode": {
+                                        "type": "array",
+                                        "items": {}
+                                    },
+                                    "fieldValue": {
+                                        "type": "array",
+                                        "items": {}
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/contents/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Content"
+                ],
+                "summary": "Create new content.",
+                "operationId": "core\\Packages\\content\\src\\controllers\\ContentPackageController::store",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fieldCode": {
+                                        "type": "array",
+                                        "items": {}
+                                    },
+                                    "fieldValue": {
+                                        "type": "array",
+                                        "items": {}
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/content-types/templates": {
+            "get": {
+                "tags": [
+                    "Content Type"
+                ],
+                "summary": "Get list of all templates",
+                "operationId": "core\\Packages\\content_type\\src\\controllers\\ContentTypePackageController::templates",
+                "parameters": [
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "guildCode",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "attributeTemplateCode",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "firstId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "lastId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "scProductId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/content-types": {
+            "get": {
+                "tags": [
+                    "Content Type"
+                ],
+                "summary": "Get list of all content types",
+                "operationId": "core\\Packages\\content_type\\src\\controllers\\ContentTypePackageController::lists",
+                "parameters": [
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Content Type"
+                ],
+                "summary": "Create new content type",
+                "operationId": "core\\Packages\\content_type\\src\\controllers\\ContentTypePackageController::store",
+                "parameters": [
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "code",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ig",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "484:IG-0000504:0"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/content-types/{contentTypeUniqueId}": {
+            "get": {
+                "tags": [
+                    "Content Type"
+                ],
+                "summary": "Get one content type",
+                "operationId": "core\\Packages\\content_type\\src\\controllers\\ContentTypePackageController::edit",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/fields/type": {
+            "get": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Get available field types.",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::type",
+                "parameters": [
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/fields/{contentTypeUniqueId}": {
+            "get": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Get entity custom fields.",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::index",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Add new custom fields to entity fields.",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::store",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "عنوان فیلد"
+                                                },
+                                                "code": {
+                                                    "type": "string",
+                                                    "example": "2087:02-0004460:0"
+                                                },
+                                                "placeholder": {
+                                                    "type": "string",
+                                                    "example": "placeholder"
+                                                },
+                                                "requiredMessage": {
+                                                    "type": "string",
+                                                    "example": "requiredMessage"
+                                                },
+                                                "mandatory": {
+                                                    "type": "boolean",
+                                                    "example": "1"
+                                                },
+                                                "default_value": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "guide": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "ui_type": {
+                                                    "type": "string",
+                                                    "example": "Document"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/fields/homat/{contentTypeUniqueId}": {
+            "get": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Get entity homat fields.",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::homatList",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/fields/delete/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Delete a custom field.",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::destroy",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "code",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/fields/update/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Custom Field"
+                ],
+                "summary": "Update custom fields",
+                "operationId": "Core\\Packages\\field\\src\\controllers\\FieldPackageController::update",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "عنوان فیلد"
+                                                },
+                                                "code": {
+                                                    "type": "string",
+                                                    "example": "2087:02-0004460:0"
+                                                },
+                                                "placeholder": {
+                                                    "type": "string",
+                                                    "example": "placeholder"
+                                                },
+                                                "requiredMessage": {
+                                                    "type": "string",
+                                                    "example": "requiredMessage"
+                                                },
+                                                "mandatory": {
+                                                    "type": "boolean",
+                                                    "example": "1"
+                                                },
+                                                "default_value": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "guide": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "ui_type": {
+                                                    "type": "string",
+                                                    "example": "Document"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/related-content-types/{contentTypeUniqueId}": {
+            "get": {
+                "tags": [
+                    "Related Content Type"
+                ],
+                "summary": "Get related content type fields.",
+                "operationId": "Core\\Packages\\related_content_type\\src\\controllers\\RelatedContentTypePackageController::index",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Related Content Type"
+                ],
+                "summary": "Add new related-content-type fields.",
+                "operationId": "Core\\Packages\\related_content_type\\src\\controllers\\RelatedContentTypePackageController::store",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "عنوان فیلد"
+                                                },
+                                                "code": {
+                                                    "description": "unique id of related content type",
+                                                    "type": "string",
+                                                    "example": "tarikhibook111111"
+                                                },
+                                                "placeholder": {
+                                                    "type": "string",
+                                                    "example": "placeholder"
+                                                },
+                                                "requiredMessage": {
+                                                    "type": "string",
+                                                    "example": "requiredMessage"
+                                                },
+                                                "mandatory": {
+                                                    "type": "boolean",
+                                                    "example": "1"
+                                                },
+                                                "default_value": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "guide": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "ui_type": {
+                                                    "type": "string",
+                                                    "example": "Document"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/related-content-types/delete/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Related Content Type"
+                ],
+                "summary": "Delete a related-content-type field.",
+                "operationId": "Core\\Packages\\related_content_type\\src\\controllers\\RelatedContentTypePackageController::destroy",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "code",
+                        "in": "query",
+                        "description": "unique id of related content type",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        },
+        "/api/core/related-content-types/update/{contentTypeUniqueId}": {
+            "post": {
+                "tags": [
+                    "Related Content Type"
+                ],
+                "summary": "Update related-content-type fields.",
+                "operationId": "Core\\Packages\\related_content_type\\src\\controllers\\RelatedContentTypePackageController::update",
+                "parameters": [
+                    {
+                        "name": "contentTypeUniqueId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Client-Id",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Access-Token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "عنوان فیلد"
+                                                },
+                                                "code": {
+                                                    "description": "unique id of related content type",
+                                                    "type": "string",
+                                                    "example": "tarikhibook111111"
+                                                },
+                                                "placeholder": {
+                                                    "type": "string",
+                                                    "example": "placeholder"
+                                                },
+                                                "requiredMessage": {
+                                                    "type": "string",
+                                                    "example": "requiredMessage"
+                                                },
+                                                "mandatory": {
+                                                    "type": "boolean",
+                                                    "example": "1"
+                                                },
+                                                "default_value": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "guide": {
+                                                    "type": "string",
+                                                    "example": ""
+                                                },
+                                                "ui_type": {
+                                                    "type": "string",
+                                                    "example": "Document"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful"
+                    }
+                }
+            }
+        }
+    }
+}
