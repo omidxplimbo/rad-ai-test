@@ -11,8 +11,8 @@ return [
         'name' => 'تاریخ',
         'type' => 'function'
     ],
-    'datatime' => [
-        'rule' => 'datatime',
+    'datetime' => [
+        'rule' => 'datetime',
         'name' => 'ساعت و تاریخ',
         'type' => 'function'
     ],
