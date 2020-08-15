@@ -2,7 +2,7 @@
 
 return [
     'email' => 'email',
-    'datatime' => 'date_format:Y-m-d H:i:s',
+    'datetime' => 'date_format:Y-m-d H:i:s',
     'date' => 'date_format:Y-m-d',
     'time' => 'date_format:H:i:s',
     'integer' => 'numeric',
