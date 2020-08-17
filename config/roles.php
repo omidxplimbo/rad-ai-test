@@ -1,31 +1,31 @@
 <?php
 return [
     'routes' => [
+        'cms_content_prefix' => 'CRC',
         'denyOnRoles' => [
 
         ],
         'actions' => [
-            'content_lists',
-            'content_edit',
-            'content_store',
-            'content_update',
-            'content_publish',
-            'content_publish_lists',
-            'content_unpublish',
-            'content_unpublish_lists',
-            'content_archive_store',
-            'content_archive_lists',
-            'content_unarchive',
-            'content_draft_lists',
-            'content_draft_store',
-            'content_draft_edit',
-            'content_draft_update',
+            'lists',
+            'edit',
+            'store',
+            'update',
+            'publish',
+            'publish_lists',
+            'unpublish',
+            'unpublish_lists',
+            'archive_store',
+            'archive_lists',
+            'unarchive',
+            'draft_lists',
+            'draft_store',
+            'draft_edit',
+            'draft_update',
         ],
         'merged' => [],
         'denyAccessChecker' => [
             'home',
             'cms.dashboard' ,
-
             'content_lists',
             'content_edit',
             'content_store',
@@ -41,7 +41,6 @@ return [
             'content_draft_store',
             'content_draft_edit',
             'content_draft_update',
-
             'universal_search' ,
             'universal_intros',
             'l5-swagger.api',
