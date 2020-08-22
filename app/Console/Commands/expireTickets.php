@@ -63,7 +63,7 @@ class expireTickets extends Command
                 if(!empty($row->metadata)){
                     $metaData = json_decode($row->metadata);
                     if(!empty($metaData->ticket)){
-                        $metaData->ticket->state = 'expire' ;
+                        $metaData->ticket->state = 'expired' ;
                         $metaData->ticket->statusModifierUserId = 1815607 /* userId */;
                         $metaData->ticket->statusModifierId = 8154786 /* ssoId */;
                         $metaData->ticket->statusModifierDateime = time();
