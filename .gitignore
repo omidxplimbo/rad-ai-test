@@ -8,6 +8,7 @@
 .phpunit.result.cache
 /spod_cms_services
 /spod_fanapium
+/rad-core
 Homestead.json
 Homestead.yaml
 npm-debug.log
@@ -19,6 +20,6 @@ libocci.so
 /config/database.php
 /config/templates/*
 composer.lock
-composer.json
 public/vendor/
 .vscode/
+/storage/api-docs

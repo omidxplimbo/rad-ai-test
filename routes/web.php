@@ -77,7 +77,7 @@ Route::group(['prefix' => '/jobs/'], function () {
 
 });
 Route::get('swagger', function () {
-die(file_get_contents(base_path('../swagger_sepandar.json')));
+die(file_get_contents(storage_path('api-docs/api-docs.json')));
 });
 
 

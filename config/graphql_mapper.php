@@ -1,6 +1,7 @@
 <?php
     return [
         'tickets' => 'ticket/graphql/ticket.schema.graphql',
+        'universals' => 'universal/graphql/universal.schema.graphql',
         'businesses' => 'business/graphql/business.schema.graphql',
         'business_levels' => 'business_level/graphql/business_level.schema.graphql',
         'business_types' => 'business_type/graphql/business_type.schema.graphql',
@@ -11,5 +12,13 @@
         'users' =>  'user/graphql/user.schema.graphql',
         'roles' =>  'role/graphql/role.schema.graphql',
         'entertainments' =>  'entertainment/graphql/entertainment.schema.graphql',
-        'vouchers' =>  'voucher/graphql/voucher.schema.graphql'
+        'vouchers' =>  'voucher/graphql/voucher.schema.graphql',
+        'configurations' =>  'configuration/graphql/configuration.schema.graphql',
+        'blockedcredits' => 'blockedcredit/graphql/blockedcredit.schema.graphql',
+        'content-types' => 'content_type/graphql/content_type.schema.graphql',
+        'actions' => 'action/graphql/action.schema.graphql',
+        'archives' => 'archive/graphql/archive.schema.graphql',
+        'fields' => 'field/graphql/field.schema.graphql',
+        'contents' => 'content/graphql/content.schema.graphql',
+        'related-content-types' => 'related_content_type/graphql/related_content_type.schema.graphql',
     ];

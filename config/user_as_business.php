@@ -4,6 +4,7 @@ return [
     'Cms\Packages\ticket\src\controllers\TicketPackageController@exporter_invoice',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorCaptcha',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception',
@@ -19,5 +20,7 @@ return [
     'Cms\Packages\mybusiness\src\controllers\MyBusinessPackageController@edit',
     'Cms\Packages\user\src\controllers\UserPackageController@handshake',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@cancel',
-    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel'
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@single_cancel',
+    'Cms\Packages\movie\src\controllers\MoviePackageController@options',
+    'Cms\Packages\entertainment\src\controllers\EntertainmentPackageController@options'
 ];

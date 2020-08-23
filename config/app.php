@@ -167,10 +167,11 @@ return [
          */
 
         Cms\System\CmsServiceProvider::class,
+        Core\System\CoreServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
         SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
-     
-        
+
+        //Anetwork\Validation\PersianValidationServiceProvider::class,
 
         /*
          * Application Service Providers...

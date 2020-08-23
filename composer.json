@@ -9,7 +9,10 @@
     "license": "MIT",
     "require": {
         "php": "^7.2",
+        "anetwork/validation": "^2.2",
         "cms/system": "@dev",
+        "core/system": "@dev",
+        "darkaonline/l5-swagger": "6.*",
         "digiaonline/graphql": "^1.1",
         "facade/ignition": "^1.4",
         "fanap/platform": "@dev",
@@ -17,8 +20,7 @@
         "laravel/framework": "^6.0",
         "laravel/helpers": "^1.1",
         "laravel/tinker": "^1.0",
-        "leocavalcante/siler": "^1.6",
-        "zircote/swagger-php": "2.*"
+        "leocavalcante/siler": "^1.6"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.4",
@@ -69,6 +71,13 @@
         {
             "type": "path",
             "url": "./spod_cms_services",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "./rad-core",
             "options": {
                 "symlink": true
             }
