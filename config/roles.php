@@ -419,6 +419,7 @@ return [
                 'answer_store' => 'ذخیره پاسخ ها' ,
                 'answer_edit' => 'نمایش فرم ویرایش پاسخ ها' ,
                 'ticket_multi_factor' => 'صدور فاکتور تسهیمی' ,
+                'ticket_multi_factor_secure' => 'صدور فاکتور تسهیمی با چک ک‍چا' ,
                 'ticket_post_print' => 'چاپ بلیط' ,
                 'sale' => 'قوانین فروش' ,
                 'law_sales_lists' => 'لیست قوانین فروش',
