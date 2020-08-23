@@ -2,6 +2,7 @@
 return [
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@exporter_invoice',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get',
