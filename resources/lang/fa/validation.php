@@ -282,7 +282,7 @@ return [
         'fields.*.type' => 'نوع',
         'fields.*.title' => 'عنوان',
         'fields.*.code' => 'کد',
-        'fields.*.mandatory'  => 'اجباری',
+        'fields.*.mandatory' => 'اجباری',
         'fields.*.default_value' => 'مقدار پیش فرض',
         'fields.*.guide' => 'راهنما',
         'fieldValue.*' => 'مقدار',
@@ -296,6 +296,9 @@ return [
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'active' => 'فعال',
+        'canComment' => 'اجازه ثبت کامنت',
+        'canLike' => 'اجازه لایک',
+        'canRate' => 'اجازه امتیازدهی',
 
     ]
 
