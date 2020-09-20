@@ -261,6 +261,7 @@ type User{
 type UserClientMetadata{
     businessType: String
     businessLevel: String
+    userStatus: String
     status: Int
     apiToken: String
     ip: [String]
