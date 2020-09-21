@@ -299,6 +299,7 @@ return [
         'canComment' => 'اجازه ثبت کامنت',
         'canLike' => 'اجازه لایک',
         'canRate' => 'اجازه امتیازدهی',
+        'templateCode' => 'کد قالب',
 
     ]
 
