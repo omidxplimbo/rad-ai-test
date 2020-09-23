@@ -1,10 +1,14 @@
 <?php
 return [
     'routes' => [
+
         'cms_content_prefix' => 'CRC',
+        'cms_product_prefix' => 'CRP',
+
         'denyOnRoles' => [
 
         ],
+
         'actions' => [
             'lists',
             'edit',
