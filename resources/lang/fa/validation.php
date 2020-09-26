@@ -300,6 +300,9 @@ return [
         'canLike' => 'اجازه لایک',
         'canRate' => 'اجازه امتیازدهی',
         'templateCode' => 'کد قالب',
+        'businessPercent' => 'درصد کسب و کار',
+        'merchantPercent' => 'درصد خدمت دهنده',
+        'businessTypePercent' => 'درصد سازمان',
 
     ]
 
