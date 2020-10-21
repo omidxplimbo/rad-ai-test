@@ -25,6 +25,7 @@ return [
             'draft_store',
             'draft_edit',
             'draft_update',
+            'undraft'
         ],
         'merged' => [],
         'denyAccessChecker' => [
