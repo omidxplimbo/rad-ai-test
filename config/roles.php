@@ -67,6 +67,7 @@ return [
                 'archive_lists' => 'لیست حذف‌ شده‌ها' ,
                 'unarchive' => 'بازیابی',
                 'draft_store' => 'پیش‌نویس' ,
+                'undraft' => 'بازیابی پیش‌نویس',
                 'draft_lists' => 'لیست پیش‌نویس ها' ,
                 'draft_edit' => 'نمایش فرم ویرایش پیش‌نویس' ,
                 'draft_update' => 'ویرایش پیش‌نویس ها' ,
