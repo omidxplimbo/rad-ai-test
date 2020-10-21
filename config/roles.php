@@ -36,6 +36,7 @@ return [
             'content_store',
             'content_update',
             'content_publish',
+            'content_undraft',
             'content_publish_lists',
             'content_unpublish',
             'content_unpublish_lists',
