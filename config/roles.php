@@ -33,6 +33,7 @@ return [
             'cms.dashboard' ,
             'content_lists',
             'content_edit',
+            'pi',
             'content_store',
             'content_update',
             'content_publish',
