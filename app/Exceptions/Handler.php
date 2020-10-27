@@ -49,22 +49,6 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        $errorCode = 200 ;
-        if( app()->environment() == 'production' ){
-            if($exception instanceof NotFoundHttpException)
-            {
-                $errorCode = 404 ;
-            }elseif($exception instanceof FatalErrorException ){
-                $errorCode = 500 ;
-            }
-            elseif($exception instanceof MethodNotAllowedException ){
-                $errorCode = 403 ;
-            }
-            return response()->view('errors.error', [
-                'errorCode' => $errorCode
-            ],$errorCode);
-        }else{
-            return parent::render($request, $exception);
-        }
+        return parent::render($request, $exception);
     }
 }
