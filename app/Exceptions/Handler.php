@@ -49,7 +49,7 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        $errorCode = 401 ;
+        $errorCode = 200 ;
         if( app()->environment() == 'production' ){
             if($exception instanceof NotFoundHttpException)
             {
