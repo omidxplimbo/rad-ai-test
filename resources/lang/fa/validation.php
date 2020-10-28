@@ -303,7 +303,7 @@ return [
         'businessPercent' => 'درصد کسب و کار',
         'merchantPercent' => 'درصد خدمت دهنده',
         'businessTypePercent' => 'درصد سازمان',
-
+        'businessLevelercent' => 'درصد فروشنده',
     ]
 
 ];
