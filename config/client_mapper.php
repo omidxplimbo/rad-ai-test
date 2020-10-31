@@ -23,5 +23,11 @@ return [
         'api_token' => '0400126c852147bdbe31c1eda1e5a66b',
         'businessId' => 17699 ,
         'username' => 'test.ticket'
+    ],
+    '18370979n3c63471ba08f46c67a680814' => [
+        'client_secret' => 'afa35e8b',
+        'api_token' => '212eb2ad7ce2405d8017349bd6517534',
+        'businessId' => 20372 ,
+        'username' => 'seller.cms3'
     ]
 ];
