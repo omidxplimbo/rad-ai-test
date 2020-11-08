@@ -4,6 +4,7 @@ return [
     'Cms\Packages\ticket\src\controllers\TicketPackageController@exporter_invoice',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
+    'Cms\Packages\ticket\src\controllers\TicketPackageController@signature',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorInvoiceType',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorCaptcha',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
