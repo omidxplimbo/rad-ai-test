@@ -305,6 +305,7 @@ return [
         'businessTypePercent' => 'درصد سازمان',
         'lan'=>'طول جغرافيايي',
         'lat'=>'عرض جغرافيايي',
+        'businessLevelPercent' => 'درصد فروشنده',
     ]
 
 ];
