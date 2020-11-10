@@ -160,5 +160,10 @@ return [
         'rule' => 'tell',
         'name' => 'تلفن',
         'type' => 'function'
+    ],
+    'word' => [
+        'rule' => 'word',
+        'name' => 'شمارش کلمات جمله',
+        'type' => 'function'
     ]
 ];
