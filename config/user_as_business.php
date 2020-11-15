@@ -4,7 +4,16 @@ return [
     'Cms\Packages\ticket\src\controllers\TicketPackageController@exporter_invoice',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
-    'Cms\Packages\ticket\src\controllers\TicketPackageController@signature',
+
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@index',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@multiFactorInvoiceType',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@factor_preview',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@cancel',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@pay_invoice',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@verify',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@edit',
+
+    'Cms\Packages\user\src\controllers\UserPackageController@signature',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorInvoiceType',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorCaptcha',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
