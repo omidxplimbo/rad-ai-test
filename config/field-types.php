@@ -38,6 +38,9 @@ return [
     'DATE_TIME_TYPE' => [
         'DateTime',
     ],
+    'URL_TYPE' => [
+        'Url'
+    ]
 ];
 
 
