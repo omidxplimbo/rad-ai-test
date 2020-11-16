@@ -9,9 +9,11 @@ return [
     'Core\Packages\invoice\src\controllers\InvoicePackageController@multiFactorInvoiceType',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@factor_preview',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@cancel',
-    'Core\Packages\invoice\src\controllers\InvoicePackageController@pay_invoice',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@pay',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@verify',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@edit',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@close',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@reduce',
 
     'Cms\Packages\user\src\controllers\UserPackageController@signature',
     'Cms\Packages\ticket\src\controllers\TicketPackageController@multiFactorInvoiceType',

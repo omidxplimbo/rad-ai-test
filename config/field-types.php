@@ -3,7 +3,7 @@ return [
     'STRING_VALUE_TYPE' => [
         'TextBox',
         'TextArea',
-        'Editor',
+        'Editor'
     ],
     'NUMBER_MEASURE_TYPE' => [
         'NonCommaSeperator',
@@ -12,7 +12,7 @@ return [
     'CONTROLLED_VALUE_TYPE' => [
         'DropdownList',
         'CheckBox',
-        'RadioButton',
+        'RadioButton'
     ] ,
     'IMAGE_TYPE' => [
         'Image'
@@ -36,11 +36,14 @@ return [
         'Time'
     ],
     'DATE_TIME_TYPE' => [
-        'DateTime',
+        'DateTime'
     ],
     'LAT_LONG_TYPE ' => [
-        'Map',
+        'Map'
     ],
+    'URL_TYPE' => [
+        'Url'
+    ]
 ];
 
 
