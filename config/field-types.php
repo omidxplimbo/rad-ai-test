@@ -38,6 +38,9 @@ return [
     'DATE_TIME_TYPE' => [
         'DateTime',
     ],
+    'LAT_LONG_TYPE ' => [
+        'Map',
+    ],
 ];
 
 
