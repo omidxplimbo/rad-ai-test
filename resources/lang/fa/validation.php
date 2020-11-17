@@ -303,6 +303,8 @@ return [
         'businessPercent' => 'درصد کسب و کار',
         'merchantPercent' => 'درصد خدمت دهنده',
         'businessTypePercent' => 'درصد سازمان',
+        'longitude'=>'طول جغرافيايي',
+        'latitude'=>'عرض جغرافيايي',
         'businessLevelPercent' => 'درصد فروشنده',
     ]
 
