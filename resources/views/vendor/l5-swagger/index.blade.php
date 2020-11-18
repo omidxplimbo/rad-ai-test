@@ -78,10 +78,19 @@
 <script src="{{ l5_swagger_asset('swagger-ui-standalone-preset.js') }}"></script>
 <script>
     window.onload = function () {
+        const CaseInsensitiveFilterPlugin = function (system) {
+            return {
+                fn: {
+                    opsFilter: (taggedOps, phrase) => {
+                        return taggedOps.filter((tagObj, tag) => tag.toLowerCase().indexOf(phrase.toLowerCase()) !== -1);
+                    }
+                }
+            }
+        };
         // Build a system
         const ui = SwaggerUIBundle({
             dom_id: '#swagger-ui',
-            filter: true,
+            filter:true,
             url: "{!! $urlToDocs !!}",
             operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
             configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
@@ -99,7 +108,8 @@
             ],
 
             plugins: [
-                SwaggerUIBundle.plugins.DownloadUrl
+                SwaggerUIBundle.plugins.DownloadUrl,
+                CaseInsensitiveFilterPlugin
             ],
 
             layout: "StandaloneLayout"
