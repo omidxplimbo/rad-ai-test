@@ -42,7 +42,7 @@ return [
         'Map'
     ],
     'URL_TYPE' => [
-        'Url'
+        'TextBox'
     ]
 ];
 
