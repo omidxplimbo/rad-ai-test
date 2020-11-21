@@ -27,6 +27,38 @@
             margin: 0;
             background: #fafafa;
         }
+
+        .col-9 {
+            width: 85%;
+            float: right;
+        }
+
+        .col-3 {
+            text-align: center;
+            background-color: #494e5b;
+            float: left;
+            width: 15%;
+        }
+
+        .link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .link:hover {
+            color: #008aff;
+        }
+
+        .col-12 {
+            width: 100%;
+        }
+
+        .api_div {
+            margin: 0 auto;
+            width: 80%;
+            height: 50px;
+        }
     </style>
 </head>
 
@@ -72,7 +104,23 @@
     </defs>
 </svg>
 
-<div id="swagger-ui"></div>
+
+@if($tags!=null)
+    <div class="col-12">
+        <div class="col-3">
+            <h2 style="color: white">RAD API</h2>
+            <div class="api_div"><a class="link" href="{{url(config('l5-swagger.routes.api'))}}"><p>All API</p></a></div>
+            @foreach($tags as $item)
+                <div class="api_div"><a class="link"
+                                        href="{{url(config('l5-swagger.routes.api').'?tag='.strtolower($item))}}">
+                        <p>{{$item}}</p>
+                    </a></div>
+            @endforeach
+        </div>
+        <div class="col-9" id="swagger-ui"></div>
+    </div>
+@endif
+
 
 <script src="{{ l5_swagger_asset('swagger-ui-bundle.js') }}"></script>
 <script src="{{ l5_swagger_asset('swagger-ui-standalone-preset.js') }}"></script>
@@ -90,7 +138,7 @@
         // Build a system
         const ui = SwaggerUIBundle({
             dom_id: '#swagger-ui',
-            filter:true,
+            filter: '{{$filter}}',
             url: "{!! $urlToDocs !!}",
             operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
             configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
@@ -114,7 +162,6 @@
 
             layout: "StandaloneLayout"
         })
-
         window.ui = ui
     }
 </script>
