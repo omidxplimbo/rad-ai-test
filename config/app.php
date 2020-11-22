@@ -170,6 +170,7 @@ return [
         Core\System\CoreServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
         SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+        \App\Providers\SwaggerServiceProvider::class,
 
         //Anetwork\Validation\PersianValidationServiceProvider::class,
 
