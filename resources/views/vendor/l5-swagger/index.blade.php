@@ -24,6 +24,10 @@
         }
 
 
+        .col-9{
+            padding: 0;
+        }
+
         .apiItems{
             padding: 0;
 
