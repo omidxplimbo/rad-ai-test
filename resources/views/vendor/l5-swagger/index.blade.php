@@ -7,58 +7,40 @@
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset('swagger-ui.css') }}">
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
+        <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset('swagger-ui.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
+        <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
     <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-16x16.png') }}" sizes="16x16"/>
     <style>
-        html {
-            box-sizing: border-box;
-            overflow: -moz-scrollbars-vertical;
-            overflow-y: scroll;
-        }
-
-        *,
-        *:before,
-        *:after {
-            box-sizing: inherit;
-        }
 
         body {
             margin: 0;
             background: #fafafa;
         }
 
-        .col-9 {
-            width: 85%;
-            float: right;
-        }
-
         .col-3 {
-            text-align: center;
-            background-color: #494e5b;
-            float: left;
-            width: 15%;
+            background-color: #ffffff;
+            border-right: solid 1px #CCC;
         }
 
-        .link {
-            color: white;
+
+        .apiItems{
+            padding: 0;
+
+        }
+
+        .apiItems li {
+            list-style: none;
+            padding: 6px 5px;
+        }
+
+        .apiItems li a{
+            color: #337ab7;
             text-decoration: none;
-            font-size: 18px;
+            font-size: 1rem;
+
         }
 
-        .link:hover {
-            color: #008aff;
-        }
-
-        .col-12 {
-            width: 100%;
-        }
-
-        .api_div {
-            margin: 0 auto;
-            width: 80%;
-            height: 50px;
-        }
     </style>
 </head>
 
@@ -104,20 +86,20 @@
     </defs>
 </svg>
 
-
-@if($tags!=null)
-    <div class="col-12">
-        <div class="col-3">
-            <h2 style="color: white">RAD API</h2>
-            <div class="api_div"><a class="link" href="{{url(config('l5-swagger.routes.api'))}}"><p>All API</p></a></div>
-            @foreach($tags as $item)
-                <div class="api_div"><a class="link"
-                                        href="{{url(config('l5-swagger.routes.api').'?tag='.strtolower($item))}}">
-                        <p>{{$item}}</p>
-                    </a></div>
-            @endforeach
+@if(!empty($tags))
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-3">
+                <h2 style="text-align: center;margin-top: 20px">Service Categories </h2>
+                <ul class="apiItems">
+                    <li><a href="{{url(config('l5-swagger.routes.api'))}}">_ALL_</a></li>
+                    @foreach($tags as $item)
+                        <li><a href="{{url(config('l5-swagger.routes.api').'?tag='.strtolower($item))}}">{{strtolower($item)}}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="col-9" id="swagger-ui"></div>
         </div>
-        <div class="col-9" id="swagger-ui"></div>
     </div>
 @endif
 
