@@ -7,26 +7,44 @@
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset('swagger-ui.css') }}">
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
+        <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset('swagger-ui.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
+        <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
     <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-16x16.png') }}" sizes="16x16"/>
     <style>
-        html {
-            box-sizing: border-box;
-            overflow: -moz-scrollbars-vertical;
-            overflow-y: scroll;
-        }
-
-        *,
-        *:before,
-        *:after {
-            box-sizing: inherit;
-        }
 
         body {
             margin: 0;
             background: #fafafa;
         }
+
+        .col-3 {
+            background-color: #ffffff;
+            border-right: solid 1px #CCC;
+        }
+
+
+        .col-9{
+            padding: 0;
+        }
+
+        .apiItems{
+            padding: 0;
+
+        }
+
+        .apiItems li {
+            list-style: none;
+            padding: 6px 5px;
+        }
+
+        .apiItems li a{
+            color: #337ab7;
+            text-decoration: none;
+            font-size: 1rem;
+
+        }
+
     </style>
 </head>
 
@@ -72,7 +90,23 @@
     </defs>
 </svg>
 
-<div id="swagger-ui"></div>
+@if(!empty($tags))
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-3">
+                <h2 style="text-align: center;margin-top: 20px">Service Categories </h2>
+                <ul class="apiItems">
+                    <li><a href="{{url(config('l5-swagger.routes.api'))}}">_ALL_</a></li>
+                    @foreach($tags as $item)
+                        <li><a href="{{url(config('l5-swagger.routes.api').'?tag='.strtolower($item))}}">{{strtolower($item)}}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="col-9" id="swagger-ui"></div>
+        </div>
+    </div>
+@endif
+
 
 <script src="{{ l5_swagger_asset('swagger-ui-bundle.js') }}"></script>
 <script src="{{ l5_swagger_asset('swagger-ui-standalone-preset.js') }}"></script>
@@ -90,7 +124,7 @@
         // Build a system
         const ui = SwaggerUIBundle({
             dom_id: '#swagger-ui',
-            filter:true,
+            filter: '{{$filter}}',
             url: "{!! $urlToDocs !!}",
             operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
             configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
@@ -114,7 +148,6 @@
 
             layout: "StandaloneLayout"
         })
-
         window.ui = ui
     }
 </script>
