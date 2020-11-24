@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Fanap\Platform\shared\Input;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
@@ -112,7 +113,7 @@ class SwaggerController extends BaseController
             $file = File::get($filePath);
             $data = json_decode($file, true);
             $result = [];
-            $fianlResult = [];
+            $finalResult = [];
             foreach ($data as $key => $value) {
                 if ($key == 'paths') {
                     foreach ($value as $key2 => $value2) {
@@ -123,13 +124,13 @@ class SwaggerController extends BaseController
             foreach ($result as $key => $value) {
                 foreach ($value as $key2 => $value2) {
                     foreach ($value2 as $key3 => $value3) {
-                        if ($key3 == 'tags' && !in_array($value3[0], $fianlResult)) {
-                            array_push($fianlResult, $value3[0]);
+                        if ($key3 == 'tags' && !in_array($value3[0], $finalResult)) {
+                            array_push($finalResult, $value3[0]);
                         }
                     }
                 }
             }
-            $data['tags'] = $fianlResult;
+            $data['tags'] = $finalResult;
             $tags = $data['tags'];
             $data = json_encode($data);
             File::put($filePath, $data);
@@ -139,8 +140,8 @@ class SwaggerController extends BaseController
         }
         $filter = null;
         // set tag parameter to filter api
-        if (isset($_GET['tag'])) {
-            $filter = $_GET['tag'];
+        if (!empty(Input::get('tag'))) {
+            $filter = Input::get('tag');
             $filter = str_replace('-', ' ', $filter);
         }
         return ['filter' => $filter, 'tags' => $tags];
