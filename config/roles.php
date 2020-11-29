@@ -8,7 +8,10 @@ return [
         'denyOnRoles' => [
 
         ],
-
+        'action_actions' => [
+            'store',
+            'update'
+        ],
         'actions' => [
             'lists',
             'edit',
