@@ -142,7 +142,7 @@ class SwaggerController extends BaseController
         // set tag parameter to filter api
         if (!empty(Input::get('tag'))) {
             $filter = Input::get('tag');
-            $filter = str_replace('-', ' ', $filter);
+            /*$filter = str_replace('-', ' ', $filter);*/
         }
         return ['filter' => $filter, 'tags' => $tags];
     }
