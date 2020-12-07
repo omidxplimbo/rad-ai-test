@@ -9,6 +9,7 @@ return [
 
         ],
         'action_actions' => [
+            'lists',
             'store',
             'update'
         ],
