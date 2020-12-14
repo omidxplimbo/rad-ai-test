@@ -38,7 +38,7 @@ return [
     'DATE_TIME_TYPE' => [
         'DateTime'
     ],
-    'LAT_LONG_TYPE ' => [
+    'LAT_LONG_TYPE' => [
         'Map'
     ],
     'URL_TYPE' => [

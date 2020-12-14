@@ -306,6 +306,9 @@ return [
         'longitude'=>'طول جغرافيايي',
         'latitude'=>'عرض جغرافيايي',
         'businessLevelPercent' => 'درصد فروشنده',
+        'contentId' => 'محتوای مرتبط',
+        'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
+        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید'
     ]
 
 ];
