@@ -20,7 +20,9 @@
         "laravel/framework": "^6.0",
         "laravel/helpers": "^1.1",
         "laravel/tinker": "^1.0",
-        "leocavalcante/siler": "^1.6"
+        "leocavalcante/siler": "^1.6",
+        "phpseclib/phpseclib": "^2.0",
+      "ext-json": "*"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.4",
