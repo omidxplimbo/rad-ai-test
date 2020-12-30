@@ -243,7 +243,10 @@ return [
         'accuracy_front_license' => 'دقت دوربین جلو',
         'accuracy_vehicle_class' => 'دقت کلاس خودرو',
         'registrationNumber' => 'شناسه ملی کسب و کار',
-        'nationalCode' => 'شماره ثبت کسب و کار',
+        'nationalCode' => 'کد ملی',
+        'result' => 'نتیجه',
+        'reason' => 'دلیل',
+        'province' => 'استان',
         'message' => 'پیام',
         'event_id' => 'شناسه تردد',
         'captchaHash' => 'شناسه امنیتی',
@@ -306,6 +309,9 @@ return [
         'longitude'=>'طول جغرافيايي',
         'latitude'=>'عرض جغرافيايي',
         'businessLevelPercent' => 'درصد فروشنده',
+        'contentId' => 'محتوای مرتبط',
+        'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
+        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید'
     ]
 
 ];
