@@ -10,7 +10,6 @@
     "require": {
         "php": "^7.2",
         "anetwork/validation": "^2.2",
-        "cms/system": "@dev",
         "core/system": "@dev",
         "darkaonline/l5-swagger": "6.*",
         "digiaonline/graphql": "^1.1",
@@ -22,14 +21,13 @@
         "laravel/tinker": "^1.0",
         "leocavalcante/siler": "^1.6",
         "phpseclib/phpseclib": "^2.0",
-      "ext-json": "*"
+        "ext-json": "*"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.4",
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^8.0"
-
     },
     "config": {
         "optimize-autoloader": true,
@@ -75,13 +73,6 @@
     "repositories": [
         {
             "type": "path",
-            "url": "./spod_cms_services",
-            "options": {
-                "symlink": true
-            }
-        },
-        {
-            "type": "path",
             "url": "./rad-core",
             "options": {
                 "symlink": true
@@ -89,7 +80,7 @@
         },
         {
             "type": "path",
-            "url": "./spod_fanapium",
+            "url": "../spod_fanapium",
             "options": {
                 "symlink": true
             }
