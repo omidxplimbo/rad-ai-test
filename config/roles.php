@@ -34,7 +34,6 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'home',
-            'cms.dashboard' ,
             'content_lists',
             'content_edit',
             'pi',

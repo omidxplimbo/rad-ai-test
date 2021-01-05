@@ -166,7 +166,6 @@ return [
          * Package Service Providers...
          */
 
-        Cms\System\CmsServiceProvider::class,
         Core\System\CoreServiceProvider::class,
         Fanap\Platform\FanapiumServiceProvider::class,
         SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,

@@ -83,7 +83,6 @@ return [
         'annotations' => [
             base_path('app'),
             base_path('rad-core'),
-            base_path('spod_cms_services/packages'),
         ],
 
         /*
