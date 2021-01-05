@@ -3,11 +3,15 @@
 return [
 	'path_set_cache' => [
 
+    '/api/cms/tag-categories' => [
+        'type' => 'redis',
+        'ttl' => 28800
+    ],
 
-
-
-
-
+    '/api/cms/tag-categories/tree/{category_id}' => [
+        'type' => 'redis',
+        'ttl' => 28800
+    ],
 
 /*
  *
@@ -35,6 +39,11 @@ return [
 */
     ],
     'path_del_cache' => [
+
+        '/api/cms/tag-categories' => [
+            '/api/cms/tag-categories/tree'
+        ],
+
 /*
         '/api/cms/services' => [
             '/api/cms/services' ,
