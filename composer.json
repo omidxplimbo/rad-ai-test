@@ -80,7 +80,7 @@
         },
         {
             "type": "path",
-            "url": "../spod_fanapium",
+            "url": "./spod_fanapium",
             "options": {
                 "symlink": true
             }
