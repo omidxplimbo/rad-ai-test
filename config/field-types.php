@@ -174,6 +174,10 @@ return [
                 'userSize' => 256, // bytes
                 'fieldSize' => 286, // bytes
             ],
+            'multiple' => [
+                'userSize' => 256, // bytes
+                'fieldSize' => 286, // bytes
+            ],
         ],
     ]
 ];
