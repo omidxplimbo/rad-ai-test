@@ -228,6 +228,21 @@ return [
             ],
         ],
     ],
+    'Boolean_TYPE' => [
+    'RadioButton' => [
+        'single' => [
+            'userSize' => 256, // bytes
+            'fieldSize' => 286, // bytes
+        ],
+    ],
+    'DropdownList' => [
+        'single' => [
+            'userSize' => 256, // bytes
+            'fieldSize' => 286, // bytes
+        ],
+    ],
+],
+
     'LONG_TEXT_TYPE' => [
         [
             'type' => 'Editor',
@@ -238,5 +253,5 @@ return [
                 ],
             ]
         ]
-    ],
+    ]
 ];
