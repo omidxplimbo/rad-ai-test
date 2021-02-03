@@ -6,6 +6,18 @@ return [
         'businessId' => 20372 ,
         'username' => 'seller.cms3'
     ],
+    '18912026xf148480386235e318935650f' => [
+        'client_secret' => '69a0528581e5459e',
+        'api_token' => 'eef6cce0b6264782a490be743eb03091',
+        'businessId' => 21894,
+        'username' => 'seller.bg1',
+    ],
+   '18182928l07ce4b10ade17490668db423' => [
+        'client_secret' => '3ed3c666',
+        'api_token' => 'fd22f73b97984bec80cae832c3654086',
+        'businessId' => 19390 ,
+        'username' => 'seller99',
+    ],
     '18396516rbddd4a27b66a6f3ecead3676' => [
         'client_secret' => 'df501d1110d14574',
         'api_token' => 'f5c081c0bf634e878a69793c5ea8da9f',
