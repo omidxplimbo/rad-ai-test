@@ -289,7 +289,7 @@ return [
         'fields.*.mandatory' => 'اجباری',
         'fields.*.default_value' => 'مقدار پیش فرض',
         'fields.*.guide' => 'راهنما',
-        'fieldValue.*' => 'مقدار',
+        'fields.*.values' => 'مقدار',
         'fields.*.placeholder' => 'placeholder',
         'fields.*.requiredMessage' => 'پیام اجباری بودن',
         'fields.*.ui_type' => 'نوع نمایش',
