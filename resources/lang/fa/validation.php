@@ -312,7 +312,14 @@ return [
         'businessLevelPercent' => 'درصد فروشنده',
         'contentId' => 'محتوای مرتبط',
         'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
-        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید'
+        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید',
+        'invoiceTypeUniqueId'=>'شناسه یکتای نوع فاکتور',
+        'startHour'=>'زمان شروع شیفت کاری',
+        'durationEndWork'=>'مدت شیفت کاری (دقیقه)',
+        'limitTicketsIssued'=>'حداکثر تعداد صدور بلیت',
+        'saleActive'=>'وضعیت فعال بودن فروش گیشه',
+        'reserveTime'=>'زمان رزرو صندلی (دقیقه)',
+        'activePayWay'=>'درگاه های پرداخت فعال'
     ]
 
 ];
