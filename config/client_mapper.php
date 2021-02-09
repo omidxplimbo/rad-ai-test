@@ -30,5 +30,17 @@ return [
         'businessId' => 17664 ,
         'username' => 'podcms.test',
     ],
+    '7115dc45644ac8039663b678f3de7' => [
+        'client_secret' => 'e2ae68071d284d00',
+        'api_token' => 'be6fc1ca4e824b2b8a1e9fda0d811715',
+        'businessId' => 1841,
+        'username' => '',
+    ],
+    '18740078k7b3b47cea5412faa1930077e' => [
+        'client_secret' => 'a5385d4aeb52496a',
+        'api_token' => '450ca3b8e679475082a83842c0239cb9',
+        'businessId' => 21430,
+        'username' => '',
+    ],
 ];
 
