@@ -1,51 +1,257 @@
 <?php
 return [
     'STRING_VALUE_TYPE' => [
-        'TextBox',
-        'TextArea',
-        'Editor'
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ]
+            ],
+        ],
+        [
+            'type' => 'TextArea',
+            'size' => [
+                'single' => [
+                    'userSize' => 1028, // bytes
+                    'fieldSize' => 1058, // bytes
+                ]
+            ]
+        ],
+        [
+            'type' => 'Editor',
+            'size' => [
+                'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+            ],
+        ]
     ],
     'NUMBER_MEASURE_TYPE' => [
-        'NonCommaSeperator',
-        'CommaSeparator'
+        [
+            'type' => 'NonCommaSeperator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'CommaSeparator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
     ] ,
     'CONTROLLED_VALUE_TYPE' => [
-        'DropdownList',
-        'CheckBox',
-        'RadioButton'
+        [
+            'type' => 'DropdownList',
+            'size' => [
+                'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'CheckBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'RadioButton',
+            'size' => [
+                'single' => [
+                    'userSize' => 30, // bytes
+                    'fieldSize' => 60, // bytes
+                ],
+            ],
+        ],
     ] ,
     'IMAGE_TYPE' => [
-        'Image'
+        [
+            'type' => 'Image',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ] ,
     'VIDEO_TYPE' => [
-        'Video'
+        [
+            'type' => 'Video',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ] ,
     'AUDIO_TYPE' => [
-        'Audio'
+        [
+            'type' => 'Audio',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ] ,
     'DOCUMENT_TYPE' => [
-        'Document'
+        [
+            'type' => 'Document',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ] ,
     'FILE_TYPE' => [
-        'File'
+        [
+            'type' => 'File',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ] ,
     'DATE_TYPE' => [
-        'Date'
+        [
+            'type' => 'Date',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ],
     'TIME_TYPE' => [
-        'Time'
+        [
+            'type' => 'Time',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ],
     'DATE_TIME_TYPE' => [
-        'DateTime'
+        [
+            'type' => 'DateTime',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ],
     'LAT_LONG_TYPE' => [
-        'Map'
+        [
+            'type' => 'Map',
+            'size' => [
+                'single' => [
+                    'userSize' => 20, // bytes
+                    'fieldSize' => 50, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ],
     'URL_TYPE' => [
-        'TextBox'
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+            ],
+        ],
+    ],
+    'Boolean_TYPE' => [
+    'RadioButton' => [
+        'single' => [
+            'userSize' => 256, // bytes
+            'fieldSize' => 286, // bytes
+        ],
+    ],
+    'DropdownList' => [
+        'single' => [
+            'userSize' => 256, // bytes
+            'fieldSize' => 286, // bytes
+        ],
+    ],
+],
+
+    'LONG_TEXT_TYPE' => [
+        [
+            'type' => 'Editor',
+            'size' => [
+                'single' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
+            ]
+        ]
     ]
 ];
-
-
-
-

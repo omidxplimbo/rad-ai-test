@@ -52,6 +52,7 @@ type Tag{
     id: ID!
     createDate: Int
     enable: Boolean
+    description: String
     level: Int
     code: String
     parent:Int
