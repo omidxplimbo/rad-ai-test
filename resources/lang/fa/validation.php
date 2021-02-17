@@ -319,7 +319,8 @@ return [
         'limitTicketsIssued'=>'حداکثر تعداد صدور بلیت',
         'saleActive'=>'وضعیت فعال بودن فروش گیشه',
         'reserveTime'=>'زمان رزرو صندلی (دقیقه)',
-        'activePayWay'=>'درگاه های پرداخت فعال'
+        'activePayWay'=>'درگاه های پرداخت فعال',
+        'voucherId'=>'شناسه ووچر'
     ]
 
 ];
