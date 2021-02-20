@@ -254,8 +254,8 @@ return [
                 'type' => 'RadioButton',
                 'size' => [
                     'single' => [
-                        'userSize' => 256, // bytes
-                        'fieldSize' => 286, // bytes
+                        'userSize' => 5, // bytes
+                        'fieldSize' => 30, // bytes
                     ],
 
 
@@ -265,8 +265,8 @@ return [
                 'type' => 'DropdownList',
                 'size' => [
                     'single' => [
-                        'userSize' => 256, // bytes
-                        'fieldSize' => 286, // bytes
+                        'userSize' => 5, // bytes
+                        'fieldSize' => 30, // bytes
                     ],
 
 
