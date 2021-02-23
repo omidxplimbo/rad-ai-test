@@ -320,7 +320,9 @@ return [
         'saleActive'=>'وضعیت فعال بودن فروش گیشه',
         'reserveTime'=>'زمان رزرو صندلی (دقیقه)',
         'activePayWay'=>'درگاه های پرداخت فعال',
-        'voucherId'=>'شناسه ووچر'
+        'voucherId'=>'شناسه ووچر',
+        'voucherType'=>'نوع کد تخفیف',
+        'percent'=>'تخفیف درصدی',
     ]
 
 ];
