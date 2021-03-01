@@ -24,4 +24,10 @@ return [
         'businessId' => 4981,
         'username' => 'eram98',
     ],
+    '19179060w23eb424080811d8453cceb9d' => [
+        'client_secret' => 'a0ca8ee67b964950',
+        'api_token' => '0df1c64f6b8145a1b82f4e020bfccaaa',
+        'businessId' => 22116,
+        'username' => 'Sandali',
+    ],
 ];
