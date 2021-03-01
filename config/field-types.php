@@ -68,7 +68,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'CONTROLLED_VALUE_TYPE' => [
         [
             'type' => 'DropdownList',
@@ -109,7 +109,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'IMAGE_TYPE' => [
         [
             'type' => 'Image',
@@ -124,7 +124,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'VIDEO_TYPE' => [
         [
             'type' => 'Video',
@@ -139,7 +139,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'AUDIO_TYPE' => [
         [
             'type' => 'Audio',
@@ -154,7 +154,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'DOCUMENT_TYPE' => [
         [
             'type' => 'Document',
@@ -169,7 +169,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'FILE_TYPE' => [
         [
             'type' => 'File',
@@ -184,7 +184,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'DATE_TYPE' => [
         [
             'type' => 'Date',
@@ -261,27 +261,27 @@ return [
         ],
     ],
     'Boolean_TYPE' => [
-    'RadioButton' => [
-        'single' => [
-            'userSize' => 256, // bytes
-            'fieldSize' => 286, // bytes
+        'RadioButton' => [
+            'single' => [
+                'userSize' => 256, // bytes
+                'fieldSize' => 286, // bytes
+            ],
+            'multiple' => [
+                'userSize' => 256, // bytes
+                'fieldSize' => 286, // bytes
+            ],
         ],
-        'multiple' => [
-            'userSize' => 256, // bytes
-            'fieldSize' => 286, // bytes
+        'DropdownList' => [
+            'single' => [
+                'userSize' => 256, // bytes
+                'fieldSize' => 286, // bytes
+            ],
+            'multiple' => [
+                'userSize' => 256, // bytes
+                'fieldSize' => 286, // bytes
+            ],
         ],
     ],
-    'DropdownList' => [
-        'single' => [
-            'userSize' => 256, // bytes
-            'fieldSize' => 286, // bytes
-        ],
-        'multiple' => [
-            'userSize' => 256, // bytes
-            'fieldSize' => 286, // bytes
-        ],
-    ],
-],
 
     'LONG_TEXT_TYPE' => [
         [
@@ -299,3 +299,4 @@ return [
         ]
     ]
 ];
+
