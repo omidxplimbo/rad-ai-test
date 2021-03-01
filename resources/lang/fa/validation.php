@@ -289,7 +289,7 @@ return [
         'fields.*.mandatory' => 'اجباری',
         'fields.*.default_value' => 'مقدار پیش فرض',
         'fields.*.guide' => 'راهنما',
-        'fieldValue.*' => 'مقدار',
+        'fields.*.values' => 'مقدار',
         'fields.*.placeholder' => 'placeholder',
         'fields.*.requiredMessage' => 'پیام اجباری بودن',
         'fields.*.ui_type' => 'نوع نمایش',
@@ -312,7 +312,17 @@ return [
         'businessLevelPercent' => 'درصد فروشنده',
         'contentId' => 'محتوای مرتبط',
         'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
-        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید'
+        'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید',
+        'invoiceTypeUniqueId'=>'شناسه یکتای نوع فاکتور',
+        'startHour'=>'زمان شروع شیفت کاری',
+        'durationEndWork'=>'مدت شیفت کاری (دقیقه)',
+        'limitTicketsIssued'=>'حداکثر تعداد صدور بلیت',
+        'saleActive'=>'وضعیت فعال بودن فروش گیشه',
+        'reserveTime'=>'زمان رزرو صندلی (دقیقه)',
+        'activePayWay'=>'درگاه های پرداخت فعال',
+        'voucherId'=>'شناسه ووچر',
+        'voucherType'=>'نوع کد تخفیف',
+        'percent'=>'تخفیف درصدی',
     ]
 
 ];
