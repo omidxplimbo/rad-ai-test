@@ -16,14 +16,15 @@ class CreateSubBusinesses extends Migration
         Schema::create('sub_businesses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('parent_business_id')->unsigned();;
-            $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
-
+            $table->integer('business_id');
             $table->string('name');
             $table->string('description');
             $table->integer('sso_id');
             $table->integer('user_id');
             $table->string('username');
             $table->timestamps();
+
+            $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
         });
     }
 

@@ -17,10 +17,9 @@ class CreatePivotBusinesses extends Migration
             $table->increments('id');
             $table->integer('parent_business_id')->unsigned();
             $table->integer('sub_business_id')->unsigned();
-            $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
-            $table->foreign('sub_business_id')->references('id')->on('sub_businesses');
             $table->text('tree');
             $table->string('sso');
+            $table->string('service');
             $table->string('sso_service');
             $table->string('elastic_index');
             $table->string('elastic_node');
@@ -30,7 +29,12 @@ class CreatePivotBusinesses extends Migration
             $table->string('homat');
             $table->text('private_key');
             $table->text('signature');
+            $table->integer('ticket_template');
+            $table->string('core');
             $table->timestamps();
+
+            $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
+            $table->foreign('sub_business_id')->references('id')->on('sub_businesses');
         });
     }
 

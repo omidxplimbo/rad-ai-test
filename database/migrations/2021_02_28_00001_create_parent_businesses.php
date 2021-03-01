@@ -26,6 +26,8 @@ class CreateParentBusinesses extends Migration
             $table->string('api_token')->unique();
             $table->string('client_secret')->unique();
             $table->string('homat');
+            $table->integer('ticket_template');
+            $table->string('core');
             $table->timestamps();
         });
     }
