@@ -14,8 +14,8 @@ class CreateParentBusinesses extends Migration
     public function up()
     {
         Schema::create('parent_businesses', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('business_id')->unique();
+            $table->bigIncrements('id');
+            $table->bigInteger('business_id')->unique();
             $table->text('tree');
             $table->string('service');
             $table->string('sso');
@@ -26,7 +26,7 @@ class CreateParentBusinesses extends Migration
             $table->string('api_token')->unique();
             $table->string('client_secret')->unique();
             $table->string('homat');
-            $table->integer('ticket_template');
+            $table->bigInteger('ticket_template');
             $table->string('core');
             $table->timestamps();
         });
