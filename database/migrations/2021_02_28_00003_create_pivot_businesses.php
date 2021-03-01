@@ -14,9 +14,9 @@ class CreatePivotBusinesses extends Migration
     public function up()
     {
         Schema::create('pivot_businesses', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('parent_business_id')->unsigned();
-            $table->integer('sub_business_id')->unsigned();
+            $table->bigIncrements('id');
+            $table->bigInteger('parent_business_id')->unsigned();
+            $table->bigInteger('sub_business_id')->unsigned();
             $table->text('tree');
             $table->string('sso');
             $table->string('service');
@@ -29,8 +29,9 @@ class CreatePivotBusinesses extends Migration
             $table->string('homat');
             $table->text('private_key');
             $table->text('signature');
-            $table->integer('ticket_template');
+            $table->bigInteger('ticket_template');
             $table->string('core');
+            $table->boolean('is_active')->default('1');
             $table->timestamps();
 
             $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
