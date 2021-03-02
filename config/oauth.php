@@ -6,7 +6,7 @@ if(!empty($_SERVER['HTTP_CLIENT_ID'])){
 }
 if(!empty($_GET['client'])){$clientId = $_GET['client'];}
 if(!empty($clientId)) {
-    include '../templates/'.$clientId.'.php';
+    include '../../templates/'.$clientId.'.php';
     return $config;
 }
 if(is_null($config)) {
