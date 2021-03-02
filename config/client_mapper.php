@@ -30,10 +30,4 @@ return [
         'businessId' => 22116,
         'username' => 'Sandali',
     ],
-    '19181645k1bb742b1be9af6a9f4c8d79b' => [
-        'client_secret' => 'fd3b3025fe5748bd',
-        'api_token' => '503a410b04a848cf8cb24871c2009b0b',
-        'businessId' => 22140,
-        'username' => 'Sandali.biztest',
-    ],
 ];
