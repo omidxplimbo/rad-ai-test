@@ -15,7 +15,7 @@ class CreateParentBusinesses extends Migration
     {
         Schema::create('parent_businesses', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('business_id')->unique();
+            $table->bigInteger('business_id');
             $table->text('tree');
             $table->string('service');
             $table->string('sso');
