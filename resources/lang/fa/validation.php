@@ -323,6 +323,13 @@ return [
         'voucherId'=>'شناسه ووچر',
         'voucherType'=>'نوع کد تخفیف',
         'percent'=>'تخفیف درصدی',
+        'image' => 'تصویر',
+        'logo' => 'لوگو',
+        'isActive' => 'فعال است',
+        'activities' => 'فعالیت ها',
+        'keywords' => 'کلمات کلیدی',
+        'fullDescription' => 'توضیحات کامل',
+        'domain' => 'دامنه',
     ]
 
 ];
