@@ -192,7 +192,7 @@ return [
         'serviceId' => 'شناسه سرویس',
         'business' => 'سازمان',
         'merchant' => 'خدمت دهنده',
-        'businessLevel' => 'سطح',
+        'businessLevel' => 'طبقه‌بندی فروشنده',
         'businessLevelValue' => 'مقدار درصد',
         'condition' => 'وضعیت',
         'sections' => 'جایگاه ها',
