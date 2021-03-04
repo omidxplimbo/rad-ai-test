@@ -325,7 +325,7 @@ return [
         'percent'=>'تخفیف درصدی',
         'image' => 'تصویر',
         'logo' => 'لوگو',
-        'isActive' => 'فعال است',
+        'isActive' => 'وضعیت فعال/غیرفعال بودن',
         'activities' => 'فعالیت ها',
         'keywords' => 'کلمات کلیدی',
         'fullDescription' => 'توضیحات کامل',
