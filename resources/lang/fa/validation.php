@@ -111,7 +111,7 @@ return [
     'timezone' => 'فیلد :attribute باید یک منطقه زمانی معتبر باشد.',
     'unique' => ':attribute قبلا انتخاب شده است.',
     'uploaded' => 'بارگذاری فایل :attribute موفقیت آمیز نبود.',
-    'url' => ':attribute معتبر نمی‌باشد.',
+    'url' => 'آدرس :attribute معتبر نمی‌باشد.',
 
     /*
     |--------------------------------------------------------------------------
@@ -192,7 +192,7 @@ return [
         'serviceId' => 'شناسه سرویس',
         'business' => 'سازمان',
         'merchant' => 'خدمت دهنده',
-        'businessLevel' => 'سطح',
+        'businessLevel' => 'طبقه‌بندی فروشنده',
         'businessLevelValue' => 'مقدار درصد',
         'condition' => 'وضعیت',
         'sections' => 'جایگاه ها',
@@ -323,6 +323,30 @@ return [
         'voucherId'=>'شناسه ووچر',
         'voucherType'=>'نوع کد تخفیف',
         'percent'=>'تخفیف درصدی',
+        'image' => 'تصویر',
+        'logo' => 'لوگو',
+        'isActive' => 'وضعیت فعال/غیرفعال بودن',
+        'activities' => 'فعالیت ها',
+        'keywords' => 'کلمات کلیدی',
+        'fullDescription' => 'توضیحات کامل',
+        'domain' => 'دامنه',
+        'business_id'=>'شناسه کسب کار',
+        'parent_business_id'=>'شناسه کانفیگ کسب و کار والد',
+        'user_id'=>'شناسه کاربری',
+        'private_key'=>'کلید اختصاصی',
+        'signature'=>'الگوی اختصاصی',
+        'is_active'=>'فعال یا غیر فعال بودن',
+        'tree'=>'درخت تگ های پیش فرض',
+        'service'=>'سرویس',
+        'elastic_index'=>'ایندکس الستیک',
+        'elastic_node'=>'نود الستیک',
+        'client_id'=>'شناسه مشتری',
+        'api_token'=>'توکن',
+        'homat'=>'هومت',
+        'ticket_template'=>'شناسه تیکت پیش فرض',
+        'client_secret'=>'رمز مشتری',
+        'sso_service'=>'سرویس sso',
+        'core'=>'هسته'
     ]
 
 ];

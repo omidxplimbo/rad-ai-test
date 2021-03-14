@@ -17,7 +17,7 @@ class CreateSubBusinesses extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('business_id');
             $table->string('name');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->bigInteger('sso_id');
             $table->bigInteger('user_id');
             $table->string('username');
