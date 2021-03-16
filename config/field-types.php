@@ -260,27 +260,29 @@ return [
             ],
         ],
     ],
-    'Boolean_TYPE' => [
-        'RadioButton' => [
-            'single' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
+    'BOOLEAN_TYPE' => [
+        [
+            'RadioButton' => [
+                'single' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
             ],
-            'multiple' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
+            'DropdownList' => [
+                'single' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
             ],
-        ],
-        'DropdownList' => [
-            'single' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
-            ],
-            'multiple' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
-            ],
-        ],
+        ]
     ],
 
     'LONG_TEXT_TYPE' => [
