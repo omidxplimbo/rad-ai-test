@@ -69,6 +69,34 @@ return [
             ],
         ],
     ],
+    'NUMBER_TYPE' => [
+        [
+            'type' => 'NonCommaSeperator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'CommaSeparator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+    ],
     'CONTROLLED_VALUE_TYPE' => [
         [
             'type' => 'DropdownList',
