@@ -290,7 +290,8 @@ return [
     ],
     'BOOLEAN_TYPE' => [
         [
-            'RadioButton' => [
+            'type' => 'RadioButton',
+            'size' => [
                 'single' => [
                     'userSize' => 5, // bytes
                     'fieldSize' => 30, // bytes
@@ -300,7 +301,10 @@ return [
                     'fieldSize' => 30, // bytes
                 ],
             ],
-            'DropdownList' => [
+        ],
+        [
+            'type' => 'DropdownList',
+            'size' => [
                 'single' => [
                     'userSize' => 5, // bytes
                     'fieldSize' => 30, // bytes
@@ -310,7 +314,7 @@ return [
                     'fieldSize' => 30, // bytes
                 ],
             ],
-        ]
+        ],
     ],
 
     'LONG_TEXT_TYPE' => [
