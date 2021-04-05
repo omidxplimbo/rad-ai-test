@@ -69,6 +69,34 @@ return [
             ],
         ],
     ],
+    'NUMBER_TYPE' => [
+        [
+            'type' => 'NonCommaSeperator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'CommaSeparator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+    ],
     'CONTROLLED_VALUE_TYPE' => [
         [
             'type' => 'DropdownList',
@@ -260,25 +288,31 @@ return [
             ],
         ],
     ],
-    'Boolean_TYPE' => [
-        'RadioButton' => [
-            'single' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
-            ],
-            'multiple' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
+    'BOOLEAN_TYPE' => [
+        [
+            'type' => 'RadioButton',
+            'size' => [
+                'single' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
             ],
         ],
-        'DropdownList' => [
-            'single' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
-            ],
-            'multiple' => [
-                'userSize' => 256, // bytes
-                'fieldSize' => 286, // bytes
+        [
+            'type' => 'DropdownList',
+            'size' => [
+                'single' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 5, // bytes
+                    'fieldSize' => 30, // bytes
+                ],
             ],
         ],
     ],
