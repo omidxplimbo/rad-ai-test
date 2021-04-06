@@ -116,7 +116,7 @@ return [
         */
 
         'excludes' => [
-
+            base_path('rad-core/packages/old_file_manager'),
         ],
     ],
 
