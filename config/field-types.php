@@ -7,6 +7,10 @@ return [
                 'single' => [
                     'userSize' => 256, // bytes
                     'fieldSize' => 286, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
                 ]
             ],
         ],
@@ -16,6 +20,10 @@ return [
                 'single' => [
                     'userSize' => 1028, // bytes
                     'fieldSize' => 1058, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 1028, // bytes
+                    'fieldSize' => 1058, // bytes
                 ]
             ]
         ],
@@ -23,6 +31,10 @@ return [
             'type' => 'Editor',
             'size' => [
                 'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+                'multiple' => [
                     'userSize' => 2056, // bytes
                     'fieldSize' => 2086, // bytes
                 ],
@@ -37,6 +49,10 @@ return [
                     'userSize' => 50, // bytes
                     'fieldSize' => 80, // bytes
                 ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
             ],
         ],
         [
@@ -46,14 +62,22 @@ return [
                     'userSize' => 50, // bytes
                     'fieldSize' => 80, // bytes
                 ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
             ],
         ],
-    ] ,
+    ],
     'CONTROLLED_VALUE_TYPE' => [
         [
             'type' => 'DropdownList',
             'size' => [
                 'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+                'multiple' => [
                     'userSize' => 256, // bytes
                     'fieldSize' => 286, // bytes
                 ],
@@ -66,6 +90,10 @@ return [
                     'userSize' => 256, // bytes
                     'fieldSize' => 286, // bytes
                 ],
+                'multiple' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
             ],
         ],
         [
@@ -75,9 +103,13 @@ return [
                     'userSize' => 30, // bytes
                     'fieldSize' => 60, // bytes
                 ],
+                'multiple' => [
+                    'userSize' => 30, // bytes
+                    'fieldSize' => 60, // bytes
+                ],
             ],
         ],
-    ] ,
+    ],
     'IMAGE_TYPE' => [
         [
             'type' => 'Image',
@@ -92,7 +124,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'VIDEO_TYPE' => [
         [
             'type' => 'Video',
@@ -107,7 +139,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'AUDIO_TYPE' => [
         [
             'type' => 'Audio',
@@ -122,7 +154,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'DOCUMENT_TYPE' => [
         [
             'type' => 'Document',
@@ -137,7 +169,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'FILE_TYPE' => [
         [
             'type' => 'File',
@@ -152,7 +184,7 @@ return [
                 ],
             ],
         ],
-    ] ,
+    ],
     'DATE_TYPE' => [
         [
             'type' => 'Date',
@@ -265,7 +297,12 @@ return [
                     'userSize' => 0, // bytes
                     'fieldSize' => 0, // bytes
                 ],
+                'multiple' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
             ]
         ]
     ]
 ];
+
