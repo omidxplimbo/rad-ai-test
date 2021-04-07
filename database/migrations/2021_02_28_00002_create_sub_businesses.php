@@ -15,7 +15,7 @@ class CreateSubBusinesses extends Migration
     {
         Schema::create('sub_businesses', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('business_id');
+            $table->bigInteger('business_id')->unique();
             $table->string('name');
             $table->string('description')->nullable();
             $table->bigInteger('sso_id');

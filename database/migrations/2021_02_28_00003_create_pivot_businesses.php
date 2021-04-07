@@ -21,19 +21,17 @@ class CreatePivotBusinesses extends Migration
             $table->string('sso');
             $table->string('service');
             $table->string('sso_service');
-            $table->string('elastic_index')->unique();
-            $table->string('elastic_node')->unique();
+            $table->string('elasticIndex')->unique();
+            $table->string('elasticNode')->unique();
             $table->string('client_id')->unique();
             $table->string('api_token')->unique();
             $table->string('client_secret')->unique();
             $table->string('homat');
-            $table->text('private_key')->nullable();
-            $table->text('signature')->nullable();
-            $table->bigInteger('ticket_template')->nullable();
+            $table->string('podspace');
+            $table->bigInteger('ticketTemplate')->nullable();
             $table->string('core');
-            $table->boolean('is_active')->default('1');
+            $table->integer('is_active')->default(1);
             $table->timestamps();
-
             $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
             $table->foreign('sub_business_id')->references('id')->on('sub_businesses');
         });
