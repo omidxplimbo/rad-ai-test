@@ -24,7 +24,7 @@ class CreatePivotBusinesses extends Migration
             $table->string('elasticIndex')->unique();
             $table->string('elasticNode')->unique();
             $table->string('client_id')->unique();
-            $table->string('api_token')->unique();
+            $table->string('api_token');
             $table->string('client_secret')->unique();
             $table->string('homat');
             $table->string('podspace');
