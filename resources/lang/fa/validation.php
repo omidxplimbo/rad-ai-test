@@ -338,15 +338,16 @@ return [
         'is_active'=>'فعال یا غیر فعال بودن',
         'tree'=>'درخت تگ های پیش فرض',
         'service'=>'سرویس',
-        'elastic_index'=>'ایندکس الستیک',
-        'elastic_node'=>'نود الستیک',
+        'elasticIndex'=>'ایندکس الستیک',
+        'elasticNode'=>'نود الستیک',
         'client_id'=>'شناسه مشتری',
         'api_token'=>'توکن',
         'homat'=>'هومت',
-        'ticket_template'=>'شناسه تیکت پیش فرض',
+        'ticketTemplate'=>'شناسه تیکت پیش فرض',
         'client_secret'=>'رمز مشتری',
         'sso_service'=>'سرویس sso',
-        'core'=>'هسته'
+        'core'=>'هسته',
+        'podspace'=>'پاداسپیس'
     ]
 
 ];
