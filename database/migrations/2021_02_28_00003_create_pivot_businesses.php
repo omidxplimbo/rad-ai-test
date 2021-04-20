@@ -31,6 +31,7 @@ class CreatePivotBusinesses extends Migration
             $table->bigInteger('ticketTemplate')->nullable();
             $table->string('core');
             $table->integer('is_active')->default(1);
+            $table->integer('parent_business_percent');
             $table->timestamps();
             $table->foreign('parent_business_id')->references('id')->on('parent_businesses');
             $table->foreign('sub_business_id')->references('id')->on('sub_businesses');
