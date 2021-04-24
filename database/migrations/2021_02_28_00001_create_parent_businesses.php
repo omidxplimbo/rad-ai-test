@@ -17,6 +17,8 @@ class CreateParentBusinesses extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('business_id')->unique();
             $table->string('api_token')->unique();
+            $table->string('username');
+            $table->string('name');
             $table->timestamps();
         });
     }
