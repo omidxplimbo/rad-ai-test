@@ -30,4 +30,23 @@ return [
         'businessId' => 22116,
         'username' => 'Sandali',
     ],
+    '18370979n3c63471ba08f46c67a680814' => [
+        'client_secret' => 'afa35e8b',
+        'api_token' => '212eb2ad7ce2405d8017349bd6517534',
+        'client_secret' => 'afa35e8b',
+        'businessId' => 20372 ,
+        'username' => 'seller.cms3'
+    ],
+    '18396516rbddd4a27b66a6f3ecead3676' => [
+        'client_secret' => 'df501d1110d14574',
+        'api_token' => 'f5c081c0bf634e878a69793c5ea8da9f',
+        'businessId' => 20508,
+        'username' => 'seller.cms4',
+    ],
+    '17959574q2f0347718971594ccd86f3f4' => [
+        'client_secret' => '16d67069',
+        'api_token' => '0be610219c7841ee8864d943318ebd4b',
+        'businessId' => 17664,
+        'username' => 'podcms.test',
+    ],
 ];
