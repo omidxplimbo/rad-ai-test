@@ -231,7 +231,7 @@ type Voucher{
     active: Boolean
     effectiveDate: String
     caller: VoucherCaller
-    consumerId: Int
+    limitedConsumer: VoucherCaller
     usageList: [VoucherUsageList]
 }
 
