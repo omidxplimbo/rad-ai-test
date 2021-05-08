@@ -350,8 +350,10 @@ return [
         'podspace' => 'پاداسپیس',
         'teaser' => 'تیزر',
         'parent_business_percent' => 'درصد والد کسب و کار',
-        'parentBusinessId'=>'شناسه والد کسب و کار',
+        'parentBusinessId' => 'شناسه والد کسب و کار',
         'common' => 'وضعیت مشترک/غیر مشترک',
+        'environment' => 'محیط',
+        'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر'
     ]
 
 ];
