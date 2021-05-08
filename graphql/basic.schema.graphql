@@ -229,7 +229,25 @@ type Voucher{
     creditAmount: Int
     canceled: Boolean
     active: Boolean
+    effectiveDate: String
+    caller: VoucherCaller
+    limitedConsumer: LimitedConsumer
     usageList: [VoucherUsageList]
+}
+
+
+type LimitedConsumer {
+    id: Int
+    name: String
+    ssoId: Int
+    ssoIssuerCode: Int
+}
+
+type VoucherCaller {
+    id: Int
+    name: String
+    ssoId: Int
+    ssoIssuerCode: Int
 }
 
 type VoucherUsageList{
