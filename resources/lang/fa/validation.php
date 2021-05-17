@@ -334,6 +334,7 @@ return [
         'parent_business_id' => 'شناسه کانفیگ کسب و کار والد',
         'user_id' => 'شناسه کاربری',
         'private_key' => 'کلید اختصاصی',
+        'privateKey' => 'کلید اختصاصی',
         'signature' => 'الگوی اختصاصی',
         'is_active' => 'فعال یا غیر فعال بودن',
         'tree' => 'درخت تگ های پیش فرض',
@@ -350,7 +351,10 @@ return [
         'podspace' => 'پاداسپیس',
         'teaser' => 'تیزر',
         'parent_business_percent' => 'درصد والد کسب و کار',
-        'parentBusinessId'=>'شناسه والد کسب و کار'
+        'parentBusinessId' => 'شناسه والد کسب و کار',
+        'common' => 'وضعیت مشترک/غیر مشترک',
+        'environment' => 'محیط',
+        'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر'
     ]
 
 ];
