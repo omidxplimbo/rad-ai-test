@@ -349,6 +349,10 @@ return [
         'core' => 'هسته',
         'podspace' => 'پاداسپیس',
         'teaser' => 'تیزر',
+
+        'device_uid' => 'دستگاه',
+        'keyId' => 'شناسه',
+        'businessClientId' => 'کلاینت کسب و کار'
     ]
 
 ];
