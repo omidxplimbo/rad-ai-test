@@ -354,7 +354,10 @@ return [
         'parentBusinessId' => 'شناسه والد کسب و کار',
         'common' => 'وضعیت مشترک/غیر مشترک',
         'environment' => 'محیط',
-        'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر'
+        'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر',
+        'device_uid' => 'دستگاه',
+        'keyId' => 'شناسه',
+        'businessClientId' => 'کلاینت کسب و کار'
     ]
 
 ];
