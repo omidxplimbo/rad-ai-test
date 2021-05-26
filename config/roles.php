@@ -29,6 +29,7 @@ return [
             'draft_store',
             'draft_edit',
             'draft_update',
+            'update_my',
             'undraft'
         ],
         'merged' => [],
