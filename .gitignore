@@ -18,6 +18,7 @@ yarn-error.log
 libclntsh.so
 libocci.so
 /config/database.php
+/config/acl.php
 /config/templates/*
 composer.lock
 public/vendor/
