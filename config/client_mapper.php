@@ -34,7 +34,7 @@ return [
         'client_secret' => 'afa35e8b',
         'api_token' => '212eb2ad7ce2405d8017349bd6517534',
         'client_secret' => 'afa35e8b',
-        'businessId' => 20372,
+        'businessId' => 20372 ,
         'username' => 'seller.cms3'
     ],
     '18396516rbddd4a27b66a6f3ecead3676' => [
@@ -49,4 +49,10 @@ return [
         'businessId' => 17664,
         'username' => 'podcms.test',
     ],
+    '19106074ab16c4502b87b0e629ade3d70' => [
+        'client_secret' => 'fccf652722d24e44',
+        'api_token' => 'd2eeb62077b841a1ac90fa76f40e7043',
+        'businessId' => 281787 ,
+        'username' => 'acnt.dv',
+    ]
 ];
