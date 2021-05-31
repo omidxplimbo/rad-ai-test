@@ -49,6 +49,14 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception->getCode() === 500) {
+            return response()->json([
+                'hasError' => true,
+                'errorCode' => 999,
+                'message' => ["به دلیل بروز خطا سامانه قادر به پاسخگویی نمی باشد"],
+                'result' => []
+            ], 200);
+        }
         return parent::render($request, $exception);
     }
 }
