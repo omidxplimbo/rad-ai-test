@@ -34,7 +34,7 @@ return [
         'client_secret' => 'afa35e8b',
         'api_token' => '212eb2ad7ce2405d8017349bd6517534',
         'client_secret' => 'afa35e8b',
-        'businessId' => 20372 ,
+        'businessId' => 20372,
         'username' => 'seller.cms3'
     ],
     '18396516rbddd4a27b66a6f3ecead3676' => [
