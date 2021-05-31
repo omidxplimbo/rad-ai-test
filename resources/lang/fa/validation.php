@@ -357,7 +357,26 @@ return [
         'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر',
         'device_uid' => 'دستگاه',
         'keyId' => 'شناسه',
-        'businessClientId' => 'کلاینت کسب و کار'
+        'businessClientId' => 'کلاینت کسب و کار',
+        'checkCaptcha' => 'چک کردن کپچا',
+        'sendIssueSms' => 'وضعیت پیام صدور فاکتور',
+        'sendIssueEmail' => 'وضعیت ایمیل صدور فاکتور',
+        'emailIssueMessage' => 'ایمیل صدور فاکتور',
+        'smsIssueMessage' => 'پیام صدور فاکتور',
+        'sendCanceledEmail' => 'وضعیت ایمیل لغو فاکتور',
+        'sendCanceledSms' => 'وضعیت پیام لغو فاکتور',
+        'smsCanceledMessage' => 'پیام لغو فاکتور',
+        'emailCanceledMessage' => 'ایمیل لغو فاکتور',
+        'sendReduceEmail' => 'وضعیت ایمیل کاهش فاکتور',
+        'sendReduceSms' => 'وضعیت پیام کاهش فاکتور',
+        'smsReduceMessage' => 'پیام کاهش فاکتور',
+        'emailReduceMessage' => 'ایمیل کاهش فاکتور',
+        'sendVerifyPaymentSms' => 'وضعیت پیام تایید پرداخت',
+        'sendVerifyPaymentEmail' => 'وضعیت ایمیل تایید پرداخت',
+        'smsVerifyPaymentMessage' => 'پیام تایید پرداخت',
+        'emailVerifyPaymentMessage' => 'ایمیل تایید پرداخت',
+        'conditionAndRulesStatus' => 'وضعیت شرایط و قوانین',
+        'conditionAndRulesMessage' => 'متن شرایط و قوانین',
     ]
 
 ];

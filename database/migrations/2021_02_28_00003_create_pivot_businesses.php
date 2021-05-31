@@ -28,6 +28,7 @@ class CreatePivotBusinesses extends Migration
             $table->string('sso');
             $table->string('service');
             $table->string('sso_service');
+            $table->string('podspaceViewer');
             $table->string('client_id')->unique();
             $table->string('api_token');
             $table->string('client_secret')->unique();
