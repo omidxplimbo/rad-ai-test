@@ -53,7 +53,7 @@ class Handler extends ExceptionHandler
             return response()->json([
                 'hasError' => true,
                 'errorCode' => 999,
-                'message' => ["به دلیل بروز خطا سامانه قادر به پاسخگویی نمی باشد"],
+                'message' => ["به دلیل بروز خطا، سامانه قادر به پاسخگویی نمی‌باشد"],
                 'result' => []
             ], 200);
         }
