@@ -51,7 +51,7 @@ class Handler extends ExceptionHandler
             return response()->json([
                 'hasError' => true,
                 'errorCode' => 999,
-                'message' => $exception->getMessage(),
+                'message' => [$exception->getMessage()],
                 'result' => []
             ], 200);
         }
