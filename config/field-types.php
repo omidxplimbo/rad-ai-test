@@ -46,12 +46,12 @@ return [
             'type' => 'NonCommaSeperator',
             'size' => [
                 'single' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
@@ -59,12 +59,12 @@ return [
             'type' => 'CommaSeparator',
             'size' => [
                 'single' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
@@ -365,11 +365,11 @@ return [
             'size' => [
                 'single' => [
                     'userSize' => 100, // bytes
-                    'fieldSize' => 130, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 100, // bytes
-                    'fieldSize' => 130, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
@@ -378,11 +378,11 @@ return [
             'size' => [
                 'single' => [
                     'userSize' => 100, // bytes
-                    'fieldSize' => 130, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 100, // bytes
-                    'fieldSize' => 130, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
