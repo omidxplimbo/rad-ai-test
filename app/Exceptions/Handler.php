@@ -4,6 +4,7 @@ namespace App\Exceptions;
 
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class Handler extends ExceptionHandler
@@ -47,11 +48,11 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if ($request->wantsJson()) {
+        if ($request->wantsJson() && App::environment('production')) {
             return response()->json([
                 'hasError' => true,
                 'errorCode' => 999,
-                'message' => [$exception->getMessage()],
+                'message' => ["به دلیل بروز خطا، سامانه قادر به پاسخگویی نمی‌باشد"],
                 'result' => []
             ], 200);
         }
