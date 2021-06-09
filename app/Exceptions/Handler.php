@@ -48,7 +48,7 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if ($request->wantsJson() && App::environment('production')) {
+        if ($request->wantsJson()) {
             return response()->json([
                 'hasError' => true,
                 'errorCode' => 999,
