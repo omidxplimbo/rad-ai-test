@@ -12,13 +12,11 @@
 // if(is_null($config)) {
 //     die('HTTP_CLIENT_ID Not Authorized');
 // }
-
-
 return [
     2051,
     2191,
     18013,
     6969301,
     18346399, //cms.provider3
-
+    6965967
 ];
