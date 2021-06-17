@@ -19,6 +19,7 @@ libclntsh.so
 libocci.so
 /config/elastic.php
 /config/database.php
+/config/acl.php
 /config/templates/*
 composer.lock
 public/vendor/

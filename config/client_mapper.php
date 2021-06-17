@@ -49,10 +49,10 @@ return [
         'businessId' => 17664,
         'username' => 'podcms.test',
     ],
-    '19106074ab16c4502b87b0e629ade3d70' => [
-        'client_secret' => 'fccf652722d24e44',
-        'api_token' => 'd2eeb62077b841a1ac90fa76f40e7043',
-        'businessId' => 281787 ,
-        'username' => 'acnt.dv',
+    '19567671e88ef45a99383d18ffbc1c3c1' => [
+        'client_secret' => '3ace6168cf1f4172',
+        'api_token' => 'ba58543e15824fa9bc0c08607da239c1',
+        'businessId' => 355870,
+        'username' => 'attres.seller',
     ]
 ];

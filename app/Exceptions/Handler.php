@@ -4,9 +4,8 @@ namespace App\Exceptions;
 
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Symfony\Component\Debug\Exception\FatalErrorException;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Exception\MethodNotAllowedException;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
 class Handler extends ExceptionHandler
 {
@@ -49,14 +48,6 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if ($exception->getCode() === 500) {
-            return response()->json([
-                'hasError' => true,
-                'errorCode' => 999,
-                'message' => ["به دلیل بروز خطا، سامانه قادر به پاسخگویی نمی‌باشد"],
-                'result' => []
-            ], 200);
-        }
         return parent::render($request, $exception);
     }
 }

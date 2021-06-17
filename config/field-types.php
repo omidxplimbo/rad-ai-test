@@ -46,12 +46,12 @@ return [
             'type' => 'NonCommaSeperator',
             'size' => [
                 'single' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
@@ -59,12 +59,12 @@ return [
             'type' => 'CommaSeparator',
             'size' => [
                 'single' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
         ],
@@ -106,8 +106,8 @@ return [
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 256, // bytes
-                    'fieldSize' => 286, // bytes
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
                 ],
             ],
         ],
@@ -119,8 +119,8 @@ return [
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 256, // bytes
-                    'fieldSize' => 286, // bytes
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
                 ],
             ],
         ],
@@ -316,7 +316,6 @@ return [
             ],
         ],
     ],
-
     'LONG_TEXT_TYPE' => [
         [
             'type' => 'Editor',
@@ -331,6 +330,62 @@ return [
                 ],
             ]
         ]
+    ],
+    'BARCODE_TYPE' => [
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 128, // bytes
+                    'fieldSize' => 158, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 128, // bytes
+                    'fieldSize' => 158, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TextArea',
+            'size' => [
+                'single' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 256, // bytes
+                    'fieldSize' => 286, // bytes
+                ],
+            ],
+        ],
+    ],
+    'MEASURE_RANGE_TYPE' => [
+        [
+            'type' => 'NonCommaSeperator',
+            'size' => [
+                'single' => [
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'CommaSeparator',
+            'size' => [
+                'single' => [
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
+                ],
+            ],
+        ],
     ]
 ];
 
