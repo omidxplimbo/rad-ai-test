@@ -6,6 +6,12 @@ return [
         'businessId' => 17699,
         'username' => 'Test.Ticket'
     ],
+  '9459758g7f3248a186c73048f525ed9d' => [
+        'client_secret' => '63eac53e',
+        'api_token' => 'b0f35ea79cae4938bcd112c4ca57b335',
+        'businessId' => 4396,
+        'username' => 'eramwebsiteseller',
+    ],
     '18912026xf148480386235e318935650f' => [
         'client_secret' => '69a0528581e5459e',
         'api_token' => 'eef6cce0b6264782a490be743eb03091',
@@ -49,10 +55,10 @@ return [
         'businessId' => 17664,
         'username' => 'podcms.test',
     ],
-    '19567671e88ef45a99383d18ffbc1c3c1' => [
-        'client_secret' => '3ace6168cf1f4172',
-        'api_token' => 'ba58543e15824fa9bc0c08607da239c1',
-        'businessId' => 355870,
-        'username' => 'attres.seller',
+    '19106074ab16c4502b87b0e629ade3d70' => [
+        'client_secret' => 'fccf652722d24e44',
+        'api_token' => 'd2eeb62077b841a1ac90fa76f40e7043',
+        'businessId' => 281787 ,
+        'username' => 'acnt.dv',
     ]
 ];
