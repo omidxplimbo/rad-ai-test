@@ -6,7 +6,8 @@ return [
         'businessId' => 17699,
         'username' => 'Test.Ticket'
     ],
-  '9459758g7f3248a186c73048f525ed9d' => [
+
+   '9459758g7f3248a186c73048f525ed9d' => [
         'client_secret' => '63eac53e',
         'api_token' => 'b0f35ea79cae4938bcd112c4ca57b335',
         'businessId' => 4396,
