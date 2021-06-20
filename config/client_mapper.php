@@ -19,6 +19,12 @@ return [
         'businessId' => 21894,
         'username' => 'seller.bg1',
     ],
+  '9459758g7f3248a186c73048f525ed9d' => [
+        'client_secret' => '47a40dea',
+        'api_token' => '77be2db682134412af507dbbfc4882b4',
+        'businessId' => 4396,
+        'username' => 'eramwebsiteseller',
+    ],
     '18182928l07ce4b10ade17490668db423' => [
         'client_secret' => '3ed3c666',
         'api_token' => 'fd22f73b97984bec80cae832c3654086',
@@ -41,7 +47,7 @@ return [
         'client_secret' => 'afa35e8b',
         'api_token' => '212eb2ad7ce2405d8017349bd6517534',
         'client_secret' => 'afa35e8b',
-        'businessId' => 20372 ,
+        'businessId' => 20372,
         'username' => 'seller.cms3'
     ],
     '18396516rbddd4a27b66a6f3ecead3676' => [
