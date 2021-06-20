@@ -377,6 +377,7 @@ return [
         'emailVerifyPaymentMessage' => 'ایمیل تایید پرداخت',
         'conditionAndRulesStatus' => 'وضعیت شرایط و قوانین',
         'conditionAndRulesMessage' => 'متن شرایط و قوانین',
+        'Client-Id' => 'شناسه مشتری'
     ]
 
 ];
