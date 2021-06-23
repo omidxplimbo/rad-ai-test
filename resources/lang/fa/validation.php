@@ -377,6 +377,9 @@ return [
         'emailVerifyPaymentMessage' => 'ایمیل تایید پرداخت',
         'conditionAndRulesStatus' => 'وضعیت شرایط و قوانین',
         'conditionAndRulesMessage' => 'متن شرایط و قوانین',
+
+        'formDate' => 'تاریخ شروع',
+        'toDate' => 'تاریخ پایان'
     ]
 
 ];
