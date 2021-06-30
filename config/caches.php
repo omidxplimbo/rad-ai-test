@@ -7,7 +7,7 @@ return [
              'type' => 'redis',
              'ttl' => 28800
          ],
-*/
+
     // '/api/cms/tag-categories' => [
     //     'type' => 'redis',
     //     'ttl' => 28800
