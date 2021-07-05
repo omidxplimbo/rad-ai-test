@@ -22,9 +22,9 @@ class CreatePivotBusinesses extends Migration
             $table->string('business')->nullable();
             $table->string('product')->nullable();
             $table->string('serviceTag')->nullable();
-            $table->string('content')->nullable();
-            $table->string('collection')->nullable();
-            $table->string('competition')->nullable();
+                        $table->string('entertainment')->nullable();
+            $table->string('movie')->nullable();
+            $table->string('activities')->nullable();
             $table->string('sso');
             $table->string('service');
             $table->string('sso_service');
