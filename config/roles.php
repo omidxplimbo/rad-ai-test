@@ -469,7 +469,7 @@ return [
                 'service_collection_store' => 'ذخیره پکیج ها',
                 'service_collection_edit' => 'نمایش فرم ویرایش پکیج ها',
                 'service_collection_update' => 'ویرایش پکیج ها',
-
+                'universal_all_routes' => 'لیست دسترسی های سیستمی با توکن کسب و کار',
 
                 'checkout_inquiry' => 'استعلام برای تسویه'
             ]
