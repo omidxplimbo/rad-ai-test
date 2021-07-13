@@ -1,20 +1,5 @@
 <?php
 return [
-
-    '19792671a594148a691b938007d36b799' => [
-        'api_token' => '98023cdd34c74787911d980dcf121c52',
-        'client_secret' => '28f59d08c051457a',
-        'businessId' => 465999,
-        'username' => 'Sandaly.seller'
-    ],
-
-    '19587064j7b27442c839dd63053857654' => [
-        'api_token' => 'de08e5ad161a449698f8deefbc6ea84f',
-        'client_secret' => 'f6401aca5fe54cb0',
-        'businessId' => 357109,
-        'username' => 'sandalyBiz'
-    ],
-
     '17960963l232b4ba699bf0df3e7b2b696' => [
         'api_token' => '0400126c852147bdbe31c1eda1e5a66b',
         'client_secret' => 'd953c670',
