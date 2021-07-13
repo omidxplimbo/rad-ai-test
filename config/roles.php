@@ -470,7 +470,7 @@ return [
                 'service_collection_edit' => 'نمایش فرم ویرایش پکیج ها',
                 'service_collection_update' => 'ویرایش پکیج ها',
                 'universal_all_routes' => 'لیست دسترسی های سیستمی با توکن کسب و کار',
-
+                'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
                 'checkout_inquiry' => 'استعلام برای تسویه'
             ]
         ]
