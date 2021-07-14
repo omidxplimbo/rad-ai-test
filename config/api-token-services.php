@@ -56,4 +56,5 @@ return [
     'sub_business_lists',
     'business_related_post_publish',
     'business_related_post_unpublish',
+    'search_all',
 ];
