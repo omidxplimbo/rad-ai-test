@@ -57,4 +57,11 @@ return [
     'business_related_post_publish',
     'business_related_post_unpublish',
     'search_all',
+    'provider_business_related_post_store',
+    'provider_business_related_post_show',
+    'provider_business_lists',
+    'seller_business_related_post_show',
+    'seller_business_related_post_store',
+    'seller_business_lists',
+    'universal_content_type_roles',
 ];
