@@ -42,6 +42,7 @@ return [
             'role_all_lists',
             'content_store',
             'content_update',
+            'search_all',
             'content_publish',
             'content_undraft',
             'content_publish_lists',
