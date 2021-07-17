@@ -61,6 +61,7 @@ return [
     'provider_business_related_post_show',
     'provider_business_lists',
     'seller_business_related_post_show',
+    'provider_business_related_post_edit',
     'seller_business_related_post_store',
     'seller_business_lists',
     'universal_content_type_roles',
