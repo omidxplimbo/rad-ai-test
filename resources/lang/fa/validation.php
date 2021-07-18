@@ -413,6 +413,7 @@ return [
         'sendCloseEmailBusiness' => 'وضعیت ایمیل بستن فاکتور توسط سازمان',
         'smsCloseMessageBusiness' => 'پیام بستن فاکتور توسط سازمان',
         'emailCloseMessageBusiness' => 'ایمیل بستن فاکتور توسط سازمان',
+        'roleName'=>'نام نقش'
     ]
 
 ];
