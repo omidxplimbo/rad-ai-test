@@ -37,8 +37,12 @@ return [
             'content_lists',
             'content_edit',
             'pi',
+            'invoice_type_terms',
+            'universal_all_routes',
+            'role_all_lists',
             'content_store',
             'content_update',
+            'search_all',
             'content_publish',
             'content_undraft',
             'content_publish_lists',
@@ -470,7 +474,9 @@ return [
                 'service_collection_update' => 'ویرایش پکیج ها',
                 'universal_all_routes' => 'لیست دسترسی های سیستمی با توکن کسب و کار',
                 'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
-                'checkout_inquiry' => 'استعلام برای تسویه'
+                'checkout_inquiry' => 'استعلام برای تسویه',
+                'sub_business_cms_installation'=>'ایجاد و تنظیم یک کسب و کار فرزند به همراه تخصیص نقش کاربری ',
+                'sub_business_attres_installation'=>'ایجاد و تنظیم یک کسب و کار اترزی ',
             ]
         ]
     ]
