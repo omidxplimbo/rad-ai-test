@@ -2,7 +2,7 @@
 
 return [
 	'path_set_cache' => [
-
+/*
          '/api/core/contents/enable' => [
              'type' => 'redis',
              'ttl' => 28800
@@ -44,7 +44,7 @@ return [
 */
     ],
     'path_del_cache' => [
-
+/*
          '/api/core/contents/enable' => [
              '/api/cms/tag-categories/tree'
          ],

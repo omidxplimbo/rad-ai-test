@@ -344,7 +344,7 @@ return [
         'client_id' => 'شناسه مشتری',
         'api_token' => 'توکن',
         'homat' => 'هومت',
-        'ticketTemplate' => 'شناسه تیکت پیش فرض',
+        'ticketTemplate' => 'قالب بلیت',
         'client_secret' => 'رمز مشتری',
         'sso_service' => 'سرویس sso',
         'core' => 'هسته',
@@ -413,6 +413,9 @@ return [
         'sendCloseEmailBusiness' => 'وضعیت ایمیل بستن فاکتور توسط سازمان',
         'smsCloseMessageBusiness' => 'پیام بستن فاکتور توسط سازمان',
         'emailCloseMessageBusiness' => 'ایمیل بستن فاکتور توسط سازمان',
+        'roleName' => 'نام نقش',
+        'entertainment' => 'محتوای سرگرمی',
+        'movie' => 'محتوای فیلم'
     ]
 
 ];
