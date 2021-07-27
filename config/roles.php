@@ -700,7 +700,11 @@ return [
 
                 'blockcredit_qrCode' => 'qrCode مسدودی ',
 
-                'checkout_inquiry' => 'استعلام برای تسویه'
+                'checkout_inquiry' => 'استعلام برای تسویه',
+                'universal_all_routes' => 'لیست دسترسی های سیستمی با توکن کسب و کار',
+                'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
+                'sub_business_cms_installation'=>'ایجاد و تنظیم یک کسب و کار فرزند به همراه تخصیص نقش کاربری ',
+                'sub_business_attres_installation'=>'ایجاد و تنظیم یک کسب و کار اترزی ',
             ]
         ]
     ]
