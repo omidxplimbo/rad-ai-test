@@ -40,6 +40,7 @@ class subCopy extends Command
     public function handle()
     {
         $getAllSub = SubBusinesses::all()->toArray();
+
         if (!empty($getAllSub)) {
             try {
                 foreach ($getAllSub as $item) {

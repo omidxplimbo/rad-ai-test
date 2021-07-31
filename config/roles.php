@@ -704,12 +704,6 @@ return [
                 'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
                 'sub_business_cms_installation' => 'ایجاد و تنظیم یک کسب و کار فرزند به همراه تخصیص نقش کاربری ',
                 'sub_business_attres_installation' => 'ایجاد و تنظیم یک کسب و کار اترزی ',
-
-                'client_mapper_list' => 'لیست دسترسی‌های فروشندگی',
-                'client_mapper_store' => 'ذخیره دسترسی فروشندگی',
-                'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
-                'client_mapper_delete' => 'حذف دسترسی فروشندگی',
-                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی'
             ]
         ]
     ]
