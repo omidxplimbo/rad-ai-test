@@ -654,6 +654,7 @@ return [
                 'service_delete_sans' => 'حذف سانس',
                 'service_add_section' => 'افزودن جایگاه',
                 'service_delete_section' => 'حذف جایگاه',
+                'service_update_section' => 'ویرایش جایگاه',
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
 
@@ -705,6 +706,10 @@ return [
                 'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
                 'sub_business_cms_installation'=>'ایجاد و تنظیم یک کسب و کار فرزند به همراه تخصیص نقش کاربری ',
                 'sub_business_attres_installation'=>'ایجاد و تنظیم یک کسب و کار اترزی ',
+
+
+                'order_status_lists'=>'لیست وضعیت های فاکتور ',
+                'order_status_store'=>'ذخیره وضعیت های فاکتور ',
             ]
         ]
     ]
