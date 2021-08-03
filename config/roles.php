@@ -757,6 +757,12 @@ return [
                 'sub_business_upload_file' => 'آپلود عکس پنل',
                 'sub_business_upload_file_delete' => 'حذف عکس پنل',
                 'sub_business_config_panel'=>'ذخیره اطلاعات پنل کسب و کار',
+
+                'client_mapper_list' => 'لیست دسترسی‌های فروشندگی',
+                'client_mapper_store' => 'ذخیره دسترسی فروشندگی',
+                'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
+                'client_mapper_delete' => 'حذف دسترسی فروشندگی',
+                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی'
             ]
         ]
     ]
