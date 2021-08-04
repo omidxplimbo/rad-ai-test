@@ -734,6 +734,7 @@ return [
                 'service_update_section' => 'ویرایش جایگاه',
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
+                'service_active_deactive_sans'=>'فعال و غیر فعال کردن سانس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب و کارهای فرزند یک کسب و کار والد',
