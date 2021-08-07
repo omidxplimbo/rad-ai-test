@@ -161,6 +161,8 @@ return [
                 'product_store' => 'ذخیره محصولات',
                 'product_status' => 'تغییر وضعیت محصولات',
                 'product_edit' => 'نمایش فرم ویرایش محصولات',
+                'product_store_and_publish' => 'ذخیره و انتشار محصول',
+                'product_store_and_publish_update' => 'ویرایش و انتشار محصول',
                 'product_react_create_form' => 'نمایش فرم ایجاد محصولات',
                 'product_update' => 'ویرایش محصولات',
                 'tag_categories_lists' => 'دسته بندی در فرم',
