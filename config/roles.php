@@ -528,7 +528,7 @@ return [
                 'action_store' => 'ذخیره اکشن',
                 'action_update' => 'ویرایش اکشن',
 
-                'sub_business_related_post_store' => 'ذخیره پست مرتبط سازمان',
+                'sub_business_store' => 'ذخیره پست مرتبط سازمان',
                 'business_related_post_publish' => 'انتشار پست مرتبط کسب و کار',
                 'business_related_post_unpublish' => 'عدم انتشار پست مرتبط کسب و کار',
                 'business_created_lists' => 'لیست کسب و کار های ایجاد شده',
@@ -538,9 +538,9 @@ return [
                 'sub_business_lists' => 'لیست سازمان ها',
                 'sub_business_related_post_show' => 'تخصیص نقش کسب و کاری سازمان',
                 'provider_business_lists' => 'لیست مدیریتی خدمت دهنده ها',
-                'provider_business_related_post_store' => 'تخصیص نقش کسب و کاری خدمت دهنده',
+                'provider_business_store' => 'تخصیص نقش کسب و کاری خدمت دهنده',
                 'seller_business_lists' => 'لیست مدیریتی فروشنده ها',
-                'seller_business_related_post_store' => 'تخصیص نقش کسب و کاری فروشنده',
+                'seller_business_store' => 'تخصیص نقش کسب و کاری فروشنده',
                 'business_related_post_edit' => 'نمایش یک کسب و کار',
 
                 'captcha_get' => 'دریافت کپچا',
