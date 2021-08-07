@@ -762,7 +762,11 @@ return [
                 'client_mapper_store' => 'ذخیره دسترسی فروشندگی',
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
-                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی'
+                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
+
+                'product_gallery_lists' => 'لیست گالری محصول',
+                'product_gallery_store' => 'افزودن عکس به گالری محصول',
+                'product_gallery_delete' => 'حذف عکس از گالری محصول',
             ]
         ]
     ]
