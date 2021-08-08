@@ -128,6 +128,7 @@ return [
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@my_rule_usages',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@delegationExcel',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@settlementExcel',
+<<<<<<< HEAD
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel',
             'content_enable_user_list',
             'content_enable_list',
@@ -157,6 +158,9 @@ return [
             'invoice_type_terms',
             'platform_invoice',
             'platform_transaction'
+=======
+            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel'
+>>>>>>> 0a6ecbf93a9f219ecd444be31081b6fe9e7bc438
         ],
         'translate' => [
             'pages' => [
@@ -189,6 +193,8 @@ return [
                 'product_store' => 'ذخیره محصولات',
                 'product_status' => 'تغییر وضعیت محصولات',
                 'product_edit' => 'نمایش فرم ویرایش محصولات',
+                'product_store_and_publish' => 'ذخیره و انتشار محصول',
+                'product_store_and_publish_update' => 'ویرایش و انتشار محصول',
                 'product_react_create_form' => 'نمایش فرم ایجاد محصولات',
                 'product_update' => 'ویرایش محصولات',
                 'tag_categories_lists' => 'دسته بندی در فرم',
@@ -554,7 +560,7 @@ return [
                 'action_store' => 'ذخیره اکشن',
                 'action_update' => 'ویرایش اکشن',
 
-                'sub_business_related_post_store' => 'ذخیره پست مرتبط سازمان',
+                'sub_business_store' => 'ذخیره پست مرتبط سازمان',
                 'business_related_post_publish' => 'انتشار پست مرتبط کسب و کار',
                 'business_related_post_unpublish' => 'عدم انتشار پست مرتبط کسب و کار',
                 'business_created_lists' => 'لیست کسب و کار های ایجاد شده',
@@ -564,9 +570,9 @@ return [
                 'sub_business_lists' => 'لیست سازمان ها',
                 'sub_business_related_post_show' => 'تخصیص نقش کسب و کاری سازمان',
                 'provider_business_lists' => 'لیست مدیریتی خدمت دهنده ها',
-                'provider_business_related_post_store' => 'تخصیص نقش کسب و کاری خدمت دهنده',
+                'provider_business_store' => 'تخصیص نقش کسب و کاری خدمت دهنده',
                 'seller_business_lists' => 'لیست مدیریتی فروشنده ها',
-                'seller_business_related_post_store' => 'تخصیص نقش کسب و کاری فروشنده',
+                'seller_business_store' => 'تخصیص نقش کسب و کاری فروشنده',
                 'business_related_post_edit' => 'نمایش یک کسب و کار',
 
                 'captcha_get' => 'دریافت کپچا',
@@ -755,7 +761,6 @@ return [
                 'tags_manage_edit' => 'فرم نمایش مدیریتی تگ درختی',
 
 
-
                 'ticket_issuing_limited' => 'لیست ساعت سانس های قابل فروش',
                 'ticket_pos_payment' => 'پرداخت پز',
 
@@ -782,12 +787,26 @@ return [
                 'checkout_inquiry' => 'استعلام برای تسویه',
                 'universal_all_routes' => 'لیست دسترسی های سیستمی با توکن کسب و کار',
                 'role_all_lists' => 'لیست نقش ها با توکن کسب‌وکار',
-                'sub_business_cms_installation'=>'ایجاد و تنظیم یک کسب و کار فرزند به همراه تخصیص نقش کاربری ',
                 'sub_business_attres_installation'=>'ایجاد و تنظیم یک کسب و کار اترزی ',
 
 
                 'order_status_lists'=>'لیست وضعیت های فاکتور ',
                 'order_status_store'=>'ذخیره وضعیت های فاکتور ',
+                'sub_business_cms_installation' => 'تنظیم کسب وکار سازمان توسط والد همراه با ایجاد نقش و دسترسی کاربر',
+                'sub_business_upload_file_list' => 'لیست عکس های پنل',
+                'sub_business_upload_file' => 'آپلود عکس پنل',
+                'sub_business_upload_file_delete' => 'حذف عکس پنل',
+                'sub_business_config_panel'=>'ذخیره اطلاعات پنل کسب و کار',
+
+                'client_mapper_list' => 'لیست دسترسی‌های فروشندگی',
+                'client_mapper_store' => 'ذخیره دسترسی فروشندگی',
+                'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
+                'client_mapper_delete' => 'حذف دسترسی فروشندگی',
+                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
+
+                'product_gallery_lists' => 'لیست گالری محصول',
+                'product_gallery_store' => 'افزودن عکس به گالری محصول',
+                'product_gallery_delete' => 'حذف عکس از گالری محصول',
             ]
         ]
     ]
