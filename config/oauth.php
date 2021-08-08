@@ -1,5 +1,5 @@
 <?php
-//$clientId = 'default';
+$clientId = 'default';
 ini_set('error_reporting', ~E_NOTICE);
 if(!empty($_SERVER['HTTP_CLIENT_ID'])){
     $clientId = $_SERVER['HTTP_CLIENT_ID'];
