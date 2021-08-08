@@ -128,39 +128,7 @@ return [
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@my_rule_usages',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@delegationExcel',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@settlementExcel',
-<<<<<<< HEAD
-            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel',
-            'content_enable_user_list',
-            'content_enable_list',
-            'content_edit_enable',
-            'content_search',
-            'content_edit_enable_entityId',
-            'universal_app_configuration_view',
-            'universal_app_configuration_store',
-            'universal_current_date',
-            'posts_multi_lists',
-            'universal_current_date',
-            'configuration_create_cancel',
-            'configuration_create_multiInvoice',
-            'configuration_get_multiInvoice',
-            'configuration_get_cancel',
-            'cart_store',
-            'cart_lists',
-            'cart_destroy',
-            'universal_date',
-            'parent_business_store',
-            'parent_business_list',
-            'parent_business_status',
-            'parent_business_edit',
-            'parent_business_delete',
-            'sub_business_manage_list',
-            'search_all',
-            'invoice_type_terms',
-            'platform_invoice',
-            'platform_transaction'
-=======
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel'
->>>>>>> 0a6ecbf93a9f219ecd444be31081b6fe9e7bc438
         ],
         'translate' => [
             'pages' => [
