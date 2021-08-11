@@ -128,7 +128,8 @@ return [
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@my_rule_usages',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@delegationExcel',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@settlementExcel',
-            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel'
+            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel',
+            'role_manage_all_lists'
         ],
         'translate' => [
             'pages' => [
@@ -527,7 +528,6 @@ return [
                 'action_edit' => 'نمایش اکشن',
                 'action_store' => 'ذخیره اکشن',
                 'action_update' => 'ویرایش اکشن',
-
                 'sub_business_store' => 'ذخیره پست مرتبط سازمان',
                 'business_related_post_publish' => 'انتشار پست مرتبط کسب و کار',
                 'business_related_post_unpublish' => 'عدم انتشار پست مرتبط کسب و کار',
@@ -765,10 +765,11 @@ return [
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
-
                 'product_gallery_lists' => 'لیست گالری محصول',
                 'product_gallery_store' => 'افزودن عکس به گالری محصول',
                 'product_gallery_delete' => 'حذف عکس از گالری محصول',
+                'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
+                'sub_business_get_sub'=>'فرم نمایش کسب‌وکار سازمان'
             ]
         ]
     ]
