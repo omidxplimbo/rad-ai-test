@@ -128,7 +128,8 @@ return [
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@my_rule_usages',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@delegationExcel',
             'Cms\Packages\delegation\src\controllers\DelegationPackageController@settlementExcel',
-            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel'
+            'Cms\Packages\delegation\src\controllers\DelegationPackageController@ruleUsageExcel',
+            'role_manage_all_lists'
         ],
         'translate' => [
             'pages' => [
@@ -762,7 +763,9 @@ return [
                 'client_mapper_store' => 'ذخیره دسترسی فروشندگی',
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
-                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی'
+                'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
+                'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
+                'sub_business_get_sub'=>'فرم نمایش کسب‌وکار سازمان'
             ]
         ]
     ]
