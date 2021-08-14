@@ -36,6 +36,7 @@ return [
             'home',
             'content_lists',
             'content_edit',
+            'content_by_content_unique_id_enable',
             'pi',
             'content_store',
             'content_update',
