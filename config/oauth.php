@@ -13,9 +13,9 @@ if(!empty($_GET['client'])){
 
 if(!empty($clientId)) {
     include 'templates/'.$clientId.'.php';
-    if (empty($config)){
-        die(" شناسه مشتری$clientId در سیستم تنظیم نشده است. ");
-    }
+    // if (empty($config)){
+    //     die(" شناسه مشتری$clientId در سیستم تنظیم نشده است. ");
+    // }
     return $config;
 }
 //if(is_null($config)) {
