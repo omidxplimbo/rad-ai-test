@@ -605,7 +605,6 @@ return [
             'Cms\\\Packages\\\ticket\\\src\\\controllers\\\TicketPackageController@single_use',
             'Cms\\\Packages\\\ticket\\\src\\\controllers\\\TicketPackageController@search',
             'Cms\\\Packages\\\ticket\\\src\\\controllers\\\TicketPackageController@uses',
-            'role_manage_all_lists'
         ],
         'translate' => [
             'pages' => [
