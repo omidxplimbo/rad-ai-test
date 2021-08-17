@@ -1304,7 +1304,7 @@ return [
                 'contenttypes_dataTypes' => 'لیست دیتاتایپ نوع محتوا',
                 'invoices_list' => 'لیست فاکتورها',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
-                'product_by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
+                'product_by_product_unique_id' => 'دریافت محصول با شناسه یکتای محصول',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیط',
                 'ticket_increase_credit' => 'افزایش موجودی',
@@ -1318,7 +1318,8 @@ return [
                 'content_edit_and_publish' => 'ویرایش و انتشار محتوا',
                 'content_by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'content_by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
-                'service-sets' => 'سرویس ست (ایجاد محصول اترزی)'
+                'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
             ]
         ]
     ]
