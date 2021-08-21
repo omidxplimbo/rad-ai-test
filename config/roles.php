@@ -1248,9 +1248,9 @@ return [
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
 
-                'product_gallery_lists' => 'لیست گالری محصول',
-                'product_gallery_store' => 'افزودن عکس به گالری محصول',
-                'product_gallery_delete' => 'حذف عکس از گالری محصول',
+                'gallery_lists' => 'لیست گالری محصول',
+                'gallery_store' => 'افزودن عکس به گالری محصول',
+                'gallery_delete' => 'حذف عکس از گالری محصول',
                 'actions' => 'اکشن ها',
                 'conditions' => 'شرایط',
                 'related-content-types' => 'نوع محتوای مرتبط',
