@@ -656,7 +656,7 @@ return [
             'Core\Packages\product\src\controllers\ProductController@addAndPublish',
             'Core\Packages\product\src\controllers\ProductController@addAndPublishUpdate',
             'business_currents',
-
+            'Core\Packages\business\src\controllers\BusinessPackageController@currents'
         ],
         'translate' => [
             'pages' => [
@@ -1375,6 +1375,8 @@ return [
                 'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
                 'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
                 'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
+                'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان'
             ]
         ]
     ]
