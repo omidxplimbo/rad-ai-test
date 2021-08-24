@@ -1366,7 +1366,7 @@ return [
                 'business_reseller' => 'دریافت فروشنده کسب‌وکار',
                 'order_status_delete' => 'حذف وضعیت‌های فاکتور',
                 'content_edit_and_publish' => 'ویرایش و انتشار محتوا',
-                'content_by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
+                'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'content_by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
