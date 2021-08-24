@@ -1354,7 +1354,7 @@ return [
                 'contenttypes_dataTypes' => 'لیست دیتاتایپ نوع محتوا',
                 'invoices_list' => 'لیست فاکتورها',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
-                'product_by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
+                'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیت',
                 'ticket_increase_credit' => 'افزایش موجودی',
