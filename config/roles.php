@@ -32,7 +32,8 @@ return [
             'add_publish',
             'edit_publish',
             'draft_update',
-            'undraft'
+            'undraft',
+            'comments'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -55,6 +56,7 @@ return [
             'content_draft_store',
             'content_draft_edit',
             'content_draft_update',
+            'content_comments',
             'product_store',
             'product_update',
             'product_publish',
@@ -101,6 +103,7 @@ return [
             'ignition.shareReport',
             'ignition.scripts',
             'ignition.styles',
+            'Core\Packages\content\src\controllers\ContentPackageController@getComments',
             'Facade\Ignition\Http\Controllers\ShareReportController',
             'Facade\Ignition\Http\Controllers\HealthCheckController',
             'Facade\Ignition\Http\Controllers\ExecuteSolutionController',
