@@ -224,9 +224,6 @@ return [
             'Core\Packages\business\src\controllers\BusinessRelatedPostController@edit',
             'Core\Packages\business\src\controllers\BusinessRelatedPostController@publish',
             'Core\Packages\business\src\controllers\BusinessRelatedPostController@unpublish',
-            /* 'sub_business_related_post_publish',
-             'sub_business_related_post_unpublish',
-             'sub_business_related_post_edit',*/
             'Core\Packages\business\src\controllers\BusinessPackageController@lists',
             'Core\Packages\business\src\controllers\BusinessPackageController@store',
             'Core\Packages\business\src\controllers\BusinessPackageController@edit',
@@ -330,11 +327,6 @@ return [
             'Core\Packages\business\src\controllers\BusinessPackageController@my_guilds',
             'business_guilds',
             'Core\Packages\business\src\controllers\BusinessPackageController@guilds',
-            /*            'sub_business_related_post_store',
-                        'Core\Packages\business\src\controllers\SubBusinessRelatedPostController@store',
-                        'Core\Packages\business\src\controllers\SubBusinessRelatedPostController@publish',
-                        'Core\Packages\business\src\controllers\SubBusinessRelatedPostController@unpublish',
-                        'Core\Packages\business\src\controllers\SubBusinessRelatedPostController@show',*/
             'Core\Packages\configuration\src\controllers\ConfigurationPackageController@create_multiInvoice',
             'content_enable_list',
             'Core\Packages\content\src\controllers\ContentPackageController@enable_list',
@@ -1376,7 +1368,10 @@ return [
                 'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
                 'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
                 'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
-                'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان'
+                'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
+                'business_tag_store'=>'ذخیره تگ‌های کسب‌وکار',
+                'business_tag_lists'=>'لیست تگ‌های کسب‌وکار',
+                'business_tag_status'=>'فعال‌ و غیرفعال کردن تگ‌های کسب‌وکار'
             ]
         ]
     ]
