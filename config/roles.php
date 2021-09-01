@@ -1312,6 +1312,7 @@ return [
                 'contenttypes_related' => 'نوع محتوای مرتبط',
                 'comment_comment_list' => ' لیست نظرات روی نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
+                'sub_product_manage_all' => 'لیست مدیریته همه نوع محصول',
                 'sub_product_update' => 'ویرایش زیرمحصول',
                 'sub_product_lists' => 'لیست زیرمحصول‌های یک محصول',
                 'service_store_cancel' => 'ذخیره درصد تسهیم جریمه استرداد سرویس',
