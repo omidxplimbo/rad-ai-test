@@ -422,7 +422,8 @@ return [
         'isProduction' => 'محیط پنل',
         'apiAddress' => 'آدرس سرویس',
         'cmsTitle' => 'توضیحات پنل',
-        'title' => 'عنوان'
+        'title' => 'عنوان',
+        'contentDescription' => 'توضیحات مدیریتی'
     ]
 
 ];
