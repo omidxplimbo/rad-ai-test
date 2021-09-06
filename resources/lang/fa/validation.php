@@ -422,7 +422,11 @@ return [
         'isProduction' => 'محیط پنل',
         'apiAddress' => 'آدرس سرویس',
         'cmsTitle' => 'توضیحات پنل',
-        'title' => 'عنوان'
+        'title' => 'عنوان',
+        'tags' => 'تگ‌ها',
+        'tag'=>'تگ',
+        'enalbe.'=>'وضعیت انتشار',
+        'actions'=>'اکشن‌ها'
     ]
 
 ];
