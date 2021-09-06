@@ -1365,6 +1365,7 @@ return [
                 'contenttypes_related' => 'نوع محتوای مرتبط',
                 'comment_comment_list' => ' لیست نظرات روی نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
+                'sub_product_manage_all' => 'لیست مدیریتی همه زیر محصولات',
                 'sub_product_update' => 'ویرایش زیرمحصول',
                 'sub_product_lists' => 'لیست زیرمحصول‌های یک محصول',
                 'service_store_cancel' => 'ذخیره درصد تسهیم جریمه استرداد سرویس',
@@ -1398,11 +1399,13 @@ return [
                 'by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'role_manage_all_lists' => 'لیست مدیریتی نقش‌ها',
+                'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت'
             ]
         ]
