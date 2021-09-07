@@ -682,7 +682,12 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@excel_export_invoice',
             'Core\Packages\ticket\src\controllers\TicketPackageController@invoice',
             'blockcredit_increase_credit',
-            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi'
+            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
+            'ticket_templates_list',
+            'ticket_templates_update',
+
 
         ],
         'translate' => [
