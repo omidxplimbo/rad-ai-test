@@ -683,7 +683,9 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@excel_export_invoice',
             'Core\Packages\ticket\src\controllers\TicketPackageController@invoice',
             'blockcredit_increase_credit',
-            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi'
+            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
+            'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
+            'client_mapper_update'
 
         ],
         'translate' => [
