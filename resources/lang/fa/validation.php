@@ -415,7 +415,15 @@ return [
         'emailCloseMessageBusiness' => 'ایمیل بستن فاکتور توسط سازمان',
         'roleName' => 'نام نقش',
         'entertainment' => 'محتوای سرگرمی',
-        'movie' => 'محتوای فیلم'
+        'movie' => 'محتوای فیلم',
+        'siteBackgrounds' => 'عکس پنل',
+        'neshanServicesApi' => 'ادرس سرویس نشان',
+        'neshanWebApi' => 'آدرس وب نشان',
+        'isProduction' => 'محیط پنل',
+        'apiAddress' => 'آدرس سرویس',
+        'cmsTitle' => 'توضیحات پنل',
+        'title' => 'عنوان',
+        'contentDescription' => 'توضیحات مدیریتی'
     ]
 
 ];
