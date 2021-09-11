@@ -654,7 +654,7 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@store',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
-            'service_product_list_limited',
+//            'service_product_list_limited',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
