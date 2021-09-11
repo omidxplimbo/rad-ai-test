@@ -426,7 +426,9 @@ return [
         'tags' => 'تگ‌ها',
         'tag'=>'تگ',
         'enalbe.'=>'وضعیت انتشار',
-        'actions'=>'اکشن‌ها'
+        'actions'=>'اکشن‌ها',
+        'single'=>'تکی',
+        'qrPrintType'=>'نوع تنظیمات چاپ qr'
     ]
 
 ];
