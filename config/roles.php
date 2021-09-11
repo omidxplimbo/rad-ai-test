@@ -1259,6 +1259,8 @@ return [
                 'service_add_section' => 'افزودن جایگاه',
                 'service_delete_section' => 'حذف جایگاه',
                 'service_update_section' => 'ویرایش جایگاه',
+                'service_section_seats' => 'وضعیت صندلی های جایگاه',
+                'service_section_list' => 'لیست جایگاه های سرویس',
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
                 'service_active_deactive_sans' => 'فعال و غیرفعال کردن سانس',
