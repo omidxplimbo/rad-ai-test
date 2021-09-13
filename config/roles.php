@@ -391,7 +391,6 @@ return [
             'ticket_reserved_seats',
             'ticket_user',
             'ticket_post_print',
-            'ticket_issuing',
             'ticket_issuing_limited',
             'Core\Packages\ticket\src\controllers\TicketPackageController@pure_issuing',
             'Core\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
@@ -399,7 +398,6 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@ticket_user_invoices',
             'Core\Packages\ticket\src\controllers\TicketPackageController@pos_print',
             'Core\Packages\ticket\src\controllers\TicketPackageController@factor_preview',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@issuing',
             'Core\Packages\ticket\src\controllers\TicketPackageController@issuing_limited',
             'user_set_cover',
             'user_cover_reset',
@@ -615,8 +613,6 @@ return [
             'Core\Packages\user\src\controllers\UserPackageController@business',
             'Core\Packages\user\src\controllers\UserPackageController@import',
             'Core\Packages\user\src\controllers\UserPackageController@store',
-            'Core\Packages\user\src\controllers\UserPackageController@signature',
-            'users_signature',
             'user_store',
             'user_business',
             'user_import',
@@ -656,7 +652,7 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@store',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
-            'service_product_list_limited',
+//            'service_product_list_limited',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
@@ -683,7 +679,9 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@excel_export_invoice',
             'Core\Packages\ticket\src\controllers\TicketPackageController@invoice',
             'blockcredit_increase_credit',
-            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi'
+            'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
+            'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
+            'client_mapper_update'
 
         ],
         'translate' => [
@@ -1365,6 +1363,7 @@ return [
                 'contenttypes_related' => 'نوع محتوای مرتبط',
                 'comment_comment_list' => ' لیست نظرات روی نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
+                'sub_product_manage_all' => 'لیست مدیریتی همه زیر محصولات',
                 'sub_product_update' => 'ویرایش زیرمحصول',
                 'sub_product_lists' => 'لیست زیرمحصول‌های یک محصول',
                 'service_store_cancel' => 'ذخیره درصد تسهیم جریمه استرداد سرویس',
@@ -1398,11 +1397,13 @@ return [
                 'by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'role_manage_all_lists' => 'لیست مدیریتی نقش‌ها',
+                'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت'
             ]
         ]
