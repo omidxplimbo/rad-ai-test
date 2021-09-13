@@ -1260,6 +1260,7 @@ return [
                 'service_delete_section' => 'حذف جایگاه',
                 'service_update_section' => 'ویرایش جایگاه',
                 'service_section_seats' => 'وضعیت صندلی های جایگاه',
+                'service_update_section_seats' => 'ویرایش وضعیت صندلی های جایگاه',
                 'service_section_list' => 'لیست جایگاه های سرویس',
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
