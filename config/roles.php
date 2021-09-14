@@ -680,7 +680,12 @@ return [
             'blockcredit_increase_credit',
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
             'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
-            'client_mapper_update'
+            'client_mapper_update',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
+            'ticket_templates_list',
+            'ticket_templates_update',
+
 
         ],
         'translate' => [
