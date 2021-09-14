@@ -390,7 +390,6 @@ return [
             'ticket_reserved_seats',
             'ticket_user',
             'ticket_post_print',
-            'ticket_issuing',
             'ticket_issuing_limited',
             'Core\Packages\ticket\src\controllers\TicketPackageController@pure_issuing',
             'Core\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
@@ -398,7 +397,6 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@ticket_user_invoices',
             'Core\Packages\ticket\src\controllers\TicketPackageController@pos_print',
             'Core\Packages\ticket\src\controllers\TicketPackageController@factor_preview',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@issuing',
             'Core\Packages\ticket\src\controllers\TicketPackageController@issuing_limited',
             'user_set_cover',
             'user_cover_reset',
@@ -614,8 +612,6 @@ return [
             'Core\Packages\user\src\controllers\UserPackageController@business',
             'Core\Packages\user\src\controllers\UserPackageController@import',
             'Core\Packages\user\src\controllers\UserPackageController@store',
-            'Core\Packages\user\src\controllers\UserPackageController@signature',
-            'users_signature',
             'user_store',
             'user_business',
             'user_import',
@@ -655,7 +651,7 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@store',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
-            'service_product_list_limited',
+//            'service_product_list_limited',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
@@ -683,11 +679,8 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@invoice',
             'blockcredit_increase_credit',
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
-            'ticket_templates_list',
-            'ticket_templates_update',
-
+            'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
+            'client_mapper_update'
 
         ],
         'translate' => [
@@ -1417,7 +1410,8 @@ return [
                 'product_add_publish' => 'ایجاد و تعیین وضعیت انتشار محصول',
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
-                'ticket_print_log'=>'نمایش تعداد چاپ بلیت'
+                'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
+                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان'
             ]
         ]
     ]

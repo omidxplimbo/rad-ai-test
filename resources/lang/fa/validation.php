@@ -427,7 +427,7 @@ return [
         'tag'=>'تگ',
         'enalbe.'=>'وضعیت انتشار',
         'actions'=>'اکشن‌ها',
-        'billNumber'=>'شماره فاکتور'
+        'contentDescription' => 'توضیحات مدیریتی'
     ]
 
 ];
