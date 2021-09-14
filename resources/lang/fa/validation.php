@@ -424,11 +424,12 @@ return [
         'cmsTitle' => 'توضیحات پنل',
         'title' => 'عنوان',
         'tags' => 'تگ‌ها',
-        'tag'=>'تگ',
-        'enalbe.'=>'وضعیت انتشار',
-        'actions'=>'اکشن‌ها',
-        'single'=>'تکی',
-        'qrPrintType'=>'نوع تنظیمات چاپ qr'
+        'tag' => 'تگ',
+        'enalbe.' => 'وضعیت انتشار',
+        'actions' => 'اکشن‌ها',
+        'single' => 'تکی',
+        'qrPrintType' => 'نوع تنظیمات چاپ qr',
+        'contentDescription' => 'توضیحات مدیریتی'
     ]
 
 ];
