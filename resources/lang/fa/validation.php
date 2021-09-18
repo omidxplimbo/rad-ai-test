@@ -427,10 +427,10 @@ return [
         'tag' => 'تگ',
         'enalbe.' => 'وضعیت انتشار',
         'actions' => 'اکشن‌ها',
+        'contentDescription' => 'توضیحات مدیریتی',
+        'billNumber'=>'شماره فاکتور',
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
-        'contentDescription' => 'توضیحات مدیریتی',
-        'billNumber'=>'شماره فاکتور'
     ]
 
 ];
