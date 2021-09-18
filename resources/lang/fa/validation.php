@@ -424,10 +424,13 @@ return [
         'cmsTitle' => 'توضیحات پنل',
         'title' => 'عنوان',
         'tags' => 'تگ‌ها',
-        'tag'=>'تگ',
-        'enalbe.'=>'وضعیت انتشار',
-        'actions'=>'اکشن‌ها',
-        'contentDescription' => 'توضیحات مدیریتی'
+        'tag' => 'تگ',
+        'enalbe.' => 'وضعیت انتشار',
+        'actions' => 'اکشن‌ها',
+        'single' => 'تکی',
+        'qrPrintType' => 'نوع تنظیمات چاپ qr',
+        'contentDescription' => 'توضیحات مدیریتی',
+        'billNumber'=>'شماره فاکتور'
     ]
 
 ];
