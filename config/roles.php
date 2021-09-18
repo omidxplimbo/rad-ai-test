@@ -1411,7 +1411,8 @@ return [
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
-                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان'
+                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان',
+                'business-tags'=>'تگ‌های کسب‌وکار'
             ]
         ]
     ]
