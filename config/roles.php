@@ -1395,6 +1395,7 @@ return [
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
                 'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
