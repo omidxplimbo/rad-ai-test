@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class ChangeDescriptionSubBussinessesTable extends Migration
+class AddItemsToClientMapperTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,9 @@ class ChangeDescriptionSubBussinessesTable extends Migration
      */
     public function up()
     {
-        Schema::table('sub_businesses', function (Blueprint $table) {
-            $table->text('description')->change();
+        Schema::table('client_mapper', function (Blueprint $table) {
+            $table->string('creator_username')->nullable();
+            $table->string('sso_id')->nullable();
         });
     }
 
@@ -25,7 +26,7 @@ class ChangeDescriptionSubBussinessesTable extends Migration
      */
     public function down()
     {
-        Schema::table('sub_businesses', function (Blueprint $table) {
+        Schema::table('client_mapper', function (Blueprint $table) {
             //
         });
     }

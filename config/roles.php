@@ -1400,6 +1400,7 @@ return [
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
                 'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
@@ -1416,7 +1417,8 @@ return [
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
-                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان'
+                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان',
+                'business-tags'=>'تگ‌های کسب‌وکار'
             ]
         ]
     ]
