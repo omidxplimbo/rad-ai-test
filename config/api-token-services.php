@@ -62,4 +62,12 @@ return [
     'seller_business_store',
     'seller_business_lists',
     'universal_content_type_roles',
+    'sub_business_get_sub',
+    'sub_business_upload_file',
+    'sub_business_upload_file_lists',
+    'sub_business_upload_file_delete',
+    'sub_business_parents',
+    'sub_business_config',
+    'sub_business_config_panel',
+    'sub_business_config_sub'
 ];
