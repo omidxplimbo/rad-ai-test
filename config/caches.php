@@ -4,7 +4,7 @@ return [
 	'path_set_cache' => [
         '/api/core/contents/enable' => [
             'type' => 'redis',
-            'ttl' => 28800
+            'ttl' => 0.5 * 60 * 60
         ],
         /*
 
