@@ -2,11 +2,11 @@
 
 return [
 	'path_set_cache' => [
-/*
-         '/api/core/contents/enable' => [
-             'type' => 'redis',
-             'ttl' => 28800
-         ],
+        '/api/core/contents/enable' => [
+            'type' => 'redis',
+            'ttl' => 28800
+        ],
+        /*
 
     // '/api/cms/tag-categories' => [
     //     'type' => 'redis',
