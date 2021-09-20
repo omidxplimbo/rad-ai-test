@@ -1021,7 +1021,7 @@ return [
                 'service_lists_options' => 'سرویس‌ها در فرم',
                 'service_store' => 'ذخیره سرویس‌',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
-                'service_active_deactive_section' => 'فعال و غیرفعال کردن جایگاه',
+                'service_sans_section_status' => 'فعال و غیرفعال کردن جایگاه نسبت به سانس',
                 'service_store_percent' => 'ذخیره درصد تسهیم سرویس',
                 'service_delete_percent' => 'حذف درصد تسهیم سرویس',
                 'service_excel_export' => 'خروجی Excel سرویس‌ها',
