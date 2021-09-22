@@ -613,8 +613,6 @@ return [
             'Core\Packages\user\src\controllers\UserPackageController@business',
             'Core\Packages\user\src\controllers\UserPackageController@import',
             'Core\Packages\user\src\controllers\UserPackageController@store',
-            'Core\Packages\user\src\controllers\UserPackageController@signature',
-            'users_signature',
             'user_store',
             'user_business',
             'user_import',
