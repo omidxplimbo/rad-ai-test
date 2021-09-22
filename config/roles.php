@@ -1131,11 +1131,11 @@ return [
                 'content_unpublish_lists' => 'لیست محتواهای منتشر نشده',
                 'content_archive_lists' => 'لیست آرشیو محتوا',
                 'content_archive_store' => 'آرشیو محتوا',
-                'content_draft_lists' => 'لیست پیش نویس‌های محتوا',
-                'content_draft_edit' => 'نمایش محتوای پیش نویس شده',
+                'content_draft_lists' => 'لیست پیش‌نویس‌های محتوا',
+                'content_draft_edit' => 'نمایش محتوای پیش‌نویس شده',
                 'content_draft_store' => 'ایجاد پیش‌ نویس محتوا',
-                'content_draft_update' => 'ویرایش پیش نویس محتوا',
-                'content_undraft' => 'تبدیل پیش نویس به محتوا',
+                'content_draft_update' => 'ویرایش پیش‌نویس محتوا',
+                'content_undraft' => 'تبدیل پیش‌نویس به محتوا',
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
@@ -1393,7 +1393,7 @@ return [
                 'order_status_delete' => 'حذف وضعیت‌های فاکتور',
                 'content_edit_and_publish' => 'ویرایش و انتشار محتوا',
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
-                'by_draft_unique_id' => 'دریافت پیش نویس بر اساس شناسه یکتا',
+                'by_draft_unique_id' => 'دریافت پیش‌نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
@@ -1411,8 +1411,9 @@ return [
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
-                'sub_business_config_sub'=>'ذخیره تنظیمات اولیه سازمان',
-                'business-tags'=>'تگ‌های کسب‌وکار'
+                'sub_business_config_tag_trees'=>'ذخیره تنظیمات اولیه سازمان',
+                'business-tags'=>'تگ‌های کسب‌وکار',
+                'action_unarchive'=>'بازیابی اکشن'
             ]
         ]
     ]
