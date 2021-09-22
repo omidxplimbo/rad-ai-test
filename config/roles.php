@@ -680,7 +680,12 @@ return [
             'blockcredit_increase_credit',
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
             'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
-            'client_mapper_update'
+            'client_mapper_update',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
+            'ticket_templates_list',
+            'ticket_templates_update',
+
 
         ],
         'translate' => [
@@ -1395,6 +1400,7 @@ return [
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'by_draft_unique_id' => 'دریافت پیش‌نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
                 'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
