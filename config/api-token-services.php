@@ -68,5 +68,6 @@ return [
     'sub_business_upload_file_delete',
     'sub_business_parents',
     'sub_business_config',
-    'sub_business_config_panel'
+    'sub_business_config_panel',
+    'sub_business_config_sub'
 ];

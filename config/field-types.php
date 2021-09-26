@@ -248,8 +248,8 @@ return [
             'type' => 'DateTime',
             'size' => [
                 'single' => [
-                    'userSize' => 15, // bytes
-                    'fieldSize' => 45, // bytes
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
