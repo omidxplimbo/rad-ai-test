@@ -10,6 +10,10 @@ return [
         'id' => 'boxOffice'
     ],
     [
+        'name' => 'گیشه 2',
+        'id' => 'ticketOffice'
+    ],
+    [
         'name' => 'وب‌سایت',
         'id' => 'website'
     ],
