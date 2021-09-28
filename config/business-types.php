@@ -6,11 +6,11 @@ return [
         'id' => 'cashless'
     ],
     [
-        'name' => 'گیشه',
+        'name' => '2گیشه',
         'id' => 'boxOffice'
     ],
     [
-        'name' => 'گیشه 2',
+        'name' => 'گیشه',
         'id' => 'ticketOffice'
     ],
     [
