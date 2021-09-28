@@ -1419,7 +1419,8 @@ return [
                 'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
                 'sub_business_config_tag_trees'=>'ذخیره تنظیمات اولیه سازمان',
                 'business-tags'=>'تگ‌های کسب‌وکار',
-                'action_unarchive'=>'بازیابی اکشن'
+                'action_unarchive'=>'بازیابی اکشن',
+                'role_manage_archive_lists'=>'لیست مدیریتی آرشیو نقش‌ها'
             ]
         ]
     ]
