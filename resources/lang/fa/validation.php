@@ -431,6 +431,8 @@ return [
         'billNumber'=>'شماره فاکتور',
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
+        'refresh_token' => 'رفرش توکن',
+        'codeLength' => 'طول کد'
     ]
 
 ];
