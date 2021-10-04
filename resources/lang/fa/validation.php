@@ -428,7 +428,7 @@ return [
         'enalbe.' => 'وضعیت انتشار',
         'actions' => 'اکشن‌ها',
         'contentDescription' => 'توضیحات مدیریتی',
-        'billNumber'=>'شماره فاکتور',
+        'billNumber'=>'شماره فاکتور',   
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
         'refresh_token' => 'رفرش توکن',

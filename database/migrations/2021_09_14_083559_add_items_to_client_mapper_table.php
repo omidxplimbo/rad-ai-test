@@ -4,13 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+
 class AddItemsToClientMapperTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
         Schema::table('client_mapper', function (Blueprint $table) {
@@ -26,8 +23,7 @@ class AddItemsToClientMapperTable extends Migration
      */
     public function down()
     {
-        Schema::table('client_mapper', function (Blueprint $table) {
-            //
-        });
+        //
     }
+
 }
