@@ -425,9 +425,10 @@ return [
         'title' => 'عنوان',
         'tags' => 'تگ‌ها',
         'tag'=>'تگ',
-        'enalbe.'=>'وضعیت انتشار',
+        'enable.'=>'وضعیت انتشار',
         'actions'=>'اکشن‌ها',
-        'contentDescription' => 'توضیحات مدیریتی'
+        'contentDescription' => 'توضیحات مدیریتی',
+        'qrPrintType'=>'نوع تنظیمات چاپ qr'
     ]
 
 ];
