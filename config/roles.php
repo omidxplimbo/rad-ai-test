@@ -5,6 +5,10 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
 
+        'contentTypePermission' =>
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [
 
         ],
@@ -1443,11 +1447,11 @@ return [
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
                 'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
                 'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'business_tag_store' => 'ذخیره تگ‌های کسب‌وکار',
@@ -1464,6 +1468,7 @@ return [
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
+                'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول'
             ]
         ]
     ]
