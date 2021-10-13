@@ -721,7 +721,12 @@ return [
             'blockcredit_increase_credit',
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credi',
             'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
-            'client_mapper_update'
+            'client_mapper_update',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
+            'ticket_templates_list',
+            'ticket_templates_update',
+
 
         ],
         'translate' => [
@@ -1436,6 +1441,7 @@ return [
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'by_draft_unique_id' => 'دریافت پیش‌نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
                 'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
@@ -1451,10 +1457,13 @@ return [
                 'product_add_publish' => 'ایجاد و تعیین وضعیت انتشار محصول',
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
-                'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
-                'sub_business_config_tag_trees'=>'ذخیره تنظیمات اولیه سازمان',
-                'business-tags'=>'تگ‌های کسب‌وکار',
-                'action_unarchive'=>'بازیابی اکشن'
+                'ticket_print_log' => 'نمایش تعداد چاپ بلیت',
+                'sub_business_config_tag_trees' => 'ذخیره تنظیمات اولیه سازمان',
+                'business-tags' => 'تگ‌های کسب‌وکار',
+                'action_unarchive' => 'بازیابی اکشن',
+                'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
+                'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
+                'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
             ]
         ]
     ]
