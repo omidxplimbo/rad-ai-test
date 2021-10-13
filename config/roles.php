@@ -372,7 +372,6 @@ return [
             'Core\Packages\service\src\controllers\ServicePackageController@options',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@content',
-            'Core\Packages\service_set\src\controllers\ServiceSetPackageController@lists',
             'sub_business_parent_subs',
             'sub_business_store',
             'sub_business_installation',
