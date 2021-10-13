@@ -424,10 +424,11 @@ return [
         'cmsTitle' => 'توضیحات پنل',
         'title' => 'عنوان',
         'tags' => 'تگ‌ها',
-        'tag'=>'تگ',
-        'enalbe.'=>'وضعیت انتشار',
-        'actions'=>'اکشن‌ها',
-        'contentDescription' => 'توضیحات مدیریتی'
+        'tag' => 'تگ',
+        'actions' => 'اکشن‌ها',
+        'contentDescription' => 'توضیحات مدیریتی',
+        'orderBy' => 'ترتيب نمايش',
+        'orderDirection' => 'ترتیب صعودی/نزولی'
     ]
 
 ];
