@@ -398,7 +398,6 @@ return [
             'Core\Packages\role\src\controllers\RolePackageController@listsAll',
             'service_lists_options',
             'Core\Packages\service\src\controllers\ServicePackageController@options',
-            'service_product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@content',
             'service_set_lists',
