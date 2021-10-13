@@ -426,13 +426,15 @@ return [
         'tags' => 'تگ‌ها',
         'tag' => 'تگ',
         'enalbe.' => 'وضعیت انتشار',
-        'actions' => 'اکشن‌ها',
-        'contentDescription' => 'توضیحات مدیریتی',
         'billNumber'=>'شماره فاکتور',   
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
         'refresh_token' => 'رفرش توکن',
-        'codeLength' => 'طول کد'
+        'codeLength' => 'طول کد',
+        'actions' => 'اکشن‌ها',
+        'contentDescription' => 'توضیحات مدیریتی',
+        'orderBy' => 'ترتيب نمايش',
+        'orderDirection' => 'ترتیب صعودی/نزولی'
     ]
 
 ];
