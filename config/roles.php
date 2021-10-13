@@ -696,6 +696,9 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
             'ticket_templates_list',
             'ticket_templates_update',
+            "Cms\Packages\business_level\src\controllers\BusinessLevelPackageController@store",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+            'Cms\Packages\ticket\src\controllers\TicketPackageController@excel_export',
 
 
         ],
