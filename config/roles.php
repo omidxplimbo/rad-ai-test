@@ -372,7 +372,6 @@ return [
             'Core\Packages\service\src\controllers\ServicePackageController@options',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@content',
-            'Core\Packages\service_set\src\controllers\ServiceSetPackageController@lists',
             'sub_business_parent_subs',
             'sub_business_store',
             'sub_business_installation',
@@ -697,6 +696,9 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
             'ticket_templates_list',
             'ticket_templates_update',
+            "Cms\Packages\business_level\src\controllers\BusinessLevelPackageController@store",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+            'Cms\Packages\ticket\src\controllers\TicketPackageController@excel_export',
 
 
         ],
