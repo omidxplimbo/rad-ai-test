@@ -1310,7 +1310,7 @@ return [
 
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
-                'service_active_deactive_sans' => 'فعال و غیرفعال کردن سانس',
+                'service_sans_status' => 'فعال و غیرفعال کردن سانس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب و کارهای فرزند یک کسب و کار والد',
