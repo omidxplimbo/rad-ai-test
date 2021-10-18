@@ -5,9 +5,7 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
 
-        'denyOnRoles' => [
-
-        ],
+        'denyOnRoles' => [],
         'action_actions' => [
             'lists',
             'store',
@@ -662,7 +660,7 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
             'service_product_list',
-//            'service_product_list_limited',
+            //            'service_product_list_limited',
             //'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
@@ -699,7 +697,20 @@ return [
             "Cms\Packages\business_level\src\controllers\BusinessLevelPackageController@store",
             "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
             'Cms\Packages\ticket\src\controllers\TicketPackageController@excel_export',
-
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists_items",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@store",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@active",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@deactive",
+            "Cms\Packages\\ticket\src\controllers\TicketPackageController@excel_export",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@templates",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@homat_list",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@fields",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@lists",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@store",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
 
         ],
         'translate' => [
@@ -1416,11 +1427,11 @@ return [
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
                 'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
                 'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'business_tag_store' => 'ذخیره تگ‌های کسب‌وکار',
@@ -1433,10 +1444,10 @@ return [
                 'ticket_print_log' => 'نمایش تعداد چاپ بلیت',
                 'sub_business_config_tag_trees' => 'ذخیره تنظیمات اولیه سازمان',
                 'business-tags' => 'تگ‌های کسب‌وکار',
-                'action_unarchive' => 'بازیابی اکشن',
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
+                'action_unarchive' => 'بازیابی اکشن'
             ]
         ]
     ]
