@@ -692,7 +692,23 @@ return [
             'blockcredit_increase_credit',
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credit',
             'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
-            'client_mapper_update'
+            'client_mapper_update',
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists_items",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@store",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@active",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@deactive",
+            "Cms\Packages\\ticket\src\controllers\TicketPackageController@excel_export",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@templates",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@homat_list",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@fields",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@lists",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@store",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+
+
 
         ],
         'translate' => [
@@ -1408,11 +1424,11 @@ return [
                 'by_draft_unique_id' => 'دریافت پیش‌نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
                 'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
                 'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'business_tag_store' => 'ذخیره تگ‌های کسب‌وکار',
@@ -1422,10 +1438,10 @@ return [
                 'product_add_publish' => 'ایجاد و تعیین وضعیت انتشار محصول',
                 'content_edit_publish' => 'ویرایش و تعیین وضعیت انتشار محتوا',
                 'content_add_publish' => 'ایجاد و تعیین وضعیت انتشار محتوا',
-                'ticket_print_log'=>'نمایش تعداد چاپ بلیت',
-                'sub_business_config_tag_trees'=>'ذخیره تنظیمات اولیه سازمان',
-                'business-tags'=>'تگ‌های کسب‌وکار',
-                'action_unarchive'=>'بازیابی اکشن'
+                'ticket_print_log' => 'نمایش تعداد چاپ بلیت',
+                'sub_business_config_tag_trees' => 'ذخیره تنظیمات اولیه سازمان',
+                'business-tags' => 'تگ‌های کسب‌وکار',
+                'action_unarchive' => 'بازیابی اکشن'
             ]
         ]
     ]
