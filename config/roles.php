@@ -4,7 +4,10 @@ return [
 
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
-
+        'contentTypePermission' =>
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [],
         'action_actions' => [
             'lists',
@@ -1447,7 +1450,11 @@ return [
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
-                'action_unarchive' => 'بازیابی اکشن'
+                'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
+                'action_unarchive' => 'بازیابی اکشن',
+                'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
+                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول'
+
             ]
         ]
     ]
