@@ -415,7 +415,27 @@ return [
         'emailCloseMessageBusiness' => 'ایمیل بستن فاکتور توسط سازمان',
         'roleName' => 'نام نقش',
         'entertainment' => 'محتوای سرگرمی',
-        'movie' => 'محتوای فیلم'
+        'movie' => 'محتوای فیلم',
+        'siteBackgrounds' => 'عکس پنل',
+        'neshanServicesApi' => 'ادرس سرویس نشان',
+        'neshanWebApi' => 'آدرس وب نشان',
+        'isProduction' => 'محیط پنل',
+        'apiAddress' => 'آدرس سرویس',
+        'cmsTitle' => 'توضیحات پنل',
+        'title' => 'عنوان',
+        'tags' => 'تگ‌ها',
+        'tag' => 'تگ',
+        'enalbe.' => 'وضعیت انتشار',
+        'billNumber'=>'شماره فاکتور',
+        'single' => 'تکی',
+        'qrPrintType' => 'نوع تنظیمات چاپ qr',
+        'refresh_token' => 'رفرش توکن',
+        'codeLength' => 'طول کد',
+        'actions' => 'اکشن‌ها',
+        'contentDescription' => 'توضیحات مدیریتی',
+        'orderBy' => 'ترتيب نمايش',
+        'orderDirection' => 'ترتیب صعودی/نزولی',
+        'excludeObject'=>'نمایش خروجی به شکل آرایه‌ای'
     ]
 
 ];

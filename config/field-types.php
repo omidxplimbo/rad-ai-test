@@ -248,8 +248,8 @@ return [
             'type' => 'DateTime',
             'size' => [
                 'single' => [
-                    'userSize' => 15, // bytes
-                    'fieldSize' => 45, // bytes
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
@@ -329,7 +329,33 @@ return [
                     'fieldSize' => 0, // bytes
                 ],
             ]
-        ]
+        ],
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TextArea',
+            'size' => [
+                'single' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 0, // bytes
+                    'fieldSize' => 0, // bytes
+                ],
+            ],
+        ],
     ],
     'BARCODE_TYPE' => [
         [
