@@ -33,7 +33,9 @@ return [
             'edit_publish',
             'draft_update',
             'undraft',
-            'comments'
+            'comments',
+            'like_lists',
+            'dislike_lists'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -784,6 +786,8 @@ return [
                 'biz_product_edit' => 'نمایش فرم ویرایش محصولات کسب و کار',
                 'biz_product_update' => 'ویرایش محصولات کسب و کار',
                 'posts' => 'پست برای کسب و کار',
+                'like_lists'=>'لیست علاقه مندی ها',
+                'dislike_lists'=>'لیست بدون علاقه مندی ها',
                 'comment_post_lists' => 'لیست نظر‌های پست‌های مربوط به کسب و کار',
                 'comment_post_store' => 'ذخیره پست برای کسب و کار',
                 'comment_comment_post_store' => 'ذخیره نظر برای نظر‌های پست کسب و کار',
