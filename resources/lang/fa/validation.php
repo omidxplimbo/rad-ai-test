@@ -423,6 +423,7 @@ return [
         'apiAddress' => 'آدرس سرویس',
         'cmsTitle' => 'توضیحات پنل',
         'title' => 'عنوان',
+        'contentDescription' => 'توضیحات مدیریتی',
         'tags' => 'تگ‌ها',
         'tag' => 'تگ',
         'enalbe.' => 'وضعیت انتشار',
