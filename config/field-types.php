@@ -340,7 +340,7 @@ return [
                 'multiple' => [
                     'userSize' => 0, // bytes
                     'fieldSize' => 0, // bytes
-                ],
+                ]
             ],
         ],
         [
@@ -353,8 +353,8 @@ return [
                 'multiple' => [
                     'userSize' => 0, // bytes
                     'fieldSize' => 0, // bytes
-                ],
-            ],
+                ]
+            ]
         ],
     ],
     'BARCODE_TYPE' => [
