@@ -716,7 +716,8 @@ return [
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
             "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
-
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
+            'sub_business_update_token'
         ],
         'translate' => [
             'pages' => [
@@ -816,8 +817,8 @@ return [
                 'biz_product_edit' => 'نمایش فرم ویرایش محصولات کسب و کار',
                 'biz_product_update' => 'ویرایش محصولات کسب و کار',
                 'posts' => 'پست برای کسب و کار',
-                'like_lists'=>'لیست علاقه مندی ها',
-                'dislike_lists'=>'لیست بدون علاقه مندی ها',
+                'like_lists' => 'لیست علاقه مندی ها',
+                'dislike_lists' => 'لیست بدون علاقه مندی ها',
                 'comment_post_lists' => 'لیست نظر‌های پست‌های مربوط به کسب و کار',
                 'comment_post_store' => 'ذخیره پست برای کسب و کار',
                 'comment_comment_post_store' => 'ذخیره نظر برای نظر‌های پست کسب و کار',
@@ -1457,8 +1458,8 @@ return [
                 'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
-                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول'
-
+                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
+                'sub_business_update_token' => 'ویرایش توکن سازمان'
             ]
         ]
     ]
