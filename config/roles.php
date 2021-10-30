@@ -1245,6 +1245,8 @@ return [
                 'product_manage_all' => 'لیست مدیریتی محصولات سازمان',
                 'product_manage_archive_all' => 'لیست مدیریتی محصولات آرشیو شده سازمان',
                 'product_manage_archive_lists' => 'لیست مدیریتی محصولات آرشیو شده خدمت‌دهنده',
+                'product_manage_archive_store' => 'آرشیو کردن مدیریتی محصولات',
+                'product_manage_unarchive' => 'بازیابی مدیریتی محصولات',
                 'product_publish' => 'انتشار محصول',
                 'product_unpublish' => 'عدم انتشار محصول',
                 'product_archive_lists' => 'لیست محصولات آرشیو شده',
