@@ -34,6 +34,8 @@ return [
             'draft_update' => 'Core\Packages\content\src\controllers\ContentPackageController@draft_update',
             'undraft' => 'Core\Packages\content\src\controllers\ContentPackageController@undraft',
             'comments' => 'Core\Packages\content\src\controllers\ContentPackageController@getComments',
+            'like_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@like_list',
+            'dislike_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@dislike_list',
         ],
         'productActions' => [
             'lists' => 'Core\Packages\product\src\controllers\ProductController@lists_by_unique_id',
@@ -1462,7 +1464,8 @@ return [
                 'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
-                'sub_business_update_token' => 'ویرایش توکن سازمان'
+                'sub_business_update_token' => 'ویرایش توکن سازمان',
+                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف'
             ]
         ]
     ]
