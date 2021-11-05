@@ -75,7 +75,9 @@ return [
             'add_publish',
             'edit_publish',
             'undraft',
-            'comments'
+            'comments',
+            'like_lists',
+            'dislike_lists'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -714,7 +716,8 @@ return [
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
             "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
-
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
+            'sub_business_update_token'
         ],
         'translate' => [
             'pages' => [
@@ -814,6 +817,8 @@ return [
                 'biz_product_edit' => 'نمایش فرم ویرایش محصولات کسب و کار',
                 'biz_product_update' => 'ویرایش محصولات کسب و کار',
                 'posts' => 'پست برای کسب و کار',
+                'like_lists' => 'لیست علاقه مندی ها',
+                'dislike_lists' => 'لیست بدون علاقه مندی ها',
                 'comment_post_lists' => 'لیست نظر‌های پست‌های مربوط به کسب و کار',
                 'comment_post_store' => 'ذخیره پست برای کسب و کار',
                 'comment_comment_post_store' => 'ذخیره نظر برای نظر‌های پست کسب و کار',
@@ -1131,6 +1136,7 @@ return [
                 'captcha_check' => 'چک کردن کپچا',
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
+                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
 
@@ -1241,6 +1247,8 @@ return [
                 'product_manage_all' => 'لیست مدیریتی محصولات سازمان',
                 'product_manage_archive_all' => 'لیست مدیریتی محصولات آرشیو شده سازمان',
                 'product_manage_archive_lists' => 'لیست مدیریتی محصولات آرشیو شده خدمت‌دهنده',
+                'product_manage_archive_store' => 'آرشیو کردن مدیریتی محصولات',
+                'product_manage_unarchive' => 'بازیابی مدیریتی محصولات',
                 'product_publish' => 'انتشار محصول',
                 'product_unpublish' => 'عدم انتشار محصول',
                 'product_archive_lists' => 'لیست محصولات آرشیو شده',
@@ -1453,8 +1461,8 @@ return [
                 'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
-                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول'
-
+                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
+                'sub_business_update_token' => 'ویرایش توکن سازمان'
             ]
         ]
     ]
