@@ -859,6 +859,7 @@ return [
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب و کار اعتبار دهنده',
                 'dealer_product_permission' => 'افزودن یا غیر فعال کردن مجوز فروش محصول',
+                'dealer_product_permission_lists' => 'لیست محصولات دارای مجوز فروش',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
                 'user_lists' => 'لیست کاربران',
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
