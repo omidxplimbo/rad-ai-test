@@ -1465,7 +1465,8 @@ return [
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
                 'sub_business_update_token' => 'ویرایش توکن سازمان',
-                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف'
+                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف',
+                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار'
             ]
         ]
     ]
