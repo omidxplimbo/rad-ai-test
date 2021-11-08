@@ -34,6 +34,8 @@ return [
             'draft_update' => 'Core\Packages\content\src\controllers\ContentPackageController@draft_update',
             'undraft' => 'Core\Packages\content\src\controllers\ContentPackageController@undraft',
             'comments' => 'Core\Packages\content\src\controllers\ContentPackageController@getComments',
+            'like_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@like_list',
+            'dislike_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@dislike_list',
         ],
         'productActions' => [
             'lists' => 'Core\Packages\product\src\controllers\ProductController@lists_by_unique_id',
@@ -856,6 +858,7 @@ return [
                 'dealer_enable' => 'فعال کردن اعتبار',
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب و کار اعتبار دهنده',
+                'dealer_product_permission' => 'افزودن یا غیر فعال کردن مجوز فروش محصول',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
                 'user_lists' => 'لیست کاربران',
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
@@ -1463,7 +1466,9 @@ return [
                 'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
-                'sub_business_update_token' => 'ویرایش توکن سازمان'
+                'sub_business_update_token' => 'ویرایش توکن سازمان',
+                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف',
+                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار'
             ]
         ]
     ]
