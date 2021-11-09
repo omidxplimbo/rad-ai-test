@@ -36,6 +36,7 @@ return [
             'comments' => 'Core\Packages\content\src\controllers\ContentPackageController@getComments',
             'like_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@like_list',
             'dislike_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@dislike_list',
+            'editable_status' => 'Core\Packages\content\src\controllers\ContentPackageController@editable_by_unique_id',
         ],
         'productActions' => [
             'lists' => 'Core\Packages\product\src\controllers\ProductController@lists_by_unique_id',
@@ -79,7 +80,8 @@ return [
             'undraft',
             'comments',
             'like_lists',
-            'dislike_lists'
+            'dislike_lists',
+            'editable_status'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -1468,7 +1470,9 @@ return [
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
                 'sub_business_update_token' => 'ویرایش توکن سازمان',
                 'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف',
-                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار'
+                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار',
+                'editable_status' => 'وضعیت ویرایش',
+                'content_editable_status' => 'وضعیت ویرایش محتوا',
             ]
         ]
     ]
