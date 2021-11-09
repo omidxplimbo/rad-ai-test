@@ -441,7 +441,11 @@ return [
         'attValue' => 'لیست مقدار مشخصه‌ها',
         'attTemplateCode' => 'کد دسته مشخصه محصول',
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
-        'editable' => 'وضعیت ویرایش'
+        'editable' => 'وضعیت ویرایش',
+        'serviceIds'=>'شناسه خدمت',
+        'userSalePermittedCount'=>'تعداد مجاز فروش برای هر کاربر',
+        'userSalePermittedInterval'=>'بازه مجاز فروش برای هر کاربر',
+        'checkGender'=>'وضعیت بررسی جنسیت در فاکتور',
     ]
 
 ];
