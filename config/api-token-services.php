@@ -71,4 +71,5 @@ return [
     'sub_business_config_panel',
     'sub_business_config_sub',
     'dealer_product_permission',
+    'product_dealer_lists',
 ];

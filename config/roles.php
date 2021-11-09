@@ -1260,6 +1260,7 @@ return [
                 'product_archive_lists' => 'لیست محصولات آرشیو شده',
                 'product_archive_store' => 'آرشیو کردن محصول',
                 'product_unarchive' => 'بازیابی محصول',
+                'product_dealer_lists' => 'لیست محصولات مارکت',
                 'subproduct_update' => 'ویرایش زیرمحصول',
                 'subproduct_store' => 'ذحیره زیرمحصول',
                 'subproduct_lists' => 'لیست زیرمحصولات یک محصول',
