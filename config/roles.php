@@ -58,6 +58,7 @@ return [
             'edit_publish' => 'Core\Packages\product\src\controllers\ProductController@addAndPublishUpdate',
             // 'undraft' =>//'Core\Packages\product\src\controllers\ProductController@undraft',
             // 'comments' =>//'Core\Packages\product\src\controllers\ProductController@comments',
+            'editable_status' => 'Core\Packages\product\src\controllers\ProductController@editable_by_unique_id',
         ],
         'actions' => [
             'lists',
@@ -1474,6 +1475,7 @@ return [
                 'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار',
                 'editable_status' => 'وضعیت ویرایش',
                 'content_editable_status' => 'وضعیت ویرایش محتوا',
+                'product_editable_status' => 'وضعیت ویرایش محصول'
             ]
         ]
     ]
