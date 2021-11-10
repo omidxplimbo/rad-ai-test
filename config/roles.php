@@ -855,7 +855,7 @@ return [
                 'business_follows' => 'دنبال کردن کسب و کار',
                 'business_rates' => ' امتیاز دادن کسب و کار',
                 'business_followings' => 'دنبال کنندگان کسب و کار',
-                'dealer_lists' => 'لیست اعتبار دهنده',
+                'dealer_lists' => 'لیست کسب و کارهای واسط',
                 'dealer_store' => 'ذخیره اعتبار دهنده',
                 'dealer_enable' => 'فعال کردن اعتبار',
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
