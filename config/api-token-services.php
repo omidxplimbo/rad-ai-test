@@ -69,5 +69,9 @@ return [
     'sub_business_parents',
     'sub_business_config',
     'sub_business_config_panel',
-    'sub_business_config_sub'
+    'sub_business_config_sub',
+    'dealer_product_permission',
+    'dealer_product_permission_lists',
+    'dealer_lists',
+    'product_dealer_lists',
 ];

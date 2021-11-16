@@ -4,10 +4,11 @@ return [
 
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
-
-        'denyOnRoles' => [
-
-        ],
+        'contentTypePermission' =>
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
+        'denyOnRoles' => [],
         'action_actions' => [
             'lists',
             'store',
@@ -33,6 +34,9 @@ return [
             'draft_update' => 'Core\Packages\content\src\controllers\ContentPackageController@draft_update',
             'undraft' => 'Core\Packages\content\src\controllers\ContentPackageController@undraft',
             'comments' => 'Core\Packages\content\src\controllers\ContentPackageController@getComments',
+            'like_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@like_list',
+            'dislike_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@dislike_list',
+            'editable_status' => 'Core\Packages\content\src\controllers\ContentPackageController@editable_by_unique_id',
         ],
         'productActions' => [
             'lists' => 'Core\Packages\product\src\controllers\ProductController@lists_by_unique_id',
@@ -54,6 +58,7 @@ return [
             'edit_publish' => 'Core\Packages\product\src\controllers\ProductController@addAndPublishUpdate',
             // 'undraft' =>//'Core\Packages\product\src\controllers\ProductController@undraft',
             // 'comments' =>//'Core\Packages\product\src\controllers\ProductController@comments',
+            'editable_status' => 'Core\Packages\product\src\controllers\ProductController@editable_by_unique_id',
         ],
         'actions' => [
             'lists',
@@ -74,7 +79,10 @@ return [
             'add_publish',
             'edit_publish',
             'undraft',
-            'comments'
+            'comments',
+            'like_lists',
+            'dislike_lists',
+            'editable_status'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -372,7 +380,6 @@ return [
             'Core\Packages\service\src\controllers\ServicePackageController@options',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@content',
-            'Core\Packages\service_set\src\controllers\ServiceSetPackageController@lists',
             'sub_business_parent_subs',
             'sub_business_store',
             'sub_business_installation',
@@ -662,7 +669,8 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@store',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
-//            'service_product_list_limited',
+            'service_product_list',
+            //            'service_product_list_limited',
             //'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
@@ -696,8 +704,25 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
             'ticket_templates_list',
             'ticket_templates_update',
-
-
+            "Cms\Packages\business_level\src\controllers\BusinessLevelPackageController@store",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+            'Cms\Packages\ticket\src\controllers\TicketPackageController@excel_export',
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists_items",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@store",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@active",
+            "Cms\Packages\\voucher\src\controllers\VoucherPackageController@deactive",
+            "Cms\Packages\\ticket\src\controllers\TicketPackageController@excel_export",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@templates",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@homat_list",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@fields",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@lists",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@store",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
+            "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
+            'sub_business_update_token'
         ],
         'translate' => [
             'pages' => [
@@ -797,6 +822,8 @@ return [
                 'biz_product_edit' => 'نمایش فرم ویرایش محصولات کسب و کار',
                 'biz_product_update' => 'ویرایش محصولات کسب و کار',
                 'posts' => 'پست برای کسب و کار',
+                'like_lists' => 'لیست علاقه مندی ها',
+                'dislike_lists' => 'لیست بدون علاقه مندی ها',
                 'comment_post_lists' => 'لیست نظر‌های پست‌های مربوط به کسب و کار',
                 'comment_post_store' => 'ذخیره پست برای کسب و کار',
                 'comment_comment_post_store' => 'ذخیره نظر برای نظر‌های پست کسب و کار',
@@ -829,11 +856,13 @@ return [
                 'business_follows' => 'دنبال کردن کسب و کار',
                 'business_rates' => ' امتیاز دادن کسب و کار',
                 'business_followings' => 'دنبال کنندگان کسب و کار',
-                'dealer_lists' => 'لیست اعتبار دهنده',
+                'dealer_lists' => 'لیست کسب و کارهای واسط',
                 'dealer_store' => 'ذخیره اعتبار دهنده',
                 'dealer_enable' => 'فعال کردن اعتبار',
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب و کار اعتبار دهنده',
+                'dealer_product_permission' => 'افزودن یا غیر فعال کردن مجوز فروش محصول',
+                'dealer_product_permission_lists' => 'لیست محصولات دارای مجوز فروش',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
                 'user_lists' => 'لیست کاربران',
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
@@ -1114,6 +1143,7 @@ return [
                 'captcha_check' => 'چک کردن کپچا',
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
+                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
 
@@ -1224,11 +1254,14 @@ return [
                 'product_manage_all' => 'لیست مدیریتی محصولات سازمان',
                 'product_manage_archive_all' => 'لیست مدیریتی محصولات آرشیو شده سازمان',
                 'product_manage_archive_lists' => 'لیست مدیریتی محصولات آرشیو شده خدمت‌دهنده',
+                'product_manage_archive_store' => 'آرشیو کردن مدیریتی محصولات',
+                'product_manage_unarchive' => 'بازیابی مدیریتی محصولات',
                 'product_publish' => 'انتشار محصول',
                 'product_unpublish' => 'عدم انتشار محصول',
                 'product_archive_lists' => 'لیست محصولات آرشیو شده',
                 'product_archive_store' => 'آرشیو کردن محصول',
                 'product_unarchive' => 'بازیابی محصول',
+                'product_dealer_lists' => 'لیست محصولات مارکت',
                 'subproduct_update' => 'ویرایش زیرمحصول',
                 'subproduct_store' => 'ذحیره زیرمحصول',
                 'subproduct_lists' => 'لیست زیرمحصولات یک محصول',
@@ -1418,11 +1451,11 @@ return [
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
                 'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
-                'sub_business_role_lists'=>'لیست مدیریتی سازمان‌ها',
-                'sub_business_role_store'=>'تخصیص نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_edit'=>'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
-                'sub_business_role_unpublish'=>'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
-                'sub_business_role_publish'=>'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
+                'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری سازمان',
+                'sub_business_role_unpublish' => 'غیرفعال کردن نقش کسب‌‌وکاری سازمان',
+                'sub_business_role_publish' => 'فعال‌ کردن نقش کسب‌‌وکاری سازمان',
                 'role_manage_all_lists' => 'لیست مدیریتی نقش ها',
                 'sub_business_get_sub' => 'فرم نمایش کسب‌وکار سازمان',
                 'business_tag_store' => 'ذخیره تگ‌های کسب‌وکار',
@@ -1435,10 +1468,19 @@ return [
                 'ticket_print_log' => 'نمایش تعداد چاپ بلیت',
                 'sub_business_config_tag_trees' => 'ذخیره تنظیمات اولیه سازمان',
                 'business-tags' => 'تگ‌های کسب‌وکار',
-                'action_unarchive' => 'بازیابی اکشن',
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
+                'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
+                'action_unarchive' => 'بازیابی اکشن',
+                'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
+                'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
+                'sub_business_update_token' => 'ویرایش توکن سازمان',
+                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف',
+                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار',
+                'editable_status' => 'وضعیت ویرایش',
+                'content_editable_status' => 'وضعیت ویرایش محتوا',
+                'product_editable_status' => 'وضعیت ویرایش محصول'
             ]
         ]
     ]

@@ -423,18 +423,25 @@ return [
         'apiAddress' => 'آدرس سرویس',
         'cmsTitle' => 'توضیحات پنل',
         'title' => 'عنوان',
+        'contentDescription' => 'توضیحات مدیریتی',
         'tags' => 'تگ‌ها',
         'tag' => 'تگ',
         'enalbe.' => 'وضعیت انتشار',
-        'billNumber'=>'شماره فاکتور',   
+        'billNumber' => 'شماره فاکتور',
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
         'refresh_token' => 'رفرش توکن',
         'codeLength' => 'طول کد',
         'actions' => 'اکشن‌ها',
-        'contentDescription' => 'توضیحات مدیریتی',
         'orderBy' => 'ترتيب نمايش',
-        'orderDirection' => 'ترتیب صعودی/نزولی'
+        'orderDirection' => 'ترتیب صعودی/نزولی',
+        'excludeObject' => 'نمایش خروجی به شکل آرایه‌ای',
+        'rootName' => 'نام دسته‌بندی پیش‌فرض',
+        'attCode' => 'لیست کد مشخصه‌های محصول بر اساس دسته مشخصه یا گروه محصول',
+        'attValue' => 'لیست مقدار مشخصه‌ها',
+        'attTemplateCode' => 'کد دسته مشخصه محصول',
+        'root' => 'شناسه دسته‌بندی پیش‌فرض',
+        'editable' => 'وضعیت ویرایش'
     ]
 
 ];
