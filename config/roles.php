@@ -1484,7 +1484,10 @@ return [
                 'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار',
                 'editable_status' => 'وضعیت ویرایش',
                 'content_editable_status' => 'وضعیت ویرایش محتوا',
-                'product_editable_status' => 'وضعیت ویرایش محصول'
+                'product_editable_status' => 'وضعیت ویرایش محصول',
+                'content_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محتوا',
+                'product_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محصول',
+                'service_set_manage_lists' => 'لیست مدیریتی ساعت‌ سانس‌ها'
             ]
         ]
     ]
