@@ -34,6 +34,9 @@ return [
             'draft_update' => 'Core\Packages\content\src\controllers\ContentPackageController@draft_update',
             'undraft' => 'Core\Packages\content\src\controllers\ContentPackageController@undraft',
             'comments' => 'Core\Packages\content\src\controllers\ContentPackageController@getComments',
+            'like_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@like_list',
+            'dislike_lists' => 'Core\Packages\content\src\controllers\ContentPackageController@dislike_list',
+            'editable_status' => 'Core\Packages\content\src\controllers\ContentPackageController@editable_by_unique_id',
         ],
         'productActions' => [
             'lists' => 'Core\Packages\product\src\controllers\ProductController@lists_by_unique_id',
@@ -55,6 +58,7 @@ return [
             'edit_publish' => 'Core\Packages\product\src\controllers\ProductController@addAndPublishUpdate',
             // 'undraft' =>//'Core\Packages\product\src\controllers\ProductController@undraft',
             // 'comments' =>//'Core\Packages\product\src\controllers\ProductController@comments',
+            'editable_status' => 'Core\Packages\product\src\controllers\ProductController@editable_by_unique_id',
         ],
         'actions' => [
             'lists',
@@ -77,7 +81,8 @@ return [
             'undraft',
             'comments',
             'like_lists',
-            'dislike_lists'
+            'dislike_lists',
+            'editable_status'
         ],
         'merged' => [],
         'denyAccessChecker' => [
@@ -851,11 +856,13 @@ return [
                 'business_follows' => 'دنبال کردن کسب و کار',
                 'business_rates' => ' امتیاز دادن کسب و کار',
                 'business_followings' => 'دنبال کنندگان کسب و کار',
-                'dealer_lists' => 'لیست اعتبار دهنده',
+                'dealer_lists' => 'لیست کسب و کارهای واسط',
                 'dealer_store' => 'ذخیره اعتبار دهنده',
                 'dealer_enable' => 'فعال کردن اعتبار',
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب و کار اعتبار دهنده',
+                'dealer_product_permission' => 'افزودن یا غیر فعال کردن مجوز فروش محصول',
+                'dealer_product_permission_lists' => 'لیست محصولات دارای مجوز فروش',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
                 'user_lists' => 'لیست کاربران',
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
@@ -1254,6 +1261,7 @@ return [
                 'product_archive_lists' => 'لیست محصولات آرشیو شده',
                 'product_archive_store' => 'آرشیو کردن محصول',
                 'product_unarchive' => 'بازیابی محصول',
+                'product_dealer_lists' => 'لیست محصولات مارکت',
                 'subproduct_update' => 'ویرایش زیرمحصول',
                 'subproduct_store' => 'ذحیره زیرمحصول',
                 'subproduct_lists' => 'لیست زیرمحصولات یک محصول',
@@ -1462,7 +1470,12 @@ return [
                 'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
-                'sub_business_update_token' => 'ویرایش توکن سازمان'
+                'sub_business_update_token' => 'ویرایش توکن سازمان',
+                'voucher_get_products' => 'دریافت لیست محصولات بن تخفیف',
+                'voucher_usage_lists' => 'دریافت لیست مصرف بن‌های کسب‌وکار',
+                'editable_status' => 'وضعیت ویرایش',
+                'content_editable_status' => 'وضعیت ویرایش محتوا',
+                'product_editable_status' => 'وضعیت ویرایش محصول'
             ]
         ]
     ]
