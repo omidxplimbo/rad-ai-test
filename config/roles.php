@@ -1059,6 +1059,7 @@ return [
                 'service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
                 'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
+                'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت دهنده',
                 'service_lists_options' => 'سرویس‌ها در فرم',
                 'service_store' => 'ذخیره سرویس‌',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
