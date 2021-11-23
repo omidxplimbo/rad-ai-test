@@ -1062,6 +1062,8 @@ return [
                 'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت دهنده',
                 'service_lists_manage' => 'لیست سرویس‌های مدیریتی',
                 'service_edit_manage' => 'دریافت اطلاعات سرویس مدیریتی',
+                'service_enable_lists' => 'لیست سرویس‌های کاربر نهایی',
+                'service_edit_enable' => 'دریافت اطلاعات سرویس کاربر نهایی',
                 'service_lists_options' => 'سرویس‌ها در فرم',
                 'service_store' => 'ذخیره سرویس‌',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
