@@ -1489,7 +1489,11 @@ return [
                 'product_editable_status' => 'وضعیت ویرایش محصول',
                 'content_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محتوا',
                 'product_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محصول',
-                'service_set_manage_lists' => 'لیست مدیریتی ساعت‌ سانس‌ها'
+                'service_set_manage_lists' => 'لیست مدیریتی ساعت‌ سانس‌ها',
+                'service_archive' => 'آرشیو کردن سرویس‌',
+                'service_unarchive' => 'بازیابی سرویس‌',
+                'service_manage_archive' => 'آرشیو کردن مدیریتی سرویس',
+                'service_manage_unarchive' => 'بازیابی مدیریتی سرویس',
             ]
         ]
     ]
