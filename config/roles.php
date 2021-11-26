@@ -1496,6 +1496,8 @@ return [
                 'service_unarchive' => 'بازیابی سرویس‌',
                 'service_manage_archive' => 'آرشیو کردن مدیریتی سرویس',
                 'service_manage_unarchive' => 'بازیابی مدیریتی سرویس',
+                'service_archive_lists'=>'لیست آرشیو سرویس‌ها',
+                'service_manage_archive_lists'=>'لیست آرشیو مدیریتی سرویس‌ها',
             ]
         ]
     ]
