@@ -263,8 +263,8 @@ return [
             'type' => 'Map',
             'size' => [
                 'single' => [
-                    'userSize' => 20, // bytes
-                    'fieldSize' => 50, // bytes
+                    'userSize' => 42, // bytes
+                    'fieldSize' => 72, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
