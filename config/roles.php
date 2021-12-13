@@ -1067,6 +1067,8 @@ return [
                 'service_excel_export' => 'خروجی Excel سرویس‌ها',
                 'service_edit' => 'نمایش فرم ویرایش سرویس‌',
                 'service_update' => 'ویرایش سرویس',
+                'service_enable' => 'فعال کردن سرویس',
+                'service_disable' => 'غیر فعال کردن سرویس',
                 'vouchers' => 'کد تخفیف',
                 'voucher_lists' => 'لیست کد تخفیف',
                 'voucher_lists_items' => 'لیست کد تخفیف جهت اعمال',
