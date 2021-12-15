@@ -1058,10 +1058,16 @@ return [
                 'service_set_lists' => 'لیست ساعت سانس‌ها',
                 'service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
+                'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
+                'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت دهنده',
+                'service_lists_manage' => 'لیست سرویس‌های مدیریتی',
+                'service_edit_manage' => 'دریافت اطلاعات سرویس مدیریتی',
+                'service_enable_lists' => 'لیست سرویس‌های کاربر نهایی',
+                'service_edit_enable' => 'دریافت اطلاعات سرویس کاربر نهایی',
                 'service_lists_options' => 'سرویس‌ها در فرم',
                 'service_store' => 'ذخیره سرویس‌',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
-                'service_active_deactive_section' => 'فعال و غیرفعال کردن جایگاه',
+
                 'service_store_percent' => 'ذخیره درصد تسهیم سرویس',
                 'service_delete_percent' => 'حذف درصد تسهیم سرویس',
                 'service_excel_export' => 'خروجی Excel سرویس‌ها',
@@ -1308,9 +1314,14 @@ return [
                 'service_add_section' => 'افزودن جایگاه',
                 'service_delete_section' => 'حذف جایگاه',
                 'service_update_section' => 'ویرایش جایگاه',
+                'service_sans_section_status' => 'فعال و غیرفعال کردن جایگاه به ازای سانس',
+                'service_section_seats' => 'لیست صندلی های جایگاه',
+                'service_section_list' => 'لیست جایگاه های سرویس',
+                'service_update_section_seats' => 'ویرایش صندلی های جایگاه',
+
                 'service_add_price' => 'افزودن قیمت',
                 'service_update_price' => 'ویرایش قیمت',
-                'service_active_deactive_sans' => 'فعال و غیرفعال کردن سانس',
+                'service_sans_status' => 'فعال و غیرفعال کردن سانس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب و کارهای فرزند یک کسب و کار والد',
@@ -1480,6 +1491,13 @@ return [
                 'product_editable_status' => 'وضعیت ویرایش محصول',
                 'content_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محتوا',
                 'product_manage_editable_status' => 'تعیین وضعیت مدیریتی ویرایش محصول',
+                'service_set_manage_lists' => 'لیست مدیریتی ساعت‌ سانس‌ها',
+                'service_archive' => 'آرشیو کردن سرویس‌',
+                'service_unarchive' => 'بازیابی سرویس‌',
+                'service_manage_archive' => 'آرشیو کردن مدیریتی سرویس',
+                'service_manage_unarchive' => 'بازیابی مدیریتی سرویس',
+                'service_archive_lists'=>'لیست آرشیو سرویس‌ها',
+                'service_manage_archive_lists'=>'لیست آرشیو مدیریتی سرویس‌ها',
             ]
         ]
     ]
