@@ -23,4 +23,5 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@token_info',
     'Core\Packages\user\src\controllers\UserPackageController@refresh_token',
     'Core\Packages\user\src\controllers\UserPackageController@signature',
+
 ];
