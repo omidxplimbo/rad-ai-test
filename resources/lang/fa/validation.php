@@ -144,7 +144,7 @@ return [
     'attributes' => [
         'name' => 'نام',
         'description' => 'توضیحات',
-        'tagTrees' => 'تگ',
+        'tagTrees' => 'برچسب درختی',
         'link' => 'آدرس',
         'username' => 'نام کاربری',
         'email' => 'ایمیل',
