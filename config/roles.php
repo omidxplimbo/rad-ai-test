@@ -567,7 +567,7 @@ return [
             'Cms\Packages\terminal\src\controllers\TerminalPackageController@edit',
             'Cms\Packages\terminal\src\controllers\TerminalPackageController@update',
             'Cms\Packages\terminal\src\controllers\TerminalPackageController@edit',
-            'Cms\Packages\dealer\src\controllers\DealerPackageController@lists',
+//            'Cms\Packages\dealer\src\controllers\DealerPackageController@lists',
             'Cms\Packages\dealer\src\controllers\DealerPackageController@store',
             'Cms\Packages\dealer\src\controllers\DealerPackageController@enable',
             'Cms\Packages\dealer\src\controllers\DealerPackageController@disable',
