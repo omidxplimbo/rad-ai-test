@@ -729,6 +729,9 @@ return [
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
             'sub_business_update_token'
         ],
+        'apiVersions' => [
+            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
+        ],
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
