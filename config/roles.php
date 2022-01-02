@@ -740,7 +740,17 @@ return [
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
             "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
-            'sub_business_update_token'
+            'sub_business_update_token',
+            'service_enable_lists',
+            'Core\Packages\service\src\controllers\ServicePackageController@enable_lists',
+            'Core\Packages\services\src\controllers\ServicePackageController@enable_lists',
+            'Core\Packages\service\src\controllers\ServicePackageController@edit_enable',
+            'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
+            'service_edit_enable',
+            'cart_guest_store',
+            'Core\Packages\cart\src\controllers\CartPackageController@guest_store',
+            'v2_service_edit_enable',
+            'v2_service_enable_lists',
         ],
         'translate' => [
             'pages' => [
@@ -1555,10 +1565,11 @@ return [
                 'v2_service_manage_archive' => 'آرشیو کردن مدیریتی سرویس',
                 'service_manage_unarchive' => 'بازیابی مدیریتی سرویس',
                 'v2_service_manage_unarchive' => 'بازیابی مدیریتی سرویس',
-                'service_archive_lists'=>'لیست آرشیو سرویس‌ها',
-                'v2_service_archive_lists'=>'لیست آرشیو سرویس‌ها',
-                'service_manage_archive_lists'=>'لیست آرشیو مدیریتی سرویس‌ها',
-                'v2_service_manage_archive_lists'=>'لیست آرشیو مدیریتی سرویس‌ها',
+                'service_archive_lists' => 'لیست آرشیو سرویس‌ها',
+                'v2_service_archive_lists' => 'لیست آرشیو سرویس‌ها',
+                'service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
+                'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
+                'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض'
             ]
         ]
     ]
