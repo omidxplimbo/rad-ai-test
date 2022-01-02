@@ -4,11 +4,13 @@ namespace App\Console\Commands;
 
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
+use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class expireTickets extends Command
 {
+    use Dispatchable;
     private $maxLimits = 50 ;
 
     /**

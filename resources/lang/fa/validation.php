@@ -446,6 +446,7 @@ return [
         'userSalePermittedCount'=>'تعداد مجاز فروش برای هر کاربر',
         'userSalePermittedInterval'=>'بازه مجاز فروش برای هر کاربر',
         'checkGender'=>'وضعیت بررسی جنسیت در فاکتور',
+        'startTime'=>'زمان شروع',
     ]
 
 ];
