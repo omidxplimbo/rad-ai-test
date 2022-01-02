@@ -5,9 +5,7 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
 
-        'denyOnRoles' => [
-
-        ],
+        'denyOnRoles' => [],
         'action_actions' => [
             'lists',
             'store',
@@ -370,10 +368,8 @@ return [
             'Core\Packages\role\src\controllers\RolePackageController@listsAll',
             'service_lists_options',
             'Core\Packages\service\src\controllers\ServicePackageController@options',
-            'service_product_list',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
-            'service_set_lists',
-            'Core\Packages\service_set\src\controllers\ServiceSetPackageController@lists',
+            'Core\Packages\service\src\controllers\ServicePackageController@content',
             'sub_business_parent_subs',
             'sub_business_store',
             'sub_business_installation',
@@ -663,7 +659,8 @@ return [
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@store',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@edit',
             'Core\Packages\business_level\src\controllers\BusinessLevelPackageController@update',
-//            'service_product_list_limited',
+            'service_product_list',
+            //            'service_product_list_limited',
             //'Core\Packages\service\src\controllers\ServicePackageController@product_list_limited',
             'ticket_lists',
             'ticket_all_invoices',
@@ -693,6 +690,13 @@ return [
             'Core\Packages\blockedcredit\src\controllers\BlockedCreditPackageController@increase_credit',
             'Core\Packages\client_mapper\src\controllers\ClientMapperPackageController@update',
             'client_mapper_update',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@templates_update',
+            'ticket_templates_list',
+            'ticket_templates_update',
+            "Cms\Packages\business_level\src\controllers\BusinessLevelPackageController@store",
+            "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
+            'Cms\Packages\ticket\src\controllers\TicketPackageController@excel_export',
             "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists",
             "Cms\Packages\\voucher\src\controllers\VoucherPackageController@lists_items",
             "Cms\Packages\\voucher\src\controllers\VoucherPackageController@store",
@@ -707,8 +711,6 @@ return [
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@edit",
             "Cms\Packages\content_type\src\controllers\ContentTypePackageController@update",
             "Cms\Packages\captcha\src\controllers\captchaPackageController@check",
-
-
 
         ],
         'translate' => [
@@ -1423,6 +1425,7 @@ return [
                 'by_content_unique_id' => 'دریافت محتوا بر اساس شناسه یکتا',
                 'by_draft_unique_id' => 'دریافت پیش‌نویس بر اساس شناسه یکتا',
                 'service-sets' => 'سرویس ست (ایجاد محصول اترزی)',
+                'sub_product_manager_all' => 'لیست مدیریتی زیر محصولات (آرایه ای)',
                 'otp' => 'تنظیمات رمزعبور یکبار مصرف (otp)',
                 'sub_business_role_lists' => 'لیست مدیریتی سازمان‌ها',
                 'sub_business_role_store' => 'تخصیص نقش کسب‌‌وکاری سازمان',
@@ -1441,6 +1444,9 @@ return [
                 'ticket_print_log' => 'نمایش تعداد چاپ بلیت',
                 'sub_business_config_tag_trees' => 'ذخیره تنظیمات اولیه سازمان',
                 'business-tags' => 'تگ‌های کسب‌وکار',
+                'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
+                'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
+                'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
                 'action_unarchive' => 'بازیابی اکشن'
             ]
         ]

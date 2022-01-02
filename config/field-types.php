@@ -5,11 +5,11 @@ return [
             'type' => 'TextBox',
             'size' => [
                 'single' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ]
             ],
@@ -102,7 +102,7 @@ return [
             'type' => 'DropdownList',
             'size' => [
                 'single' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
@@ -115,7 +115,7 @@ return [
             'type' => 'CheckBox',
             'size' => [
                 'single' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
@@ -263,8 +263,8 @@ return [
             'type' => 'Map',
             'size' => [
                 'single' => [
-                    'userSize' => 20, // bytes
-                    'fieldSize' => 50, // bytes
+                    'userSize' => 42, // bytes
+                    'fieldSize' => 72, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
@@ -278,11 +278,11 @@ return [
             'type' => 'TextBox',
             'size' => [
                 'single' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
             ],
@@ -349,11 +349,11 @@ return [
             'type' => 'TextArea',
             'size' => [
                 'single' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 256, // bytes
+                    'userSize' => 255, // bytes
                     'fieldSize' => 286, // bytes
                 ],
             ],

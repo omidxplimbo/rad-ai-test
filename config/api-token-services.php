@@ -48,7 +48,6 @@ return [
     'business_related_post_unpublish',
     'business_sub_search',
     'sub_business_config',
-    'sub_business_parents',
     'business_sub_enable_list',
     'business_sub_show_enable',
     'sub_business_lists',
@@ -69,5 +68,6 @@ return [
     'sub_business_parents',
     'sub_business_config',
     'sub_business_config_panel',
-    'sub_business_config_sub'
+    'sub_business_config_sub',
+    'sub_business_config_tag_trees'
 ];
