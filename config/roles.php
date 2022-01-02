@@ -614,7 +614,7 @@ return [
             'dealerpermission_enable',
             'Core\Packages\dealerpermission\src\controllers\DealerProductPermissionPackageController@disable',
             'dealerpermission_disable',
-            'dealer_lists',
+            // 'dealer_lists',
             'dealer_store',
             'dealer_enable',
             'dealer_disable',
