@@ -446,7 +446,10 @@ return [
         'userSalePermittedCount'=>'تعداد مجاز فروش برای هر کاربر',
         'userSalePermittedInterval'=>'بازه مجاز فروش برای هر کاربر',
         'checkGender'=>'وضعیت بررسی جنسیت در فاکتور',
-        'startTime'=>'زمان شروع',
+        'startTime' => 'زمان شروع',
+        'width' => 'طول صندلی‌های جایگاه',
+        'height' => 'عرض صندلی‌های جایگاه',
+        'rtl' => 'جهت چینش صندلی‌ها',
     ]
 
 ];
