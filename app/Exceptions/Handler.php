@@ -51,6 +51,8 @@ class Handler extends ExceptionHandler
     {
         if (!($exception instanceof CoreException)) {
             if (env('APP_ENV') != 'local') {
+                $requestLogFileException = storage_path('logs/requestLogger_exception.log');
+                shell_exec("echo 'message:" . json_encode($exception->getMessage(), true) . "' >> " . $requestLogFileException);
                 throw new CoreException(__("error_handler.undefinedError"));
             }
 
