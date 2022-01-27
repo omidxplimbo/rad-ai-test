@@ -144,7 +144,7 @@ return [
     'attributes' => [
         'name' => 'نام',
         'description' => 'توضیحات',
-        'tagTrees' => 'تگ',
+        'tagTrees' => 'برچسب درختی',
         'link' => 'آدرس',
         'username' => 'نام کاربری',
         'email' => 'ایمیل',
@@ -163,8 +163,8 @@ return [
         'economicCode' => 'کد اقتصادی',
         'guildCode' => 'صنف',
         'address' => 'آدرس',
-//      'state' => 'استان',
-        'state' => 'وضعیت',
+     'state' => 'استان',
+        // 'state' => 'وضعیت',
         'city' => 'شهر',
         'status' => 'وضعیت',
         'comment' => 'متن نظر',
@@ -441,7 +441,18 @@ return [
         'attValue' => 'لیست مقدار مشخصه‌ها',
         'attTemplateCode' => 'کد دسته مشخصه محصول',
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
-        'editable' => 'وضعیت ویرایش'
+        'editable' => 'وضعیت ویرایش',
+        'serviceIds'=>'شناسه خدمت',
+        'userSalePermittedCount'=>'تعداد مجاز فروش برای هر کاربر',
+        'userSalePermittedInterval'=>'بازه مجاز فروش برای هر کاربر',
+        'checkGender'=>'وضعیت بررسی جنسیت در فاکتور',
+        'startTime' => 'زمان شروع',
+        'width' => 'طول صندلی‌های جایگاه',
+        'height' => 'عرض صندلی‌های جایگاه',
+        'rtl' => 'جهت چینش صندلی‌ها',
+        'seats' => 'صندلی‌ها',
+        'priceUniqueIds' => 'شناسه یکتای قیمت',
+        'priceUniqueId' => 'شناسه یکتای قیمت',
     ]
 
 ];
