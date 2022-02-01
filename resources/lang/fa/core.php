@@ -23,7 +23,11 @@ return [
 
     'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
+    'fieldDuplicate' => "فیلد :field  تکراری می باشد",
 
+    'fieldNotFound' => 'فیلد یافت نشد',
+
+    'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     /*
      * ---------------------------------------------CONTENT---------------------------------------------
      */
@@ -45,11 +49,10 @@ return [
     'publishNotDraft' => 'انتشار برای پیش نویس ها امکان پذیر نمی باشد ',
 
     'fieldCodeArray' => ' فیلد کد باید به صورت آرایه باشد',
-    'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'fieldCodeValueNotMatch' => 'مقدار وارد شده برای فیلد :fieldCode با کد فیلد :fieldTitle صحیح نیست',
+    'fieldValueNotFound' => ' شناسه :fieldValue یافت نشد',
     'fieldsNotHave' => 'هیچ فیلدی برای نوع محتوای مذکور تعریف نشده است.',
-    'fieldsInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
-    'fieldNotFound' => ' شناسه :fieldValue یافت نشد',
+    'fieldInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
     'fieldCodeBeArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCodeNotArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCountMin' => 'حداقل تعداد مقادیر :fieldTitle باید :count تا باشد',
@@ -113,6 +116,7 @@ return [
 
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
 
+    'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
     /*
     * ---------------------------------------------CONTENT TYPES---------------------------------------------
     */
@@ -123,25 +127,83 @@ return [
     'contentTypeUniqueIdNotFound' => 'نوع محتوای :uniqueId یافت نشد',
     'contentTypePostIdNotFound' => 'نوع محتوای :postId یافت نشد',
     'contentTypeAbility' => 'این امکان فقط برای نوع محتوا امکان پذیر است ',
-    'contentTypeUsed' =>'از این نوع محتوا در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
-    'contentTypeUsed2' =>'برای نوع محتوای :uniqueId چندین محتوا ثبت شده است',
-    'contentTypeUsed3' =>' نوع :type مورد نظر در جایی دیگر بعنوان نوع :type مرتیط تعریف شده است',
-    'contentTypeHaveArchive' =>'برای نوع محتوای :uniqueId چندین :typeName آرشیو شده وجود دارد',
-    'contentTypeHaveDraft' =>'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
+    'contentTypeUsed' => 'از این نوع محتوا در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
+    'contentTypeUsed2' => 'برای نوع محتوای :uniqueId چندین محتوا ثبت شده است',
+    'contentTypeUsed3' => ' نوع :type مورد نظر در جایی دیگر بعنوان نوع :type مرتیط تعریف شده است',
+    'contentTypeHaveArchive' => 'برای نوع محتوای :uniqueId چندین :typeName آرشیو شده وجود دارد',
+    'contentTypeHaveDraft' => 'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
 
-    'productTypeUsed' =>'از این نوع محصول در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
-    'productTypeUsed2' =>'برای نوع محصول :postId چندین محصول ثبت شده است',
+    'productTypeUsed' => 'از این نوع محصول در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
+    'productTypeUsed2' => 'برای نوع محصول :postId چندین محصول ثبت شده است',
 
-    'postIdNotContentType'=>'پست :postId مربوط به نوع محتوا نمی باشد',
+    'postIdNotContentType' => 'پست :postId مربوط به نوع محتوا نمی باشد',
 
-    'codeReservedSystemName'=>'کد :code جز کلمات رزرو شده سیستم می باشد',
 
-    'productCustomNotRegister'=>'نوع محصول سفارشی نمی توان ثبت کرد',
+    'productCustomNotRegister' => 'نوع محصول سفارشی نمی توان ثبت کرد',
 
-    'productNotPublic'=>'امکان عمومی کردن محصول وجود ندارد',
+    'productNotPublic' => 'امکان عمومی کردن محصول وجود ندارد',
 
-    'igNotChange'=>'به دلیل وجود محصول با فیلد غیر مشترک، امکان تغییر نسخه قالب مشخصه محصول (ig) وجود ندارد.',
+    'igNotChange' => 'به دلیل وجود محصول با فیلد غیر مشترک، امکان تغییر نسخه قالب مشخصه محصول (ig) وجود ندارد.',
 
-    'accessContentOrProduct'=>'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
+    'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
 
+    /*
+     * ---------------------------------------------CONTENT TYPES---------------------------------------------
+     */
+
+    'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
+
+    'requireFieldNotOptional' => 'فیلد اجباری پیش‌فرض را نمی توان اختیاری کرد.',
+
+    'singleValueNotMultiValue' => "امکان تغییر مشخصه تک مقداری به چندمقداری، برای فیلد :title با کد :code وجود ندارد.",
+
+    'haveManyCPNoChangeMultiValueField' => "برای نوع :typeName :uniqueId چندین :typeName ثبت شده است" .
+        " امکان تغییر فیلد چند مقداری وجود ندارد ",
+
+    'noCommon' => "فیلد های نوع محتوا نمی توانند مشترک یا غیر مشترک باشند.",
+    'fieldNoCommon' => "فیلد :title نمی تواند مشترک باشد.",
+    'fieldNoNotCommon' => "فیلد :title نمی تواند غیر مشترک باشد.",
+    'haveManyProductNoChangeCommonField' => " امکان تغییر فیلد :code غیر مشترک به  مشترک در نوع محصول داری محصول وجود ندارد",
+    'haveManyProductNoChangeCommonField2' =>"از روی نوع محصول :uniqueId محصول ایجاد شده است. امکان حذف فیلدِ غیرمشترک :title با کد :code از نوع محصول وجود ندارد.",
+    'productFieldNoNotCommon' => "فیلد سفارشی نوع محصول نمی تواند غیر مشترک باشد.",
+
+    'fieldNotOptional'=>"فیلد :title را نمی توان اختیاری کرد.",
+
+    'sizeMinMax'=>" مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
+
+    'checkSize'=>" مقدار برای کد :code نباید از :count بزرگتر باشد",
+
+    'homatError'=>'خطا در دریافت اطلاعات از هومت',
+    'homatRequired'=>'شناسه هومت را وارد نمایید',
+    'homatArray'=>'شناسه هومت را به صورت آرایه وارد نمایید',
+
+    'formatInvalid'=>'فرمت درخواست صحیح نمی باشد',
+
+    'contentTypeFieldNoDelete'=>'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+
+    'fieldNoDelete'=>"فیلد :code قابلیت حذف ندارد.",
+
+    'createCustomFieldNotAllow'=>" افزودن فیلد سفارشی با کد :code مجاز نیست",
+    'updateCustomFieldNotAllow'=>" ویرایش فیلد سفارشی با کد :code مجاز نیست",
+
+    'fieldNoCustomNotEdit'=>"فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا ویرایش کرد.",
+
+    'fieldNoChange'=>"نوع این فیلد :code قابل تغییر نمی‌باشد.",
+
+    'fieldNoEdit'=>"فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
+
+    'fieldNoDuplicate'=>"مقادیر فیلد نباید کد تکراری داشته باشند.",
+
+    'haveManyContentNoEditField'=>"قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
+
+    'fieldNotValues'=>"این نوع فیلد نمی تواند مقادیر داشته باشد.",
+
+    'fieldNotCommonNoDelete'=>"فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
+
+    'uiTypeFieldNotMatch'=>"نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
+
+    'fieldNotExistMultiple'=>"سایز نوع فیلد  :uiTypeبصورت multiple موجود نمی باشد.",
+    'fieldNotExistSingle'=>"سایز نوع فیلد  :uiTypeبصورت single موجود نمی باشد.",
+
+    'fieldNotCustomCode'=>"کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
 ];
