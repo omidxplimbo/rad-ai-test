@@ -206,4 +206,11 @@ return [
     'fieldNotExistSingle'=>"سایز نوع فیلد  :uiTypeبصورت single موجود نمی باشد.",
 
     'fieldNotCustomCode'=>"کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
+
+    'contentTypeNotFound' => 'نوع محتوا وارد شده وجود ندارد.',
+    'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد"   ,
+    'contentTypeNotProduct' => ":code  :نوع محتوای ارسال شده از نوع محصول نمی باشد"   ,
+    'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
+
+    'productTypeNotExist' => 'نوع محصول وارد شده وجود ندارد.',
 ];
