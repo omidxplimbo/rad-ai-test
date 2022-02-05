@@ -3,6 +3,7 @@
 return [
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@list',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@edit',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@getPanel',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@delete',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@store',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@status',
