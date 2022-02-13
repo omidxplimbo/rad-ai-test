@@ -25,5 +25,6 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@refresh_token',
     'Core\Packages\user\src\controllers\UserPackageController@signature',
     'Core\Packages\ticket\src\controllers\TicketPackageController@qrCode',
+    'Core\Packages\ticket\src\controllers\TicketPackageController@qrCode_invoice',
 
 ];
