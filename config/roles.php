@@ -1447,7 +1447,8 @@ return [
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
-                'action_unarchive' => 'بازیابی اکشن'
+                'action_unarchive' => 'بازیابی اکشن',
+                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی'
             ]
         ]
     ]
