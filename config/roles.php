@@ -1541,7 +1541,6 @@ return [
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
                 'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
-                'action_unarchive' => 'بازیابی اکشن',
                 'role_assign_content_type_actions' => 'تخصیص دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',
                 'sub_business_update_token' => 'ویرایش توکن سازمان',
@@ -1566,7 +1565,9 @@ return [
                 'v2_service_archive_lists' => 'لیست آرشیو سرویس‌ها',
                 'service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
                 'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
-                'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض'
+                'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
+                'action_unarchive' => 'بازیابی اکشن',
+                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی'
             ]
         ]
     ]
