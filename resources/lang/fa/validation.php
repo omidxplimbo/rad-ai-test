@@ -453,7 +453,8 @@ return [
         'seats' => 'صندلی‌ها',
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
-        'Client-Id'=>'شناسه مشتری'
+        'Client-Id'=>'شناسه مشتری',
+        'setting'=>'تنظیمات'
     ]
 
 ];
