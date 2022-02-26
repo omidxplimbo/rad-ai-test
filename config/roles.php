@@ -743,6 +743,9 @@ return [
             'v2_service_edit_enable',
             'v2_service_enable_lists',
         ],
+        'apiVersions' => [
+            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
+        ],
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
@@ -1561,7 +1564,11 @@ return [
                 'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
-                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی'
+                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
+                'agent_store' => 'ایجاد نماینده کسب ‌وکار',
+                'agent_update' => 'ویرایش نماینده کسب ‌وکار',
+                'agent_enable' => 'فعال کردن نماینده کسب‌وکار',
+                'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
             ]
         ]
     ]

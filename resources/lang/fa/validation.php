@@ -453,6 +453,7 @@ return [
         'seats' => 'صندلی‌ها',
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
+        'NationalId' => 'کد ملی',
     ]
 
 ];
