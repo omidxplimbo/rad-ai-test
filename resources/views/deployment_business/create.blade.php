@@ -28,6 +28,10 @@
                 <label>کلاینت سکرت (ClientSecret)</label>
                 <input type="text"  value="{{$row->client_secret ?? ""}}" name="client_secret" class="form-control">
             </div>
+                 <div class="form-group">
+                <label>آدرس محیط اجرا</label>
+                <input type="text"  value="{{$row->environment ?? ""}}" name="environment" class="form-control">
+            </div>
             <button type="submit" class="btn btn-primary">ذخیره</button>
         </form>
     </div>

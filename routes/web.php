@@ -140,14 +140,13 @@ Route::group(['prefix' => 'deployment-process'], function () {
         'uses' => 'DeploymentProcessController@store',
         'as' => 'deployment_process_store'
     ]);
-    Route::get('/{id}', [
-        'uses' => 'DeploymentProcessController@view',
-        'as' => 'deployment_process_view'
+
+    Route::get('/running', [
+        'uses' => 'DeploymentProcessController@running',
+        'as' => 'deployment_process_running'
     ]);
-    Route::post('/{id}', [
-        'uses' => 'DeploymentProcessController@update',
-        'as' => 'deployment_process_update'
-    ]);
+
+
     Route::get('/variables/create/{id}', [
         'uses' => 'DeploymentProcessController@create_variables',
         'as' => 'deployment_process_create_variables'
@@ -160,9 +159,19 @@ Route::group(['prefix' => 'deployment-process'], function () {
         'uses' => 'DeploymentProcessController@variables',
         'as' => 'deployment_process_variables'
     ]);
+
     Route::post('/variables/{id}', [
         'uses' => 'DeploymentProcessController@variables_store',
         'as' => 'deployment_process_variables_store'
+    ]);
+
+    Route::get('/{id}', [
+        'uses' => 'DeploymentProcessController@view',
+        'as' => 'deployment_process_view'
+    ]);
+    Route::post('/{id}', [
+        'uses' => 'DeploymentProcessController@update',
+        'as' => 'deployment_process_update'
     ]);
 });
 

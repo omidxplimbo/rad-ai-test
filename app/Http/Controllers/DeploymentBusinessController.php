@@ -10,6 +10,7 @@ class DeploymentBusinessController extends Controller
     protected $rules = [
         'api_token' => 'required',
         'client_id' => 'required',
+        "environment" => "required",
         'client_secret' => 'required',
         'name' => 'required',
     ];

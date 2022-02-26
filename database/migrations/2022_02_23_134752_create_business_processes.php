@@ -19,6 +19,8 @@ class CreateBusinessProcesses extends Migration
             $table->bigInteger('deployment_business_id')->unsigned();
             $table->bigInteger('deployment_process_id')->unsigned();
 
+            $table->integer("parent_id")->default(0);
+
             $table->foreign('deployment_business_id')->references('id')->on('deployment_businesses');
             $table->foreign('deployment_process_id')->references('id')->on('deployment_processes');
 
