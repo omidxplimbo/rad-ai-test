@@ -1567,6 +1567,7 @@ return [
                 'action_unarchive' => 'بازیابی اکشن',
                 'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
                 'agent_store' => 'ایجاد نماینده کسب ‌وکار',
+                'agent_update' => 'ویرایش نماینده کسب ‌وکار',
             ]
         ]
     ]
