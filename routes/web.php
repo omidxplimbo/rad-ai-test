@@ -148,6 +148,14 @@ Route::group(['prefix' => 'deployment-process'], function () {
         'uses' => 'DeploymentProcessController@update',
         'as' => 'deployment_process_update'
     ]);
+    Route::get('/variables/create/{id}', [
+        'uses' => 'DeploymentProcessController@create_variables',
+        'as' => 'deployment_process_create_variables'
+    ]);
+    Route::get('/variables/delete/{id}', [
+        'uses' => 'DeploymentProcessController@remove',
+        'as' => 'deployment_process_variables_delete'
+    ]);
     Route::get('/variables/{id}', [
         'uses' => 'DeploymentProcessController@variables',
         'as' => 'deployment_process_variables'

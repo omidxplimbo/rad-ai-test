@@ -16,7 +16,6 @@
             <tbody>
                 @isset($rows)
                     @foreach ($rows as $d => $row)
-                        f
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
