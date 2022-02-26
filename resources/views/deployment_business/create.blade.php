@@ -1,0 +1,34 @@
+@extends('layouts.master')
+
+@section('content')
+    <div>
+        @if ($errors->any())
+            <div class="alert mg-t-40  alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        <form method="post" action="{{ !empty($row->id) ? route('deployment_business_update', ["id" => $row->id]) : route('deployment_business_store') }}" class="pd-t-40">
+            <div class="form-group">
+                <label>نام کسب و کار</label>
+                <input type="text" value="{{$row->name ?? ""}}" name="name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>توکن کسب و کار (ApiToken)</label>
+                <input type="text"  value="{{$row->api_token ?? ""}}" name="api_token" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>کلاینت (ClientId)</label>
+                <input type="text"  value="{{$row->client_id ?? ""}}" name="client_id" class="form-control">
+            </div>
+             <div class="form-group">
+                <label>کلاینت سکرت (ClientSecret)</label>
+                <input type="text"  value="{{$row->client_secret ?? ""}}" name="client_secret" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+        </form>
+    </div>
+@stop

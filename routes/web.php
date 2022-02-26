@@ -13,6 +13,10 @@
 
 // selfDeclaration
 
+use App\Http\Controllers\DeploymentBusinessController;
+use App\Http\Controllers\DeploymentProcessController;
+
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Artisan;
 
 Route::group(['prefix' => '/jobs/'], function () {
@@ -94,3 +98,64 @@ Route::get('text', function (\Illuminate\Http\Request $request) {
         'license' => $request->get('license')
     ]);
 });
+
+
+Route::get("/deployment" , 'DeploymentBusinessController@starter')->name("deployment_starter");
+
+
+Route::group(['prefix' => 'deployment-business'], function () {
+    Route::get('/', [
+        'uses' => 'DeploymentBusinessController@index',
+        'as' => 'deployment_business_index'
+    ]);
+    Route::get('/create', [
+        'uses' => 'DeploymentBusinessController@create',
+        'as' => 'deployment_business_create'
+    ]);
+    Route::post('/', [
+        'uses' => 'DeploymentBusinessController@store',
+        'as' => 'deployment_business_store'
+    ]);
+    Route::get('/{id}', [
+        'uses' => 'DeploymentBusinessController@view',
+        'as' => 'deployment_business_view'
+    ]);
+    Route::post('/{id}', [
+        'uses' => 'DeploymentBusinessController@update',
+        'as' => 'deployment_business_update'
+    ]);
+});
+
+
+Route::group(['prefix' => 'deployment-process'], function () {
+    Route::get('/', [
+        'uses' => 'DeploymentProcessController@index',
+        'as' => 'deployment_process_index'
+    ]);
+    Route::get('/create', [
+        'uses' => 'DeploymentProcessController@create',
+        'as' => 'deployment_process_create'
+    ]);
+    Route::post('/', [
+        'uses' => 'DeploymentProcessController@store',
+        'as' => 'deployment_process_store'
+    ]);
+    Route::get('/{id}', [
+        'uses' => 'DeploymentProcessController@view',
+        'as' => 'deployment_process_view'
+    ]);
+    Route::post('/{id}', [
+        'uses' => 'DeploymentProcessController@update',
+        'as' => 'deployment_process_update'
+    ]);
+    Route::get('/variables/{id}', [
+        'uses' => 'DeploymentProcessController@variables',
+        'as' => 'deployment_process_variables'
+    ]);
+    Route::post('/variables/{id}', [
+        'uses' => 'DeploymentProcessController@variables_store',
+        'as' => 'deployment_process_variables_store'
+    ]);
+});
+
+
