@@ -1563,7 +1563,10 @@ return [
                 'v2_service_archive_lists' => 'لیست آرشیو سرویس‌ها',
                 'service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
                 'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
-                'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض'
+                'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
+                'action_unarchive' => 'بازیابی اکشن',
+                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
+                'agent_store' => 'ایجاد نماینده کسب ‌وکار',
             ]
         ]
     ]
