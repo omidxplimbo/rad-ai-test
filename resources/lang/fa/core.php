@@ -294,6 +294,7 @@ return [
     'checkBusinessTagExist' => 'تگ با نام :tagName در لیست تگ‌های کسب‌وکار یافت نشد.',
     'checkEnableBusinessTag' => 'تگ با نام :tagName در حال حاضر در وضعیت فعال قرار دارد.',
     'checkDisableBusinessTag' => 'تگ با نام :tagName در حال حاضر در وضعیت غیرفعال قرار دارد.',
+    'tagCantDelete' => 'امکان حذف برچسب :tagName به دلیل استفاده در :type با نام :typeName و شناسه :id وجود ندارد.',
 
     /*
   * ---------------------------------------------Client Mapper---------------------------------------------

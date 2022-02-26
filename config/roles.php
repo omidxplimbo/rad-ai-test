@@ -1604,7 +1604,8 @@ return [
                 'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
-                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی'
+                'tags_manage_parent_list' => 'لیست مدیریتی والدهای تگ درختی',
+                'business_tag_delete' => 'حذف تگ‌های کسب‌وکار'
             ]
         ]
     ]
