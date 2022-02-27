@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\BusinessProcess;
+use App\Process;
+use Illuminate\Http\Request;
+
+class ProcessController extends Controller
+{
+    protected $rules = [
+        'name' => 'required',
+        'request' => 'required',
+    ];
+
+    public function index()
+    {
+        $rows = Process::paginate(10);
+        return view("process.index", compact("rows"));
+    }
+
+    public function create()
+    {
+        $parents = Process::all();
+        return view("process.create", compact("parents"));
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request, $this->rules);
+
+        $data = $request->all();
+
+        Process::create($data);
+
+        return redirect()->route("process_index");
+    }
+
+    public function view($id)
+    {
+        $parents = Process::all();
+
+        $row = Process::find($id);
+
+        return view("process.create", compact("row", "parents"));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, $this->rules);
+
+        $data = $request->all();
+
+        Process::find($id)->update($data);
+
+        return redirect()->route("process_index");
+    }
+
+    public function running()
+    {
+
+
+        $processes = BusinessProcess::orderBy("id", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
+
+        foreach ($processes as $process) {
+
+            $curl = $process->process->request;
+
+            foreach ($process->variables as $variable) {
+
+                $setValue = null;
+
+                switch ($variable->type) {
+
+                    case "environment":
+                    case "api_token":
+                    case "client_id":
+                    case "client_secret":
+                        $setValue = $process->business->{$variable->type};
+                        break;
+
+                    case "default":
+                        $setValue = $variable->value;
+                        break;
+
+                    case "file":
+                        $setValue = public_path("images/" . $variable->value);
+                        break;
+
+                    default:
+
+                        $parent_id = (int) str_replace("dynamic_", "", $variable->type);
+
+                        $responseParent = BusinessProcess::where([
+                            "process_id" => $parent_id,
+                            "status" => "ended"
+                        ])->first();
+
+                        if (!empty($responseParent->response)) {
+
+                            $value = json_decode($responseParent->response, true);
+
+                            $arrayResult = $value["result"];
+
+                            if (is_array($value["result"])) {
+                                $arrayResult = $value["result"][0];
+                            }
+
+                            $replacers = explode(".", $variable->value);
+                            foreach ($replacers as $replace) {
+                                if (!empty($arrayResult[$replace])) {
+                                    if (!is_array($arrayResult[$replace])) {
+                                        $setValue = $arrayResult[$replace];
+                                        break;
+                                    }
+                                }
+                                $arrayResult = $arrayResult[$replace];
+                            }
+                        }
+                }
+
+                $curl = str_replace("[" . $variable->name . "]", $setValue, $curl);
+
+                $curl = str_replace("\r", "", $curl);
+            }
+
+            $response = shell_exec($curl);
+
+            $json = json_decode($response);
+
+            $process->status = "ended";
+
+            $process->response = $response;
+
+            if (!empty($json->hasError) || !empty($json->error)) {
+                $process->status = "failed";
+                $process->save();
+                break;
+            }
+
+            $process->save();
+        }
+    }
+}

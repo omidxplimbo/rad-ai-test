@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\DeploymentBusiness;
+use App\Business;
 use Illuminate\Http\Request;
 
-class DeploymentBusinessController extends Controller
+class BusinessController extends Controller
 {
     protected $rules = [
         'api_token' => 'required',
@@ -16,18 +16,18 @@ class DeploymentBusinessController extends Controller
     ];
 
     public function starter(){
-        return view("deployment_business.starter");
+        return view("business.starter");
     }
 
     public function index()
     {
-        $rows = DeploymentBusiness::paginate(10);
-        return view("deployment_business.index", compact("rows"));
+        $rows = Business::paginate(10);
+        return view("business.index", compact("rows"));
     }
 
     public function create()
     {
-        return view("deployment_business.create");
+        return view("business.create");
     }
 
     public function store(Request $request)
@@ -36,15 +36,15 @@ class DeploymentBusinessController extends Controller
 
         $data = $request->all();
 
-        DeploymentBusiness::create($data);
+        Business::create($data);
 
-        return redirect()->route("deployment_business_index");
+        return redirect()->route("business_index");
     }
 
     public function view($id)
     {
-        $row = DeploymentBusiness::find($id);
-        return view("deployment_business.create", compact("row"));
+        $row = Business::find($id);
+        return view("business.create", compact("row"));
     }
 
     public function update(Request $request, $id)
@@ -53,8 +53,8 @@ class DeploymentBusinessController extends Controller
 
         $data = $request->all();
 
-        DeploymentBusiness::find($id)->update($data);
+        Business::find($id)->update($data);
 
-        return redirect()->route("deployment_business_index");
+        return redirect()->route("business_index");
     }
 }

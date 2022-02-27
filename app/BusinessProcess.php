@@ -7,22 +7,28 @@ use Illuminate\Database\Eloquent\Model;
 class BusinessProcess extends Model
 {
     protected $fillable = [
-        "deployment_business_id",
-        "deployment_process_id",
+        "business_id",
+        "collection_id",
+        "process_id",
         "status",
         "response"
     ];
 
     public function business(){
-        return $this->belongsTo(DeploymentBusiness::class, "deployment_business_id");
+        return $this->belongsTo(Business::class);
     }
 
+    public function collection()
+    {
+        return $this->belongsTo(Collection::class);
+    }
+    
     public function process()
     {
-        return $this->belongsTo(DeploymentProcess::class, "deployment_process_id");
+        return $this->belongsTo(Process::class);
     }
 
     public function variables(){
-        return $this->hasMany(BusinessProcessVariable::class);
+        return $this->hasMany(BusinessVariable::class);
     }
 }

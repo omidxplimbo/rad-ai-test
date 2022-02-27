@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class DeploymentBusiness extends Model
+class Business extends Model
 {
     protected $fillable = [
         "name",

@@ -13,10 +13,6 @@
 
 // selfDeclaration
 
-use App\Http\Controllers\DeploymentBusinessController;
-use App\Http\Controllers\DeploymentProcessController;
-
-use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Artisan;
 
 Route::group(['prefix' => '/jobs/'], function () {
@@ -81,10 +77,9 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
-
 });
 Route::get('swagger', function () {
-die(file_get_contents(storage_path('api-docs/api-docs.json')));
+    die(file_get_contents(storage_path('api-docs/api-docs.json')));
 });
 
 
@@ -100,79 +95,124 @@ Route::get('text', function (\Illuminate\Http\Request $request) {
 });
 
 
-Route::get("/deployment" , 'DeploymentBusinessController@starter')->name("deployment_starter");
+Route::get("/deployment", 'BusinessController@starter')->name("starter");
 
 
-Route::group(['prefix' => 'deployment-business'], function () {
+Route::group(['prefix' => 'businesses'], function () {
     Route::get('/', [
-        'uses' => 'DeploymentBusinessController@index',
-        'as' => 'deployment_business_index'
+        'uses' => 'BusinessController@index',
+        'as' => 'business_index'
     ]);
     Route::get('/create', [
-        'uses' => 'DeploymentBusinessController@create',
-        'as' => 'deployment_business_create'
+        'uses' => 'BusinessController@create',
+        'as' => 'business_create'
     ]);
     Route::post('/', [
-        'uses' => 'DeploymentBusinessController@store',
-        'as' => 'deployment_business_store'
+        'uses' => 'BusinessController@store',
+        'as' => 'business_store'
     ]);
     Route::get('/{id}', [
-        'uses' => 'DeploymentBusinessController@view',
-        'as' => 'deployment_business_view'
+        'uses' => 'BusinessController@view',
+        'as' => 'business_view'
     ]);
     Route::post('/{id}', [
-        'uses' => 'DeploymentBusinessController@update',
-        'as' => 'deployment_business_update'
+        'uses' => 'BusinessController@update',
+        'as' => 'business_update'
     ]);
 });
 
 
-Route::group(['prefix' => 'deployment-process'], function () {
+Route::group(['prefix' => 'collections'], function () {
     Route::get('/', [
-        'uses' => 'DeploymentProcessController@index',
-        'as' => 'deployment_process_index'
+        'uses' => 'CollectionController@index',
+        'as' => 'collection_index'
     ]);
     Route::get('/create', [
-        'uses' => 'DeploymentProcessController@create',
-        'as' => 'deployment_process_create'
+        'uses' => 'CollectionController@create',
+        'as' => 'collection_create'
     ]);
     Route::post('/', [
-        'uses' => 'DeploymentProcessController@store',
-        'as' => 'deployment_process_store'
+        'uses' => 'CollectionController@store',
+        'as' => 'collection_store'
     ]);
+    Route::get('/{id}', [
+        'uses' => 'CollectionController@view',
+        'as' => 'collection_view'
+    ]);
+    Route::post('/{id}', [
+        'uses' => 'CollectionController@update',
+        'as' => 'collection_update'
+    ]);
+});
+
+
+Route::group(['prefix' => 'processes'], function () {
 
     Route::get('/running', [
-        'uses' => 'DeploymentProcessController@running',
-        'as' => 'deployment_process_running'
+        'uses' => 'ProcessController@running',
+        'as' => 'process_running'
     ]);
-
-
-    Route::get('/variables/create/{id}', [
-        'uses' => 'DeploymentProcessController@create_variables',
-        'as' => 'deployment_process_create_variables'
+    
+    Route::get('/', [
+        'uses' => 'ProcessController@index',
+        'as' => 'process_index'
     ]);
-    Route::get('/variables/delete/{id}', [
-        'uses' => 'DeploymentProcessController@remove',
-        'as' => 'deployment_process_variables_delete'
+    Route::get('/create', [
+        'uses' => 'ProcessController@create',
+        'as' => 'process_create'
     ]);
-    Route::get('/variables/{id}', [
-        'uses' => 'DeploymentProcessController@variables',
-        'as' => 'deployment_process_variables'
-    ]);
-
-    Route::post('/variables/{id}', [
-        'uses' => 'DeploymentProcessController@variables_store',
-        'as' => 'deployment_process_variables_store'
+    Route::post('/', [
+        'uses' => 'ProcessController@store',
+        'as' => 'process_store'
     ]);
 
     Route::get('/{id}', [
-        'uses' => 'DeploymentProcessController@view',
-        'as' => 'deployment_process_view'
+        'uses' => 'ProcessController@view',
+        'as' => 'process_view'
     ]);
+
     Route::post('/{id}', [
-        'uses' => 'DeploymentProcessController@update',
-        'as' => 'deployment_process_update'
+        'uses' => 'ProcessController@update',
+        'as' => 'process_update'
     ]);
 });
 
 
+
+Route::group(['prefix' => 'variables'], function () {
+
+    Route::get('/', [
+        'uses' => 'VariableController@index',
+        'as' => 'variables_index'
+    ]);
+
+    Route::get('/create', [
+        'uses' => 'VariableController@create',
+        'as' => 'variables_create'
+    ]);
+
+    Route::get('/delete/{id}', [
+        'uses' => 'VariableController@remove',
+        'as' => 'variables_delete'
+    ]);
+
+    Route::get('/argument/{id}', [
+        'uses' => 'VariableController@arguments',
+        'as' => 'variables_argument'
+    ]);
+
+    Route::get('/{id}', [
+        'uses' => 'VariableController@view',
+        'as' => 'variables_view'
+    ]);
+
+    Route::post('/', [
+        'uses' => 'VariableController@store',
+        'as' => 'variables_store'
+    ]);
+
+    Route::post('/{id}', [
+        'uses' => 'VariableController@update',
+        'as' => 'variables_update'
+    ]);
+});

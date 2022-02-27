@@ -4,11 +4,12 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class DeploymentProcess extends Model
+class BusinessVariable extends Model
 {
     protected $fillable = [
+        "business_process_id",
         "name",
-        "request"
+        "type",
+        "value",
     ];
-    
 }
