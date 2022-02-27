@@ -129,16 +129,18 @@ class ProcessController extends Controller
             $json = json_decode($response);
 
             $process->status = "ended";
-
+            
             $process->response = $response;
 
-            if (!empty($json->hasError) || !empty($json->error)) {
+            if (!empty($json->hasError) || !empty($json->error) || empty($response)) {
                 $process->status = "failed";
                 $process->save();
-                break;
+                return redirect()->route("variables_index");
             }
 
             $process->save();
+
+            return redirect()->route("variables_index");
         }
     }
 }

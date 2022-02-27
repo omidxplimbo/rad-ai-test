@@ -42,9 +42,8 @@
             </div>
             @if (!empty($row->id))
                 <div class="mg-b-40">
-                    <label>کسب و کار</label>
+                    <label>وضعیت اجرا</label>
                     <select name="status" class="form-control">
-                        <option value="">انتخاب کنید</option>
                         <option @if ($row->status == 'pending') selected @endif value="pending">در انتظار</option>
                         <option @if ($row->status == 'processing') selected @endif value="processing">در حال اجرا</option>
                         <option @if ($row->status == 'failed') selected @endif value="failed">خطا</option>
