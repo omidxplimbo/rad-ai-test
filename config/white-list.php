@@ -11,6 +11,7 @@ return [
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@update',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@edit',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@delete',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@client',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@installation',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@status',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@store',
