@@ -454,6 +454,7 @@ return [
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
         'NationalId' => 'کد ملی',
+        'publicName' => 'نام و نام خانوادگی',
     ]
 
 ];
