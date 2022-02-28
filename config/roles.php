@@ -742,6 +742,8 @@ return [
             'Core\Packages\cart\src\controllers\CartPackageController@guest_store',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
+            'agent_lists_enable',
+            'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
         ],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -1566,10 +1568,11 @@ return [
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
                 'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
-                'agent_store' => 'ایجاد نماینده کسب ‌وکار',
-                'agent_update' => 'ویرایش نماینده کسب ‌وکار',
+                'agent_store' => 'ایجاد نماینده کسب‌وکار',
+                'agent_update' => 'ویرایش نماینده کسب‌وکار',
                 'agent_enable' => 'فعال کردن نماینده کسب‌وکار',
                 'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
+                'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
             ]
         ]
     ]
