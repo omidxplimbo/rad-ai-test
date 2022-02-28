@@ -17,6 +17,8 @@ class CreateAutoClients extends Migration
             $table->bigIncrements('id');
             $table->string("client_id");
             $table->string("client_secret");
+            $table->string("name")->nullable();
+            $table->string("username")->nullable();
             $table->string("api_token");
             $table->string("user_id");
             $table->integer("unique_id");
