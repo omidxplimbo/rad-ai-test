@@ -455,6 +455,11 @@ return [
         'priceUniqueId' => 'شناسه یکتای قیمت',
         'NationalId' => 'کد ملی',
         'publicName' => 'نام و نام خانوادگی',
+        'discountValue' => 'مقدار تخفیف',
+        'discountFromDate' => 'تاریخ شروع تخفیف',
+        'discountToDate' => 'تاریخ اتمام تخفیف',
+        'discountType' => 'نوع تخفیف',
+        'discountDescription' => 'توضیحات تخفیف'
     ]
 
 ];
