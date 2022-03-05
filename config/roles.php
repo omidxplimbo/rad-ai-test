@@ -1501,6 +1501,7 @@ return [
                 'edit_publish' => 'ویرایش محتوا و انتشار',
                 'contenttypes_dataTypes' => 'لیست دیتاتایپ نوع محتوا',
                 'invoices_lists' => 'لیست فاکتورها',
+                'invoices_agent_lists' => 'لیست فاکتورهای نماینده خدمت‌دهنده',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
