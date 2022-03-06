@@ -453,7 +453,7 @@ return [
         'seats' => 'صندلی‌ها',
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
-        'NationalId' => 'کد ملی',
+        'nationalId' => 'کد ملی',
         'publicName' => 'نام و نام خانوادگی',
         'discountValue' => 'مقدار تخفیف',
         'discountFromDate' => 'تاریخ شروع تخفیف',
