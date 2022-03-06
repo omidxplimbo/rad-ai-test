@@ -222,11 +222,7 @@ return [
 
     'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
 
-<<<<<<< HEAD
-    'fieldNoDelete' => "فیلد :code قابلیت حذف ندارد.",
-=======
     'fieldNoDelete' => "فیلد :code با عنوان :title قابلیت حذف ندارد.",
->>>>>>> f77de4d13f34d6fdfef9fc8262fc12cce03258fb
 
     'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
     'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
@@ -533,8 +529,8 @@ return [
     * ---------------------------------------------agents---------------------------------------------
     */
     'agentNotFound' => '  نماینده کسب‌وکار با شناسه :entityId یافت نشد ',
-    'agentStored' => '  نماینده ذخیره شد و به کاربر پادی با کد ملی :NationalId متصل شد ',
-    'agentNotStored' => '  نماینده ذخیره شد. ولی به دلیل عدم وجود کاربری با کد ملی :NationalId به کاربر پادی متصل نشد ',
+    'agentStored' => '  نماینده ذخیره شد و به کاربر پادی با کد ملی :nationalId متصل شد ',
+    'agentNotStored' => '  نماینده ذخیره شد. ولی به دلیل عدم وجود کاربری با کد ملی :nationalId به کاربر پادی متصل نشد ',
 
 
 >>>>>>> f77de4d13f34d6fdfef9fc8262fc12cce03258fb
