@@ -454,7 +454,14 @@ return [
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
         'Client-Id'=>'شناسه مشتری',
-        'setting'=>'تنظیمات'
+        'setting'=>'تنظیمات',
+        'NationalId' => 'کد ملی',
+        'publicName' => 'نام و نام خانوادگی',
+        'discountValue' => 'مقدار تخفیف',
+        'discountFromDate' => 'تاریخ شروع تخفیف',
+        'discountToDate' => 'تاریخ اتمام تخفیف',
+        'discountType' => 'نوع تخفیف',
+        'discountDescription' => 'توضیحات تخفیف'
     ]
 
 ];
