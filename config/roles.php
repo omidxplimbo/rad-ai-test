@@ -9,6 +9,9 @@ return [
                 'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
             ],
         'denyOnRoles' => [],
+        'apiVersions' => [
+            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
+        ],
         'action_actions' => [
             'lists',
             'store',
