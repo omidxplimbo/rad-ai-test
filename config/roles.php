@@ -1565,6 +1565,7 @@ return [
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
                 'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
+                'agents' => 'نماینده کسب‌وکار',
                 'agent_store' => 'ایجاد نماینده کسب‌وکار',
                 'agent_update' => 'ویرایش نماینده کسب‌وکار',
                 'agent_enable' => 'فعال کردن نماینده کسب‌وکار',
