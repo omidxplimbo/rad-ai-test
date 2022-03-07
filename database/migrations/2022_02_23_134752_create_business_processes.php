@@ -14,14 +14,20 @@ class CreateBusinessProcesses extends Migration
     public function up()
     {
         Schema::create('business_processes', function (Blueprint $table) {
+            
             $table->bigIncrements('id');
 
-            $table->bigInteger('deployment_business_id')->unsigned();
-            $table->bigInteger('deployment_process_id')->unsigned();
+            $table->bigInteger('business_id')->unsigned();
+            $table->bigInteger('process_id')->unsigned();
+            $table->bigInteger('collection_id')->unsigned();
 
-            $table->foreign('deployment_business_id')->references('id')->on('deployment_businesses');
-            $table->foreign('deployment_process_id')->references('id')->on('deployment_processes');
+            $table->integer("response")->nullable();
+            
+            $table->foreign('business_id')->references('id')->on('businesses');
 
+            $table->foreign('process_id')->references('id')->on('processes');
+
+            $table->foreign('collection_id')->references('id')->on('collections');
 
             $table->enum("status", ["pending", "processing", "ended", "failed"])->default("pending");
 

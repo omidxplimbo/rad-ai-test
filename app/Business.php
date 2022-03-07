@@ -4,12 +4,13 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class BusinessProcessVariable extends Model
+class Business extends Model
 {
     protected $fillable = [
-        "business_process_id",
         "name",
-        "type",
-        "value",
+        "environment",
+        "api_token",
+        "client_secret",
+        "client_id",
     ];
 }

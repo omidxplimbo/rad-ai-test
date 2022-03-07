@@ -11,22 +11,28 @@
                 </ul>
             </div>
         @endif
-        <form method="post" action="{{ !empty($row->id) ? route('deployment_business_update', ["id" => $row->id]) : route('deployment_business_store') }}" class="pd-t-40">
+        <form method="post"
+            action="{{ !empty($row->id) ? route('business_update', ['id' => $row->id]) : route('business_store') }}"
+            class="pd-t-40">
             <div class="form-group">
                 <label>نام کسب و کار</label>
-                <input type="text" value="{{$row->name ?? ""}}" name="name" class="form-control">
+                <input type="text" value="{{ $row->name ?? '' }}" name="name" class="form-control">
             </div>
             <div class="form-group">
                 <label>توکن کسب و کار (ApiToken)</label>
-                <input type="text"  value="{{$row->api_token ?? ""}}" name="api_token" class="form-control">
+                <input type="text" value="{{ $row->api_token ?? '' }}" name="api_token" class="form-control">
             </div>
             <div class="form-group">
                 <label>کلاینت (ClientId)</label>
-                <input type="text"  value="{{$row->client_id ?? ""}}" name="client_id" class="form-control">
+                <input type="text" value="{{ $row->client_id ?? '' }}" name="client_id" class="form-control">
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label>کلاینت سکرت (ClientSecret)</label>
-                <input type="text"  value="{{$row->client_secret ?? ""}}" name="client_secret" class="form-control">
+                <input type="text" value="{{ $row->client_secret ?? '' }}" name="client_secret" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>آدرس محیط اجرا</label>
+                <input type="text" value="{{ $row->environment ?? '' }}" name="environment" class="form-control">
             </div>
             <button type="submit" class="btn btn-primary">ذخیره</button>
         </form>

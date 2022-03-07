@@ -1,14 +1,13 @@
 @extends('layouts.master')
 
-
 @section('content')
     <div>
-       <a href="{{route("deployment_business_create")}}" style="color: white" class="btn btn-sm btn-info">ایجاد کسب و کار</a>
+        <a href="{{ route('collection_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد پوشه</a>
         <table class="mg-t-40  table">
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">نام کسب و کار</th>
+                    <th scope="col">نام </th>
                     <th scope="col">عملیات</th>
                 </tr>
             </thead>
@@ -19,7 +18,7 @@
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
                             <td>
-                                <a href={{ route('deployment_business_view', [
+                                <a href={{ route('collection_view', [
                                     'id' => $row->id,
                                 ]) }}
                                     class="btn btn-sm btn-warning">ویرایش</a>
@@ -29,5 +28,6 @@
                 @endisset
             </tbody>
         </table>
+        {{ $rows->links() }}
     </div>
 @stop

@@ -1,16 +1,15 @@
 @extends('layouts.master')
+
+
 @section('content')
     <div>
-
-        <a href={{ route('deployment_process_create_variables', [
-            'id' => $id,
-        ]) }}
-            class="btn btn-sm btn-primary">ایجاد المان‌ها</a>
+        <a href="{{ route('process_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد
+            پردازش</a>
         <table class="mg-t-40  table">
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">نام کسب و کار</th>
+                    <th scope="col">نام پردازش</th>
                     <th scope="col">عملیات</th>
                 </tr>
             </thead>
@@ -19,14 +18,16 @@
                     @foreach ($rows as $d => $row)
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
-                            <td>{{ $row->business->name }}</td>
+                            <td>{{ $row->name }}</td>
                             <td>
-                                <a href={{ route('deployment_process_variables_delete', ['id' => $row->id]) }} class="btn btn-sm btn-danger">حذف</a>
+                                <a href={{ route('process_view', ['id' => $row->id]) }}
+                                    class="btn btn-sm btn-warning">ویرایش</a>
                             </td>
                         </tr>
                     @endforeach
                 @endisset
             </tbody>
         </table>
+        {{ $rows->links() }}
     </div>
 @stop

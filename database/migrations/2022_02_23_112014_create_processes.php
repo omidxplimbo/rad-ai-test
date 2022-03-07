@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class ChangeSiteBackgroundDataTypePivotBusinessesTable extends Migration
+class CreateProcesses extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,11 @@ class ChangeSiteBackgroundDataTypePivotBusinessesTable extends Migration
      */
     public function up()
     {
-        Schema::table('pivot_businesses', function (Blueprint $table) {
-            $table->text('siteBackgrounds')->nullable()->change();
+        Schema::create('processes', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string("name");
+            $table->text("request");
+            $table->timestamps();
         });
     }
 
@@ -25,6 +28,6 @@ class ChangeSiteBackgroundDataTypePivotBusinessesTable extends Migration
      */
     public function down()
     {
-        //
+        Schema::dropIfExists('processes');
     }
 }

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateBusinessProcessVariables extends Migration
+class CreateBusinessVariables extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateBusinessProcessVariables extends Migration
      */
     public function up()
     {
-        Schema::create('business_process_variables', function (Blueprint $table) {
+        Schema::create('business_variables', function (Blueprint $table) {
             $table->bigIncrements('id');
 
             $table->bigInteger('business_process_id')->unsigned();
@@ -33,6 +33,6 @@ class CreateBusinessProcessVariables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('business_process_variables');
+        Schema::dropIfExists('business_variables');
     }
 }

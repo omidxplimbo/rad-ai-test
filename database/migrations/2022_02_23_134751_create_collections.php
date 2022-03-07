@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateDeploymentProcesses extends Migration
+class CreateCollections extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,9 @@ class CreateDeploymentProcesses extends Migration
      */
     public function up()
     {
-        Schema::create('deployment_processes', function (Blueprint $table) {
+        Schema::create('collections', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string("name");
-            $table->text("request");
             $table->timestamps();
         });
     }
@@ -28,6 +27,6 @@ class CreateDeploymentProcesses extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('deployment_processes');
+        Schema::dropIfExists('collections');
     }
 }

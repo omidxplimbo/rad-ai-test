@@ -386,8 +386,6 @@ return [
             'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
             'role_all_lists',
             'Core\Packages\role\src\controllers\RolePackageController@listsAll',
-            'service_lists_options',
-            'v2_service_lists_options',
             'Core\Packages\service\src\controllers\ServicePackageController@options',
             'Core\Packages\services\src\controllers\ServicePackageController@options',
             'Core\Packages\service\src\controllers\ServicePackageController@product_list',
@@ -754,6 +752,8 @@ return [
             'Core\Packages\cart\src\controllers\CartPackageController@guest_store',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
+            'agent_lists_enable',
+            'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
         ],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -1115,8 +1115,6 @@ return [
                 'v2_service_lists_manage' => 'لیست سرویس‌های مدیریتی',
                 'service_edit_manage' => 'دریافت اطلاعات سرویس مدیریتی',
                 'v2_service_edit_manage' => 'دریافت اطلاعات سرویس مدیریتی',
-                'service_lists_options' => 'سرویس‌ها در فرم',
-                'v2_service_lists_options' => 'سرویس‌ها در فرم',
                 'service_store' => 'ذخیره سرویس‌',
                 'v2_service_store' => 'ذخیره سرویس‌',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
@@ -1531,6 +1529,8 @@ return [
                 'edit_publish' => 'ویرایش محتوا و انتشار',
                 'contenttypes_dataTypes' => 'لیست دیتاتایپ نوع محتوا',
                 'invoices_lists' => 'لیست فاکتورها',
+                'invoices_agent_lists' => 'لیست فاکتورهای نماینده خدمت‌دهنده',
+                'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
@@ -1604,8 +1604,15 @@ return [
                 'v2_service_manage_archive_lists' => 'لیست آرشیو مدیریتی سرویس‌ها',
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
-                'tags_manage_parent_list' => 'لیست مدیریتی والدهای تگ درختی',
-                'business_tag_delete' => 'حذف تگ‌های کسب‌وکار'
+                'business_tag_delete' => 'حذف تگ‌های کسب‌وکار',
+                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
+                'agent_store' => 'ایجاد نماینده کسب‌وکار',
+                'agent_update' => 'ویرایش نماینده کسب‌وکار',
+                'agent_enable' => 'فعال کردن نماینده کسب‌وکار',
+                'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
+                'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
+                'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
+                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود'
             ]
         ]
     ]

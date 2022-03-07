@@ -455,7 +455,14 @@ return [
         'priceUniqueId' => 'شناسه یکتای قیمت',
         'Client-Id' => 'شناسه مشتری',
         'setting' => 'تنظیمات',
-        'orderInSiblings' => 'ترتیب نمایش بین فرزندانی با والد یکسان'
+        'orderInSiblings' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
+        'nationalId' => 'کد ملی',
+        'publicName' => 'نام و نام خانوادگی',
+        'discountValue' => 'مقدار تخفیف',
+        'discountFromDate' => 'تاریخ شروع تخفیف',
+        'discountToDate' => 'تاریخ اتمام تخفیف',
+        'discountType' => 'نوع تخفیف',
+        'discountDescription' => 'توضیحات تخفیف'
     ]
 
 ];

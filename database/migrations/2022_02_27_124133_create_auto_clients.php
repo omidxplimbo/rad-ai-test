@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateDeploymentBusinesses extends Migration
+class CreateAutoClients extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,16 @@ class CreateDeploymentBusinesses extends Migration
      */
     public function up()
     {
-        Schema::create('deployment_businesses', function (Blueprint $table) {
+        Schema::create('auto_clients', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string("name");
-            $table->string("api_token");
             $table->string("client_id");
             $table->string("client_secret");
+            $table->string("name")->nullable();
+            $table->string("username")->nullable();
+            $table->string("api_token");
+            $table->string("user_id");
+            $table->integer("unique_id");
+            $table->integer("business_id");
             $table->timestamps();
         });
     }
@@ -30,6 +34,6 @@ class CreateDeploymentBusinesses extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('deployments');
+        Schema::dropIfExists('auto_clients');
     }
 }

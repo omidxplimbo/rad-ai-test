@@ -11,14 +11,11 @@
                 </ul>
             </div>
         @endif
-        <form method="post" action="{{ !empty($row->id) ? route('deployment_process_update', ["id" => $row->id]) : route('deployment_process_store') }}" class="pd-t-40">
+        <form method="post"  action="{{ !empty($row->id) ? route('collection_update', ['id' => $row->id]) : route('collection_store') }}"
+            class="pd-t-40">
             <div class="form-group">
                 <label>نام</label>
-                <input type="text" value="{{$row->name ?? ""}}" name="name" class="form-control">
-            </div>
-            <div class="form-group">
-                <label>درخواست (CURL)</label>
-                <textarea rows="10" class="form-control" name="request">{{$row->request ?? ""}}</textarea>
+                <input type="text" value="{{ $row->name ?? '' }}" name="name" class="form-control">
             </div>
             <button type="submit" class="btn btn-primary">ذخیره</button>
         </form>
