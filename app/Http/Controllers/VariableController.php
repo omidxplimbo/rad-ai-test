@@ -65,6 +65,7 @@ class VariableController extends Controller
 
             unset($data["variables"]);
 
+
             $process = BusinessProcess::create($data);
 
             $items = [];
@@ -145,6 +146,7 @@ class VariableController extends Controller
             $data = $request->only([
                 "business_id",
                 "process_id",
+                "orders",
                 "collection_id",
                 "status",
                 "variables",

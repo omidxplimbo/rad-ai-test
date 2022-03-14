@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -90,6 +90,29 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'content_by_content_unique_id_enable',
+            'variables_store',
+            'variables_view',
+            'variables_argument',
+            'variables_delete',
+            'variables_create',
+            'variables_index',
+            'process_update',
+            'process_view',
+            'process_store',
+            'process_create',
+            'process_index',
+            'process_running',
+            'collection_update',
+            'collection_view',
+            'collection_store',
+            'collection_create',
+            'collection_index',
+            'business_update',
+            'business_view',
+            'business_store',
+            'business_create',
+            'business_index',
+            'starter',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
@@ -1214,7 +1237,7 @@ return [
                 'captcha_check' => 'چک کردن کپچا',
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
-//                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
+                //                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
 
@@ -1605,7 +1628,7 @@ return [
                 'fields_homatList_by_ig' => 'فیلد‌های قالب استاندارد پیش‌فرض',
                 'action_unarchive' => 'بازیابی اکشن',
                 'business_tag_delete' => 'حذف تگ‌های کسب‌وکار',
-                'tags_manage_parent_list'=>'لیست مدیریتی والدهای تگ درختی',
+                'tags_manage_parent_list' => 'لیست مدیریتی والدهای تگ درختی',
                 'agents' => 'نماینده کسب‌وکار',
                 'agent_store' => 'ایجاد نماینده کسب‌وکار',
                 'agent_update' => 'ویرایش نماینده کسب‌وکار',
