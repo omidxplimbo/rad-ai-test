@@ -163,7 +163,7 @@ return [
         'economicCode' => 'کد اقتصادی',
         'guildCode' => 'صنف',
         'address' => 'آدرس',
-     'state' => 'استان',
+        'state' => 'استان',
         // 'state' => 'وضعیت',
         'city' => 'شهر',
         'status' => 'وضعیت',
@@ -442,10 +442,10 @@ return [
         'attTemplateCode' => 'کد دسته مشخصه محصول',
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
         'editable' => 'وضعیت ویرایش',
-        'serviceIds'=>'شناسه خدمت',
-        'userSalePermittedCount'=>'تعداد مجاز فروش برای هر کاربر',
-        'userSalePermittedInterval'=>'بازه مجاز فروش برای هر کاربر',
-        'checkGender'=>'وضعیت بررسی جنسیت در فاکتور',
+        'serviceIds' => 'شناسه خدمت',
+        'userSalePermittedCount' => 'تعداد مجاز فروش برای هر کاربر',
+        'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
+        'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
         'startTime' => 'زمان شروع',
         'width' => 'طول صندلی‌های جایگاه',
         'height' => 'عرض صندلی‌های جایگاه',
@@ -459,7 +459,8 @@ return [
         'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountType' => 'نوع تخفیف',
-        'discountDescription' => 'توضیحات تخفیف'
+        'discountDescription' => 'توضیحات تخفیف',
+        'discountPercent' => 'درصد تخفیف'
     ]
 
 ];
