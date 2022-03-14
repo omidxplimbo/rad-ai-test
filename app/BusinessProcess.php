@@ -11,6 +11,7 @@ class BusinessProcess extends Model
         "collection_id",
         "process_id",
         "status",
+        "orders",
         "response"
     ];
 

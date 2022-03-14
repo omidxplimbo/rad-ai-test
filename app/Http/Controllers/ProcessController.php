@@ -60,7 +60,7 @@ class ProcessController extends Controller
     {
 
 
-        $processes = BusinessProcess::orderBy("id", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
+        $processes = BusinessProcess::orderBy("orders", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
 
         foreach ($processes as $process) {
 
