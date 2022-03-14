@@ -10,6 +10,7 @@
                     <th scope="col">عنوان پوشه</th>
                     <th scope="col">نام کسب و کار</th>
                     <th scope="col">نوع پردازش</th>
+                    <th scope="col">ترتیب اجرا</th>
                     <th scope="col">وضعیت</th>
                     <th scope="col">نتیجه پردازش</th>
                     <th scope="col">عملیات</th>
@@ -23,6 +24,7 @@
                             <td>{{ $row->collection->name }}</td>
                             <td>{{ $row->business->name }}</td>
                             <td>{{ $row->process->name }}</td>
+                            <td>{{ $row->orders }}</td>
                             <td>
                                 @switch($row->status)
                                     @case('pending')

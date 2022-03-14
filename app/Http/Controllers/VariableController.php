@@ -16,7 +16,7 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business", "collection"])->paginate(10);
+        $rows = BusinessProcess::with(["business", "collection"])->orderBy("orders", "asc")->paginate(10);
 
         return view("variables.index", compact("rows"));
     }
