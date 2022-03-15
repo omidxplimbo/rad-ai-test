@@ -176,52 +176,52 @@ return [
     'fieldNoCommon' => "فیلد :title نمی تواند مشترک باشد.",
     'fieldNoNotCommon' => "فیلد :title نمی تواند غیر مشترک باشد.",
     'haveManyProductNoChangeCommonField' => " امکان تغییر فیلد :code غیر مشترک به  مشترک در نوع محصول داری محصول وجود ندارد",
-    'haveManyProductNoChangeCommonField2' =>"از روی نوع محصول :uniqueId محصول ایجاد شده است. امکان حذف فیلدِ غیرمشترک :title با کد :code از نوع محصول وجود ندارد.",
+    'haveManyProductNoChangeCommonField2' => "از روی نوع محصول :uniqueId محصول ایجاد شده است. امکان حذف فیلدِ غیرمشترک :title با کد :code از نوع محصول وجود ندارد.",
     'productFieldNoNotCommon' => "فیلد سفارشی نوع محصول نمی تواند غیر مشترک باشد.",
 
-    'fieldNotOptional'=>"فیلد :title را نمی توان اختیاری کرد.",
+    'fieldNotOptional' => "فیلد :title را نمی توان اختیاری کرد.",
 
-    'sizeMinMax'=>" مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
+    'sizeMinMax' => " مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
 
-    'checkSize'=>" مقدار برای کد :code نباید از :count بزرگتر باشد",
+    'checkSize' => " مقدار برای کد :code نباید از :count بزرگتر باشد",
 
-    'homatError'=>'خطا در دریافت اطلاعات از هومت',
-    'homatRequired'=>'شناسه هومت را وارد نمایید',
-    'homatArray'=>'شناسه هومت را به صورت آرایه وارد نمایید',
+    'homatError' => 'خطا در دریافت اطلاعات از هومت',
+    'homatRequired' => 'شناسه هومت را وارد نمایید',
+    'homatArray' => 'شناسه هومت را به صورت آرایه وارد نمایید',
 
-    'formatInvalid'=>'فرمت درخواست صحیح نمی باشد',
+    'formatInvalid' => 'فرمت درخواست صحیح نمی باشد',
 
-    'contentTypeFieldNoDelete'=>'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+    'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
 
     'fieldNoDelete' => "فیلد :code با عنوان :title قابلیت حذف ندارد.",
 
-    'createCustomFieldNotAllow'=>" افزودن فیلد سفارشی با کد :code مجاز نیست",
-    'updateCustomFieldNotAllow'=>" ویرایش فیلد سفارشی با کد :code مجاز نیست",
+    'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
+    'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
 
-    'fieldNoCustomNotEdit'=>"فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا ویرایش کرد.",
+    'fieldNoCustomNotEdit' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا ویرایش کرد.",
 
-    'fieldNoChange'=>"نوع این فیلد :code قابل تغییر نمی‌باشد.",
+    'fieldNoChange' => "نوع این فیلد :code قابل تغییر نمی‌باشد.",
 
-    'fieldNoEdit'=>"فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
+    'fieldNoEdit' => "فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
 
-    'fieldNoDuplicate'=>"مقادیر فیلد نباید کد تکراری داشته باشند.",
+    'fieldNoDuplicate' => "مقادیر فیلد نباید کد تکراری داشته باشند.",
 
-    'haveManyContentNoEditField'=>"قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
+    'haveManyContentNoEditField' => "قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
 
-    'fieldNotValues'=>"این نوع فیلد نمی تواند مقادیر داشته باشد.",
+    'fieldNotValues' => "این نوع فیلد نمی تواند مقادیر داشته باشد.",
 
-    'fieldNotCommonNoDelete'=>"فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
+    'fieldNotCommonNoDelete' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
 
-    'uiTypeFieldNotMatch'=>"نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
+    'uiTypeFieldNotMatch' => "نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
 
-    'fieldNotExistMultiple'=>"سایز نوع فیلد  :uiTypeبصورت multiple موجود نمی باشد.",
-    'fieldNotExistSingle'=>"سایز نوع فیلد  :uiTypeبصورت single موجود نمی باشد.",
+    'fieldNotExistMultiple' => "سایز نوع فیلد  :uiTypeبصورت multiple موجود نمی باشد.",
+    'fieldNotExistSingle' => "سایز نوع فیلد  :uiTypeبصورت single موجود نمی باشد.",
 
-    'fieldNotCustomCode'=>"کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
+    'fieldNotCustomCode' => "کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
 
     'contentTypeNotFound' => 'نوع محتوا وارد شده وجود ندارد.',
-    'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد"   ,
-    'contentTypeNotProduct' => ":code  :نوع محتوای ارسال شده از نوع محصول نمی باشد"   ,
+    'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد",
+    'contentTypeNotProduct' => ":code  :نوع محتوای ارسال شده از نوع محصول نمی باشد",
     'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
 
     'productTypeNotExist' => 'نوع محصول وارد شده وجود ندارد.',
@@ -254,5 +254,11 @@ return [
     'permissionRoleArchive' => 'کاربر اجازه آرشیو نقش با شناسه :roleId را ندارد.',
     'permissionRoleUnArchive' => 'کاربر اجازه بازیابی نقش با شناسه :roleId را ندارد.',
     'roleNotFoundWithId' => 'نقش با شناسه :id یافت نشد.',
+
+    /*
+     * ---------------------------------------------InvoiceType User Limited---------------------------------------------
+     */
+
+    'invoiceUserLimitedUsePercent' => 'هنگامی که نوع تخفیف درصدی می‌باشد, فیلد درصد تخفیف الزامی است.'
 
 ];
