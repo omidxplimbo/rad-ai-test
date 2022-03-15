@@ -1637,7 +1637,23 @@ return [
                 'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
                 'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
-                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود'
+                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
+                'category' => 'دسته‌بندی تگ درختی',
+                'tags' => 'تگ درختی',
+                'tags_category_lists' => 'لیست دسته‌بندی تگ درختی',
+                'tags_category_edit' => 'نمایش فرم ویرایش دسته‌بندی تگ درختی',
+                'tags_category_update' => 'ویرایش دسته‌بندی تگ درختی',
+                'tags_category_store' => 'ذخیره دسته‌بندی تگ درختی',
+                'tags_tree_manage_lists' => 'لیست مدیریتی تگ‌های درختی',
+                'tags_tree_store' => 'ذخیره تگ‌ درختی',
+                'tags_tree_publish' => 'فعال‌کردن تگ‌ درختی',
+                'tags_tree_unpublish' => 'غیرفعال کردن تگ درختی',
+                'tags_tree_parent_update' => 'ویرایش والد تگ درختی',
+                'tags_tree_manage_parent_lists' => 'لیست مدیریتی والد‌های تگ درختی',
+                'tags_tree_manage_edit' => 'نمایش مدیریتی فرم ویرایش تگ درختی',
+                'tags_tree_update' => 'ویرایش تگ درختی',
+                'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
+                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی'
             ]
         ]
     ]
