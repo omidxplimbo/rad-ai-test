@@ -463,7 +463,8 @@ return [
         'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountType' => 'نوع تخفیف',
-        'discountDescription' => 'توضیحات تخفیف'
+        'discountDescription' => 'توضیحات تخفیف',
+        'discountPercent' => 'درصد تخفیف'
     ]
 
 ];
