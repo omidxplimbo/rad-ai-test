@@ -771,8 +771,6 @@ return [
             'Core\Packages\service\src\controllers\ServicePackageController@edit_enable',
             'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
             'service_edit_enable',
-            'cart_guest_store',
-            'Core\Packages\cart\src\controllers\CartPackageController@guest_store',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
             'agent_lists_enable',
@@ -1237,7 +1235,6 @@ return [
                 'captcha_check' => 'چک کردن کپچا',
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
-                //                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
 
