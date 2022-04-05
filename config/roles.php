@@ -771,8 +771,6 @@ return [
             'Core\Packages\service\src\controllers\ServicePackageController@edit_enable',
             'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
             'service_edit_enable',
-            'cart_guest_store',
-            'Core\Packages\cart\src\controllers\CartPackageController@guest_store',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
             'agent_lists_enable',
@@ -1128,6 +1126,7 @@ return [
                 'v2_service_set_lists' => 'لیست ساعت سانس‌ها',
                 'service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
+                'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
                 'v2_service_lists' => 'لیست سرویس‌ها',
                 'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
@@ -1237,7 +1236,6 @@ return [
                 'captcha_check' => 'چک کردن کپچا',
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
-                //                'cart_guest_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید کاربر مهمان',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
 
@@ -1564,6 +1562,7 @@ return [
                 'v2_provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
                 'v2_provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
+                'all_business_lists' => 'لیست همه خدمت دهنده و فروشنده ها',
                 'signature' => 'الگو',
                 'ticket_force_logs' => 'لاگ فورس بلیت',
                 'business_reseller' => 'دریافت فروشنده کسب‌وکار',
@@ -1652,6 +1651,8 @@ return [
                 'tags_tree_manage_parent_lists' => 'لیست مدیریتی والد‌های تگ درختی',
                 'tags_tree_manage_edit' => 'نمایش مدیریتی فرم ویرایش تگ درختی',
                 'tags_tree_update' => 'ویرایش تگ درختی',
+                'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
+                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی'
             ]
         ]
     ]
