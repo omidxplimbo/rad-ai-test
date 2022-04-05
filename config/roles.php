@@ -1564,6 +1564,7 @@ return [
                 'v2_provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
                 'v2_provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
+                'all_business_lists' => 'لیست همه خدمت دهنده و فروشنده ها',
                 'signature' => 'الگو',
                 'ticket_force_logs' => 'لاگ فورس بلیت',
                 'business_reseller' => 'دریافت فروشنده کسب‌وکار',
