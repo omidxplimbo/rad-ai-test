@@ -63,8 +63,6 @@ class VariableController extends Controller
 
         unset($data["variables"]);
 
-        dd($variables);
-
         try{
 
             \DB::beginTransaction();
@@ -187,7 +185,7 @@ class VariableController extends Controller
             if (empty($variable["value"]) && $variable["type"] == "default") {
                 return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
             }
-            
+
             BusinessVariable::where("id", $variable["id"])->update([
                 'name' => $v,
                 'business_process_id' => $id,
