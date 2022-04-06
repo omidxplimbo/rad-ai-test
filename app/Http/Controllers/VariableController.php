@@ -51,25 +51,37 @@ class VariableController extends Controller
     public function store(Request $request)
     {
 
-        try {
+        $this->validate($request, [
+            "business_id" => "required",
+            "process_id" => "required",
+            "collection_id" => "required",
+        ]);
 
-            $this->validate($request, [
-                "business_id" => "required",
-                "process_id" => "required",
-                "collection_id" => "required",
-            ]);
+        $data = $request->all();
 
-            $data = $request->all();
+        $variables = $data["variables"];
 
-            $variables = $data["variables"];
+        unset($data["variables"]);
 
-            unset($data["variables"]);
+        dd($variables);
 
+        try{
+
+            \DB::beginTransaction();
 
             $process = BusinessProcess::create($data);
 
             $items = [];
             foreach ($variables as $v => $variable) {
+
+                if (empty($variable["type"])) {
+                    return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+                }
+
+                if (empty($variable["value"]) && $variable["type"] == "default") {
+                    return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
+                }
+
                 array_push($items, [
                     'name' => $v,
                     'business_process_id' => $process->id,
@@ -80,11 +92,14 @@ class VariableController extends Controller
 
             BusinessVariable::insert($items);
 
-            return redirect()->route("variables_index");
+            \DB::commit();
 
-        } catch (Exception $e) {
-            dd($e->getMessage());
+        }catch(Exception $e){
+
+            \DB::rollback();
         }
+
+        return redirect()->route("variables_index");
     }
 
     public function remove($id)
@@ -128,7 +143,7 @@ class VariableController extends Controller
                 }
             }
         }
-        
+
         return response()->json([
             "arguments" => $arguments,
             "processes" => Process::all()
@@ -141,44 +156,47 @@ class VariableController extends Controller
     public function update(Request $request, $id)
     {
 
-        try {
+        $data = $request->only([
+            "business_id",
+            "process_id",
+            "orders",
+            "collection_id",
+            "status",
+            "variables",
+        ]);
 
-            $data = $request->only([
-                "business_id",
-                "process_id",
-                "orders",
-                "collection_id",
-                "status",
-                "variables",
-            ]);
+        $this->validate($request, [
+            "business_id" => "required",
+            "process_id" => "required",
+            "collection_id" => "required",
+        ]);
 
-            $this->validate($request, [
-                "business_id" => "required",
-                "process_id" => "required",
-                "collection_id" => "required",
-            ]);
-           
 
-            $variables = $data["variables"];
+        $variables = $data["variables"];
 
-            unset($data["variables"]);
+        unset($data["variables"]);
 
-            BusinessProcess::where("id", $id)->update($data);
+        BusinessProcess::where("id", $id)->update($data);
 
-            foreach ($variables as $v => $variable) {
-                BusinessVariable::where("id", $variable["id"])->update([
-                    'name' => $v,
-                    'business_process_id' => $id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
+        foreach ($variables as $v => $variable) {
+
+            if (empty($variable["type"])) {
+                return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
             }
 
-            return redirect()->route("variables_index");
+            if (empty($variable["value"]) && $variable["type"] == "default") {
+                return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
+            }
             
-        } catch (Exception $e) {
-            dd($e->getMessage());
+            BusinessVariable::where("id", $variable["id"])->update([
+                'name' => $v,
+                'business_process_id' => $id,
+                'type' =>  $variable["type"],
+                'value' =>  $variable["value"],
+            ]);
         }
+
+        return redirect()->route("variables_index");
     }
 
 
