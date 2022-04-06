@@ -62,7 +62,7 @@
                         <option @if ($row->status == 'pending') selected @endif value="pending">در انتظار</option>
                         <option @if ($row->status == 'processing') selected @endif value="processing">در حال اجرا</option>
                         <option @if ($row->status == 'failed') selected @endif value="failed">خطا</option>
-                        <option @if ($row->status == 'ened') selected @endif value="ened">موفق</option>
+                        <option @if ($row->status == 'ened') selected @endif value="ended">موفق</option>
                     </select>
                 </div>
             @endif

@@ -126,7 +126,7 @@ class ProcessController extends Controller
 
             $response = eval($curl);
 
-            $json = json_decode($curl);
+            $json = json_decode($response);
 
             $process->status = "ended";
             
