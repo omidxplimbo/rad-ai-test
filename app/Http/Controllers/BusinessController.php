@@ -38,7 +38,7 @@ class BusinessController extends Controller
 
         Business::create($data);
 
-        return redirect()->route("business_index");
+        return redirect()->route("business_deploy_index");
     }
 
     public function view($id)
@@ -55,6 +55,6 @@ class BusinessController extends Controller
 
         Business::find($id)->update($data);
 
-        return redirect()->route("business_index");
+        return redirect()->route("business_deploy_index");
     }
 }

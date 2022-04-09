@@ -101,23 +101,23 @@ Route::get("/deployment", 'BusinessController@starter')->name("starter");
 Route::group(['prefix' => 'businesses'], function () {
     Route::get('/', [
         'uses' => 'BusinessController@index',
-        'as' => 'business_index'
+        'as' => 'business_deploy_index'
     ]);
     Route::get('/create', [
         'uses' => 'BusinessController@create',
-        'as' => 'business_create'
+        'as' => 'business_deploy_create'
     ]);
     Route::post('/', [
         'uses' => 'BusinessController@store',
-        'as' => 'business_store'
+        'as' => 'business_deploy_store'
     ]);
     Route::get('/{id}', [
         'uses' => 'BusinessController@view',
-        'as' => 'business_view'
+        'as' => 'business_deploy_view'
     ]);
     Route::post('/{id}', [
         'uses' => 'BusinessController@update',
-        'as' => 'business_update'
+        'as' => 'business_deploy_update'
     ]);
 });
 

@@ -2,7 +2,7 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد کسب و کار</a>
+        <a href="{{ route('business_deploy_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد کسب و کار</a>
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -18,7 +18,7 @@
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
                             <td>
-                                <a href={{ route('business_view', [
+                                <a href={{ route('business_deploy_view', [
                                     'id' => $row->id,
                                 ]) }}
                                     class="btn btn-sm btn-warning">ویرایش</a>
