@@ -55,5 +55,6 @@
                 @endisset
             </tbody>
         </table>
+        {{ $rows->links() }}
     </div>
 @stop

@@ -126,13 +126,13 @@ class ProcessController extends Controller
 
             $response = eval($curl);
 
-            $json = json_decode($response);
+            $json = !empty($response) ? json_decode($response) : "";
 
             $process->status = "ended";
             
             $process->response = $response;
 
-            if (!empty($json->hasError) || !empty($json->error) || empty($response)) {
+            if (!empty($json->hasError) || !empty($json->error) ) {
                 $process->status = "failed";
                 $process->save();
                 return redirect()->route("variables_index");
@@ -140,7 +140,9 @@ class ProcessController extends Controller
 
             $process->save();
 
-            return redirect()->route("variables_index");
         }
+
+        return redirect()->route("variables_index");
+
     }
 }
