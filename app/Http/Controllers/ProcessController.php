@@ -41,8 +41,10 @@ class ProcessController extends Controller
         $parents = Process::all();
 
         $row = Process::find($id);
+        
+        $arguments = Process::getProcessArguments($row);
 
-        return view("process.create", compact("row", "parents"));
+        return view("process.create", compact("row", "parents", "arguments"));
     }
 
     public function update(Request $request, $id)

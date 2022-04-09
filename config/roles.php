@@ -92,6 +92,7 @@ return [
             'content_by_content_unique_id_enable',
             'variables_store',
             'variables_view',
+            'variables_update',
             'variables_argument',
             'variables_delete',
             'variables_create',
