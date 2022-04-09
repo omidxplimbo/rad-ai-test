@@ -6,13 +6,13 @@ return [
           */
     'ssoNotFound' => 'شناسه کاربر یافت نشد',
 
-    'tagsArray' => ' تگ می بایست به صورت آرایه باشد',
-    'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
+    'tagsArray' => ' برچسب می بایست به صورت آرایه باشد',
+    'tagsRequired' => 'مقدار برچسب‌ها نباید خالی باشد',
 
-    'tagTreeArray' => ' تگ درختی می بایست به صورت آرایه باشد',
-    'tagTreeIdArray' => ' شناسه تگ تری باید به صورت آرایه وارد شود ',
-    'tagTreeNameArray' => ' نام تگ درختی می بایست به صورت آرایه باشد',
-    'tagTreeNotFound' => 'تگ تری یافت نشد',
+    'tagTreeArray' => ' برچسب درختی می بایست به صورت آرایه باشد',
+    'tagTreeIdArray' => ' شناسه برچسب درختی باید به صورت آرایه وارد شود ',
+    'tagTreeNameArray' => ' نام برچسب درختی می‌بایست به صورت آرایه باشد',
+    'tagTreeNotFound' => 'برچسب درختی یافت نشد',
     'tagTreeHasChild' => ' دسته بندی ارسال شده با نام :tagTreeName  دارای فرزند می باشد ',
     'tagTreeInvalid' => 'شناسه دسته بندی معتبر نمی باشد',
 
@@ -108,7 +108,7 @@ return [
     'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is باشد',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
-    'tagTreesCodeArray' => ' کد تگ های درختی می بایست به صورت آرایه باشد',
+    'tagTreesCodeArray' => ' کد برچسب‌های درختی می‌بایست به صورت آرایه باشد',
 
     'relatedContentEntityIdInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
     'relatedContentStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
@@ -266,14 +266,14 @@ return [
           * ---------------------------------------------Tag---------------------------------------------
           */
 
-    'tagCategoryNotFound' => 'دسته‌بندی درخت تگ یافت نشد.',
-    'tagCategoryValidate' => 'دسته‌بندی تگ درختی وارد شده وجود ندارد یا شناسه تگ درختی وارد شده متعلق به این دسته‌بندی نیست.',
-    'tagTreeValidate' => 'شناسه تگ درختی وارد شده وجود ندارد یا متعلق به این دسته‌بندی نیست.',
+    'tagCategoryNotFound' => 'دسته‌بندی برچسب درختی یافت نشد.',
+    'tagCategoryValidate' => 'دسته‌بندی برچسب درختی وارد شده وجود ندارد یا شناسه برچسب درختی وارد شده متعلق به این دسته‌بندی نیست.',
+    'tagTreeValidate' => 'شناسه برچسب درختی وارد شده وجود ندارد یا متعلق به این دسته‌بندی نیست.',
     'tagTreePermissionUpdate' => 'امکان ویرایش دسته‌بندی پیش‌فرض وجود ندارد.',
     'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
-    'tagTreeCreateNotPermission' => 'امکان ایجاد تگ های مربوط به کسب‌وکار وجود ندارد',
-    'tagTreeUpdateNotPermission' => 'امکان ویرایش تگ های مربوط به کسب‌وکار وجود ندارد',
-    'tagTreeUpdateParentNotPermission' => 'امکان ویرایش والد تگ‌های کسب‌وکار وجود ندارد',
+    'tagTreeCreateNotPermission' => 'امکان ایجاد برچسب‌های مربوط به کسب‌وکار وجود ندارد',
+    'tagTreeUpdateNotPermission' => 'امکان ویرایش برچسب‌های مربوط به کسب‌وکار وجود ندارد',
+    'tagTreeUpdateParentNotPermission' => 'امکان ویرایش والد برچسب‌های کسب‌وکار وجود ندارد',
     'tagTreeHandleExclude' => 'در صورت وارد کردن پارامترها نمایش درختی باید غیرفعال باشد',
 
     /*
@@ -295,11 +295,11 @@ return [
    * ---------------------------------------------Business Tag---------------------------------------------
    */
 
-    'businessTagCountFieldValidate' => 'تعداد فیلد‌های تگ و وضعیت انتشار آن باهم برابر نیستند.',
-    'notSetTagBusiness' => 'برای سازمان تگ ثبت نشده است.',
-    'checkBusinessTagExist' => 'تگ با نام :tagName در لیست تگ‌های کسب‌وکار یافت نشد.',
-    'checkEnableBusinessTag' => 'تگ با نام :tagName در حال حاضر در وضعیت فعال قرار دارد.',
-    'checkDisableBusinessTag' => 'تگ با نام :tagName در حال حاضر در وضعیت غیرفعال قرار دارد.',
+    'businessTagCountFieldValidate' => 'تعداد فیلد‌های برچسب و وضعیت انتشار آن باهم برابر نیستند.',
+    'notSetTagBusiness' => 'برای سازمان برچسب ثبت نشده است.',
+    'checkBusinessTagExist' => 'برچسب با نام :tagName در لیست برچسب‌های کسب‌وکار یافت نشد.',
+    'checkEnableBusinessTag' => 'برچسب با نام :tagName در حال حاضر در وضعیت فعال قرار دارد.',
+    'checkDisableBusinessTag' => 'برچسب با نام :tagName در حال حاضر در وضعیت غیرفعال قرار دارد.',
     'tagCantDelete' => 'امکان حذف برچسب :tagName به دلیل استفاده در :type با نام :typeName و شناسه :id وجود ندارد.',
 
     /*
@@ -387,7 +387,7 @@ return [
     'subTokenNotValidate' => 'شناسه کسب‌وکار توکن وارد شده با شناسه کسب‌وکار سازمان همخوانی ندارد.',
     'subBusinessNotValid' => 'شناسه کسب‌وکار وارد شده  معتبر نمی‌باشد یا با شناسه والد هم‌خوانی ندارد.',
     'subTagValidateControl' => 'در صورتی می‌توانید نام دسته‌بندی را ارسال کنید که ایجاد دسته‌بندی پیش‌فرض به صورت true ارسال شود.',
-    'subTagValidateBusinessControl' => 'در صورتی می‌توانید ایجاد تگ کسب‌وکار را ارسال کنید که ایجاد دسته‌بندی پیش‌فرض به صورت true ارسال شود.',
+    'subTagValidateBusinessControl' => 'در صورتی می‌توانید ایجاد برچسب کسب‌وکار را ارسال کنید که ایجاد دسته‌بندی پیش‌فرض به صورت true ارسال شود.',
     'clientUniqueForParentError' => 'کسب‌وکار با شناسه مشتری :clientId قبلا توسط والد تنظیم شده است.',
     /*
        * ---------------------------------------------Promotion---------------------------------------------
@@ -403,11 +403,11 @@ return [
     /*
         * ---------------------------------------------service---------------------------------------------
         */
-    'notPossibleToSearch-1' => ' امکان جستجو همزمان روی کد و نام تگ تری وجود ندارد ',
+    'notPossibleToSearch-1' => ' امکان جستجو همزمان روی کد و نام برچسب‌ درختی وجود ندارد ',
     'notPossibleToSearch-2' => ' امکان جستجو همزمان روی کلمه کلیدی و نام وجود ندارد ',
     'notPossibleToSearch-3' => ' امکان جستجو همزمان روی کلمه کلیدی و وضعیت سرویس وجود ندارد ',
     'notPossibleToSearch-4' => ' امکان فیلتر هم‌زمان عبارت کلیدی، شناسه کسب‌وکار خدمت‌دهنده و وضعیت سرویس وجود ندارد ',
-    'notPossibleToSearch-5' => ' امکان جستجو همزمان روی شناسه و نام تگ تری وجود ندارد ',
+    'notPossibleToSearch-5' => ' امکان جستجو همزمان روی شناسه و نام برچسب درختی وجود ندارد ',
     'notPossibleToSearch-6' => ' امکان جستجو همزمان روی کلمه کلیدی و شناسه کسب و کار خدمت‌دهنده وجود ندارد ',
     'serviceNotFound' => ' سرویس یافت نشد ',
     'serviceNotActive' => ' سرویس فعال نمیباشد ',
@@ -447,10 +447,10 @@ return [
     'productStructureIsNotValid' => "ساختار محصول صحیح نمی باشد.",
     'cannotCreateSubProductForThisProduct' => "این محصول امکان ایجاد زیر محصول ندارد.",
     'codeFieldMostBeArray' => " فیلدِ کد می بایست به صورت آرایه باشد",
-    'tagFieldMostBeArray' => " تگ می بایست به صورت آرایه باشد",
+    'tagFieldMostBeArray' => " برچسب می بایست به صورت آرایه باشد",
     'guildFieldMostBeArray' => "کد صنف باید به صورت آرایه باشد",
-    'tagTreesFieldMostBeArray' => "نام تگ های درختی باید به صورت آرایه باشد",
-    'tagTreeCodesFieldMostBeArray' => "کد تگ های درختی باید به صورت آرایه باشد",
+    'tagTreesFieldMostBeArray' => "نام برچسب‌های درختی باید به صورت آرایه باشد",
+    'tagTreeCodesFieldMostBeArray' => "کد برچسب‌های درختی باید به صورت آرایه باشد",
     'entityIdFieldMostBeArray' => " شناسه موجودیت باید به صورت آرایه باشد",
     'thisProductTypeIsNotExists' => 'نوع محصول :uniqueId وجود ندارد.',
     'thisContentTypeIsNotProductType' => 'نوع کانتنت تایپ :uniqueId محصول نمی باشد.',
@@ -475,7 +475,7 @@ return [
     'productFieldMultiValueMaxError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند بیشتر از :fieldMultiValueMax باشد.",
     'productFieldSizeLimitError' => "مقدار فیلدِ :fieldTitle با کد :fieldCode باید کمتر از :limit بایت باشد.",
     'productDiscountFieldRangeError' => "فیلدِ تخفیف باید بین ۰ تا ۱۰۰ باشد.",
-    'productTagTreeIsNotValid' => "تگ تری نوع محصول صحیح نمی باشد.",
+    'productTagTreeIsNotValid' => "برچسب درختی نوع محصول صحیح نمی باشد.",
     'productHomatIgsInvalid' => "شناسه طبقه بندی اشتباه است.",
     'productHasNoSubProduct' => "این محصول زیر محصول ندارد.",
     'productEntityIdInvalid' => "شناسه وارد شده صحیح نمی باشد.",
