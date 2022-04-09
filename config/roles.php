@@ -1652,7 +1652,8 @@ return [
                 'tags_tree_manage_edit' => 'نمایش مدیریتی فرم ویرایش تگ درختی',
                 'tags_tree_update' => 'ویرایش تگ درختی',
                 'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
-                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی'
+                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی',
+                'tags_tree_code_update' => 'ویرایش کد تگ درختی'
             ]
         ]
     ]
