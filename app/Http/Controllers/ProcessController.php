@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Business;
 use App\BusinessProcess;
+use App\BusinessVariable;
+use App\Collection;
 use App\Process;
 use Illuminate\Http\Request;
+
 
 class ProcessController extends Controller
 {
@@ -41,10 +45,8 @@ class ProcessController extends Controller
         $parents = Process::all();
 
         $row = Process::find($id);
-        
-        $arguments = Process::getProcessArguments($row);
 
-        return view("process.create", compact("row", "parents", "arguments"));
+        return view("process.create", compact("row", "parents"));
     }
 
     public function update(Request $request, $id)
@@ -52,6 +54,10 @@ class ProcessController extends Controller
         $this->validate($request, $this->rules);
 
         $data = $request->all();
+
+        if(!empty($data["variables"])){
+            $data["variables"] = json_encode($data["variables"]);
+        }
 
         Process::find($id)->update($data);
 
@@ -61,14 +67,27 @@ class ProcessController extends Controller
     public function running()
     {
 
-
         $processes = BusinessProcess::orderBy("orders", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
 
         foreach ($processes as $process) {
 
             $curl = $process->process->request;
 
-            foreach ($process->variables as $variable) {
+            $mainVariables = json_decode($process->process->variables);
+
+            
+            $itemVariables = $process->variables->toArray();
+
+            if(!empty($mainVariables)){
+                foreach ($mainVariables as  $varName => $var) {
+                    $var->name = $varName;
+                    array_push($itemVariables, (array) $var);
+                }
+            }
+
+            $itemVariables = json_decode(json_encode($itemVariables));
+
+            foreach ($itemVariables as $variable) {
 
                 $setValue = null;
 
@@ -125,7 +144,7 @@ class ProcessController extends Controller
 
                 $curl = str_replace("\r", "", $curl);
             }
-
+            
             $response = eval($curl);
 
             $json = !empty($response) ? json_decode($response) : "";

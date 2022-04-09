@@ -16,7 +16,7 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business", "collection"])->orderBy("orders", "asc")->paginate(10);
+        $rows = BusinessProcess::with(["business"])->orderBy("orders", "asc")->paginate(10);
 
         return view("variables.index", compact("rows"));
     }
@@ -28,9 +28,8 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-        $collections = Collection::all();
 
-        return view("variables.create", compact("processes", "businesses", "collections"));
+        return view("variables.create", compact("processes", "businesses"));
     }
 
 
@@ -42,10 +41,7 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-        $collections = Collection::all();
-
-
-        return view("variables.create", compact("row", "id","processes", "businesses", "collections"));
+        return view("variables.create", compact("row", "id","processes", "businesses"));
     }
 
     public function store(Request $request)
@@ -54,7 +50,6 @@ class VariableController extends Controller
         $this->validate($request, [
             "business_id" => "required",
             "process_id" => "required",
-            "collection_id" => "required",
         ]);
 
         $data = $request->all();
@@ -93,7 +88,6 @@ class VariableController extends Controller
             \DB::commit();
 
         }catch(Exception $e){
-
             \DB::rollback();
         }
 
@@ -116,7 +110,9 @@ class VariableController extends Controller
 
         $row = Process::find($id);
 
-        $arguments = Process::getProcessArguments($row);
+        $fixed = request("fixed", false);
+
+        $arguments = Process::getProcessArguments($row, $fixed);
 
         return response()->json([
             "arguments" => $arguments,
@@ -124,8 +120,6 @@ class VariableController extends Controller
         ]);
         
     }
- 
-
 
     public function update(Request $request, $id)
     {
@@ -134,7 +128,6 @@ class VariableController extends Controller
             "business_id",
             "process_id",
             "orders",
-            "collection_id",
             "status",
             "variables",
         ]);
@@ -142,7 +135,6 @@ class VariableController extends Controller
         $this->validate($request, [
             "business_id" => "required",
             "process_id" => "required",
-            "collection_id" => "required",
         ]);
 
 

@@ -7,7 +7,6 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">عنوان پوشه</th>
                     <th scope="col">نام کسب و کار</th>
                     <th scope="col">نوع پردازش</th>
                     <th scope="col">ترتیب اجرا</th>
@@ -21,7 +20,6 @@
                     @foreach ($rows as $d => $row)
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
-                            <td>{{ $row->collection->name }}</td>
                             <td>{{ $row->business->name }}</td>
                             <td>{{ $row->process->name }}</td>
                             <td>{{ $row->orders }}</td>

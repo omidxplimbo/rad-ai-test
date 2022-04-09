@@ -22,6 +22,14 @@
                 <label>درخواست (CURL)</label>
                 <textarea rows="10" class="form-control" name="request">{{ $row->request ?? '' }}</textarea>
             </div>
+            
+            @if (!empty($row->id))
+                <select style="visibility: hidden" class="arguments" data-fixed="true">
+                <option value="{{$row->id}}">{{$row->id}}</option>
+            </select>
+            @endif
+
+            <div id="argument"></div>
             <button type="submit" class="btn btn-primary">ذخیره</button>
         </form>
     </div>

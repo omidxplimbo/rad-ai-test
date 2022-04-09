@@ -13,7 +13,6 @@
             <div class="col-3">
                 <ul class="list-group mg-t-40">
                     <li class="list-group-item"><a href="{{ route('starter') }}">خانه</a></li>
-                    <li class="list-group-item"><a href="{{ route('collection_index') }}">پوشه</a></li>
                     <li class="list-group-item"><a href="{{ route('business_deploy_index') }}">کسب و کار‌ها</a></li>
                     <li class="list-group-item"><a href="{{ route('process_index') }}"> پردازش‌‌ها </a></li>
                     <li class="list-group-item"><a href="{{ route('variables_index') }}">المان‌ها</a></li>

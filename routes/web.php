@@ -122,29 +122,6 @@ Route::group(['prefix' => 'businesses'], function () {
 });
 
 
-Route::group(['prefix' => 'collections'], function () {
-    Route::get('/', [
-        'uses' => 'CollectionController@index',
-        'as' => 'collection_index'
-    ]);
-    Route::get('/create', [
-        'uses' => 'CollectionController@create',
-        'as' => 'collection_create'
-    ]);
-    Route::post('/', [
-        'uses' => 'CollectionController@store',
-        'as' => 'collection_store'
-    ]);
-    Route::get('/{id}', [
-        'uses' => 'CollectionController@view',
-        'as' => 'collection_view'
-    ]);
-    Route::post('/{id}', [
-        'uses' => 'CollectionController@update',
-        'as' => 'collection_update'
-    ]);
-});
-
 
 Route::group(['prefix' => 'processes'], function () {
 

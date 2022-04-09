@@ -26,18 +26,6 @@
                 </select>
             </div>
             <div class="mg-b-40">
-                <label>پوشه</label>
-                <select name="collection_id" class="form-control">
-                    <option value="" selected>انتخاب کنید</option>
-                    @isset($collections)
-                        @foreach ($collections as $collection)
-                            <option @if (!empty($row->collection_id) && $row->collection_id == $collection->id) selected @endif value={{ $collection->id }}>
-                                {{ $collection->name }}</option>
-                        @endforeach
-                    @endisset
-                </select>
-            </div>
-            <div class="mg-b-40">
                 <label>وب سرویس</label>
                 <select data-process="{{ $id ?? 0 }}" name="process_id" class="form-control arguments">
                     <option value="" selected>انتخاب کنید</option>
