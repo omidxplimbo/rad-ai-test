@@ -114,33 +114,9 @@ class VariableController extends Controller
 
     public function arguments($id){
 
-        $current = Process::find($id);
-        preg_match_all("/\[.*?\]/", $current->request, $arguments);
+        $row = Process::find($id);
 
-        $arguments = array_first($arguments);
-
-        if (!empty($arguments)) {
-            foreach ($arguments as $ar => $argument) {
-
-                $argument = str_replace(['[', ']'], ['', ''], $argument);
-
-                $currentVariable = BusinessVariable::where([
-                    "business_process_id" => request("business_process_id", 0),
-                    "name" => $argument
-                ])->first();
-
-                if (empty($argument)) {
-                    unset($arguments[$ar]);
-                } else {
-                    $arguments[$ar] = [
-                        "id" => $currentVariable->id ?? "",
-                        "type" => $currentVariable->type ?? "",
-                        "value" => $currentVariable->value ?? "",
-                        "name" => $argument,
-                    ];
-                }
-            }
-        }
+        $arguments = Process::getProcessArguments($row);
 
         return response()->json([
             "arguments" => $arguments,
