@@ -221,7 +221,7 @@ return [
 
     'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
 
-    'fieldNoDelete' => "فیلد :code قابلیت حذف ندارد.",
+    'fieldNoDelete' => "امکان حذف فیلد :title با کد :code وجود ندارد.",
 
     'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
     'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
