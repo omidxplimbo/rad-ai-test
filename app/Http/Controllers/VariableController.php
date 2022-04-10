@@ -54,9 +54,7 @@ class VariableController extends Controller
 
         $data = $request->all();
 
-        $variables = $data["variables"];
 
-        unset($data["variables"]);
 
         try{
 
@@ -64,26 +62,33 @@ class VariableController extends Controller
 
             $process = BusinessProcess::create($data);
 
-            $items = [];
-            foreach ($variables as $v => $variable) {
+            if(!empty($data["variables"])){
 
-                if (empty($variable["type"])) {
-                    return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+                $variables = $data["variables"];
+
+                unset($data["variables"]);
+
+                $items = [];
+                foreach ($variables as $v => $variable) {
+
+                    if (empty($variable["type"])) {
+                        return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+                    }
+
+                    if (empty($variable["value"]) && $variable["type"] == "default") {
+                        return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
+                    }
+
+                    array_push($items, [
+                        'name' => $v,
+                        'business_process_id' => $process->id,
+                        'type' =>  $variable["type"],
+                        'value' =>  $variable["value"],
+                    ]);
                 }
 
-                if (empty($variable["value"]) && $variable["type"] == "default") {
-                    return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-                }
-
-                array_push($items, [
-                    'name' => $v,
-                    'business_process_id' => $process->id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
+                BusinessVariable::insert($items);
             }
-
-            BusinessVariable::insert($items);
 
             \DB::commit();
 
@@ -138,28 +143,32 @@ class VariableController extends Controller
         ]);
 
 
-        $variables = $data["variables"];
-
-        unset($data["variables"]);
 
         BusinessProcess::where("id", $id)->update($data);
 
-        foreach ($variables as $v => $variable) {
+        if(!empty($data["variables"])){
 
-            if (empty($variable["type"])) {
-                return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+            $variables = $data["variables"];
+
+            unset($data["variables"]);
+
+            foreach ($variables as $v => $variable) {
+
+                if (empty($variable["type"])) {
+                    return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+                }
+
+                if (empty($variable["value"]) && $variable["type"] == "default") {
+                    return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
+                }
+
+                BusinessVariable::where("id", $variable["id"])->update([
+                    'name' => $v,
+                    'business_process_id' => $id,
+                    'type' =>  $variable["type"],
+                    'value' =>  $variable["value"],
+                ]);
             }
-
-            if (empty($variable["value"]) && $variable["type"] == "default") {
-                return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-            }
-
-            BusinessVariable::where("id", $variable["id"])->update([
-                'name' => $v,
-                'business_process_id' => $id,
-                'type' =>  $variable["type"],
-                'value' =>  $variable["value"],
-            ]);
         }
 
         return redirect()->route("variables_index");

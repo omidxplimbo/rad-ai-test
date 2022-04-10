@@ -75,8 +75,7 @@ class ProcessController extends Controller
 
             $mainVariables = json_decode($process->process->variables);
 
-            
-            $itemVariables = $process->variables->toArray();
+            $itemVariables = !empty($process->variables) ? $process->variables->toArray() : [];
 
             if(!empty($mainVariables)){
                 foreach ($mainVariables as  $varName => $var) {
@@ -86,6 +85,7 @@ class ProcessController extends Controller
             }
 
             $itemVariables = json_decode(json_encode($itemVariables));
+
 
             foreach ($itemVariables as $variable) {
 
@@ -144,7 +144,7 @@ class ProcessController extends Controller
 
                 $curl = str_replace("\r", "", $curl);
             }
-            
+
             $response = eval($curl);
 
             $json = !empty($response) ? json_decode($response) : "";
