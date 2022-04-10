@@ -93,7 +93,7 @@ return [
     'fieldCodeValueNotMatch' => 'مقدار وارد شده برای فیلد :fieldCode با کد فیلد :fieldTitle صحیح نیست',
     'fieldValueNotFound' => ' شناسه :fieldValue یافت نشد',
     'fieldsNotHave' => 'هیچ فیلدی برای نوع محتوای مذکور تعریف نشده است.',
-    'fieldCodeNotRelated' => 'فیلدکد :fieldCode (:fieldTitle)قبلا به عنوان نوع :type مرتبط تنظیم شده است و به عنوان کد فیلد قابل تنظیم نیست',
+    'fieldCodeNotRelated' => 'نوع :type :uniqueId قبلاً به عنوان نوع :type مرتبط تنظیم شده است، در نتیجه فیلد با کد :fieldCode قابل تنظیم نیست.',
     'fieldInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
     'fieldCodeBeArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCodeNotArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
