@@ -412,6 +412,47 @@ return [
                 ],
             ],
         ],
-    ]
+    ],
+    'TIME_TYPE' => [
+        [
+            'type' => 'Time',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TimeToSecond',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+    ],
 ];
 
