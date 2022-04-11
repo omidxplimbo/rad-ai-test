@@ -166,6 +166,7 @@ return [
 
     'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
 
+    'contentIsGuest' => 'نوع محتوای ارسالی از نوع Guest یا مهمان می باشد.',
     'contentNotGuest' => 'نوع محتوای ارسالی باید از نوع Guest یا مهمان باشد.',
 
     /*
