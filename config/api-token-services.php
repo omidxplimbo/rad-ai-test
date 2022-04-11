@@ -159,6 +159,8 @@ return [
     'otp_status',
     'otp_update',
     'otp_edit',
-    'otp_delete'
+    'otp_delete',
+    'product_manage_archive_all',
+    'sub_product_manage_all',
 
 ];
