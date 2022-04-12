@@ -16,7 +16,7 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business"])->orderBy("orders", "asc")->paginate(10);
+        $rows = BusinessProcess::with(["business"])->paginate(10);
 
         return view("variables.index", compact("rows"));
     }
@@ -32,6 +32,22 @@ class VariableController extends Controller
         return view("variables.create", compact("processes", "businesses"));
     }
 
+    public function bulk()
+    {
+        $processes = Process::all();
+
+        if (!empty($processes)) {
+            foreach ($processes as $p => $process) {
+                $process->variables = Process::getProcessArguments($process, false);
+                $process[$p] = $process;
+            }
+        }
+
+        $businesses = Business::all();
+
+        return view("variables.bulk", compact("processes", "businesses"));
+    }
+
 
     public function view($id)
     {
@@ -41,7 +57,7 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-        return view("variables.create", compact("row", "id","processes", "businesses"));
+        return view("variables.create", compact("row", "id", "processes", "businesses"));
     }
 
     public function store(Request $request)
@@ -49,53 +65,56 @@ class VariableController extends Controller
 
         $this->validate($request, [
             "business_id" => "required",
-            "process_id" => "required",
         ]);
 
         $data = $request->all();
 
 
+        try {
 
-        try{
 
             \DB::beginTransaction();
 
-            $process = BusinessProcess::create($data);
 
-            if(!empty($data["variables"])){
-
-                $variables = $data["variables"];
-
-                unset($data["variables"]);
-
-                $items = [];
-                foreach ($variables as $v => $variable) {
-
-                    if (empty($variable["type"])) {
-                        return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                    }
-
-                    if (empty($variable["value"]) && $variable["type"] == "default") {
-                        return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-                    }
-
-                    array_push($items, [
-                        'name' => $v,
-                        'business_process_id' => $process->id,
-                        'type' =>  $variable["type"],
-                        'value' =>  $variable["value"],
+            if (!empty($data["processes"])) {
+                foreach ($data["processes"] as $variableProcess) {
+                    
+                    $process = BusinessProcess::create([
+                        "business_id" => $data["business_id"],
+                        "process_id" => $variableProcess["process_id"],
                     ]);
-                }
+                    
 
-                BusinessVariable::insert($items);
+                    if (!empty($variableProcess["variables"])) {
+
+                        $variables = $variableProcess["variables"];
+
+                        $items = [];
+                        foreach ($variables as $v => $variable) {
+
+                            if (empty($variable["type"])) {
+                                return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
+                            }
+
+                            array_push($items, [
+                                'name' => $v,
+                                'business_process_id' => $process->id,
+                                'type' =>  $variable["type"],
+                                'value' =>  $variable["value"],
+                            ]);
+                        }
+
+
+                        BusinessVariable::insert($items);
+
+                    }
+                }
             }
 
             \DB::commit();
-
-        }catch(Exception $e){
+        } catch (Exception $e) {
             \DB::rollback();
         }
-
         return redirect()->route("variables_index");
     }
 
@@ -111,7 +130,8 @@ class VariableController extends Controller
         return redirect()->back();
     }
 
-    public function arguments($id){
+    public function arguments($id)
+    {
 
         $row = Process::find($id);
 
@@ -123,7 +143,6 @@ class VariableController extends Controller
             "arguments" => $arguments,
             "processes" => Process::all()
         ]);
-        
     }
 
     public function update(Request $request, $id)
@@ -146,7 +165,7 @@ class VariableController extends Controller
 
         BusinessProcess::where("id", $id)->update($data);
 
-        if(!empty($data["variables"])){
+        if (!empty($data["variables"])) {
 
             $variables = $data["variables"];
 
@@ -173,6 +192,4 @@ class VariableController extends Controller
 
         return redirect()->route("variables_index");
     }
-
-
 }

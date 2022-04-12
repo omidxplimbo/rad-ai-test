@@ -9,6 +9,7 @@ class Process extends Model
     protected $fillable = [
         "name",
         "request",
+        "orders",
         "variables"
     ];
 

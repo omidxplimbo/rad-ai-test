@@ -19,6 +19,14 @@
                 <input type="text" value="{{ $row->name ?? '' }}" name="name" class="form-control">
             </div>
             <div class="form-group">
+                <label>نام انگلیسی کسب و کار</label>
+                <input type="text" value="{{ $row->slug ?? '' }}" name="slug" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>نام کامل</label>
+                <input type="text" value="{{ $row->full_name ?? '' }}" name="full_name" class="form-control">
+            </div>
+            <div class="form-group">
                 <label>توکن کسب و کار (ApiToken)</label>
                 <input type="text" value="{{ $row->api_token ?? '' }}" name="api_token" class="form-control">
             </div>

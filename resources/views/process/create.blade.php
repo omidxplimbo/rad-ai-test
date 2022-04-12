@@ -22,7 +22,10 @@
                 <label>درخواست (CURL)</label>
                 <textarea rows="10" class="form-control" name="request">{{ $row->request ?? '' }}</textarea>
             </div>
-            
+              <div class="form-group">
+                <label>ترتیب اجرا</label>
+                <input type="text" value="{{ !empty($row->orders) ? $row->orders : $orderNumber}}" name="orders" class="form-control">
+            </div>
             @if (!empty($row->id))
                 <select style="visibility: hidden" class="arguments" data-fixed="true">
                 <option value="{{$row->id}}">{{$row->id}}</option>

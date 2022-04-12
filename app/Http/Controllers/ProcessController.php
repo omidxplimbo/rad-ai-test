@@ -17,16 +17,26 @@ class ProcessController extends Controller
         'request' => 'required',
     ];
 
+    public function getLastOrder(){
+
+        $lastOrder = \App\Process::orderBy("orders", "desc")->first();
+
+        $orderNumber = $lastOrder->orders ? $lastOrder->orders + 1 : 1;
+
+        return $orderNumber;
+    }
+
     public function index()
     {
-        $rows = Process::paginate(10);
+        $rows = Process::paginate(1000);
         return view("process.index", compact("rows"));
     }
 
     public function create()
     {
         $parents = Process::all();
-        return view("process.create", compact("parents"));
+        $orderNumber = $this->getLastOrder();
+        return view("process.create", compact("parents", "orderNumber"));
     }
 
     public function store(Request $request)
@@ -46,7 +56,9 @@ class ProcessController extends Controller
 
         $row = Process::find($id);
 
-        return view("process.create", compact("row", "parents"));
+        $orderNumber = $this->getLastOrder();
+
+        return view("process.create", compact("row", "parents", "orderNumber"));
     }
 
     public function update(Request $request, $id)
@@ -85,8 +97,7 @@ class ProcessController extends Controller
             }
 
             $itemVariables = json_decode(json_encode($itemVariables));
-
-
+ 
             foreach ($itemVariables as $variable) {
 
                 $setValue = null;

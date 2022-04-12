@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('content')
     <div>
-        <a href={{ route('variables_create') }} class="btn btn-sm btn-info">ایجاد المان‌ها</a>
+        <a href={{ route('variables_bulk') }} class="btn btn-sm btn-info">ایجاد المان‌ها</a>
         <a href={{ route('process_running') }} class="btn btn-sm btn-success">اجرای همه پردازش‌ها</a>
         <table class="mg-t-40  table">
             <thead>

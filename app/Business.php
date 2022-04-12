@@ -10,6 +10,8 @@ class Business extends Model
         "name",
         "environment",
         "api_token",
+        "slug",
+        "full_name",
         "client_secret",
         "client_id",
     ];

@@ -13,6 +13,8 @@ class BusinessController extends Controller
         "environment" => "required",
         'client_secret' => 'required',
         'name' => 'required',
+        'slug' => 'required',
+        'full_name' => 'required',
     ];
 
     public function starter(){
