@@ -93,7 +93,7 @@ return [
     'fieldCodeValueNotMatch' => 'مقدار وارد شده برای فیلد :fieldCode با کد فیلد :fieldTitle صحیح نیست',
     'fieldValueNotFound' => ' شناسه :fieldValue یافت نشد',
     'fieldsNotHave' => 'هیچ فیلدی برای نوع محتوای مذکور تعریف نشده است.',
-    'codeNotRelated' => 'فیلد :code نمیتواند جز فیلد های مرتبط مربوط به این نوع :type باشد.',
+    'fieldCodeNotRelated' => 'نوع :type :uniqueId قبلاً به عنوان نوع :type مرتبط تنظیم شده است، در نتیجه فیلد با کد :fieldCode قابل تنظیم نیست.',
     'fieldInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
     'fieldCodeBeArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCodeNotArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
@@ -192,6 +192,8 @@ return [
 
     'igNotChange' => 'به دلیل وجود محصول با فیلد غیر مشترک، امکان تغییر نسخه قالب مشخصه محصول (ig) وجود ندارد.',
 
+    'isPublicIsGuest' => 'نوع محتوا در عین واحد نمی‌تواند حالت عمومی (public) و مهمان (guest) باشد.',
+
     /*
           * ---------------------------------------------CONTENT TYPES---------------------------------------------
           */
@@ -258,6 +260,8 @@ return [
     'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
 
     'productTypeNotExist' => 'نوع محصول وارد شده وجود ندارد.',
+
+    'excludeFieldNotMandatory' => 'فیلدکد code: جزء فیلدهای اجباری پیش‌فرض است. امکان جلوگیری از اضافه شدن فیلد اجباری پیش‌فرض وجود ندارد.',
 
     /*
           * ---------------------------------------------Voucher---------------------------------------------
