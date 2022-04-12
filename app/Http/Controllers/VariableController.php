@@ -21,6 +21,15 @@ class VariableController extends Controller
         return view("variables.index", compact("rows"));
     }
 
+    public function appendVariables($processes){
+        if (!empty($processes)) {
+            foreach ($processes as $p => $process) {
+                $process->variables = Process::getProcessArguments($process, false);
+                $process[$p] = $process;
+            }
+        }
+        return $processes;
+    }
 
     public function create()
     {
@@ -28,21 +37,13 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-
         return view("variables.create", compact("processes", "businesses"));
     }
 
     public function bulk()
     {
-        $processes = Process::all();
-
-        if (!empty($processes)) {
-            foreach ($processes as $p => $process) {
-                $process->variables = Process::getProcessArguments($process, false);
-                $process[$p] = $process;
-            }
-        }
-
+        $processes = $this->appendVariables(Process::orderBy("orders", "desc")->get());
+        
         $businesses = Business::all();
 
         return view("variables.bulk", compact("processes", "businesses"));
@@ -69,52 +70,33 @@ class VariableController extends Controller
 
         $data = $request->all();
 
-
-        try {
-
-
-            \DB::beginTransaction();
-
-
-            if (!empty($data["processes"])) {
-                foreach ($data["processes"] as $variableProcess) {
-                    
-                    $process = BusinessProcess::create([
-                        "business_id" => $data["business_id"],
-                        "process_id" => $variableProcess["process_id"],
-                    ]);
-                    
-
-                    if (!empty($variableProcess["variables"])) {
-
-                        $variables = $variableProcess["variables"];
-
-                        $items = [];
-                        foreach ($variables as $v => $variable) {
-
-                            if (empty($variable["type"])) {
-                                return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                            }
-
-                            array_push($items, [
-                                'name' => $v,
-                                'business_process_id' => $process->id,
-                                'type' =>  $variable["type"],
-                                'value' =>  $variable["value"],
-                            ]);
+        if (!empty($data["processes"])) {
+            foreach ($data["processes"] as $variableProcess) {
+                $BusinessProcess = BusinessProcess::create([
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                ]);
+                if (!empty($variableProcess["variables"])) {
+                    $variables = $variableProcess["variables"];
+                    $items = [];
+                    foreach ($variables as $v => $variable) {
+                        if (empty($variable["type"])) {
+                            return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
                         }
-
-
-                        BusinessVariable::insert($items);
-
+                        array_push($items, [
+                            'name' => $v,
+                            'business_process_id' => $BusinessProcess->id,
+                            'type' =>  $variable["type"],
+                            'value' =>  $variable["value"],
+                        ]);
                     }
+                    BusinessVariable::insert($items);
                 }
             }
-
-            \DB::commit();
-        } catch (Exception $e) {
-            \DB::rollback();
         }
+
+
+
         return redirect()->route("variables_index");
     }
 
@@ -140,8 +122,7 @@ class VariableController extends Controller
         $arguments = Process::getProcessArguments($row, $fixed);
 
         return response()->json([
-            "arguments" => $arguments,
-            "processes" => Process::all()
+            "arguments" => $arguments
         ]);
     }
 
@@ -163,14 +144,15 @@ class VariableController extends Controller
 
 
 
-        BusinessProcess::where("id", $id)->update($data);
-
         if (!empty($data["variables"])) {
 
             $variables = $data["variables"];
-
             unset($data["variables"]);
+        }
+        
+        BusinessProcess::where("id", $id)->update($data);
 
+        if(!empty($variables)){
             foreach ($variables as $v => $variable) {
 
                 if (empty($variable["type"])) {

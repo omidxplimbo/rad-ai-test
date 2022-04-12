@@ -37,12 +37,6 @@
                     @endisset
                 </select>
             </div>
-
-            <div class="form-group">
-                <label>ترتیب اجرا</label>
-                <input type="text" value="{{ $row->orders ?? 1 }}" name="orders" class="form-control">
-            </div>
-
             @if (!empty($row->id))
                 <div class="mg-b-40">
                     <label>وضعیت اجرا</label>

@@ -1,8 +1,6 @@
 $(".arguments").on("change", function() {
     var dataId = $(this).attr("data-process");
-
     var fixed = $(this).attr("data-fixed") ?? false;
-
     if (this.value) {
         $.ajax({
             type: "GET",
