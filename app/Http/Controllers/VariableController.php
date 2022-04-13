@@ -25,7 +25,12 @@ class VariableController extends Controller
     {
         if (!empty($processes)) {
             foreach ($processes as $p => $process) {
+                $firstProcess  = BusinessProcess::where([
+                    "business_id" => request("business_id"),
+                    "process_id" => $process->id,
+                ])->first();
                 $process->variables = Process::getProcessArguments($process, false);
+                $process->status = !empty($firstProcess->status) ? $firstProcess->status : "pending";
                 $process[$p] = $process;
             }
         }
@@ -55,14 +60,13 @@ class VariableController extends Controller
 
     public function store(Request $request)
     {
-
         $data = $request->all();
-
         if (!empty($data["processes"])) {
             foreach ($data["processes"] as $variableProcess) {
                 $generate = [
                     "business_id" => $data["business_id"],
                     "process_id" => $variableProcess["process_id"],
+                    "status" => $variableProcess["status"],
                 ];
                 $businessProcess = BusinessProcess::updateOrCreate($generate, $generate);
                 if (!empty($variableProcess["variables"])) {
@@ -80,7 +84,6 @@ class VariableController extends Controller
                 }
             }
         }
-
         return redirect()->route("business_deploy_index");
     }
 

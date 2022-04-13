@@ -13,40 +13,60 @@
                     </ul>
                 </div>
             @endif
-       
-            <h1 class="text-danger text-center">{{$business->name}}</h1>
+
+            <h1 class="text-danger text-center">{{ $business->name }}</h1>
             <input type="hidden" name="business_id" value="{{ $business->id }}" />
 
             @foreach ($processes as $process)
                 <div>
                     <input type="hidden" name="processes[{{ $process->id }}][process_id]" value="{{ $process->id }}" />
+                    <h5
+                        style="margin-top: 60px; border-bottom: solid 1px slateblue; margin-bottom: 20px; padding-bottom: 20px; color:slateblue">
+                        {{ $process->name }}</h5>
+                    <div class="mg-t-15 mg-b-40">
+                        <label>وضعیت اجرا</label>
+                        <select name="processes[{{ $process->id }}][status]" class="form-control">
+                            <option @if ($process->status == 'pending') selected @endif value="pending">در انتظار
+                            </option>
+                            <option @if ($process->status == 'processing') selected @endif value="processing">در حال
+                                اجرا</option>
+                            <option @if ($process->status == 'failed') selected @endif value="failed">خطا
+                            </option>
+                            <option @if ($process->status == 'ened') selected @endif value="ended">موفق
+                            </option>
+                        </select>
+                    </div>
                     @if (!empty($process->variables))
-                       <h5  style="margin-top: 60px; border-bottom: solid 1px slateblue; margin-bottom: 20px; padding-bottom: 20px; color:slateblue">{{ $process->name }}</h5>
                         @foreach ($process->variables as $variable)
                             <div class="row">
-                                <input type="hidden" name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][id]" />
+                                <input type="hidden"
+                                    name="processes[{{ $process->id }}][variables][{{ $variable['name'] }}][id]" />
+
                                 {{-- <div class="col-md-4">
                                     <label>نوع فیلد</label>
                                     <select  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" class="form-control dynamicTypes">
-                                        <option @if( $variable["type"] == "default") selected @endif value="default">سایر</option>
-                                        <option @if( $variable["type"] == "file") selected @endif value="file">فایل</option>
+                                        <option @if ($variable['type'] == 'default') selected @endif value="default">سایر</option>
+                                        <option @if ($variable['type'] == 'file') selected @endif value="file">فایل</option>
                                     </select>
                                 </div> --}}
                                 <div class="col-md-2">
                                     <div style="line-height: 90px; font-size: 1rem">
-                                        <input @if( $variable["type"] == "file") checked @endif  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" value="file" type="checkbox" />
-                                    <label>فایل</label>
+                                        <input @if ($variable['type'] == 'file') checked @endif
+                                            name="processes[{{ $process->id }}][variables][{{ $variable['name'] }}][type]"
+                                            value="file" type="checkbox" />
+                                        <label>فایل</label>
                                     </div>
-
                                     {{-- <select  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" class="form-control dynamicTypes">
-                                        <option @if( $variable["type"] == "default") selected @endif value="default">سایر</option>
-                                        <option @if( $variable["type"] == "file") selected @endif value="file">فایل</option>
+                                        <option @if ($variable['type'] == 'default') selected @endif value="default">سایر</option>
+                                        <option @if ($variable['type'] == 'file') selected @endif value="file">فایل</option>
                                     </select> --}}
                                 </div>
                                 <div class="col-md-10">
                                     <div class="form-group">
-                                        <label>مقدار {{ $variable["name"] }}</label>
-                                        <input value="{{ $variable["value"] }}"  type="text" name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][value]" class="form-control">
+                                        <label>مقدار {{ $variable['name'] }}</label>
+                                        <input value="{{ $variable['value'] }}" type="text"
+                                            name="processes[{{ $process->id }}][variables][{{ $variable['name'] }}][value]"
+                                            class="form-control">
                                     </div>
                                 </div>
                             </div>
