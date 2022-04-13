@@ -90,11 +90,14 @@ class VariableController extends Controller
     public function remove($id)
     {
 
-        $business  = BusinessProcess::find($id);
-
-        BusinessVariable::where("business_process_id", $business->id)->delete();
-
-        $business->delete();
+        $rows  = BusinessProcess::where("business_id", $id)->get();
+        
+        if(!empty($rows)){
+            foreach($rows as $row){
+                BusinessVariable::where("business_process_id", $row->id)->delete();
+                $row->delete();
+            }
+        }
 
         return redirect()->back();
     }
