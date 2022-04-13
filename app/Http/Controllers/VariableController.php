@@ -33,7 +33,7 @@ class VariableController extends Controller
 
     public function bulk()
     {
-        $processes = $this->appendVariables(Process::orderBy("orders", "desc")->get());
+        $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
 
         $business = Business::find(request("business_id"));
 
@@ -58,6 +58,7 @@ class VariableController extends Controller
         $data = $request->all();
 
         $currentProcesses = BusinessProcess::where("business_id", $data["business_id"])->get();
+
         foreach($currentProcesses as $currentProcess){
             BusinessVariable::where(["business_process_id" => $currentProcess->id])->delete();
             $currentProcess->delete();
@@ -68,7 +69,7 @@ class VariableController extends Controller
                 $BusinessProcess = BusinessProcess::create([
                     "business_id" => $data["business_id"],
                     "process_id" => $variableProcess["process_id"],
-                ]);
+                ]); 
                 if (!empty($variableProcess["variables"])) {
                     $variables = $variableProcess["variables"];
                     $items = [];
@@ -110,7 +111,8 @@ class VariableController extends Controller
         $arguments = Process::getProcessArguments($row, $fixed);
 
         return response()->json([
-            "arguments" => $arguments
+            "arguments" => $arguments,
+            "processes" => Process::all()
         ]);
     }
 

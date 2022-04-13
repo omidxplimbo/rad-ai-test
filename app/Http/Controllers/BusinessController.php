@@ -9,6 +9,9 @@ class BusinessController extends Controller
 {
     protected $rules = [
         'api_token' => 'required',
+        'website' => 'required',
+        'footer' => "required",
+        'panel' => 'required',
         'client_id' => 'required',
         "environment" => "required",
         'client_secret' => 'required',

@@ -28,7 +28,7 @@ class ProcessController extends Controller
 
     public function index()
     {
-        $rows = Process::paginate(1000);
+        $rows = Process::orderBy("orders", "desc")->paginate(1000);
         return view("process.index", compact("rows"));
     }
 

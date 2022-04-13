@@ -48,6 +48,9 @@ $(".arguments").on("change", function() {
                                     <optgroup label="انتخاب از اطلاعات کسب و کار"></optgroup>
                                     
                                     <option value="name">نام</option>
+                                    <option value="website">وبسایت</option>
+                                    <option value="panel">پنل</option>
+                                    <option value="footer">فوتر</option>
                                     <option value="slug">نام انگلیسی</option>
                                     <option value="full_name">نام کامل</option>
                                     <option value="api_token"> توکن (ApiToken)</option>

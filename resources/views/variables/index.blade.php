@@ -1,7 +1,6 @@
 @extends('layouts.master')
 @section('content')
     <div>
-        <a href={{ route('variables_bulk') }} class="btn btn-sm btn-warning">ایجاد المان‌ها</a>
         <a href={{ route('process_running') }} class="btn btn-sm btn-primary">اجرای همه پردازش‌ها</a>
         <table class="mg-t-40  table">
             <thead>
@@ -12,7 +11,6 @@
                     <th scope="col">ترتیب اجرا</th>
                     <th scope="col">وضعیت</th>
                     <th scope="col">نتیجه پردازش</th>
-                    <th scope="col">عملیات</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,14 +40,6 @@
                                 @endswitch
                             </td>
                             <td>{{ $row->response ?? "-" }}</td>
-                            <td>
-                                <div style="display: flex; flex-direction: row;">
-                                    <a href={{ route('variables_view', ['id' => $row->id]) }}
-                                    class="btn ml-1 btn-sm btn-success">ویرایش</a>
-                                    <a href={{ route('variables_delete', ['id' => $row->id]) }}
-                                    class="btn btn-sm  btn-danger">حذف</a>
-                                </div>
-                            </td>
                         </tr>
                     @endforeach
                 @endisset

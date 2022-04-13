@@ -11,7 +11,8 @@
                 </ul>
             </div>
         @endif
-        <form method="post"  action="{{ !empty($row->id) ? route('business_deploy_update', ['id' => $row->id]) : route('business_deploy_store') }}"
+        <form method="post"
+            action="{{ !empty($row->id) ? route('business_deploy_update', ['id' => $row->id]) : route('business_deploy_store') }}"
             class="pd-t-40">
             <div class="form-group">
                 <label>نام</label>
@@ -24,6 +25,18 @@
             <div class="form-group">
                 <label>نام کامل</label>
                 <input type="text" value="{{ $row->full_name ?? '' }}" name="full_name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>دامنه وبسایت</label>
+                <input type="text" value="{{ $row->website ?? '' }}" name="website" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>فوتر </label>
+                <input type="text" value="{{ $row->footer ?? '' }}" name="footer" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>دامنه پنل</label>
+                <input type="text" value="{{ $row->panel ?? '' }}" name="panel" class="form-control">
             </div>
             <div class="form-group">
                 <label> توکن (ApiToken)</label>
