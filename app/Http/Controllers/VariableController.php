@@ -57,13 +57,6 @@ class VariableController extends Controller
 
         $data = $request->all();
 
-        $currentProcesses = BusinessProcess::where("business_id", $data["business_id"])->get();
-
-        foreach($currentProcesses as $currentProcess){
-            BusinessVariable::where(["business_process_id" => $currentProcess->id])->delete();
-            $currentProcess->delete();
-        }
-
         if (!empty($data["processes"])) {
             foreach ($data["processes"] as $variableProcess) {
                 $BusinessProcess = BusinessProcess::create([
