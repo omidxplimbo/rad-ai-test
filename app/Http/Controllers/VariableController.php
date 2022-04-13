@@ -41,9 +41,9 @@ class VariableController extends Controller
     {
         $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
 
-        $business = Business::find(request("business_id"));
+        $businesses = Business::all();
 
-        return view("variables.bulk", compact("processes", "business"));
+        return view("variables.bulk", compact("processes", "businesses"));
     }
 
 
