@@ -21,7 +21,8 @@ class VariableController extends Controller
         return view("variables.index", compact("rows"));
     }
 
-    public function appendVariables($processes){
+    public function appendVariables($processes)
+    {
         if (!empty($processes)) {
             foreach ($processes as $p => $process) {
                 $process->variables = Process::getProcessArguments($process, false);
@@ -59,22 +60,23 @@ class VariableController extends Controller
 
         if (!empty($data["processes"])) {
             foreach ($data["processes"] as $variableProcess) {
-                $BusinessProcess = BusinessProcess::create([
+                $generate = [
                     "business_id" => $data["business_id"],
                     "process_id" => $variableProcess["process_id"],
-                ]); 
+                ];
+                $businessProcess = BusinessProcess::updateOrCreate($generate, $generate);
                 if (!empty($variableProcess["variables"])) {
                     $variables = $variableProcess["variables"];
-                    $items = [];
                     foreach ($variables as $v => $variable) {
-                        array_push($items, [
+                        BusinessVariable::updateOrCreate([
                             'name' => $v,
-                            'business_process_id' => $BusinessProcess->id,
+                            'business_process_id' => $businessProcess->id,
                             'type' =>  $variable["type"] ?? "default",
                             'value' =>  $variable["value"],
+                        ], [
+                            "business_process_id" => $businessProcess->id
                         ]);
                     }
-                    BusinessVariable::insert($items);
                 }
             }
         }
@@ -108,6 +110,4 @@ class VariableController extends Controller
             "processes" => Process::all()
         ]);
     }
-
-   
 }
