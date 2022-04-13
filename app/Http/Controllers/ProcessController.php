@@ -105,6 +105,12 @@ class ProcessController extends Controller
                 switch ($variable->type) {
 
                     case "environment":
+                    case "name":
+                    case "slug":
+                    case "full_name":
+                    case "footer":
+                    case "website":
+                    case "panel":
                     case "api_token":
                     case "client_id":
                     case "client_secret":
