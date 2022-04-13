@@ -14,19 +14,8 @@
                 </div>
             @endif
 
-            <div class="mg-b-40">
-                <label>کسب و کار</label>
-                <select name="business_id" class="form-control">
-                    <option value="" selected>انتخاب کنید</option>
-                    @isset($businesses)
-                        @foreach ($businesses as $business)
-                            <option @if (!empty($row->business_id) && $row->business_id == $business->id) selected @endif value={{ $business->id }}>
-                                {{ $business->name }}</option>
-                        @endforeach
-                    @endisset
-                </select>
-            </div>
-
+            <h1 class="text-danger text-center">{{ $business->name }}</h1>
+            <input type="hidden" name="business_id" value="{{ $business->id }}" />
 
             @foreach ($processes as $process)
                 <div>
