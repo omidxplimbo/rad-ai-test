@@ -13,37 +13,40 @@
                     </ul>
                 </div>
             @endif
-            <div class="mg-b-40">
-                <label>کسب و کار</label>
-                <select name="business_id" class="form-control">
-                    <option value="" selected>انتخاب کنید</option>
-                    @isset($businesses)
-                        @foreach ($businesses as $business)
-                            <option @if (!empty($row->business_id) && $row->business_id == $business->id) selected @endif value={{ $business->id }}>
-                                {{ $business->name }}</option>
-                        @endforeach
-                    @endisset
-                </select>
-            </div>
+       
+            <h1 class="text-danger text-center">{{$business->name}}</h1>
+            <input type="hidden" name="business_id" value="{{ $business->id }}" />
+
             @foreach ($processes as $process)
                 <div>
                     <input type="hidden" name="processes[{{ $process->id }}][process_id]" value="{{ $process->id }}" />
                     @if (!empty($process->variables))
-                       <h5  style="padding-top: 60px; padding-bottom: 15px; color:royalblue">{{ $process->name }}</h5>
+                       <h5  style="margin-top: 60px; border-bottom: solid 1px slateblue; margin-bottom: 20px; padding-bottom: 20px; color:slateblue">{{ $process->name }}</h5>
                         @foreach ($process->variables as $variable)
                             <div class="row">
                                 <input type="hidden" name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][id]" />
-                                <div class="col-md-4">
+                                {{-- <div class="col-md-4">
                                     <label>نوع فیلد</label>
                                     <select  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" class="form-control dynamicTypes">
-                                        <option value="default">سایر</option>
-                                        <option value="file">فایل</option>
+                                        <option @if( $variable["type"] == "default") selected @endif value="default">سایر</option>
+                                        <option @if( $variable["type"] == "file") selected @endif value="file">فایل</option>
                                     </select>
+                                </div> --}}
+                                <div class="col-md-2">
+                                    <div style="line-height: 90px; font-size: 1rem">
+                                        <input @if( $variable["type"] == "file") checked @endif  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" value="file" type="checkbox" />
+                                    <label>فایل</label>
+                                    </div>
+
+                                    {{-- <select  name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][type]" class="form-control dynamicTypes">
+                                        <option @if( $variable["type"] == "default") selected @endif value="default">سایر</option>
+                                        <option @if( $variable["type"] == "file") selected @endif value="file">فایل</option>
+                                    </select> --}}
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-10">
                                     <div class="form-group">
                                         <label>مقدار {{ $variable["name"] }}</label>
-                                        <input type="text" name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][value]" class="form-control">
+                                        <input value="{{ $variable["value"] }}"  type="text" name="processes[{{ $process->id }}][variables][{{ $variable["name"] }}][value]" class="form-control">
                                     </div>
                                 </div>
                             </div>

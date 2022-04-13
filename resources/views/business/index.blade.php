@@ -2,7 +2,7 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_deploy_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد کسب و کار</a>
+        <a href="{{ route('business_deploy_create') }}" class="btn btn-sm btn-warning">ایجاد کسب و کار</a>
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -18,10 +18,20 @@
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
                             <td>
-                                <a href={{ route('business_deploy_view', [
+                                 <div style="display: flex; flex-direction: row;">
+                                
+                                <a href={{ route('variables_bulk', [
+                                    'business_id' => $row->id,
+                                ]) }}
+                                    class="btn ml-2  btn-sm btn-primary">المان‌ها</a>
+
+                                     <a href={{ route('business_deploy_view', [
                                     'id' => $row->id,
                                 ]) }}
-                                    class="btn btn-sm btn-warning">ویرایش</a>
+                                    class="btn btn-sm btn-success">ویرایش</a>
+
+                                </div>
+                               
                             </td>
                         </tr>
                     @endforeach

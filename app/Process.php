@@ -18,9 +18,14 @@ class Process extends Model
         preg_match_all("/\[.*?\]/", $row->request, $arguments);
 
         $arguments = array_first($arguments);
-
         $elements = [];
         $fixedElements = [];
+
+        $businessProcesses = BusinessProcess::where([
+            "business_id" => request("business_id"),
+            "process_id" => $row->id
+        ])->first();
+
 
         if (!empty($arguments)) {
             foreach ($arguments as $ar => $argument) {
@@ -28,7 +33,7 @@ class Process extends Model
                 $argument = str_replace(['[', ']'], ['', ''], $argument);
 
                 $currentVariable = BusinessVariable::where([
-                    "business_process_id" => request("business_process_id", 0),
+                    "business_process_id" => $businessProcesses->id ?? 0,
                     "name" => $argument
                 ])->first();
 

@@ -15,7 +15,6 @@
                     <li class="list-group-item"><a href="{{ route('starter') }}">خانه</a></li>
                     <li class="list-group-item"><a href="{{ route('business_deploy_index') }}">کسب و کار‌ها</a></li>
                     <li class="list-group-item"><a href="{{ route('process_index') }}"> پردازش‌‌ها </a></li>
-                    <li class="list-group-item"><a href="{{ route('variables_index') }}">المان‌ها</a></li>
                 </ul>
             </div>
             <div class="col-9">

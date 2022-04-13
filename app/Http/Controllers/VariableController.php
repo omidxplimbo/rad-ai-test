@@ -16,7 +16,7 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business"])->paginate(10);
+        $rows = BusinessProcess::with(["business"])->paginate();
 
         return view("variables.index", compact("rows"));
     }
@@ -31,22 +31,13 @@ class VariableController extends Controller
         return $processes;
     }
 
-    public function create()
-    {
-        $processes = Process::all();
-
-        $businesses = Business::all();
-
-        return view("variables.create", compact("processes", "businesses"));
-    }
-
     public function bulk()
     {
         $processes = $this->appendVariables(Process::orderBy("orders", "desc")->get());
-        
-        $businesses = Business::all();
 
-        return view("variables.bulk", compact("processes", "businesses"));
+        $business = Business::find(request("business_id"));
+
+        return view("variables.bulk", compact("processes", "business"));
     }
 
 
@@ -64,11 +55,13 @@ class VariableController extends Controller
     public function store(Request $request)
     {
 
-        $this->validate($request, [
-            "business_id" => "required",
-        ]);
-
         $data = $request->all();
+
+        $currentProcesses = BusinessProcess::where("business_id", $data["business_id"])->get();
+        foreach($currentProcesses as $currentProcess){
+            BusinessVariable::where(["business_process_id" => $currentProcess->id])->delete();
+            $currentProcess->delete();
+        }
 
         if (!empty($data["processes"])) {
             foreach ($data["processes"] as $variableProcess) {
@@ -80,13 +73,10 @@ class VariableController extends Controller
                     $variables = $variableProcess["variables"];
                     $items = [];
                     foreach ($variables as $v => $variable) {
-                        if (empty($variable["type"])) {
-                            return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                        }
                         array_push($items, [
                             'name' => $v,
                             'business_process_id' => $BusinessProcess->id,
-                            'type' =>  $variable["type"],
+                            'type' =>  $variable["type"] ?? "default",
                             'value' =>  $variable["value"],
                         ]);
                     }
@@ -95,9 +85,7 @@ class VariableController extends Controller
             }
         }
 
-
-
-        return redirect()->route("variables_index");
+        return redirect()->route("business_deploy_index");
     }
 
     public function remove($id)
@@ -126,52 +114,5 @@ class VariableController extends Controller
         ]);
     }
 
-    public function update(Request $request, $id)
-    {
-
-        $data = $request->only([
-            "business_id",
-            "process_id",
-            "orders",
-            "status",
-            "variables",
-        ]);
-
-        $this->validate($request, [
-            "business_id" => "required",
-            "process_id" => "required",
-        ]);
-
-
-
-        if (!empty($data["variables"])) {
-
-            $variables = $data["variables"];
-            unset($data["variables"]);
-        }
-        
-        BusinessProcess::where("id", $id)->update($data);
-
-        if(!empty($variables)){
-            foreach ($variables as $v => $variable) {
-
-                if (empty($variable["type"])) {
-                    return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                }
-
-                if (empty($variable["value"]) && $variable["type"] == "default") {
-                    return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-                }
-
-                BusinessVariable::where("id", $variable["id"])->update([
-                    'name' => $v,
-                    'business_process_id' => $id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
-            }
-        }
-
-        return redirect()->route("variables_index");
-    }
+   
 }
