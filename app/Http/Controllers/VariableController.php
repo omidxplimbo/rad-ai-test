@@ -100,7 +100,7 @@ class VariableController extends Controller
     public function remove($id)
     {
 
-        $rows  = BusinessProcess::where("business_id", $id)->get();
+        $rows  = BusinessProcess::where("business_id", $id)->get(); 
         
         if(!empty($rows)){
             foreach($rows as $row){
