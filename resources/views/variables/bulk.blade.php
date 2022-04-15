@@ -18,11 +18,11 @@
             <input type="hidden" name="business_id" value="{{ $business->id }}" />
 
             @foreach ($processes as $process)
-                <div>
+                <div >
                     <input type="hidden" name="processes[{{ $process->id }}][process_id]" value="{{ $process->id }}" />
                     <h5
                         style="margin-top: 60px; border-bottom: solid 1px slateblue; margin-bottom: 20px; padding-bottom: 20px; color:slateblue">
-                        {{ $process->name }}</h5>
+                         {{ $process->orders}} ---- {{ $process->name }}</h5>
                     <div class="mg-t-15 mg-b-40">
                         <label>وضعیت اجرا</label>
                         <select name="processes[{{ $process->id }}][status]" class="form-control">
@@ -32,7 +32,7 @@
                                 اجرا</option>
                             <option @if ($process->status == 'failed') selected @endif value="failed">خطا
                             </option>
-                            <option @if ($process->status == 'ened') selected @endif value="ended">موفق
+                            <option @if ($process->status == 'ended') selected @endif value="ended">موفق
                             </option>
                         </select>
                     </div>

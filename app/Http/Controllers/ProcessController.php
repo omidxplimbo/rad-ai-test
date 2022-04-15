@@ -81,6 +81,7 @@ class ProcessController extends Controller
 
         $processes = BusinessProcess::orderBy("orders", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
 
+        
         foreach ($processes as $process) {
 
             $curl = $process->process->request;
@@ -97,12 +98,14 @@ class ProcessController extends Controller
             }
 
             $itemVariables = json_decode(json_encode($itemVariables));
- 
+
+
             foreach ($itemVariables as $variable) {
 
                 $setValue = null;
 
                 switch ($variable->type) {
+
 
                     case "environment":
                     case "name":
@@ -138,13 +141,14 @@ class ProcessController extends Controller
 
                             $value = json_decode($responseParent->response, true);
 
-                            $arrayResult = $value["result"];
+                            $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
 
-                            if (is_array($value["result"])) {
+                            if (!empty($value["result"]) && is_array($value["result"])) {
                                 $arrayResult = $value["result"][0];
                             }
 
                             $replacers = explode(".", $variable->value);
+                            
                             foreach ($replacers as $replace) {
                                 if (!empty($arrayResult[$replace])) {
                                     if (!is_array($arrayResult[$replace])) {
@@ -152,7 +156,8 @@ class ProcessController extends Controller
                                         break;
                                     }
                                 }
-                                $arrayResult = $arrayResult[$replace];
+                               
+                                $arrayResult = $arrayResult[$replace] ?? "";
                             }
                         }
                 }
@@ -162,8 +167,9 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
-            $response = eval($curl);
 
+            $response = eval($curl);
+            
             $json = !empty($response) ? json_decode($response) : "";
 
             $process->status = "ended";

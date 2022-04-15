@@ -40,7 +40,6 @@ class VariableController extends Controller
     public function bulk()
     {
         $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
-
         $business = Business::find(request("business_id"));
 
         return view("variables.bulk", compact("processes", "business"));
@@ -61,24 +60,35 @@ class VariableController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
+
         if (!empty($data["processes"])) {
             foreach ($data["processes"] as $variableProcess) {
+
+                $process = Process::find($variableProcess["process_id"]);
+
                 $generate = [
                     "business_id" => $data["business_id"],
                     "process_id" => $variableProcess["process_id"],
-                    "status" => $variableProcess["status"],
                 ];
-                $businessProcess = BusinessProcess::updateOrCreate($generate, $generate);
+
+                $data = [
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                    "status" => $variableProcess["status"],
+                    "orders" => $process->orders,
+                ];
+
+                $businessProcess = BusinessProcess::updateOrCreate($generate, $data);
                 if (!empty($variableProcess["variables"])) {
                     $variables = $variableProcess["variables"];
                     foreach ($variables as $v => $variable) {
                         BusinessVariable::updateOrCreate([
+                            "business_process_id" => $businessProcess->id
+                        ], [
                             'name' => $v,
                             'business_process_id' => $businessProcess->id,
                             'type' =>  $variable["type"] ?? "default",
                             'value' =>  $variable["value"],
-                        ], [
-                            "business_process_id" => $businessProcess->id
                         ]);
                     }
                 }
