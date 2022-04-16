@@ -138,6 +138,12 @@ Route::group(['prefix' => 'processes'], function () {
         'uses' => 'ProcessController@create',
         'as' => 'process_create'
     ]);
+
+    Route::get('/multiple', [
+        'uses' => 'ProcessController@multiple',
+        'as' => 'process_multiple'
+    ]);
+
     Route::post('/', [
         'uses' => 'ProcessController@store',
         'as' => 'process_store'

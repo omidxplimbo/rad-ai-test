@@ -19,11 +19,7 @@ class BusinessProcess extends Model
         return $this->belongsTo(Business::class);
     }
 
-    public function collection()
-    {
-        return $this->belongsTo(Collection::class);
-    }
-    
+ 
     public function process()
     {
         return $this->belongsTo(Process::class);

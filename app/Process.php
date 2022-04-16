@@ -10,6 +10,7 @@ class Process extends Model
         "name",
         "request",
         "orders",
+        "repetitive",   
         "variables"
     ];
 
@@ -27,10 +28,12 @@ class Process extends Model
         ])->first();
 
 
+        
         if (!empty($arguments)) {
             foreach ($arguments as $ar => $argument) {
 
                 $argument = str_replace(['[', ']'], ['', ''], $argument);
+                $argument = str_replace('"', '', $argument);
 
                 $currentVariable = BusinessVariable::where([
                     "business_process_id" => $businessProcesses->id ?? 0,

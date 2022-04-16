@@ -75,10 +75,15 @@ class VariableController extends Controller
                     "business_id" => $data["business_id"],
                     "process_id" => $variableProcess["process_id"],
                     "status" => $variableProcess["status"],
-                    "orders" => $process->orders,
+                    "orders" => $process->orders
                 ];
 
+                if($variableProcess["status"] == "pending"){
+                    $data["response"] = null;
+                }
+
                 $businessProcess = BusinessProcess::updateOrCreate($generate, $data);
+
                 if (!empty($variableProcess["variables"])) {
                     $variables = $variableProcess["variables"];
                     foreach ($variables as $v => $variable) {
