@@ -177,35 +177,35 @@ class ProcessController extends Controller
                     $curl = str_replace("\r", "", $curl);
                 }
 
-                echo($curl);
-                // $response = eval($curl);
-
-                // $json = !empty($response) ? json_decode($response) : "";
                 
-                // $process->status = "ended";
+                $response = eval($curl);
 
-                // $createResponse = [$response];
+                $json = !empty($response) ? json_decode($response) : "";
+                
+                $process->status = "ended";
 
-                // if(!empty($process->response)){
-                //     $createResponse = $process->response;
-                //     $createResponse[] = $response;
-                // }
+                $createResponse = [$response];
 
-                // $process->response = $createResponse;
+                if(!empty($process->response)){
+                    $createResponse = $process->response;
+                    $createResponse[] = $response;
+                }
 
-                // if (!empty($json->hasError) || !empty($json->error)) {
-                //     $process->status = "failed";
-                //     $process->save();
-                //     return redirect()->route("variables_index");
-                // }
+                $process->response = $createResponse;
 
-                // $process->save();
+                if (!empty($json->hasError) || !empty($json->error)) {
+                    $process->status = "failed";
+                    $process->save();
+                    return redirect()->route("variables_index");
+                }
+
+                $process->save();
 
             }
 
         }
 
-        // return redirect()->route("variables_index");
+        return redirect()->route("variables_index");
 
     }
 
