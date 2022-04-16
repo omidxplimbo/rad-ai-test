@@ -162,5 +162,16 @@ return [
     'otp_delete',
     'product_manage_archive_all',
     'sub_product_manage_all',
+    'voucher_lists',
+    'voucher_lists_items',
+    'voucher_store',
+    'voucher_active',
+    'voucher_deactive',
+    'voucher_add_product',
+    'voucher_add_to_black_list',
+    'voucher_get_black_list',
+    'voucher_remove_from_black_list',
+    'voucher_get_products',
+    'voucher_usage_lists'
 
 ];
