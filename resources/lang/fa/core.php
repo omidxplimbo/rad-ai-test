@@ -264,5 +264,5 @@ return [
     'invoiceUserLimitedUsePercent' => 'هنگامی که نوع تخفیف درصدی می‌باشد, فیلد درصد تخفیف الزامی است.',
 
     'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
-
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
 ];
