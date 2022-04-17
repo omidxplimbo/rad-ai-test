@@ -135,6 +135,7 @@ class ProcessController extends Controller
 
 
                             $responseParent = BusinessProcess::where([
+                                "business_id" => $process->business_id,
                                 "process_id" => $parent_id,
                                 "status" => "ended"
                             ])->first();
