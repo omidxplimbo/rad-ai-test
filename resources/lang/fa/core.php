@@ -530,4 +530,5 @@ return [
 
     'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
     'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
 ];
