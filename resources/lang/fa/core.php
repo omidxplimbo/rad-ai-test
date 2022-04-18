@@ -108,6 +108,8 @@ return [
 
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
 
+    'contentIsNotPossible' =>  'امکان :service وجود ندارد.',
+
     'lngRequired' => 'مقدار طول جغرافیایی الزامی است',
     'lngNotArray' => 'مقدار طول جغرافیایی نمی تواند آرایه باشد',
     'lngInvalid' => 'فیلد طول جغرافیایی معتبر نمی باشد',
