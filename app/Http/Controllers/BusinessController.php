@@ -26,7 +26,7 @@ class BusinessController extends Controller
 
     public function index()
     {
-        $rows = Business::paginate(10);
+        $rows = Business::paginate(50);
         return view("business.index", compact("rows"));
     }
 
