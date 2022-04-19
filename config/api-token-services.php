@@ -163,5 +163,7 @@ return [
     'sub_product_store',
     'sub_product_lists',
     'sub_product_update',
+    'product_manage_archive_all',
+    'sub_product_manage_all',
 
 ];
