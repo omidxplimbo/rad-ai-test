@@ -159,6 +159,9 @@ return [
     'otp_status',
     'otp_update',
     'otp_edit',
-    'otp_delete'
+    'otp_delete',
+    'sub_product_store',
+    'sub_product_lists',
+    'sub_product_update',
 
 ];
