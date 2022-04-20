@@ -419,6 +419,8 @@ return [
     'businessOwnerCannotBeDuplicated' => ' مالک کسب و کار نمی تواند تکراری باشد ',
     'RefundPercentageCannotBeMoreThan100' => ' درصد استرداد نباید بیشتر از ۱۰۰ باشد ',
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
+    'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
+    'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
 
 
     /*
