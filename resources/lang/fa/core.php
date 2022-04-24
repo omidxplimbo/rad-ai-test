@@ -81,6 +81,8 @@ return [
   'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
   'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
 
+  'contentIsNotPossible' =>  'امکان :service وجود ندارد.',
+
   'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
   'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
   'postIdNotContent' => 'پست :postId مربوط به محتوا نمی باشد',
@@ -540,5 +542,7 @@ return [
 
   'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
-  'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
 ];
