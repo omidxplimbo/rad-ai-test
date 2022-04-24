@@ -9,10 +9,15 @@ class BusinessController extends Controller
 {
     protected $rules = [
         'api_token' => 'required',
+        'website' => 'required',
+        'footer' => "required",
+        'panel' => 'required',
         'client_id' => 'required',
         "environment" => "required",
         'client_secret' => 'required',
         'name' => 'required',
+        'slug' => 'required',
+        'full_name' => 'required',
     ];
 
     public function starter(){
@@ -21,7 +26,7 @@ class BusinessController extends Controller
 
     public function index()
     {
-        $rows = Business::paginate(10);
+        $rows = Business::paginate(50);
         return view("business.index", compact("rows"));
     }
 

@@ -16,8 +16,11 @@ class CreateBusinesses extends Migration
         Schema::create('businesses', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string("name");
+            $table->string("slug");
+            $table->string("full_name");
             $table->string("api_token");
             $table->string("client_id");
+            $table->integer("orders")->default(0);
             $table->string("client_secret");
             $table->string("environment");
             $table->timestamps();

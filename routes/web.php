@@ -129,7 +129,7 @@ Route::group(['prefix' => 'processes'], function () {
         'uses' => 'ProcessController@running',
         'as' => 'process_running'
     ]);
-    
+
     Route::get('/', [
         'uses' => 'ProcessController@index',
         'as' => 'process_index'
@@ -138,6 +138,12 @@ Route::group(['prefix' => 'processes'], function () {
         'uses' => 'ProcessController@create',
         'as' => 'process_create'
     ]);
+
+    Route::get('/multiple', [
+        'uses' => 'ProcessController@multiple',
+        'as' => 'process_multiple'
+    ]);
+
     Route::post('/', [
         'uses' => 'ProcessController@store',
         'as' => 'process_store'
@@ -166,6 +172,11 @@ Route::group(['prefix' => 'variables'], function () {
     Route::get('/create', [
         'uses' => 'VariableController@create',
         'as' => 'variables_create'
+    ]);
+
+    Route::get('/create/bulk', [
+        'uses' => 'VariableController@bulk',
+        'as' => 'variables_bulk'
     ]);
 
     Route::get('/delete/{id}', [

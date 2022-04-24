@@ -1,8 +1,6 @@
 $(".arguments").on("change", function() {
     var dataId = $(this).attr("data-process");
-
     var fixed = $(this).attr("data-fixed") ?? false;
-
     if (this.value) {
         $.ajax({
             type: "GET",
@@ -49,6 +47,12 @@ $(".arguments").on("change", function() {
 
                                     <optgroup label="انتخاب از اطلاعات کسب و کار"></optgroup>
                                     
+                                    <option value="name">نام</option>
+                                    <option value="website">وبسایت</option>
+                                    <option value="panel">پنل</option>
+                                    <option value="footer">فوتر</option>
+                                    <option value="slug">نام انگلیسی</option>
+                                    <option value="full_name">نام کامل</option>
                                     <option value="api_token"> توکن (ApiToken)</option>
                                     <option value="client_id">کلاینت (ClientId)</option>
                                     <option value="client_secret">کلاینت سکرت (ClientSecret)</option>

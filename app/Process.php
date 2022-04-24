@@ -9,6 +9,8 @@ class Process extends Model
     protected $fillable = [
         "name",
         "request",
+        "orders",
+        "repetitive",   
         "variables"
     ];
 
@@ -17,17 +19,24 @@ class Process extends Model
         preg_match_all("/\[.*?\]/", $row->request, $arguments);
 
         $arguments = array_first($arguments);
-
         $elements = [];
         $fixedElements = [];
 
+        $businessProcesses = BusinessProcess::where([
+            "business_id" => request("business_id"),
+            "process_id" => $row->id
+        ])->first();
+
+
+        
         if (!empty($arguments)) {
             foreach ($arguments as $ar => $argument) {
 
                 $argument = str_replace(['[', ']'], ['', ''], $argument);
+                $argument = str_replace('"', '', $argument);
 
                 $currentVariable = BusinessVariable::where([
-                    "business_process_id" => request("business_process_id", 0),
+                    "business_process_id" => $businessProcesses->id ?? 0,
                     "name" => $argument
                 ])->first();
 
@@ -38,9 +47,8 @@ class Process extends Model
                     "name" => $argument,
                 ];
 
-
                 $vars = json_decode($row->variables, true);
-                if(!empty($vars)){
+                if (!empty($vars)) {
                     foreach ($vars as $v => $var) {
                         $var["name"] = $v;
                         $vars[$v] = $var;
@@ -49,13 +57,12 @@ class Process extends Model
 
                 if (!empty($argument)) {
                     if (str_contains($argument, "fixed_") && $fixed) {
-                        if(!empty($vars[$content["name"]]) && !empty($vars)){
+                        if (!empty($vars[$content["name"]]) && !empty($vars)) {
                             $fixedElements[$ar] = $vars[$content["name"]];
-                        }else{
+                        } else {
                             $fixedElements[$ar] = $content;
                         }
-                        
-                    }elseif(!$fixed && !str_contains($argument, "fixed_")){
+                    } elseif (!$fixed && !str_contains($argument, "fixed_")) {
                         $elements[$ar] = $content;
                     }
                 }
@@ -66,6 +73,6 @@ class Process extends Model
 
         sort($fixedElements);
 
-        return !empty($fixedElements) ? $fixedElements:  $elements;
+        return !empty($fixedElements) ? $fixedElements :  $elements;
     }
 }

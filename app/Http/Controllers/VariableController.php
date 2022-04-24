@@ -16,20 +16,33 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business"])->orderBy("orders", "asc")->paginate(10);
+        $rows = BusinessProcess::with(["business"])->paginate();
 
         return view("variables.index", compact("rows"));
     }
 
-
-    public function create()
+    public function appendVariables($processes)
     {
-        $processes = Process::all();
+        if (!empty($processes)) {
+            foreach ($processes as $p => $process) {
+                $firstProcess  = BusinessProcess::where([
+                    "business_id" => request("business_id"),
+                    "process_id" => $process->id,
+                ])->first();
+                $process->variables = Process::getProcessArguments($process, false);
+                $process->status = !empty($firstProcess->status) ? $firstProcess->status : "pending";
+                $process[$p] = $process;
+            }
+        }
+        return $processes;
+    }
 
-        $businesses = Business::all();
+    public function bulk()
+    {
+        $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
+        $business = Business::find(request("business_id"));
 
-
-        return view("variables.create", compact("processes", "businesses"));
+        return view("variables.bulk", compact("processes", "business"));
     }
 
 
@@ -41,77 +54,64 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-        return view("variables.create", compact("row", "id","processes", "businesses"));
+        return view("variables.create", compact("row", "id", "processes", "businesses"));
     }
 
     public function store(Request $request)
     {
-
-        $this->validate($request, [
-            "business_id" => "required",
-            "process_id" => "required",
-        ]);
-
         $data = $request->all();
 
+        if (!empty($data["processes"])) {
+            foreach ($data["processes"] as $variableProcess) {
 
+                $process = Process::find($variableProcess["process_id"]);
 
-        try{
+                $generate = [
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                ];
 
-            \DB::beginTransaction();
+                $data = [
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                    "status" => $variableProcess["status"],
+                    "orders" => $process->orders
+                ];
 
-            $process = BusinessProcess::create($data);
-
-            if(!empty($data["variables"])){
-
-                $variables = $data["variables"];
-
-                unset($data["variables"]);
-
-                $items = [];
-                foreach ($variables as $v => $variable) {
-
-                    if (empty($variable["type"])) {
-                        return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                    }
-
-                    if (empty($variable["value"]) && $variable["type"] == "default") {
-                        return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-                    }
-
-                    array_push($items, [
-                        'name' => $v,
-                        'business_process_id' => $process->id,
-                        'type' =>  $variable["type"],
-                        'value' =>  $variable["value"],
-                    ]);
+                if($variableProcess["status"] == "pending"){
+                    $data["response"] = null;
                 }
 
-                BusinessVariable::insert($items);
+                $businessProcess = BusinessProcess::updateOrCreate($generate, $data);
+
+                if (!empty($variableProcess["variables"])) {
+                    $variables = $variableProcess["variables"];
+                    foreach ($variables as $v => $variable) {
+                        BusinessVariable::updateOrCreate([
+                            "business_process_id" => $businessProcess->id
+                        ], [
+                            'name' => $v,
+                            'business_process_id' => $businessProcess->id,
+                            'type' =>  $variable["type"] ?? "default",
+                            'value' =>  $variable["value"],
+                        ]);
+                    }
+                }
             }
-
-            \DB::commit();
-
-        }catch(Exception $e){
-            \DB::rollback();
         }
-
-        return redirect()->route("variables_index");
+        return redirect()->route("business_deploy_index");
     }
 
     public function remove($id)
     {
 
-        $business  = BusinessProcess::find($id);
-
-        BusinessVariable::where("business_process_id", $business->id)->delete();
-
-        $business->delete();
-
+        BusinessProcess::where("business_id", $id)->get(); 
+        
         return redirect()->back();
     }
 
-    public function arguments($id){
+    public function arguments($id)
+    {
 
         $row = Process::find($id);
 
@@ -123,56 +123,5 @@ class VariableController extends Controller
             "arguments" => $arguments,
             "processes" => Process::all()
         ]);
-        
     }
-
-    public function update(Request $request, $id)
-    {
-
-        $data = $request->only([
-            "business_id",
-            "process_id",
-            "orders",
-            "status",
-            "variables",
-        ]);
-
-        $this->validate($request, [
-            "business_id" => "required",
-            "process_id" => "required",
-        ]);
-
-
-
-        BusinessProcess::where("id", $id)->update($data);
-
-        if(!empty($data["variables"])){
-
-            $variables = $data["variables"];
-
-            unset($data["variables"]);
-
-            foreach ($variables as $v => $variable) {
-
-                if (empty($variable["type"])) {
-                    return redirect()->back()->withErrors(['error' => 'لطفا فیلدهای نوع و مقدار را چک کنید']);
-                }
-
-                if (empty($variable["value"]) && $variable["type"] == "default") {
-                    return redirect()->back()->withErrors(['error' => 'لطفا مقدار فیلد سایر را وارد نمایید']);
-                }
-
-                BusinessVariable::where("id", $variable["id"])->update([
-                    'name' => $v,
-                    'business_process_id' => $id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
-            }
-        }
-
-        return redirect()->route("variables_index");
-    }
-
-
 }
