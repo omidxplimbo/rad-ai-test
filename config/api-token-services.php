@@ -160,6 +160,8 @@ return [
     'otp_update',
     'otp_edit',
     'otp_delete',
+    'product_manage_edit',
+    'otp_delete',
     'product_manage_archive_all',
     'sub_product_manage_all',
     'voucher_lists',
