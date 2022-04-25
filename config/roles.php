@@ -925,6 +925,7 @@ return [
                 'dealer_businesses' => 'لیست کسب‌وکار اعتبار دهنده',
                 'dealer_product_permission' => 'ایجاد یا حذف مجوز فروش محصول',
                 'dealer_product_permission_lists' => 'لیست محصولات دارای مجوز فروش',
+                'dealer_verify_product_permission' => 'تایید مجوز فروش محصول توسط کسب و کار واسط',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
                 'user_lists' => 'لیست کاربران',
                 'user_current_lists' => 'دریافت اطلاعات کاربر لاگین شده در سیستم',
