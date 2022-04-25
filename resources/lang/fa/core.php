@@ -119,6 +119,9 @@ return [
     'relatedProductEntityInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
     'relatedProductStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
 
+    'relatedContentNotInFields'=>'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+    'relatedProductNotInFields'=>'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+
     'uniqueIdContentEntityIdNotMatch' => 'شناسه :entityId مربوط به نوع محتوای :uniqueId نمی باشد',
 
     'contentNotFound' => 'چنین محتوایی وجود ندارد ',
@@ -162,6 +165,11 @@ return [
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
 
     'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
+
+    'contentIsGuestStore' => 'امکان ذخیره محتوای مهمان (isGuest: True) با استفاده از این سرویس وجود ندارد. برای ایجاد این نوع از محتوا، از سرویس مختص ایجاد محتوای مهمان استفاده نمایید.',
+    'contentIsGuest' => 'امکان :text وجود ندارد.',
+    'contentNotGuest' => 'نوع محتوای ارسالی باید از نوع Guest یا مهمان باشد.',
+
     /*
          * ---------------------------------------------CONTENT TYPES---------------------------------------------
          */
