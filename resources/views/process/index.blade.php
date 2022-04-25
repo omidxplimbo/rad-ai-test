@@ -3,7 +3,7 @@
 
 @section('content')
     <div>
-        <a href="{{ route('process_create') }}" style="color: white" class="btn btn-sm btn-info">ایجاد
+        <a href="{{ route('process_create') }}"  class="btn btn-sm btn-warning">ایجاد
             پردازش</a>
         <table class="mg-t-40  table">
             <thead>
@@ -21,7 +21,7 @@
                             <td>{{ $row->name }}</td>
                             <td>
                                 <a href={{ route('process_view', ['id' => $row->id]) }}
-                                    class="btn btn-sm btn-warning">ویرایش</a>
+                                    class="btn btn-sm btn-success">ویرایش</a>
                             </td>
                         </tr>
                     @endforeach

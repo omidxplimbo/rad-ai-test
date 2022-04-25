@@ -1,10 +1,10 @@
 $(".arguments").on("change", function() {
     var dataId = $(this).attr("data-process");
-
+    var fixed = $(this).attr("data-fixed") ?? false;
     if (this.value) {
         $.ajax({
             type: "GET",
-            url: `/variables/argument/${this.value}`,
+            url: `/variables/argument/${this.value}?fixed=${fixed}`,
             data: {
                 business_process_id: dataId
             },
@@ -15,28 +15,44 @@ $(".arguments").on("change", function() {
                     $.each(items.processes, function(p, process) {
                         processesViewHtml += `<option value="dynamic_${
                             process.id
-                        }">&nbsp;&nbsp;&nbsp; - ${process.name}</option>`;
+                        }">&nbsp;&nbsp;&nbsp; - ${
+                            process.name
+                        }</option>`;
                     });
 
                     let argumentHtml = "";
+                    
 
                     $.each(items.arguments, function(i, argument) {
+
+                        const val = argument.value != undefined ? argument.value  : ""
+
                         argumentHtml += `<div class="row">
                             <input type="hidden" name="variables[${
                                 argument.name
-                            }][id]" value="${argument.id}" />
+                            }][id]" value="${
+                            argument.id
+                        }" />
                             <div class="col-md-4">
                                 <label>نوع فیلد</label>
                                 <select id="${
                                     argument.name
                                 }_select" name="variables[${
                             argument.name
-                        }][type]" data-value="${argument.type}" class="form-control dynamicTypes">
+                        }][type]" data-value="${
+                            argument.type
+                        }" class="form-control dynamicTypes">
                                 
                                     <option value="" >انتخاب کنید</option>
 
                                     <optgroup label="انتخاب از اطلاعات کسب و کار"></optgroup>
                                     
+                                    <option value="name">نام</option>
+                                    <option value="website">وبسایت</option>
+                                    <option value="panel">پنل</option>
+                                    <option value="footer">فوتر</option>
+                                    <option value="slug">نام انگلیسی</option>
+                                    <option value="full_name">نام کامل</option>
                                     <option value="api_token"> توکن (ApiToken)</option>
                                     <option value="client_id">کلاینت (ClientId)</option>
                                     <option value="client_secret">کلاینت سکرت (ClientSecret)</option>
@@ -51,25 +67,22 @@ $(".arguments").on("change", function() {
                             </div>
                             <div class="col-md-8">
                             <div class="form-group">
-                                <label>مقدار ${argument.name}</label>
+                                <label>مقدار ${
+                                    argument.name
+                                }</label>
                                 <input type="text" name="variables[${
                                     argument.name
-                                }][value]" value="${
-                            argument.value
-                        }" class="form-control">
+                                }][value]" value="${val}" class="form-control">
                             </div>
                             </div>
                         </div>`;
                     });
                     $("#argument").html(argumentHtml);
                     $("select").each(function() {
-
-                        const dataValue = $(this).data(
-                            "value"
-                        );
-
-                        if(dataValue){ $(this).val(dataValue); }
-
+                        const dataValue = $(this).data("value");
+                        if (dataValue) {
+                            $(this).val(dataValue);
+                        }
                     });
                 }
             }

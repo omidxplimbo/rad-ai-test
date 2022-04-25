@@ -16,21 +16,33 @@ class VariableController extends Controller
     public function index()
     {
 
-        $rows = BusinessProcess::with(["business", "collection"])->orderBy("orders", "asc")->paginate(10);
+        $rows = BusinessProcess::with(["business"])->paginate();
 
         return view("variables.index", compact("rows"));
     }
 
-
-    public function create()
+    public function appendVariables($processes)
     {
-        $processes = Process::all();
+        if (!empty($processes)) {
+            foreach ($processes as $p => $process) {
+                $firstProcess  = BusinessProcess::where([
+                    "business_id" => request("business_id"),
+                    "process_id" => $process->id,
+                ])->first();
+                $process->variables = Process::getProcessArguments($process, false);
+                $process->status = !empty($firstProcess->status) ? $firstProcess->status : "pending";
+                $process[$p] = $process;
+            }
+        }
+        return $processes;
+    }
 
-        $businesses = Business::all();
+    public function bulk()
+    {
+        $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
+        $business = Business::find(request("business_id"));
 
-        $collections = Collection::all();
-
-        return view("variables.create", compact("processes", "businesses", "collections"));
+        return view("variables.bulk", compact("processes", "business"));
     }
 
 
@@ -42,144 +54,80 @@ class VariableController extends Controller
 
         $businesses = Business::all();
 
-        $collections = Collection::all();
-
-
-        return view("variables.create", compact("row", "id","processes", "businesses", "collections"));
+        return view("variables.create", compact("row", "id", "processes", "businesses"));
     }
 
     public function store(Request $request)
     {
+        $data = $request->all();
 
-        try {
+        if (!empty($data["processes"])) {
+            foreach ($data["processes"] as $variableProcess) {
 
-            $this->validate($request, [
-                "business_id" => "required",
-                "process_id" => "required",
-                "collection_id" => "required",
-            ]);
+                $process = Process::find($variableProcess["process_id"]);
 
-            $data = $request->all();
+                $generate = [
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                ];
 
-            $variables = $data["variables"];
+                $data = [
+                    "business_id" => $data["business_id"],
+                    "process_id" => $variableProcess["process_id"],
+                    "status" => $variableProcess["status"],
+                    "orders" => $process->orders
+                ];
 
-            unset($data["variables"]);
+                if($variableProcess["status"] == "pending"){
+                    $data["response"] = null;
+                }
 
+                $businessProcess = BusinessProcess::updateOrCreate($generate, $data);
 
-            $process = BusinessProcess::create($data);
-
-            $items = [];
-            foreach ($variables as $v => $variable) {
-                array_push($items, [
-                    'name' => $v,
-                    'business_process_id' => $process->id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
+                if (!empty($variableProcess["variables"])) {
+                    $variables = $variableProcess["variables"];
+                    foreach ($variables as $v => $variable) {
+                        BusinessVariable::updateOrCreate([
+                            "business_process_id" => $businessProcess->id
+                        ], [
+                            'name' => $v,
+                            'business_process_id' => $businessProcess->id,
+                            'type' =>  $variable["type"] ?? "default",
+                            'value' =>  $variable["value"],
+                        ]);
+                    }
+                }
             }
-
-            BusinessVariable::insert($items);
-
-            return redirect()->route("variables_index");
-
-        } catch (Exception $e) {
-            dd($e->getMessage());
         }
+        return redirect()->route("business_deploy_index");
     }
 
     public function remove($id)
     {
 
-        $business  = BusinessProcess::find($id);
+        $rows = BusinessProcess::where("business_id", $id)->get();
 
-        BusinessVariable::where("business_process_id", $business->id)->delete();
-
-        $business->delete();
+        if (!empty($rows)) {
+            foreach ($rows as $row) {
+                $row->delete();
+            }
+        }
 
         return redirect()->back();
     }
 
-    public function arguments($id){
+    public function arguments($id)
+    {
 
-        $current = Process::find($id);
-        preg_match_all("/\[.*?\]/", $current->request, $arguments);
+        $row = Process::find($id);
 
-        $arguments = array_first($arguments);
+        $fixed = request("fixed", false);
 
-        if (!empty($arguments)) {
-            foreach ($arguments as $ar => $argument) {
+        $arguments = Process::getProcessArguments($row, $fixed);
 
-                $argument = str_replace(['[', ']'], ['', ''], $argument);
-
-                $currentVariable = BusinessVariable::where([
-                    "business_process_id" => request("business_process_id", 0),
-                    "name" => $argument
-                ])->first();
-
-                if (empty($argument)) {
-                    unset($arguments[$ar]);
-                } else {
-                    $arguments[$ar] = [
-                        "id" => $currentVariable->id ?? "",
-                        "type" => $currentVariable->type ?? "",
-                        "value" => $currentVariable->value ?? "",
-                        "name" => $argument,
-                    ];
-                }
-            }
-        }
-        
         return response()->json([
             "arguments" => $arguments,
             "processes" => Process::all()
         ]);
-        
     }
-
-
-
-    public function update(Request $request, $id)
-    {
-
-        try {
-
-            $data = $request->only([
-                "business_id",
-                "process_id",
-                "orders",
-                "collection_id",
-                "status",
-                "variables",
-            ]);
-
-            $this->validate($request, [
-                "business_id" => "required",
-                "process_id" => "required",
-                "collection_id" => "required",
-            ]);
-           
-
-            $variables = $data["variables"];
-
-            unset($data["variables"]);
-
-            BusinessProcess::where("id", $id)->update($data);
-
-            foreach ($variables as $v => $variable) {
-                BusinessVariable::where("id", $variable["id"])->update([
-                    'name' => $v,
-                    'business_process_id' => $id,
-                    'type' =>  $variable["type"],
-                    'value' =>  $variable["value"],
-                ]);
-            }
-
-            return redirect()->route("variables_index");
-            
-        } catch (Exception $e) {
-            dd($e->getMessage());
-        }
-    }
-
-
 }

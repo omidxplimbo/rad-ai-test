@@ -101,49 +101,26 @@ Route::get("/deployment", 'BusinessController@starter')->name("starter");
 Route::group(['prefix' => 'businesses'], function () {
     Route::get('/', [
         'uses' => 'BusinessController@index',
-        'as' => 'business_index'
+        'as' => 'business_deploy_index'
     ]);
     Route::get('/create', [
         'uses' => 'BusinessController@create',
-        'as' => 'business_create'
+        'as' => 'business_deploy_create'
     ]);
     Route::post('/', [
         'uses' => 'BusinessController@store',
-        'as' => 'business_store'
+        'as' => 'business_deploy_store'
     ]);
     Route::get('/{id}', [
         'uses' => 'BusinessController@view',
-        'as' => 'business_view'
+        'as' => 'business_deploy_view'
     ]);
     Route::post('/{id}', [
         'uses' => 'BusinessController@update',
-        'as' => 'business_update'
+        'as' => 'business_deploy_update'
     ]);
 });
 
-
-Route::group(['prefix' => 'collections'], function () {
-    Route::get('/', [
-        'uses' => 'CollectionController@index',
-        'as' => 'collection_index'
-    ]);
-    Route::get('/create', [
-        'uses' => 'CollectionController@create',
-        'as' => 'collection_create'
-    ]);
-    Route::post('/', [
-        'uses' => 'CollectionController@store',
-        'as' => 'collection_store'
-    ]);
-    Route::get('/{id}', [
-        'uses' => 'CollectionController@view',
-        'as' => 'collection_view'
-    ]);
-    Route::post('/{id}', [
-        'uses' => 'CollectionController@update',
-        'as' => 'collection_update'
-    ]);
-});
 
 
 Route::group(['prefix' => 'processes'], function () {
@@ -152,7 +129,7 @@ Route::group(['prefix' => 'processes'], function () {
         'uses' => 'ProcessController@running',
         'as' => 'process_running'
     ]);
-    
+
     Route::get('/', [
         'uses' => 'ProcessController@index',
         'as' => 'process_index'
@@ -161,6 +138,12 @@ Route::group(['prefix' => 'processes'], function () {
         'uses' => 'ProcessController@create',
         'as' => 'process_create'
     ]);
+
+    Route::get('/multiple', [
+        'uses' => 'ProcessController@multiple',
+        'as' => 'process_multiple'
+    ]);
+
     Route::post('/', [
         'uses' => 'ProcessController@store',
         'as' => 'process_store'
@@ -189,6 +172,11 @@ Route::group(['prefix' => 'variables'], function () {
     Route::get('/create', [
         'uses' => 'VariableController@create',
         'as' => 'variables_create'
+    ]);
+
+    Route::get('/create/bulk', [
+        'uses' => 'VariableController@bulk',
+        'as' => 'variables_bulk'
     ]);
 
     Route::get('/delete/{id}', [
