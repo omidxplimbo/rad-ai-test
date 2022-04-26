@@ -15,6 +15,16 @@
 
 use Illuminate\Support\Facades\Artisan;
 
+
+Route::get("/app/state", function () {
+    return response([
+        "result" => [
+            "forceUpdate" => false
+        ]
+    ]);
+});
+
+
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('expire_tickets', function () {
         Artisan::call('expireTickets:start');
@@ -77,10 +87,9 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
-
 });
 Route::get('swagger', function () {
-die(file_get_contents(storage_path('api-docs/api-docs.json')));
+    die(file_get_contents(storage_path('api-docs/api-docs.json')));
 });
 
 
