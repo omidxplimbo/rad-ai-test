@@ -16,15 +16,6 @@
 use Illuminate\Support\Facades\Artisan;
 
 
-Route::get("/app/state", function () {
-    return response([
-        "result" => [
-            "forceUpdate" => false,
-            "version" => "1.0.0"
-        ]
-    ]);
-});
-
 
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('expire_tickets', function () {
