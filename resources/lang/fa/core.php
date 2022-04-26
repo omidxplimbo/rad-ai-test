@@ -562,7 +562,7 @@ return [
   'userPhoneNotValid' => 'تلفن همراه کاربر تایید نشده است.',
   'userHaveNotRole' => 'کاربر هیچ نقشی ندارد.',
   'userHaveNotPermissionContentType' => 'کاربر یه هیچ نوع محتوا/محصول دسترسی ندارد.',
-
+  'userNotAllowToConfirmUpdateProfile'=>'کاربر جاری اجازه تایید ویرایش پروفایل را ندارد.',
 
   /*
      * ---------------------------------------------File Manager---------------------------------------------

@@ -28,5 +28,8 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@signature',
     'Core\Packages\ticket\src\controllers\TicketPackageController@qrCode',
     'Core\Packages\ticket\src\controllers\TicketPackageController@qrCode_invoice',
+    'Core\Packages\user\src\controllers\UserPackageController@userUpdateProfile',
+    'Core\Packages\user\src\controllers\UserPackageController@confirmEditUserProfile',
+    'Core\Packages\user\src\controllers\UserPackageController@editProfileWithConfirm',
 
 ];
