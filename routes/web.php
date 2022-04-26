@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Artisan;
 Route::get("/app/state", function () {
     return response([
         "result" => [
-            "forceUpdate" => false
+            "forceUpdate" => false,
+            "version" => "1.0.0"
         ]
     ]);
 });
