@@ -1573,7 +1573,8 @@ return [
                 'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
                 'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
-                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود'
+                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
+                'universal_configuration_store'=>'ذخیره و نمایش تنظیمات پوز'
             ]
         ]
     ]

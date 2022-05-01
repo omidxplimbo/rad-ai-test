@@ -40,6 +40,7 @@ return [
     'timeNotValid' => 'تاریخ شروع نمی‌تواند بعد از تاریخ اتمام باشد.',
     'timeNotValidDay' => 'تاریخ شروع باید از روز جاری به بعد انتخاب شود.',
     'itemBiggerThanZero' => ':item باید بیشتر از صفر باشد.',
+    'userNotFound' => 'اطلاعات کاربر مورد نظر یافت نشد.',
     /*
      * ---------------------------------------------CONTENT---------------------------------------------
      */
@@ -108,7 +109,7 @@ return [
 
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
 
-    'contentIsNotPossible' =>  'امکان :service وجود ندارد.',
+    'contentIsNotPossible' => 'امکان :service وجود ندارد.',
 
     'lngRequired' => 'مقدار طول جغرافیایی الزامی است',
     'lngNotArray' => 'مقدار طول جغرافیایی نمی تواند آرایه باشد',
@@ -268,5 +269,6 @@ return [
     'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
     'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
     'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
-    'tagTreeCodeNotValid'=>'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.'
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
+    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.'
 ];
