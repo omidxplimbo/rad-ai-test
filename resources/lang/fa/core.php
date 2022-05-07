@@ -576,13 +576,10 @@ return [
 
   'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
-  /* ---------------------------------------------Tickets---------------------------------------------
-        */
-  'ticketNotAllow-1' => ' زمان مجاز استفاده بلیت :set_name تاریخ :date بازمان شروع :startTime نرسیده است ',
-  'ticketNotAllow-2' => ' زمان مجاز استفاده بلیت :set_name تاریخ :date بازمان شروع :startTime گذشته است ',
-  'ticketNotAllow-3' => ' بلیت با سرویس ارسالی هم خوانی ندارد ',
-
-
-  'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
-  'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.'
+    'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
+    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
+    'userNotAllowedVerifyInvoice'=>'شماره قبض وارد شده متعلق به کاربر نیست.',
 ];
