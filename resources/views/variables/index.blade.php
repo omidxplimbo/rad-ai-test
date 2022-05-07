@@ -35,16 +35,18 @@
                                     @case('ended')
                                         <span class="badge badge-success">موفق</span>
                                     @break
-
                                     @default
                                 @endswitch
                             </td>
-                            <td>{{ $row->response ?? "-" }}</td>
+                            <td>
+                                <p style="white-space: pre-wrap; text-overflow:ellipsis">
+                                    {{ $row->response ?? "-" }}
+                                </p>
+                            </td>
                         </tr>
                     @endforeach
                 @endisset
             </tbody>
         </table>
-        {{ $rows->links() }}
     </div>
 @stop
