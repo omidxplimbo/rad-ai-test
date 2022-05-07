@@ -270,5 +270,6 @@ return [
     'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
     'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
     'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
-    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.'
+    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
+    'userNotAllowedVerifyInvoice'=>'شماره قبض وارد شده متعلق به کاربر نیست.',
 ];

@@ -427,7 +427,7 @@ return [
         'tags' => 'تگ‌ها',
         'tag' => 'تگ',
         'enalbe.' => 'وضعیت انتشار',
-        'billNumber' => 'شماره فاکتور',
+        'billNumber' => 'شماره قبض',
         'single' => 'تکی',
         'qrPrintType' => 'نوع تنظیمات چاپ qr',
         'refresh_token' => 'رفرش توکن',
@@ -460,7 +460,8 @@ return [
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountType' => 'نوع تخفیف',
         'discountDescription' => 'توضیحات تخفیف',
-        'discountPercent' => 'درصد تخفیف'
+        'discountPercent' => 'درصد تخفیف',
+        'redirectUrl' => 'آدرس بازگشت'
     ]
 
 ];
