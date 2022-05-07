@@ -203,5 +203,6 @@ return [
     'v2_service_section_list',
     'v2_service_add_price',
     'v2_service_update_price',
+    'businesses_lists'
 
 ];

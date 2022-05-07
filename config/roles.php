@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -1648,7 +1648,8 @@ return [
                 'tags_tree_update' => 'ویرایش تگ درختی',
                 'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
                 'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی',
-                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز'
+                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'businesses_lists' => 'لیست کسب‌وکارهای پادی'
             ]
         ]
     ]
