@@ -461,7 +461,9 @@ return [
         'discountType' => 'نوع تخفیف',
         'discountDescription' => 'توضیحات تخفیف',
         'discountPercent' => 'درصد تخفیف',
-        'redirectUrl' => 'آدرس بازگشت'
+        'redirectUrl' => 'آدرس بازگشت',
+        'responseType'=>'نوع خروجی',
+        'scope'=>'اسکوپ',
     ]
 
 ];
