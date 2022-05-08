@@ -470,6 +470,8 @@ return [
         'guildCodes' => 'اصناف',
         'size' => 'سایز',
         'offset' => 'آفست',
+        'responseType' => 'نوع خروجی',
+        'scope' => 'اسکوپ',
     ]
 
 ];
