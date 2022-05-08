@@ -272,5 +272,6 @@ return [
     'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
-    'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.'
+    'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
+    'tagTreeDisable' => 'برچسب درختی غیرفعال می‌باشد.',
 ];
