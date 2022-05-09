@@ -464,6 +464,7 @@ return [
         'redirectUrl' => 'آدرس بازگشت',
         'responseType'=>'نوع خروجی',
         'scope'=>'اسکوپ',
+        'callbackUrl'=>'آدرس کال‌بک',
     ]
 
 ];
