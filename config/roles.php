@@ -1649,7 +1649,11 @@ return [
                 'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
                 'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
-                'businesses_lists' => 'لیست کسب‌وکارهای پادی'
+                'businesses_lists' => 'لیست کسب‌وکارهای پادی',
+                'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
+                'product_manage' => 'لیست محصولات مدیریتی سازمان',
+                'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
+                'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
             ]
         ]
     ]
