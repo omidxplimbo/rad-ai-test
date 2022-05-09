@@ -466,12 +466,9 @@ return [
         'discountPercent' => 'درصد تخفیف',
         'identityType' => 'نحوه شناسایی کاربر',
         'redirectUrl' => 'آدرس بازگشت',
-        'ownerId' => 'شناسه مالک کسب‌وکار',
-        'guildCodes' => 'اصناف',
-        'size' => 'سایز',
-        'offset' => 'آفست',
-        'responseType' => 'نوع خروجی',
-        'scope' => 'اسکوپ',
+        'responseType'=>'نوع خروجی',
+        'scope'=>'اسکوپ',
+        'callbackUrl'=>'آدرس کال‌بک',
     ]
 
 ];
