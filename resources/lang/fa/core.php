@@ -581,5 +581,11 @@ return [
     'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
     'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
-    'userNotAllowedVerifyInvoice'=>'شماره قبض وارد شده متعلق به کاربر نیست.',
+    'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
+    'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
+    'tagTreeDisable' => 'برچسب درختی غیرفعال می‌باشد.',
+    'invalidSignature' => 'امضاء شناسه مشتری وارد شده نامعتبر است.',
+    'refreshTokenInvalid' => 'رفرش توکن وارد شده نامعتبر یا منقضی شده است.',
+    'invalidCode'=>'کد وارد شده منقضی شده یا اشتباه است.',
+    'invalidClient'=>'شناسه مشتری در سیستم تنظیم نشده است.'
 ];

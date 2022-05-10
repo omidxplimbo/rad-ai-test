@@ -1633,7 +1633,6 @@ return [
                 'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
                 'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
-
                 'category' => 'دسته‌بندی برچسب درختی',
                 'tags' => 'برچسب درختی',
                 'tags_category_lists' => 'لیست دسته‌بندی برچسب درختی',
@@ -1651,8 +1650,12 @@ return [
                 'tags_category_publish' => 'فعال کردن دسته‌بندی برچسب درختی',
                 'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی برچسب درختی',
                 'tags_tree_code_update' => 'ویرایش کد برچسب درختی',
-                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز'
-
+                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'businesses_lists' => 'لیست کسب‌وکارهای پادی',
+                'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
+                'product_manage' => 'لیست محصولات مدیریتی سازمان',
+                'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
+                'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
             ]
         ]
     ]
