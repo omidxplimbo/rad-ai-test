@@ -1268,6 +1268,7 @@ return [
                 'content_publish_lists' => 'لیست محتواهای منتشر شده',
                 'content_unpublish_lists' => 'لیست محتواهای منتشر نشده',
                 'content_archive_lists' => 'لیست آرشیو محتوا',
+                'content_archive_edit' => 'نمایش آرشیو محتوا',
                 'content_archive_store' => 'آرشیو محتوا',
                 'content_draft_lists' => 'لیست پیش‌نویس‌های محتوا',
                 'content_draft_edit' => 'نمایش محتوای پیش‌نویس شده',

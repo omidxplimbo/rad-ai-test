@@ -92,6 +92,7 @@ return [
     'content_publish_lists',
     'content_unpublish_lists',
     'content_archive_lists',
+    'content_archive_edit',
     'content_archive_store',
     'content_unarchive',
     'content_draft_lists',
