@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -771,9 +771,6 @@ return [
             'v2_service_enable_lists',
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
-        ],
-        'apiVersions' => [
-            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
         ],
         'translate' => [
             'pages' => [
@@ -1654,6 +1651,7 @@ return [
                 'product_manage' => 'لیست محصولات مدیریتی سازمان',
                 'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
                 'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
+                'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
             ]
         ]
     ]
