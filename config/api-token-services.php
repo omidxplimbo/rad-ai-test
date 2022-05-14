@@ -208,5 +208,6 @@ return [
     'sub_business_role_edit',
     'sub_business_role_publish',
     'sub_business_role_unpublish',
+    'invoices_parent_close'
 
 ];

@@ -772,9 +772,6 @@ return [
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
         ],
-        'apiVersions' => [
-            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
-        ],
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
@@ -1656,6 +1653,7 @@ return [
                 'product_manage' => 'لیست محصولات مدیریتی سازمان',
                 'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
                 'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
+                'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
             ]
         ]
     ]
