@@ -462,9 +462,10 @@ return [
         'discountDescription' => 'توضیحات تخفیف',
         'discountPercent' => 'درصد تخفیف',
         'redirectUrl' => 'آدرس بازگشت',
-        'responseType'=>'نوع خروجی',
-        'scope'=>'اسکوپ',
-        'callbackUrl'=>'آدرس کال‌بک',
+        'responseType' => 'نوع خروجی',
+        'scope' => 'اسکوپ',
+        'callbackUrl' => 'آدرس کال‌بک',
+        'billNumbers' => 'شماره فاکتور',
     ]
 
 ];
