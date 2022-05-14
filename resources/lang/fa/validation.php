@@ -469,6 +469,7 @@ return [
         'responseType'=>'نوع خروجی',
         'scope'=>'اسکوپ',
         'callbackUrl'=>'آدرس کال‌بک',
+        'dealerVerified'=>'تایید یا عدم تایید دسترسی محصول',
     ]
 
 ];
