@@ -1650,6 +1650,7 @@ return [
                 'tags_category_publish' => 'فعال کردن دسته‌بندی برچسب درختی',
                 'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی برچسب درختی',
                 'tags_tree_code_update' => 'ویرایش کد برچسب درختی',
+                'invoices_parent_lists' => 'لیست فاکتورهای والد',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
                 'businesses_lists' => 'لیست کسب‌وکارهای پادی',
                 'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
