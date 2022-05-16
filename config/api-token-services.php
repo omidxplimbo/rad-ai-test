@@ -84,6 +84,7 @@ return [
     'content_store',
     'content_edit',
     'content_update',
+    'content_update_unpublish',
     'content_add_publish',
     'content_edit_publish',
     'content_update_my_content',

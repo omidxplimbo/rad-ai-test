@@ -60,6 +60,7 @@ return [
   'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
   'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
   'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
+  'entityIdNotEnable' => 'شناسه موجودیت  :entityId در حالت منتشر شده است',
 
 
   'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
