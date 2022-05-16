@@ -16,6 +16,7 @@ class CreateProcesses extends Migration
         Schema::create('processes', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string("name");
+            $table->integer("repetitive")->default(1);
             $table->text("request");
             $table->timestamps();
         });

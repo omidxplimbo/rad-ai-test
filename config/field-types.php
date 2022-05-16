@@ -227,6 +227,19 @@ return [
                 ],
             ],
         ],
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 30, // bytes
+                    'fieldSize' => 60, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
     ],
     'TIME_TYPE' => [
         [
@@ -246,6 +259,19 @@ return [
     'DATE_TIME_TYPE' => [
         [
             'type' => 'DateTime',
+            'size' => [
+                'single' => [
+                    'userSize' => 25, // bytes
+                    'fieldSize' => 55, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TextBox',
             'size' => [
                 'single' => [
                     'userSize' => 25, // bytes
@@ -412,6 +438,48 @@ return [
                 ],
             ],
         ],
-    ]
+    ],
+    'TIME_TYPE' => [
+        [
+            'type' => 'Time',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TimeToSecond',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'TextBox',
+            'size' => [
+                'single' => [
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 512, // bytes
+                    'fieldSize' => 542, // bytes
+                ],
+            ],
+        ],
+    ],
+
 ];
 

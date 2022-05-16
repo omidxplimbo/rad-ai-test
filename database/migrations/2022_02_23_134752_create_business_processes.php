@@ -19,7 +19,6 @@ class CreateBusinessProcesses extends Migration
 
             $table->bigInteger('business_id')->unsigned();
             $table->bigInteger('process_id')->unsigned();
-            $table->bigInteger('collection_id')->unsigned();
 
             $table->integer("response")->nullable();
             $table->integer("orders")->default(0);
@@ -27,8 +26,6 @@ class CreateBusinessProcesses extends Migration
             $table->foreign('business_id')->references('id')->on('businesses');
 
             $table->foreign('process_id')->references('id')->on('processes');
-
-            $table->foreign('collection_id')->references('id')->on('collections');
 
             $table->enum("status", ["pending", "processing", "ended", "failed"])->default("pending");
 

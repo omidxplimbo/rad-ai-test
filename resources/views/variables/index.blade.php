@@ -1,19 +1,16 @@
 @extends('layouts.master')
 @section('content')
     <div>
-        <a href={{ route('variables_create') }} class="btn btn-sm btn-info">ایجاد المان‌ها</a>
-        <a href={{ route('process_running') }} class="btn btn-sm btn-success">اجرای همه پردازش‌ها</a>
+        <a href={{ route('process_running') }} class="btn btn-sm btn-primary">اجرای همه پردازش‌ها</a>
         <table class="mg-t-40  table">
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">عنوان پوشه</th>
                     <th scope="col">نام کسب و کار</th>
                     <th scope="col">نوع پردازش</th>
                     <th scope="col">ترتیب اجرا</th>
                     <th scope="col">وضعیت</th>
                     <th scope="col">نتیجه پردازش</th>
-                    <th scope="col">عملیات</th>
                 </tr>
             </thead>
             <tbody>
@@ -21,7 +18,6 @@
                     @foreach ($rows as $d => $row)
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
-                            <td>{{ $row->collection->name }}</td>
                             <td>{{ $row->business->name }}</td>
                             <td>{{ $row->process->name }}</td>
                             <td>{{ $row->orders }}</td>
@@ -30,12 +26,15 @@
                                     @case('pending')
                                         <span class="badge badge-info">در انتظار</span>
                                     @break
+
                                     @case('processing')
                                         <span class="badge badge-warning">در حال اجرا</span>
-                                        @break
+                                    @break
+
                                     @case('failed')
                                         <span class="badge badge-danger">خطا</span>
                                     @break
+
                                     @case('ended')
                                         <span class="badge badge-success">موفق</span>
                                     @break
@@ -43,12 +42,33 @@
                                     @default
                                 @endswitch
                             </td>
-                            <td>{{ $row->status == "failed" ? $row->response : "-" }}</td>
                             <td>
-                                <a href={{ route('variables_view', ['id' => $row->id]) }}
-                                    class="btn btn-sm btn-warning">ویرایش</a>
-                                <a href={{ route('variables_delete', ['id' => $row->id]) }}
-                                    class="btn btn-sm btn-danger">حذف</a>
+                                <button type="button" class="btn btn-xs btn-primary" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
+                                    مشاهده خروجی
+                                </button>
+                                <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">{{ $row->business->name }} --- {{ $row->process->name }}</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p style="overflow-x:auto; overflow-y:auto; width: 100%; max-height:500px;">
+                                                    {{ utf8_decode($row->response) ?? 'نتیجه‌ای یافت نشد' }}
+                                                </p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-dismiss="modal">بستن</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
@@ -56,4 +76,6 @@
             </tbody>
         </table>
     </div>
+
+
 @stop
