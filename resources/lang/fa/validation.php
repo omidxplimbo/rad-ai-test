@@ -466,17 +466,10 @@ return [
         'discountPercent' => 'درصد تخفیف',
         'identityType' => 'نحوه شناسایی کاربر',
         'redirectUrl' => 'آدرس بازگشت',
-<<<<<<< HEAD
-        'responseType'=>'نوع خروجی',
-        'scope'=>'اسکوپ',
-        'callbackUrl'=>'آدرس کال‌بک',
-        'dealerVerified'=>'تایید یا عدم تایید دسترسی محصول',
-=======
         'responseType' => 'نوع خروجی',
         'scope' => 'اسکوپ',
         'callbackUrl' => 'آدرس کال‌بک',
         'billNumbers' => 'شماره فاکتور',
->>>>>>> d5324b213c4b816bd1bf8d691bf2b5b429e2d4bb
     ]
 
 ];
