@@ -466,6 +466,10 @@ return [
         'scope' => 'اسکوپ',
         'callbackUrl' => 'آدرس کال‌بک',
         'billNumbers' => 'شماره فاکتور',
+        'prepayPercent' => 'درصد علی‌الحساب',
+        'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
+        'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
+        'prepaid_percent' => 'درصد علی‌الحساب'
     ]
 
 ];
