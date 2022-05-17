@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -1655,6 +1655,7 @@ return [
                 'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
                 'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
+                'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
             ]
         ]
     ]
