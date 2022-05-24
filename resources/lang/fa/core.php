@@ -24,8 +24,15 @@ return [
   'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
   'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
 
-  'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
+    'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
+    'excludeItemsNotArray'=>'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
+
+    'excludeItemsInvalid'=>'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+
+         /*
+          * ---------------------------------------------CONTENT TYPES---------------------------------------------
+          */
   'fieldDuplicate' => "فیلد :field  تکراری می باشد",
 
   'fieldNotFound' => 'فیلد یافت نشد',
@@ -53,6 +60,7 @@ return [
   'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
   'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
   'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
+  'entityIdNotEnable' => 'شناسه موجودیت  :entityId در حالت منتشر شده است',
 
 
   'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
@@ -144,6 +152,7 @@ return [
   'excludeFields' => "فقط در صورتی که گزینه افزودن همه فیلدها فعال باشد، امکان مستثنی کردن برخی فیلدها در اضافه شدن به نوع محتوا/نوع محصول وجود دارد.",
 
   'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
+  'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
 
   'lngRequired' => 'مقدار طول جغرافیایی الزامی است',
   'lngNotArray' => 'مقدار طول جغرافیایی نمی تواند آرایه باشد',
