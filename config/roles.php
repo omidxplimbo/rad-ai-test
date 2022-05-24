@@ -1656,6 +1656,7 @@ return [
                 'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
+                'invoices_manage_close' => 'بستن فاکتور مدیریتی',
             ]
         ]
     ]
