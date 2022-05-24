@@ -1653,11 +1653,9 @@ return [
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
                 'businesses_lists' => 'لیست کسب‌وکارهای پادی',
                 'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
-                'product_manage' => 'لیست محصولات مدیریتی سازمان',
-                'product_manage_archive' => 'لیست محصولات آرشیو شده مدیریتی سازمان',
-                'sub_product_manage' => 'لیست زیر محصولات مدیریتی سازمان',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
+                'invoices_manage_close' => 'بستن فاکتور مدیریتی',
             ]
         ]
     ]
