@@ -26,12 +26,15 @@
                                     @case('pending')
                                         <span class="badge badge-info">در انتظار</span>
                                     @break
+
                                     @case('processing')
                                         <span class="badge badge-warning">در حال اجرا</span>
-                                        @break
+                                    @break
+
                                     @case('failed')
                                         <span class="badge badge-danger">خطا</span>
                                     @break
+
                                     @case('ended')
                                         <span class="badge badge-success">موفق</span>
                                     @break
@@ -39,12 +42,40 @@
                                     @default
                                 @endswitch
                             </td>
-                            <td>{{ $row->response ?? "-" }}</td>
+                            <td>
+                                <button type="button" class="btn btn-xs btn-primary" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
+                                    مشاهده خروجی
+                                </button>
+                                <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">{{ $row->business->name }} --- {{ $row->process->name }}</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p style="overflow-x:auto; overflow-y:auto; width: 100%; max-height:500px;">
+                                                    {{ utf8_decode($row->response) ?? 'نتیجه‌ای یافت نشد' }}
+                                                </p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-dismiss="modal">بستن</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
                         </tr>
                     @endforeach
                 @endisset
             </tbody>
         </table>
-        {{ $rows->links() }}
     </div>
+
+
 @stop

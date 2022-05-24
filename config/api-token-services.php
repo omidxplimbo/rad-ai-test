@@ -84,6 +84,7 @@ return [
     'content_store',
     'content_edit',
     'content_update',
+    'content_update_unpublish',
     'content_add_publish',
     'content_edit_publish',
     'content_update_my_content',
@@ -92,6 +93,7 @@ return [
     'content_publish_lists',
     'content_unpublish_lists',
     'content_archive_lists',
+    'content_archive_edit',
     'content_archive_store',
     'content_unarchive',
     'content_draft_lists',
@@ -203,5 +205,12 @@ return [
     'v2_service_section_list',
     'v2_service_add_price',
     'v2_service_update_price',
+    'sub_business_role_lists',
+    'sub_business_role_store',
+    'sub_business_role_edit',
+    'sub_business_role_publish',
+    'sub_business_role_unpublish',
+    'invoices_parent_close',
+    'invoices_parent_lists',
 
 ];

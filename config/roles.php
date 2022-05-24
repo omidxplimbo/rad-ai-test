@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
@@ -92,6 +92,7 @@ return [
             'content_by_content_unique_id_enable',
             'variables_store',
             'variables_view',
+            'variables_bulk',
             'variables_update',
             'variables_argument',
             'variables_delete',
@@ -101,6 +102,7 @@ return [
             'process_view',
             'process_store',
             'process_create',
+            'process_multiple',
             'process_index',
             'process_running',
             'business_deploy_update',
@@ -772,9 +774,6 @@ return [
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
         ],
-        'apiVersions' => [
-            'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
-        ],
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
@@ -1265,6 +1264,7 @@ return [
                 'content_publish_lists' => 'لیست محتواهای منتشر شده',
                 'content_unpublish_lists' => 'لیست محتواهای منتشر نشده',
                 'content_archive_lists' => 'لیست آرشیو محتوا',
+                'content_archive_edit' => 'نمایش آرشیو محتوا',
                 'content_archive_store' => 'آرشیو محتوا',
                 'content_draft_lists' => 'لیست پیش‌نویس‌های محتوا',
                 'content_draft_edit' => 'نمایش محتوای پیش‌نویس شده',
@@ -1274,7 +1274,9 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
+                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
+                'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
 
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
@@ -1633,26 +1635,29 @@ return [
                 'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
                 'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
-
-                'category' => 'دسته‌بندی برچسب درختی',
-                'tags' => 'برچسب درختی',
-                'tags_category_lists' => 'لیست دسته‌بندی برچسب درختی',
-                'tags_category_edit' => 'نمایش فرم ویرایش دسته‌بندی برچسب درختی',
-                'tags_category_update' => 'ویرایش دسته‌بندی برچسب درختی',
-                'tags_category_store' => 'ذخیره دسته‌بندی برچسب درختی',
-                'tags_tree_manage_lists' => 'لیست مدیریتی برچسب‌های درختی',
-                'tags_tree_store' => 'ذخیره برچسب درختی',
-                'tags_tree_publish' => 'فعال‌کردن برچسب درختی',
-                'tags_tree_unpublish' => 'غیرفعال کردن برچسب درختی',
-                'tags_tree_parent_update' => 'ویرایش والد برچسب درختی',
-                'tags_tree_manage_parent_lists' => 'لیست مدیریتی والد‌های برچسب درختی',
-                'tags_tree_manage_edit' => 'نمایش مدیریتی فرم ویرایش برچسب درختی',
-                'tags_tree_update' => 'ویرایش برچسب درختی',
-                'tags_category_publish' => 'فعال کردن دسته‌بندی برچسب درختی',
-                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی برچسب درختی',
-                'tags_tree_code_update' => 'ویرایش کد برچسب درختی',
-                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز'
-
+                'category' => 'دسته‌بندی تگ درختی',
+                'tags' => 'تگ درختی',
+                'tags_category_lists' => 'لیست دسته‌بندی تگ درختی',
+                'tags_category_edit' => 'نمایش فرم ویرایش دسته‌بندی تگ درختی',
+                'tags_category_update' => 'ویرایش دسته‌بندی تگ درختی',
+                'tags_category_store' => 'ذخیره دسته‌بندی تگ درختی',
+                'tags_tree_manage_lists' => 'لیست مدیریتی تگ‌های درختی',
+                'tags_tree_store' => 'ذخیره تگ‌ درختی',
+                'tags_tree_publish' => 'فعال‌کردن تگ‌ درختی',
+                'tags_tree_unpublish' => 'غیرفعال کردن تگ درختی',
+                'tags_tree_parent_update' => 'ویرایش والد تگ درختی',
+                'tags_tree_manage_parent_lists' => 'لیست مدیریتی والد‌های تگ درختی',
+                'tags_tree_manage_edit' => 'نمایش مدیریتی فرم ویرایش تگ درختی',
+                'tags_tree_update' => 'ویرایش تگ درختی',
+                'tags_category_publish' => 'فعال کردن دسته‌بندی تگ درختی',
+                'tags_category_unpublish' => 'غیرفعال کردن دسته‌بندی تگ درختی',
+                'invoices_parent_lists' => 'لیست فاکتورهای والد',
+                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'businesses_lists' => 'لیست کسب‌وکارهای پادی',
+                'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
+                'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
+                'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
+                'invoices_manage_close' => 'بستن فاکتور مدیریتی',
             ]
         ]
     ]

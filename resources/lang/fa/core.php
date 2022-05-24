@@ -24,8 +24,15 @@ return [
   'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
   'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
 
-  'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
+    'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
+    'excludeItemsNotArray'=>'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
+
+    'excludeItemsInvalid'=>'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+
+         /*
+          * ---------------------------------------------CONTENT TYPES---------------------------------------------
+          */
   'fieldDuplicate' => "فیلد :field  تکراری می باشد",
 
   'fieldNotFound' => 'فیلد یافت نشد',
@@ -53,6 +60,7 @@ return [
   'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
   'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
   'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
+  'entityIdNotEnable' => 'شناسه موجودیت  :entityId در حالت منتشر شده است',
 
 
   'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
@@ -120,8 +128,8 @@ return [
   'relatedProductEntityInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
   'relatedProductStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
 
-  'relatedContentNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
-  'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+  'relatedContentNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+  'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
 
   'uniqueIdContentEntityIdNotMatch' => 'شناسه :entityId مربوط به نوع محتوای :uniqueId نمی باشد',
 
@@ -144,6 +152,7 @@ return [
   'excludeFields' => "فقط در صورتی که گزینه افزودن همه فیلدها فعال باشد، امکان مستثنی کردن برخی فیلدها در اضافه شدن به نوع محتوا/نوع محصول وجود دارد.",
 
   'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
+  'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
 
   'lngRequired' => 'مقدار طول جغرافیایی الزامی است',
   'lngNotArray' => 'مقدار طول جغرافیایی نمی تواند آرایه باشد',
@@ -578,13 +587,22 @@ return [
 
   'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
-  /* ---------------------------------------------Tickets---------------------------------------------
-        */
-  'ticketNotAllow-1' => ' زمان مجاز استفاده بلیت :set_name تاریخ :date بازمان شروع :startTime نرسیده است ',
-  'ticketNotAllow-2' => ' زمان مجاز استفاده بلیت :set_name تاریخ :date بازمان شروع :startTime گذشته است ',
-  'ticketNotAllow-3' => ' بلیت با سرویس ارسالی هم خوانی ندارد ',
-
-
-  'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
-  'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.'
+    'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
+    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
+    'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
+    'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
+    'tagTreeDisable' => 'برچسب درختی غیرفعال می‌باشد.',
+    'invalidSignature' => 'امضاء شناسه مشتری وارد شده نامعتبر است.',
+    'refreshTokenInvalid' => 'رفرش توکن وارد شده نامعتبر یا منقضی شده است.',
+    'invalidCode' => 'کد وارد شده منقضی شده یا اشتباه است.',
+    'invalidClient' => 'شناسه مشتری در سیستم تنظیم نشده است.',
+    'billNumberNotFound' => 'فاکتور با شماره قبض :input یافت نشد.',
+    'billNumberNotForSub' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'billNumberNotStartSans' => 'زمان شروع سانس نمی‌تواند بعد از زمان جاری باشد. سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و بعد از زمان جاری است، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'parentNotValid' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'parentHasNotChild' => 'برای والد وارد شده کسب‌وکار فرزندی یافت نشد.',
+    'billNumberNotPayed' => 'فقط امکان بستن فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
 ];
