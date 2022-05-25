@@ -1339,7 +1339,9 @@ return [
 
                 'product_manage_lists' => 'لیست مدیریتی محصولات خدمت‌دهنده',
                 'product_manage_all' => 'لیست مدیریتی محصولات سازمان',
+                'product_manage' => 'لیست مدیریتی محصولات سازمان',
                 'product_manage_archive_all' => 'لیست مدیریتی محصولات آرشیو شده سازمان',
+                'product_manage_archive' => 'لیست مدیریتی محصولات آرشیو شده سازمان',
                 'product_manage_archive_lists' => 'لیست مدیریتی محصولات آرشیو شده خدمت‌دهنده',
                 'product_manage_archive_store' => 'آرشیو کردن مدیریتی محصولات',
                 'product_manage_unarchive' => 'بازیابی مدیریتی محصولات',
@@ -1523,6 +1525,7 @@ return [
                 'comment_comment_list' => ' لیست نظرات روی نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
                 'sub_product_manage_all' => 'لیست مدیریتی همه زیر محصولات',
+                'sub_product_manage' => 'لیست مدیریتی همه زیر محصولات',
                 'sub_product_update' => 'ویرایش زیرمحصول',
                 'sub_product_lists' => 'لیست زیرمحصول‌های یک محصول',
                 'service_store_cancel' => 'ذخیره درصد تسهیم جریمه استرداد سرویس',
