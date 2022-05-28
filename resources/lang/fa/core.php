@@ -289,7 +289,7 @@ return [
     'billNumberNotStartSansCancel' => 'زمان درخواست نمی‌تواند بعد از زمان شروع سانس باشد. زمان شروع سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و قبل از زمان جاری است، در نتیجه امکان استرداد فاکتور وجود ندارد.',
     'invoiceCancelTimeExpire' => 'زمان مجاز برای استرداد این فاکتور به پایان رسیده است.',
     'billNumberNotFoundTicket' => 'برای فاکتور با شماره قبض :input هیچ بلیتی یافت نشد.',
-    'parentNotValidForCancel' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان بستن استرداد وجود ندارد.',
+    'parentNotValidForCancel' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان استرداد وجود ندارد.',
     'dateNotValidTickets' => 'تاریخ وارد شده با الگوی Y/m/d H:i مطابقت ندارد.',
     'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.'
 ];
