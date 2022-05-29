@@ -1376,6 +1376,8 @@ return [
                 'v2_service_update_price' => 'ویرایش قیمت',
                 'service_sans_status' => 'فعال و غیرفعال کردن سانس',
                 'v2_service_sans_status' => 'فعال و غیرفعال کردن سانس',
+                'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
+                'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
 
                 'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
                 'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
@@ -1576,7 +1578,11 @@ return [
                 'agent_disable' => 'غیرفعال کردن نماینده کسب‌وکار',
                 'agent_lists_manage' => 'لیست مدیریتی نماینده کسب‌وکار',
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
-                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود'
+                'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
+                'invoices_parent_lists' => 'لیست فاکتورهای والد',
+                'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
+                'invoices_manage_close' => 'بستن فاکتور مدیریتی',
             ]
         ]
     ]

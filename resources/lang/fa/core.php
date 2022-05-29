@@ -40,6 +40,7 @@ return [
     'timeNotValid' => 'تاریخ شروع نمی‌تواند بعد از تاریخ اتمام باشد.',
     'timeNotValidDay' => 'تاریخ شروع باید از روز جاری به بعد انتخاب شود.',
     'itemBiggerThanZero' => ':item باید بیشتر از صفر باشد.',
+    'userNotFound' => 'اطلاعات کاربر مورد نظر یافت نشد.',
     /*
      * ---------------------------------------------CONTENT---------------------------------------------
      */
@@ -108,7 +109,7 @@ return [
 
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
 
-    'contentIsNotPossible' =>  'امکان :service وجود ندارد.',
+    'contentIsNotPossible' => 'امکان :service وجود ندارد.',
 
     'lngRequired' => 'مقدار طول جغرافیایی الزامی است',
     'lngNotArray' => 'مقدار طول جغرافیایی نمی تواند آرایه باشد',
@@ -268,5 +269,21 @@ return [
     'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
     'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
     'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
-    'tagTreeCodeNotValid'=>'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.'
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
+    'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
+    'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
+    'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
+    'tagTreeDisable' => 'برچسب درختی غیرفعال می‌باشد.',
+    'invalidSignature' => 'امضاء شناسه مشتری وارد شده نامعتبر است.',
+    'refreshTokenInvalid' => 'رفرش توکن وارد شده نامعتبر یا منقضی شده است.',
+    'invalidCode' => 'کد وارد شده منقضی شده یا اشتباه است.',
+    'invalidClient' => 'شناسه مشتری در سیستم تنظیم نشده است.',
+    'billNumberNotFound' => 'فاکتور با شماره قبض :input یافت نشد.',
+    'billNumberNotForSub' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'billNumberNotStartSans' => 'زمان شروع سانس نمی‌تواند بعد از زمان جاری باشد. سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و بعد از زمان جاری است، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'parentNotValid' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'parentHasNotChild' => 'برای والد وارد شده کسب‌وکار فرزندی یافت نشد.',
+    'billNumberNotPayed' => 'فقط امکان بستن فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
+    'dateNotValidTickets' => 'تاریخ وارد شده با الگوی Y/m/d H:i مطابقت ندارد.',
+    'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.'
 ];

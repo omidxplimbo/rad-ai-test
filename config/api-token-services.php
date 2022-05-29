@@ -201,5 +201,12 @@ return [
     'v2_service_section_list',
     'v2_service_add_price',
     'v2_service_update_price',
+    'sub_business_role_lists',
+    'sub_business_role_store',
+    'sub_business_role_edit',
+    'sub_business_role_publish',
+    'sub_business_role_unpublish',
+    'invoices_parent_close',
+    'invoices_parent_lists',
 
 ];
