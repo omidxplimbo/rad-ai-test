@@ -1379,9 +1379,6 @@ return [
                 'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
                 'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
 
-                'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
-                'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
-
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
                 'sub_business_store' => 'ذخیره کسب‌وکار فرزند',
