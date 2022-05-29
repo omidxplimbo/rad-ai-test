@@ -1663,6 +1663,7 @@ return [
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
+                'tags_tree_code_update'=>'ویرایش کد برچسب درختی',
             ]
         ]
     ]
