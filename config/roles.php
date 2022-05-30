@@ -1582,6 +1582,8 @@ return [
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
+                'parent-business'=>'والد'
             ]
         ]
     ]
