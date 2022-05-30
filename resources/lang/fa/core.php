@@ -607,5 +607,8 @@ return [
     'parentHasNotChild' => 'برای والد وارد شده کسب‌وکار فرزندی یافت نشد.',
     'billNumberNotPayed' => 'فقط امکان بستن فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
     'dateNotValidTickets' => 'تاریخ وارد شده با الگوی Y/m/d H:i مطابقت ندارد.',
-    'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.'
+    'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.',
+    'billNumberNotStartSansCancel' => 'زمان درخواست نمی‌تواند بعد از زمان شروع سانس باشد. زمان شروع سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و قبل از زمان جاری است، در نتیجه امکان استرداد فاکتور وجود ندارد.',
+    'billNumberNotPayedCancel' => 'فقط امکان استرداد فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
+    'billNumberNotFoundTicket' => 'برای فاکتور با شماره قبض :input هیچ بلیتی یافت نشد.',
 ];
