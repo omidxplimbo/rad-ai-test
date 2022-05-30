@@ -87,6 +87,8 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'content_by_content_unique_id_enable',
+            'service_market_enable_list',
+            'Core\Packages\services\src\controllers\ServicePackageController@market_list_enable',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
