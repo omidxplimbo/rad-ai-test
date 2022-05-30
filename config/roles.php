@@ -1422,6 +1422,7 @@ return [
                 'v2_service_sans_status' => 'فعال و غیرفعال کردن سانس',
                 'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
                 'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
+                'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1659,6 +1660,7 @@ return [
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
+                'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
             ]
         ]
     ]
