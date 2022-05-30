@@ -1665,6 +1665,7 @@ return [
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'tags_tree_code_update'=>'ویرایش کد برچسب درختی',
             ]
         ]
     ]
