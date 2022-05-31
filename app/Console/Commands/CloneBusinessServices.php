@@ -15,6 +15,8 @@ class CloneBusinessServices extends command
 {
     use Dispatchable, Queueable, SerializesModels;
 
+    protected $signature = 'cloneBusinessServices:start';
+
     /**
      * Execute the job.
      *
