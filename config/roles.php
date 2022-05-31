@@ -111,6 +111,8 @@ return [
             'business_deploy_create',
             'business_deploy_index',
             'starter',
+            'service_market_enable_list',
+            'Core\Packages\services\src\controllers\ServicePackageController@market_list_enable',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
@@ -1661,6 +1663,8 @@ return [
                 'business_tag_delete' => 'حذف برچسب‌های کسب‌وکار',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
+                'parent-business'=>'والد'
             ]
         ]
     ]
