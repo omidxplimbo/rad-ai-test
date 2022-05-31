@@ -9,11 +9,13 @@ use Illuminate\Queue\SerializesModels;
 use Core\System\Helper\ApiRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Console\Command;
-
+use Illuminate\Support\Facades\Redis;
 
 class CloneBusinessServices extends command
 {
     use Dispatchable, Queueable, SerializesModels;
+
+    protected $signature = 'cloneBusinessServices:start';
 
     /**
      * Execute the job.
@@ -22,24 +24,27 @@ class CloneBusinessServices extends command
      */
     public function handle()
     {
-        $items = json_encode([[
-            "subBusinessId" => '20328',
-            "parentBusinessId" => '17664',
-            "serviceEntityId" => '118378',
-            "archive" => 0,
-            "update" => 1,
-        ],[
-            "subBusinessId" => '17664',
-            "parentBusinessId" => '17664',
-            "serviceEntityId" => '120258',
-            "archive" => 0,
-            "update" => 1,
-        ]]);
+        // $items = json_encode([[
+        //     "subBusinessId" => '20328',
+        //     "parentBusinessId" => '17664',
+        //     "serviceEntityId" => '118378',
+        //     "archive" => 0,
+        //     "update" => 1,
+        // ],[
+        //     "subBusinessId" => '17664',
+        //     "parentBusinessId" => '17664',
+        //     "serviceEntityId" => '120258',
+        //     "archive" => 0,
+        //     "update" => 1,
+        // ]]);
 
+        $services = json_decode(Redis::get("serviceMarkers"), true);
 
-        $services = json_decode($items);
-
+        
         foreach ($services as $service){
+
+            $service = (object) $service ;
+
             try {
                 $result = DB::table('pivot_businesses as pivot')
                     ->join('sub_businesses as sub', 'pivot.sub_business_id', '=', 'sub.id')
@@ -50,7 +55,7 @@ class CloneBusinessServices extends command
                     ->get()->toArray()[0];
             }
             catch (\Exception $e) {
-//                    throw new CoreException($e);
+
             }
 
             $uniqueId = 'marketServices_'.$service->subBusinessId.'_'.$service->serviceEntityId;
