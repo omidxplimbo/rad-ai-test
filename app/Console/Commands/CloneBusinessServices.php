@@ -40,10 +40,13 @@ class CloneBusinessServices extends command
 
         $services = json_decode(Redis::get("serviceMarkers"), true);
 
-        
-        foreach ($services as $service){
+        foreach ($services as $serviceKey => $service) {
 
-            $service = (object) $service ;
+            $service = (object) $service;
+
+            if( $service->error ){
+                continue;
+            }
 
             try {
                 $result = DB::table('pivot_businesses as pivot')
@@ -51,56 +54,61 @@ class CloneBusinessServices extends command
                     ->where('sub.business_id', $service->subBusinessId)
                     ->join('parent_businesses as parent', 'pivot.parent_business_id', '=', 'parent.id')
                     ->where('parent.business_id', $service->parentBusinessId)
-                    ->select(['pivot.api_token as pivot_api_token','parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
+                    ->select(['pivot.api_token as pivot_api_token', 'parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
                     ->get()->toArray()[0];
-            }
-            catch (\Exception $e) {
-
+            } catch (\Exception $e) {
             }
 
-            $uniqueId = 'marketServices_'.$service->subBusinessId.'_'.$service->serviceEntityId;
+            $uniqueId = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
             $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
-            if ($service->archive){
-                if (!empty($parentService->result[0]->id)){
+            if ($service->archive) {
+                if (!empty($parentService->result[0]->id)) {
                     $endResult = Fanapium::_()->archive([$parentService->result[0]->id, '_token_' => $result->parent_api_token]);
                 }
-            }else{
-                if (!empty($result->pivot_api_token))
-                {
+            } else {
+                if (!empty($result->pivot_api_token)) {
                     $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
-                    if (!empty($row->result))
-                    {
+                    if (!empty($row->result)) {
                         $parentServiceData = $this->prepareData($row->result[0], $service, $result);
-                        if ($service->update and !empty($parentService->result)){
-                            if (!empty($parentService->result[0]->metadata)){
+                        if ($service->update and !empty($parentService->result)) {
+                            if (!empty($parentService->result[0]->metadata)) {
                                 $metadata = json_decode($parentService->result[0]->metadata);
                                 $parentServiceData['metadata']->priority = $metadata->priority ?? '';
                                 $parentServiceData['metadata']->created = $metadata->created ?? '';
                             }
                             $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                             $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
-                        }else{
+                        } else {
                             $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
-                            $endResult = ApiRepository::_()->post('/posts' , $parentServiceData);
+                            $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                         }
                     }
                 }
             }
 
-            if (!empty($endResult) and $endResult->hasError == false){
-                //delete row service from redis
+            if ($endResult->hasError) {
+                $service->error = true;
+                $services[$serviceKey] =  $service;
             }
+
+            if (!empty($endResult) and $endResult->hasError == false) {
+                unset($services[$serviceKey]);
+            }
+
+            Redis::set("serviceMarkers", json_encode($services));
         }
     }
-    public function prepareData($row, $service, $result){
+
+    public function prepareData($row, $service, $result)
+    {
 
         $data['name'] = $row->name;
-        $data['uniqueId'] = 'marketServices_'.$service->subBusinessId.'_'.$service->serviceEntityId;
+        $data['uniqueId'] = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
         $data['content'] = $row->data;
         $data['tagTrees'] = [];
 
-        $search = array_search('tourismServices',$row->tags);
-        if (is_int($search)){
+        $search = array_search('tourismServices', $row->tags);
+        if (is_int($search)) {
             unset($row->tags[$search]);
         }
         $data['tags'] = $row->tags;
