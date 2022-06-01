@@ -210,5 +210,6 @@ return [
     'invoices_parent_lists',
     'invoices_parent_close',
     'invoices_parent_cancel',
+    'parent_business_sub'
 
 ];

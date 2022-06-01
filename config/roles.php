@@ -87,6 +87,8 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'content_by_content_unique_id_enable',
+            'service_market_enable_list',
+            'Core\Packages\services\src\controllers\ServicePackageController@market_list_enable',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
@@ -1376,6 +1378,9 @@ return [
                 'v2_service_update_price' => 'ویرایش قیمت',
                 'service_sans_status' => 'فعال و غیرفعال کردن سانس',
                 'v2_service_sans_status' => 'فعال و غیرفعال کردن سانس',
+                'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
+                'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
+                'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1579,6 +1584,9 @@ return [
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'invoices_parent_cancel' => 'استرداد فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
+                'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
+                'parent-business'=>'والد'
             ]
         ]
     ]
