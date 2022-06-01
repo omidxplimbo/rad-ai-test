@@ -87,6 +87,8 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'content_by_content_unique_id_enable',
+            'service_market_enable_list',
+            'Core\Packages\services\src\controllers\ServicePackageController@market_list_enable',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
@@ -1583,6 +1585,8 @@ return [
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
+                'parent-business'=>'والد'
             ]
         ]
     ]
