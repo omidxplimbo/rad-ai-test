@@ -466,10 +466,10 @@ return [
         'discountPercent' => 'درصد تخفیف',
         'identityType' => 'نحوه شناسایی کاربر',
         'redirectUrl' => 'آدرس بازگشت',
-        'responseType'=>'نوع خروجی',
-        'scope'=>'اسکوپ',
-        'callbackUrl'=>'آدرس کال‌بک',
-        'dealerVerified'=>'تایید یا عدم تایید دسترسی محصول',
+        'responseType' => 'نوع خروجی',
+        'scope' => 'اسکوپ',
+        'callbackUrl' => 'آدرس کال‌بک',
+        'dealerVerified' => 'تایید یا عدم تایید دسترسی محصول',
         'billNumbers' => 'شماره فاکتور',
         'prepayPercent' => 'درصد علی‌الحساب',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
@@ -499,6 +499,8 @@ return [
         'registerZoneNumber'=>'شماره حوزه صدور شناسنامه',
         'jobs'=>'مشاغل',
         'jobDescriptions'=>'شرح مشاغل',
+        'guildCodes' => 'اصناف',
+        'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
     ]
 
 ];
