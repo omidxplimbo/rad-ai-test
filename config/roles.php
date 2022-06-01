@@ -1585,6 +1585,7 @@ return [
                 'invoices_parent_lists' => 'لیست فاکتورهای والد',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
+                'invoices_parent_cancel' => 'استرداد فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
                 'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
