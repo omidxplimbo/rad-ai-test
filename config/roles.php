@@ -88,7 +88,9 @@ return [
         'denyAccessChecker' => [
             'content_by_content_unique_id_enable',
             'service_market_enable_list',
+            'service_market_edit_enable',
             'Core\Packages\services\src\controllers\ServicePackageController@market_list_enable',
+            'Core\Packages\services\src\controllers\ServicePackageController@edit_market_enable',
             'Core\Packages\content\src\controllers\ContentPackageController@by_content_unique_id_enable',
             'pi',
             'home',
@@ -1381,6 +1383,7 @@ return [
                 'service_market_publish' => 'فعال کردن سرویس در مارکت توسط والد',
                 'service_market_unpublish' => 'غیرفعال کردن سرویس در مارکت توسط والد',
                 'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
+                'service_market_edit' => 'دریافت تکی سرویس‌های مارکت والد',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
