@@ -466,16 +466,17 @@ return [
         'discountPercent' => 'درصد تخفیف',
         'identityType' => 'نحوه شناسایی کاربر',
         'redirectUrl' => 'آدرس بازگشت',
-        'responseType'=>'نوع خروجی',
-        'scope'=>'اسکوپ',
-        'callbackUrl'=>'آدرس کال‌بک',
-        'dealerVerified'=>'تایید یا عدم تایید دسترسی محصول',
+        'responseType' => 'نوع خروجی',
+        'scope' => 'اسکوپ',
+        'callbackUrl' => 'آدرس کال‌بک',
+        'dealerVerified' => 'تایید یا عدم تایید دسترسی محصول',
         'billNumbers' => 'شماره فاکتور',
         'prepayPercent' => 'درصد علی‌الحساب',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
         'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
         'prepaid_percent' => 'درصد علی‌الحساب',
-        'guildCodes'=>'اصناف'
+        'guildCodes' => 'اصناف',
+        'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
     ]
 
 ];
