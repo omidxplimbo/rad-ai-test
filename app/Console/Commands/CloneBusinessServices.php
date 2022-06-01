@@ -9,7 +9,7 @@ use Illuminate\Queue\SerializesModels;
 use Core\System\Helper\ApiRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Console\Command;
-
+use Illuminate\Support\Facades\Redis;
 
 class CloneBusinessServices extends command
 {
@@ -24,80 +24,100 @@ class CloneBusinessServices extends command
      */
     public function handle()
     {
-        $items = json_encode([[
-            "subBusinessId" => '20328',
-            "parentBusinessId" => '17664',
-            "serviceEntityId" => '118378',
-            "archive" => 0,
-            "update" => 1,
-        ],[
-            "subBusinessId" => '17664',
-            "parentBusinessId" => '17664',
-            "serviceEntityId" => '120258',
-            "archive" => 0,
-            "update" => 1,
-        ]]);
+//         $items = json_encode([[
+//             "subBusinessId" => '20328',
+//             "parentBusinessId" => '17664',
+//             "serviceEntityId" => '118378',
+//             "archive" => 0,
+//             "update" => 1,
+//             "error" => 0,
+//         ],[
+//             "subBusinessId" => '17664',
+//             "parentBusinessId" => '17664',
+//             "serviceEntityId" => '120258',
+//             "archive" => 0,
+//             "update" => 1,
+//             "error" => 0,
+//         ]]);
 
+        $services = json_decode(Redis::get("serviceMarkers"), true);
 
-        $services = json_decode($items);
+        foreach ($services as $serviceKey => $service) {
 
-        foreach ($services as $service){
+            $service = (object) $service;
+
+            if( $service->error ){
+                continue;
+            }
+
             try {
                 $result = DB::table('pivot_businesses as pivot')
                     ->join('sub_businesses as sub', 'pivot.sub_business_id', '=', 'sub.id')
                     ->where('sub.business_id', $service->subBusinessId)
                     ->join('parent_businesses as parent', 'pivot.parent_business_id', '=', 'parent.id')
                     ->where('parent.business_id', $service->parentBusinessId)
-                    ->select(['pivot.api_token as pivot_api_token','parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
+                    ->select(['pivot.api_token as pivot_api_token', 'parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
                     ->get()->toArray()[0];
-            }
-            catch (\Exception $e) {
-//                    throw new CoreException($e);
+            } catch (\Exception $e) {
             }
 
-            $uniqueId = 'marketServices_'.$service->subBusinessId.'_'.$service->serviceEntityId;
-            $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
-            if ($service->archive){
-                if (!empty($parentService->result[0]->id)){
-                    $endResult = Fanapium::_()->archive([$parentService->result[0]->id, '_token_' => $result->parent_api_token]);
-                }
-            }else{
-                if (!empty($result->pivot_api_token))
-                {
-                    $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
-                    if (!empty($row->result))
-                    {
-                        $parentServiceData = $this->prepareData($row->result[0], $service, $result);
-                        if ($service->update and !empty($parentService->result)){
-                            if (!empty($parentService->result[0]->metadata)){
-                                $metadata = json_decode($parentService->result[0]->metadata);
-                                $parentServiceData['metadata']->priority = $metadata->priority ?? '';
-                                $parentServiceData['metadata']->created = $metadata->created ?? '';
+            if (empty($result)){
+                $service->error = true;
+                $services[$serviceKey] =  $service;
+            }
+            if (!empty($result)){
+                $uniqueId = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
+                $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
+                if ($service->archive) {
+                    if (!empty($parentService->result[0]->id)) {
+                        $endResult = Fanapium::_()->archive([$parentService->result[0]->id, '_token_' => $result->parent_api_token]);
+                    }
+                } else {
+                    if (!empty($result->pivot_api_token)) {
+                        $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
+                        if (!empty($row->result)) {
+                            $parentServiceData = $this->prepareData($row->result[0], $service, $result);
+                            if ($service->update and !empty($parentService->result)) {
+                                if (!empty($parentService->result[0]->metadata)) {
+                                    $metadata = json_decode($parentService->result[0]->metadata);
+                                    $parentServiceData['metadata']->priority = $metadata->priority ?? '';
+                                    $parentServiceData['metadata']->created = $metadata->created ?? '';
+                                }
+                                $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                                $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
+                            } else {
+                                $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                                $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                             }
-                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
-                            $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
-                        }else{
-                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
-                            $endResult = ApiRepository::_()->post('/posts' , $parentServiceData);
                         }
                     }
                 }
             }
 
-            if (!empty($endResult) and $endResult->hasError == false){
-                //delete row service from redis
+            if (!empty($endResult))
+            {
+                if ($endResult->hasError) {
+                    $service->error = true;
+                    $services[$serviceKey] =  $service;
+                }
+                else{
+                    unset($services[$serviceKey]);
+                }
             }
+            Redis::set("serviceMarkers", json_encode($services));
         }
     }
-    public function prepareData($row, $service, $result){
+
+    public function prepareData($row, $service, $result)
+    {
 
         $data['name'] = $row->name;
-        $data['uniqueId'] = 'marketServices_'.$service->subBusinessId.'_'.$service->serviceEntityId;
+        $data['uniqueId'] = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
         $data['content'] = $row->data;
         $data['tagTrees'] = [];
 
-        $search = array_search('tourismServices',$row->tags);
-        if (is_int($search)){
+        $search = array_search('tourismServices', $row->tags);
+        if (is_int($search)) {
             unset($row->tags[$search]);
         }
         $data['tags'] = $row->tags;
