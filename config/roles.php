@@ -1266,6 +1266,7 @@ return [
                 'file_manager_rename' => 'تغییر نام فایل یا فولدر',
 
                 'invoices_multi_invoice' => 'صدور فاکتور تسهیمی',
+                'invoices_prepaid_settlement' => 'تسویه‌ی فاکتور علی‌الحساب',
                 'invoices_preview' => 'دریافت پیش نمایش فاکتور',
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
