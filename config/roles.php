@@ -1584,6 +1584,7 @@ return [
                 'invoice_type_user_limited_store' => 'ذخیره نوع فاکتور محدود',
                 'invoice_type_user_limited_edit' => 'فرم نمایش نوع فاکتور محدود',
                 'invoices_parent_lists' => 'لیست فاکتورهای والد',
+                'invoices_prepaid_settelment_lists' => 'لیست مدیریتی فاکتورهای تسویه علی الحساب',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
                 'invoices_parent_cancel' => 'استرداد فاکتور توسط کسب‌وکار والد',
