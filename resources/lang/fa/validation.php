@@ -469,7 +469,9 @@ return [
         'prepayPercent' => 'درصد علی‌الحساب',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
         'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
-        'prepaid_percent' => 'درصد علی‌الحساب'
+        'prepaid_percent' => 'درصد علی‌الحساب',
+        'discountAmount' => 'مقدار تخفیف',
+        'score' => 'امتیاز',
     ]
 
 ];
