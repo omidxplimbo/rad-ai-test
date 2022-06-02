@@ -477,6 +477,8 @@ return [
         'prepaid_percent' => 'درصد علی‌الحساب',
         'guildCodes' => 'اصناف',
         'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
+        'discountAmount' => 'مقدار تخفیف',
+        'score' => 'امتیاز',
     ]
 
 ];
