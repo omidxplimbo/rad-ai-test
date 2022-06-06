@@ -588,15 +588,10 @@ return [
 
   'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
-    'tagTreeNameValidate' => 'استفاده از کاما در نام تگ مجاز نیست',
-    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
-    'tagTreeParentInput' => 'لطفابرای وضعیت نمایش والد ورودی صحیح وارد نمایید.',
-    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
     'tagTreeDisable' => 'برچسب درختی غیرفعال می‌باشد.',
-    'invalidSignature' => 'امضاء شناسه مشتری وارد شده نامعتبر است.',
     'refreshTokenInvalid' => 'رفرش توکن وارد شده نامعتبر یا منقضی شده است.',
     'invalidCode' => 'کد وارد شده منقضی شده یا اشتباه است.',
     'invalidClient' => 'شناسه مشتری در سیستم تنظیم نشده است.',
@@ -612,5 +607,6 @@ return [
     'billNumberNotPayedCancel' => 'فقط امکان استرداد فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
     'billNumberNotFoundTicket' => 'برای فاکتور با شماره قبض :input هیچ بلیتی یافت نشد.',
     'parentNotValidGlobal' => 'کسب‌وکار درخواست‌دهنده والد نیست.',
-    'operatorNotValid' => 'عملگر وارد شده برای :input معتبر نمی‌باشد.'
+    'operatorNotValid' => 'عملگر وارد شده برای :input معتبر نمی‌باشد.',
+    'dateNotValidFormat'=>'فرمت وارد شده برای فیلد :input صحیح نمی‌باشد.',
 ];
