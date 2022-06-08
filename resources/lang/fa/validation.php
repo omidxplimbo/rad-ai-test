@@ -479,6 +479,14 @@ return [
         'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
         'discountAmount' => 'مقدار تخفیف',
         'score' => 'امتیاز',
+        'serviceSetFromDate' => 'زمان مجاز سرویس ست از تاریخ',
+        'serviceSetToDate' => 'زمان مجاز سرویس ست تا تاریخ',
+        'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
+        'minCapacity' => 'حداقل ظرفیت',
+        'maxCapacity' => 'حداکثر ظرفیت',
+        'minAge' => 'حداقل سن مجاز',
+        'maxAge' => 'حداکثر سن مجاز',
+        'gender' => 'جنسیت',
     ]
 
 ];
