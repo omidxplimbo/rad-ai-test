@@ -1402,6 +1402,7 @@ return [
                 'v2_service_active_deactive_price' => 'فعال و غیرفعال کردن قیمت‌',
                 'service_add_sans' => 'افزودن سانس',
                 'v2_service_add_sans' => 'افزودن سانس',
+                'service_edit_sans' => 'ویرایش سانس',
                 'service_delete_sans' => 'حذف سانس',
                 'v2_service_delete_sans' => 'حذف سانس',
                 'service_add_section' => 'افزودن جایگاه',
