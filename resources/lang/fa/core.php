@@ -570,4 +570,5 @@ return [
     'operatorNotValid' => 'عملگر وارد شده برای :input معتبر نمی‌باشد.',
     'appNotFoundWithUniqueId'=>'اپلیکیشن با شناسه یکتا :input یافت نشد.',
     'appNotEnableWithUniqueId'=>'اپلیکیشن با شناسه یکتا :input فعال نمی‌باشد.',
+    'websiteUnique'=>'وب‌سایت وارد شده تکراری می‌باشد.'
 ];
