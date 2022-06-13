@@ -1670,8 +1670,14 @@ return [
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
                 'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
-                'parent-business'=>'والد',
-                'invoices_parent_cancel'=>'استرداد فاکتور توسط کسب‌وکار والد',
+                'parent-business' => 'والد',
+                'apps' => 'اپلیکیشن',
+                'app_store' => 'ذخیره اپلیکیشن',
+                'app_update' => 'ویرایش اپلیکیشن',
+                'app_lists' => 'لیست اپلیکیشن‌ها',
+                'app_publish' => 'انتشار اپلیکیشن',
+                'app_unpublish' => 'عدم انتشار اپلیکیشن',
+                'app_edit' => 'نمایش فرم ویرایش اپلیکیشن',
             ]
         ]
     ]
