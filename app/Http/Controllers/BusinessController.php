@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Business;
+use Illuminate\Http\Request;
+
+class BusinessController extends Controller
+{
+    protected $rules = [
+        'api_token' => 'required',
+        'website' => 'required',
+        'footer' => "required",
+        'panel' => 'required',
+        'client_id' => 'required',
+        "environment" => "required",
+        'client_secret' => 'required',
+        'name' => 'required',
+        'slug' => 'required',
+        'full_name' => 'required',
+    ];
+
+    public function starter(){
+        return view("business.starter");
+    }
+
+    public function index()
+    {
+        $rows = Business::paginate(50);
+        return view("business.index", compact("rows"));
+    }
+
+    public function create()
+    {
+        return view("business.create");
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request, $this->rules);
+
+        $data = $request->all();
+
+        Business::create($data);
+
+        return redirect()->route("business_deploy_index");
+    }
+
+    public function view($id)
+    {
+        $row = Business::find($id);
+        return view("business.create", compact("row"));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, $this->rules);
+
+        $data = $request->all();
+
+        Business::find($id)->update($data);
+
+        return redirect()->route("business_deploy_index");
+    }
+}

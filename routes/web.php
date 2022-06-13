@@ -15,6 +15,8 @@
 
 use Illuminate\Support\Facades\Artisan;
 
+
+
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('expire_tickets', function () {
         Artisan::call('expireTickets:start');
@@ -77,10 +79,9 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
-
 });
 Route::get('swagger', function () {
-die(file_get_contents(storage_path('api-docs/api-docs.json')));
+    die(file_get_contents(storage_path('api-docs/api-docs.json')));
 });
 
 
@@ -92,5 +93,116 @@ Route::get('police', function (\Illuminate\Http\Request $request) {
 Route::get('text', function (\Illuminate\Http\Request $request) {
     Artisan::call('text:start', [
         'license' => $request->get('license')
+    ]);
+});
+
+
+Route::get("/deployment", 'BusinessController@starter')->name("starter");
+
+
+Route::group(['prefix' => 'businesses'], function () {
+    Route::get('/', [
+        'uses' => 'BusinessController@index',
+        'as' => 'business_deploy_index'
+    ]);
+    Route::get('/create', [
+        'uses' => 'BusinessController@create',
+        'as' => 'business_deploy_create'
+    ]);
+    Route::post('/', [
+        'uses' => 'BusinessController@store',
+        'as' => 'business_deploy_store'
+    ]);
+    Route::get('/{id}', [
+        'uses' => 'BusinessController@view',
+        'as' => 'business_deploy_view'
+    ]);
+    Route::post('/{id}', [
+        'uses' => 'BusinessController@update',
+        'as' => 'business_deploy_update'
+    ]);
+});
+
+
+
+Route::group(['prefix' => 'processes'], function () {
+
+    Route::get('/running', [
+        'uses' => 'ProcessController@running',
+        'as' => 'process_running'
+    ]);
+
+    Route::get('/', [
+        'uses' => 'ProcessController@index',
+        'as' => 'process_index'
+    ]);
+    Route::get('/create', [
+        'uses' => 'ProcessController@create',
+        'as' => 'process_create'
+    ]);
+
+    Route::get('/multiple', [
+        'uses' => 'ProcessController@multiple',
+        'as' => 'process_multiple'
+    ]);
+
+    Route::post('/', [
+        'uses' => 'ProcessController@store',
+        'as' => 'process_store'
+    ]);
+
+    Route::get('/{id}', [
+        'uses' => 'ProcessController@view',
+        'as' => 'process_view'
+    ]);
+
+    Route::post('/{id}', [
+        'uses' => 'ProcessController@update',
+        'as' => 'process_update'
+    ]);
+});
+
+
+
+Route::group(['prefix' => 'variables'], function () {
+
+    Route::get('/', [
+        'uses' => 'VariableController@index',
+        'as' => 'variables_index'
+    ]);
+
+    Route::get('/create', [
+        'uses' => 'VariableController@create',
+        'as' => 'variables_create'
+    ]);
+
+    Route::get('/create/bulk', [
+        'uses' => 'VariableController@bulk',
+        'as' => 'variables_bulk'
+    ]);
+
+    Route::get('/delete/{id}', [
+        'uses' => 'VariableController@remove',
+        'as' => 'variables_delete'
+    ]);
+
+    Route::get('/argument/{id}', [
+        'uses' => 'VariableController@arguments',
+        'as' => 'variables_argument'
+    ]);
+
+    Route::get('/{id}', [
+        'uses' => 'VariableController@view',
+        'as' => 'variables_view'
+    ]);
+
+    Route::post('/', [
+        'uses' => 'VariableController@store',
+        'as' => 'variables_store'
+    ]);
+
+    Route::post('/{id}', [
+        'uses' => 'VariableController@update',
+        'as' => 'variables_update'
     ]);
 });

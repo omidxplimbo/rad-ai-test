@@ -55,7 +55,6 @@ class Handler extends ExceptionHandler
                 shell_exec("echo 'message:" . json_encode($exception->getMessage(), true) . "' >> " . $requestLogFileException);
                 throw new CoreException(__("error_handler.undefinedError"));
             }
-
         }
         return parent::render($request, $exception);
     }
