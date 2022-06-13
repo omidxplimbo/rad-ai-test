@@ -588,6 +588,8 @@ return [
 
   'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
@@ -609,10 +611,9 @@ return [
     'parentNotValidForCancel' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان استرداد وجود ندارد.',
     'dateNotValidTickets' => 'تاریخ وارد شده با الگوی Y/m/d H:i مطابقت ندارد.',
     'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.',
-    'billNumberNotStartSansCancel' => 'زمان درخواست نمی‌تواند بعد از زمان شروع سانس باشد. زمان شروع سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و قبل از زمان جاری است، در نتیجه امکان استرداد فاکتور وجود ندارد.',
-    'billNumberNotPayedCancel' => 'فقط امکان استرداد فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
-    'billNumberNotFoundTicket' => 'برای فاکتور با شماره قبض :input هیچ بلیتی یافت نشد.',
     'parentNotValidGlobal' => 'کسب‌وکار درخواست‌دهنده والد نیست.',
     'operatorNotValid' => 'عملگر وارد شده برای :input معتبر نمی‌باشد.',
-    'dateNotValidFormat'=>'فرمت وارد شده برای فیلد :input صحیح نمی‌باشد.',
+    'appNotFoundWithUniqueId'=>'اپلیکیشن با شناسه یکتا :input یافت نشد.',
+    'appNotEnableWithUniqueId'=>'اپلیکیشن با شناسه یکتا :input فعال نمی‌باشد.',
+    'websiteUnique'=>'وب‌سایت وارد شده تکراری می‌باشد.'
 ];

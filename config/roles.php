@@ -1406,6 +1406,7 @@ return [
                 'v2_service_active_deactive_price' => 'فعال و غیرفعال کردن قیمت‌',
                 'service_add_sans' => 'افزودن سانس',
                 'v2_service_add_sans' => 'افزودن سانس',
+                'service_edit_sans' => 'ویرایش سانس',
                 'service_delete_sans' => 'حذف سانس',
                 'v2_service_delete_sans' => 'حذف سانس',
                 'service_add_section' => 'افزودن جایگاه',
@@ -1675,8 +1676,14 @@ return [
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
                 'tags_tree_code_update'=>'ویرایش کد برچسب درختی',
                 'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
-                'parent-business'=>'والد',
-                'invoices_parent_cancel'=>'استرداد فاکتور توسط کسب‌وکار والد',
+                'parent-business' => 'والد',
+                'apps' => 'اپلیکیشن',
+                'app_store' => 'ذخیره اپلیکیشن',
+                'app_update' => 'ویرایش اپلیکیشن',
+                'app_lists' => 'لیست اپلیکیشن‌ها',
+                'app_publish' => 'انتشار اپلیکیشن',
+                'app_unpublish' => 'عدم انتشار اپلیکیشن',
+                'app_edit' => 'نمایش فرم ویرایش اپلیکیشن',
             ]
         ]
     ]
