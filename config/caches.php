@@ -2,10 +2,20 @@
 
 return [
 	'path_set_cache' => [
-        // '/api/core/contents/enable' => [
-        //     'type' => 'redis',
-        //     'ttl' => 0.5 * 60 * 60
-        // ],
+        '/api/core/contents/enable' => [
+            'type' => 'redis',
+            'ttl' => 180
+        ],
+        '/api/cms/businesses/sub/enable' => [
+            'type' => 'redis',
+            'ttl' => 180
+        ],
+        '/api/core/services/market/enable' => [
+            'type' => 'redis',
+            'ttl' => 180
+        ],
+
+        
         /*
 
     // '/api/cms/tag-categories' => [
