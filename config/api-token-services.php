@@ -212,6 +212,8 @@ return [
     'sub_business_role_unpublish',
     'invoices_parent_close',
     'invoices_parent_lists',
+    'invoices_parent_close',
+    'invoices_parent_cancel',
     'parent_business_sub'
 
 ];
