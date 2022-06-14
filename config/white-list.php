@@ -33,4 +33,5 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@editProfileWithConfirm',
     'Core\Packages\user\src\controllers\UserPackageController@getUserCredit',
     'Core\Packages\services\src\controllers\ServicePackageController@jobRunner',
+    'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
 ];
