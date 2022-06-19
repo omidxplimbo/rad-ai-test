@@ -30,4 +30,5 @@ return [
     'Core\Packages\ticket\src\controllers\TicketPackageController@qrCode_invoice',
     'Core\Packages\user\src\controllers\UserPackageController@getUserCredit',
     'Core\Packages\services\src\controllers\ServicePackageController@jobRunner',
+    'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
 ];
