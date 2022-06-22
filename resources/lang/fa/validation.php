@@ -510,7 +510,6 @@ return [
         'maxCapacity' => 'حداکثر ظرفیت',
         'minAge' => 'حداقل سن مجاز',
         'maxAge' => 'حداکثر سن مجاز',
-        'gender' => 'جنسیت',
         'platform' => 'پلتفرم',
         'data' => 'دیتا',
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
