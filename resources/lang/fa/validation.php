@@ -489,6 +489,9 @@ return [
         'gender' => 'جنسیت',
         'platform' => 'پلتفرم',
         'data' => 'دیتا',
+        'appUniqueId' => 'شناسه یکتا اپلیکیشن',
+        'parentCode' => 'کد والد برچسب درختی',
+        'prepaidPercent'=>'درصد علی‌الحساب'
     ]
 
 ];
