@@ -34,11 +34,12 @@ class CloneBusinessServices extends command
 //         ],[
 //             "subBusinessId" => '17664',
 //             "parentBusinessId" => '17664',
-//             "serviceEntityId" => '120258',
+//             "serviceEntityId" => '119264',
 //             "archive" => 0,
 //             "update" => 1,
 //             "error" => 0,
 //         ]]);
+//        $services = json_decode($items, true);
 
         $services = json_decode(Redis::get("serviceMarkers"), true);
 
@@ -135,8 +136,15 @@ class CloneBusinessServices extends command
         $data['metadata']->servicePublished = $data['metadata']->published ?? [];
         $data['metadata']->serviceUnpublished = $data['metadata']->unpublished ?? [];
         unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished);
+        if (!empty($data['metadata']->agentId)){
+            $agent = Fanapium::_()->listTimelineWithResult(['entityId' => $data['metadata']->agentId, '_token_' => $result->pivot_api_token]);
+            $data['metadata']->agentName = '';
+            if ($agent->hasError == false and !empty($agent->result[0]) and !empty($agent->result[0]->metadata)) {
+                $metadata = json_decode($agent->result[0]->metadata);
+                $data['metadata']->agentName = $metadata->publicName ?? '';
+            }
+        }
         $data['_token_'] = $result->parent_api_token;
-
         return $data;
     }
 }
