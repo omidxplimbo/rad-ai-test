@@ -60,6 +60,7 @@
                                             <div class="modal-body">
                                                 <p style="overflow-x:auto; overflow-y:auto; width: 100%; max-height:500px;">
                                                     {{ utf8_decode($row->response) ?? 'نتیجه‌ای یافت نشد' }}
+                                                    {{ $row->error ?? 'نتیجه‌ای یافت نشد' }}
                                                 </p>
                                             </div>
                                             <div class="modal-footer">

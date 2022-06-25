@@ -133,13 +133,11 @@ class ProcessController extends Controller
 
                             $parent_id = (int) str_replace("dynamic_", "", $variable->type);
 
-
                             $responseParent = BusinessProcess::where([
                                 "business_id" => $process->business_id,
                                 "process_id" => $parent_id,
                                 "status" => "ended"
                             ])->first();
-
 
                             if (!empty($responseParent->response)) {
 
@@ -178,32 +176,26 @@ class ProcessController extends Controller
                     $curl = str_replace("\r", "", $curl);
                 }
 
-                
                 $response = eval($curl);
 
                 $json = !empty($response) ? json_decode($response) : "";
-                
-                $process->status = "ended";
 
-                $createResponse = [$response];
-
-                if(!empty($process->response)){
-                    $createResponse = $process->response;
-                    $createResponse[] = $response;
-                }
-
-                $process->response = $createResponse;
-
-                if (!empty($json->hasError) || !empty($json->error)) {
+                if(!empty($json->hasError) || !empty($json->error)){
                     $process->status = "failed";
+                    $process->response =  utf8_encode($response);
                     $process->save();
                     return redirect()->route("variables_index");
                 }
-
+                
+                $createResponse = [$response];
+                if (!empty($process->response)) {
+                    $createResponse = $process->response;
+                    $createResponse[] = $response;
+                }
+                $process->response = $createResponse;
+                $process->status = "ended";
                 $process->save();
-
             }
-
         }
 
         return redirect()->route("variables_index");

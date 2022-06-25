@@ -21,6 +21,7 @@ class CreateBusinessProcesses extends Migration
             $table->bigInteger('process_id')->unsigned();
 
             $table->integer("response")->nullable();
+            $table->integer("error")->nullable();
             $table->integer("orders")->default(0);
             
             $table->foreign('business_id')->references('id')->on('businesses');

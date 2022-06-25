@@ -16,7 +16,8 @@ class BusinessProcess extends Model
         "process_id",
         "status",
         "orders",
-        "response"
+        "response",
+        "error"
     ];
 
     public function business(){
