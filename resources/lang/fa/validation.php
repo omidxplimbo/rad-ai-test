@@ -513,8 +513,12 @@ return [
         'platform' => 'پلتفرم',
         'data' => 'دیتا',
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
+        'prepaidPercent'=>'درصد علی‌الحساب',
         'parentCode' => 'کد والد برچسب درختی',
-        'prepaidPercent'=>'درصد علی‌الحساب'
+        'size' => 'سایز',
+        'offset' => 'آفست',
+        'level' => 'سطح شروع',
+        'levelCount' => 'تعداد سطوح خروجی',
     ]
 
 ];
