@@ -179,7 +179,7 @@ class ProcessController extends Controller
                 $response = eval($curl);
                 $json = !empty($response) ? json_decode($response) : "";
 
-                if(!empty($json->hasError) || !empty($json->error) ){
+                if(!empty($json->hasError) || !empty($json->error) || empty($response)){
                     $process->status = "failed";
                     $process->error =  $response;
                     $process->save();
