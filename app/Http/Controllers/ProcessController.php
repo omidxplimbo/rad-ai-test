@@ -182,7 +182,7 @@ class ProcessController extends Controller
 
                 if(!empty($json->hasError) || !empty($json->error)){
                     $process->status = "failed";
-                    $process->response =  utf8_encode($response);
+                    $process->error =  utf8_encode($response);
                     $process->save();
                     return redirect()->route("variables_index");
                 }
