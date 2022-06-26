@@ -46,6 +46,7 @@
                                 <button type="button" class="btn btn-xs btn-primary" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
                                     مشاهده خروجی
                                 </button>
+
                                 <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog modal-lg" role="document">
@@ -59,8 +60,20 @@
                                             </div>
                                             <div class="modal-body">
                                                 <p style="overflow-x:auto; overflow-y:auto; width: 100%; max-height:500px;">
-                                                    {{ utf8_decode($row->response) ?? 'نتیجه‌ای یافت نشد' }}
-                                                    {{ $row->error ?? 'نتیجه‌ای یافت نشد' }}
+                                                    @isset($row->response)
+                                                        <div class="alert alert-success">
+                                                            <code>
+                                                                {{ $row->response }}
+                                                            </code>
+                                                        </div>
+                                                    @endisset
+                                                    @isset($row->error)
+                                                        <div class="alert alert-danger">
+                                                            <code>
+                                                                {{ $row->error }}
+                                                            </code>
+                                                        </div>
+                                                    @endisset
                                                 </p>
                                             </div>
                                             <div class="modal-footer">
@@ -77,6 +90,5 @@
             </tbody>
         </table>
     </div>
-
 
 @stop

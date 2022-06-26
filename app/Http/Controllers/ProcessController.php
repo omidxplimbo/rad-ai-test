@@ -177,24 +177,31 @@ class ProcessController extends Controller
                 }
 
                 $response = eval($curl);
-
                 $json = !empty($response) ? json_decode($response) : "";
 
-                if(!empty($json->hasError) || !empty($json->error)){
+                if(!empty($json->hasError) || !empty($json->error) ){
                     $process->status = "failed";
-                    $process->error =  utf8_encode($response);
+                    $process->error =  $response;
                     $process->save();
                     return redirect()->route("variables_index");
                 }
+
                 
                 $createResponse = [$response];
+
                 if (!empty($process->response)) {
                     $createResponse = $process->response;
                     $createResponse[] = $response;
                 }
+
                 $process->response = $createResponse;
+
                 $process->status = "ended";
+
                 $process->save();
+
+                dd($process);
+
             }
         }
 

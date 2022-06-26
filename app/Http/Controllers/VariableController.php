@@ -79,6 +79,7 @@ class VariableController extends Controller
                 ];
 
                 if($variableProcess["status"] == "pending"){
+                    $data["error"] = null;
                     $data["response"] = null;
                 }
 
