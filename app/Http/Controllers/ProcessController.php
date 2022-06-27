@@ -176,16 +176,20 @@ class ProcessController extends Controller
                     $curl = str_replace("\r", "", $curl);
                 }
 
+                $isGrant = false ;
+                if (str_contains($curl, 'grants')) {
+                    $isGrant  = true;
+                }
+
                 $response = eval($curl);
                 $json = !empty($response) ? json_decode($response) : "";
 
-                if(!empty($json->hasError) || !empty($json->error) || empty($response)){
+                if( ( !empty($json->hasError) || !empty($json->error) || empty($response) ) && !$isGrant){
                     $process->status = "failed";
                     $process->error =  $response;
                     $process->save();
                     return redirect()->route("variables_index");
                 }
-
                 
                 $createResponse = [$response];
 
