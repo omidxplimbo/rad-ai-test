@@ -79,7 +79,12 @@ class ProcessController extends Controller
     public function running()
     {
 
-        $processes = BusinessProcess::with("process")->orderBy("orders", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
+        $processes = BusinessProcess::with("process")
+                ->orderBy("orders", "asc")
+                ->where("status", "!=",  "ended")
+                ->with("variables", "process")
+                ->limit(5)
+                ->get();
         
         foreach ($processes as $process) {
 
