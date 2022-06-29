@@ -19,19 +19,35 @@
                 <input type="text" value="{{ $row->name ?? '' }}" name="name" class="form-control">
             </div>
             <div class="form-group">
+                <label> نوع پردازش</label>
+                <select name="type" class="form-control">
+                    <option value="runner">ایجاد کننده</option>
+                    <option value="checker">چک کننده</option>
+                </select>
+            </div>
+            <div class="form-group">
                 <label>درخواست (CURL)</label>
                 <textarea rows="10" class="form-control" name="request">{{ $row->request ?? '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>چک کننده</label>
+                <select name="checker" class="form-control">
+                    @foreach ($parents as $parent)
+                    <option value="{{ $parent->id }}">{{ $parent->name }}</option>
+                    @endforeach
+                </select>
             </div>
             <div class="form-group">
                 <label>ترتیب اجرا</label>
                 <input type="text" value="{{ !empty($row->orders) ? $row->orders : $orderNumber }}" name="orders"
                     class="form-control">
             </div>
-                @if (!empty($row->id))
+            @if (!empty($row->id))
                 <div class="form-group">
-                <label>تعداد پردازش</label>
-                <input type="text" value="{{ !empty($row->repetitive) ? $row->repetitive : 1 }}" name="repetitive" class="form-control">
-            </div>
+                    <label>تعداد پردازش</label>
+                    <input type="text" value="{{ !empty($row->repetitive) ? $row->repetitive : 1 }}" name="repetitive"
+                        class="form-control">
+                </div>
                 <select style="visibility: hidden" class="arguments" data-fixed="true">
                     <option value="{{ $row->id }}">{{ $row->id }}</option>
                 </select>

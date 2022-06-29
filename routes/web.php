@@ -186,6 +186,13 @@ Route::group(['prefix' => 'variables'], function () {
         'as' => 'variables_delete'
     ]);
 
+
+    Route::get('/reset/{id}/{status}', [
+        'uses' => 'VariableController@resetStatus',
+        'as' => 'variables_reset'
+    ]);
+
+
     Route::get('/argument/{id}', [
         'uses' => 'VariableController@arguments',
         'as' => 'variables_argument'

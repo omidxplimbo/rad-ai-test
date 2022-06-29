@@ -79,11 +79,26 @@ class VariableController extends Controller
                 ];
 
                 if($variableProcess["status"] == "pending"){
+                    $data["error"] = null;
                     $data["response"] = null;
                 }
-
+              
                 $businessProcess = BusinessProcess::updateOrCreate($generate, $data);
 
+                if ( $process->repetitive > 1 ) {
+                    for( $i=1; $i<$process->repetitive; $i++){
+                        $lastBusinessProcess = BusinessProcess::where(["repetitive_id" => $businessProcess->id, "index_value" => $i])->first();
+                        if(!empty($lastBusinessProcess)){
+                            $newProcess = $lastBusinessProcess;
+                        }else{
+                            $newProcess = $businessProcess->replicate();
+                        }
+                        $newProcess->repetitive_id = $businessProcess->id;
+                        $newProcess->index_value = $i;
+                        $newProcess->save();
+                    }
+                }
+                
                 if (!empty($variableProcess["variables"])) {
                     $variables = $variableProcess["variables"];
                     foreach ($variables as $v => $variable) {
@@ -129,5 +144,18 @@ class VariableController extends Controller
             "arguments" => $arguments,
             "processes" => Process::all()
         ]);
+    }
+
+    public function resetStatus($id, $status){
+
+        $reset = BusinessProcess::where("id", $id)->first();
+        if($status== "pending"){
+            $reset->error = null;
+            $reset->response = null;
+        }
+        $reset->status = $status;
+        $reset->save();
+        return redirect()->route("variables_index");
+
     }
 }

@@ -17,7 +17,8 @@ class ProcessController extends Controller
         'request' => 'required',
     ];
 
-    public function getLastOrder(){
+    public function getLastOrder()
+    {
 
         $lastOrder = \App\Process::orderBy("orders", "desc")->first();
 
@@ -67,7 +68,7 @@ class ProcessController extends Controller
 
         $data = $request->all();
 
-        if(!empty($data["variables"])){
+        if (!empty($data["variables"])) {
             $data["variables"] = json_encode($data["variables"]);
         }
 
@@ -79,136 +80,159 @@ class ProcessController extends Controller
     public function running()
     {
 
-        $processes = BusinessProcess::with("process")->orderBy("orders", "asc")->where("status", "!=",  "ended")->with("variables", "process")->get();
-        
+        $processes = BusinessProcess::with("process")
+            ->orderBy("orders", "asc")
+            ->orderBy("id", "asc")
+            ->where("status", "!=",  "ended")
+            ->with("variables", "process")
+            ->get();
+
+        $compareOrder = 0;
+        $compareProcess = 0;
+        $activeUsageIndex = -1;
+
         foreach ($processes as $process) {
 
-            for($i = 0; $i < $process->process->repetitive; $i++) {
+            $curl = $process->process->request;
 
-                $curl = $process->process->request;
+            $mainVariables = json_decode($process->process->variables);
 
-                $mainVariables = json_decode($process->process->variables);
+            $itemVariables = !empty($process->variables) ? $process->variables->toArray() : [];
 
-                $itemVariables = !empty($process->variables) ? $process->variables->toArray() : [];
-
-                if (!empty($mainVariables)) {
-                    foreach ($mainVariables as  $varName => $var) {
-                        $var->name = $varName;
-                        array_push($itemVariables, (array) $var);
-                    }
+            if (!empty($mainVariables)) {
+                foreach ($mainVariables as  $varName => $var) {
+                    $var->name = $varName;
+                    array_push($itemVariables, (array) $var);
                 }
-
-                $itemVariables = json_decode(json_encode($itemVariables));
-
-                foreach ($itemVariables as $variable) {
-
-                    $setValue = null;
-
-                    switch ($variable->type) {
-
-                        case "environment":
-                        case "name":
-                        case "slug":
-                        case "full_name":
-                        case "footer":
-                        case "website":
-                        case "panel":
-                        case "api_token":
-                        case "client_id":
-                        case "client_secret":
-                            $setValue = $process->business->{$variable->type};
-                            break;
-
-                        case "default":
-                            $values = explode(',', $variable->value);
-                            $setValue = $values[$i] ?? $values[0];
-                            break;
-
-                        case "file":
-                            $values = explode(',', $variable->value);
-                            $setValue = public_path("images/" . trim($values[$i]) ?? $values[0]);
-                            break;
-
-                        default:
-
-                            $parent_id = (int) str_replace("dynamic_", "", $variable->type);
-
-
-                            $responseParent = BusinessProcess::where([
-                                "business_id" => $process->business_id,
-                                "process_id" => $parent_id,
-                                "status" => "ended"
-                            ])->first();
-
-
-                            if (!empty($responseParent->response)) {
-
-                                $explodeResponse = json_decode($responseParent->response, true);
-
-                                $replacers = explode("_", $variable->value);
-
-                                if (array_first($replacers) == "fixed") {
-                                    $j = end($replacers);
-                                    $replacers  = explode(".", $replacers[1]);
-                                }else{
-                                    $replacers  = explode(".", $variable->value);
-                                    $j = $i;
-                                }
-
-                                
-                                $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
-                            
-                                $value = json_decode($setResponse, true) ;
-
-                                $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
-                                foreach ($replacers as $replace) {
-                                    if (!empty($arrayResult[$replace])) {
-                                        if (!is_array($arrayResult[$replace])) {
-                                            $setValue = $arrayResult[$replace];
-                                            break;
-                                        }
-                                    }
-                                    $arrayResult = $arrayResult[$replace] ?? "";
-                                }
-                            }
-                    }
-
-                    $curl = str_replace("[" . $variable->name . "]", $setValue, $curl);
-
-                    $curl = str_replace("\r", "", $curl);
-                }
-
-                
-                $response = eval($curl);
-
-                $json = !empty($response) ? json_decode($response) : "";
-                
-                $process->status = "ended";
-
-                $createResponse = [$response];
-
-                if(!empty($process->response)){
-                    $createResponse = $process->response;
-                    $createResponse[] = $response;
-                }
-
-                $process->response = $createResponse;
-
-                if (!empty($json->hasError) || !empty($json->error)) {
-                    $process->status = "failed";
-                    $process->save();
-                    return redirect()->route("variables_index");
-                }
-
-                $process->save();
-
             }
 
+            $itemVariables = json_decode(json_encode($itemVariables));
+
+            foreach ($itemVariables as $variable) {
+
+                $setValue = null;
+
+                switch ($variable->type) {
+
+                    case "environment":
+                    case "name":
+                    case "slug":
+                    case "full_name":
+                    case "footer":
+                    case "website":
+                    case "panel":
+                    case "api_token":
+                    case "client_id":
+                    case "client_secret":
+                        $setValue = $process->business->{$variable->type};
+                        break;
+
+                    case "default":
+                        $values = explode(',', $variable->value);
+                        $setValue = $values[$process->index_value] ?? $values[0];
+                        break;
+
+                    case "file":
+                        $values = explode(',', $variable->value);
+                        $setValue = public_path("images/" . trim($values[$process->index_value] ?? $values[0]));
+                        break;
+
+                    default:
+
+                        $parent_id = (int) str_replace("dynamic_", "", $variable->type);
+
+
+                        $responseParent = BusinessProcess::where([
+                            "business_id" => $process->business_id,
+                            "process_id" => $parent_id,
+                            "status" => "ended"
+                        ])->get();
+
+
+                        if (count($responseParent) == 1) {
+                            $responseParent = $responseParent[0];
+                        }else{
+
+                            if($compareProcess != $process->process_id){
+                                
+                            }   
+
+                            echo $process->process_id . "\n";
+
+
+                            // if ($compareProcess != $process->process_id) {
+                            //     if ($compareOrder != $process->orders) {
+                            //         $compareOrder = $process->orders;
+                            //         $compareProcess = $process->process_id;
+                            //         $activeUsageIndex = $activeUsageIndex + 1;
+                            //     }
+                            // } else {
+                            //     $activeUsageIndex = -1;
+                            // }
+
+                            // if($activeUsageIndex <= count($responseParent) && !empty($responseParent[$activeUsageIndex])){
+                            //     if($responseParent[$activeUsageIndex]){
+                            //         $responseParent = $responseParent[$activeUsageIndex];
+                            //     }
+                            // }
+                            // echo $compareOrder . " ---- " . $compareProcess . " ---- " . $activeUsageIndex . "\n";
+                        }
+                       
+                        // if (!empty($responseParent->response)) {
+
+                        //     $replacers = explode("_", $variable->value);
+
+                        //     if (array_first($replacers) == "fixed") {
+                        //         $replacers  = explode(".", $replacers[1]);
+                        //     } else {
+                        //         $replacers  = explode(".", $variable->value);
+                        //     }
+
+                        //     $value = json_decode($responseParent->response, true);
+
+                        //     $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
+                        //     foreach ($replacers as $replace) {
+                        //         if (!empty($arrayResult[$replace])) {
+                        //             if (!is_array($arrayResult[$replace])) {
+                        //                 $setValue = $arrayResult[$replace];
+                        //                 break;
+                        //             }
+                        //         }
+                        //         $arrayResult = $arrayResult[$replace] ?? "";
+                        //     }
+                        // }
+                }
+
+                $curl = str_replace("[" . $variable->name . "]", $setValue, $curl);
+
+                $curl = str_replace("\r", "", $curl);
+            }
+
+            $isGrant = false;
+            if (str_contains($curl, 'grants')) {
+                $isGrant  = true;
+            }
+
+            // echo $curl ."\n";
+
+            // $response = eval($curl);
+
+            // $json = !empty($response) ? json_decode($response) : "";
+
+            // if ( !empty($json->hasError) || !empty($json->error) || ( empty($response) && !$isGrant) ) {
+            //     $process->status = "failed";
+            //     $process->error =  $response;
+            //     $process->save();
+            //     return redirect()->route("variables_index");
+            // }
+
+            // $process->response = $response;
+
+            // $process->status = "ended";
+
+            // $process->save();
         }
 
-        return redirect()->route("variables_index");
-
+        // return redirect()->route("variables_index");
     }
-
-
 }

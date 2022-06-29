@@ -649,4 +649,6 @@ return [
     'toDateMustBeSend' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، فیلد تا تاریخ اجباری است',
     'timeMustBeOneDay' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، بازه زمانی فقط میتواند یک روزه باشد',
 
+    'pathNotFound' => 'صفحه با مسیر :input یافت نشد.',
+    'pathUnpublish' => 'صفحه با مسیر :input غیرفعال می‌باشد.',
 ];
