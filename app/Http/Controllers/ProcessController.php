@@ -8,7 +8,7 @@ use App\BusinessVariable;
 use App\Collection;
 use App\Process;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Redis;
 
 class ProcessController extends Controller
 {
@@ -87,9 +87,10 @@ class ProcessController extends Controller
             ->with("variables", "process")
             ->get();
 
+
+        $activeUsageIndex = -1;
         $compareOrder = 0;
         $compareProcess = 0;
-        $activeUsageIndex = -1;
 
         foreach ($processes as $process) {
 
@@ -151,33 +152,62 @@ class ProcessController extends Controller
 
                         if (count($responseParent) == 1) {
                             $responseParent = $responseParent[0];
-                        }else{
+                        } else {
 
-                            if($compareProcess != $process->process_id){
-                                
-                            }   
+                            if ($compareProcess != $process->process_id) {
 
-                            echo $process->process_id . "\n";
+                                $compareProcess = $process->process_id;
+
+                                if ($compareProcess > 0) {
+
+                                    Redis::set($compareProcess, -1);
+
+                                    if ($compareOrder != $process->orders) {
+
+                                        $compareOrder = $process->orders;
+
+                                        if ($compareOrder > 0) {
+
+                                            $prevActive = (int) Redis::get($process->process_id);
+
+                                            echo "prevActive:" . $process->process_id . " : " . $prevActive  . "\n";
+
+                                            Redis::set($compareProcess, $prevActive + 1);
+                                        }
+                                    }
+                                }
 
 
-                            // if ($compareProcess != $process->process_id) {
-                            //     if ($compareOrder != $process->orders) {
-                            //         $compareOrder = $process->orders;
-                            //         $compareProcess = $process->process_id;
-                            //         $activeUsageIndex = $activeUsageIndex + 1;
-                            //     }
-                            // } else {
-                            //     $activeUsageIndex = -1;
-                            // }
 
-                            // if($activeUsageIndex <= count($responseParent) && !empty($responseParent[$activeUsageIndex])){
-                            //     if($responseParent[$activeUsageIndex]){
-                            //         $responseParent = $responseParent[$activeUsageIndex];
-                            //     }
-                            // }
-                            // echo $compareOrder . " ---- " . $compareProcess . " ---- " . $activeUsageIndex . "\n";
+                                if ($compareOrder != $process->orders) {
+
+                                    $prevActive = (int) Redis::get($process->process_id);
+
+                                    Redis::set($compareProcess, $prevActive + 1);
+                                }
+                            }
+
+                            echo $process->process_id . "----" . Redis::get($process->process_id) . "\n";
+
+                            // if($compareProcess != $process->process_id){
+
+                            //     $compareOrder = $process->orders;
+
+                            //     $compareProcess = $process->process_id;
+
+                            //     $activeUsageIndex = $activeUsageIndex + 1;
+
+                            //     $activeProcessIndex = Redis::set($process->process_id,);
+
+                            // }   
+
+                            if (!empty($responseParent[$activeUsageIndex])) {
+                                if ($responseParent[$activeUsageIndex]) {
+                                    $responseParent = $responseParent[$activeUsageIndex];
+                                }
+                            }
                         }
-                       
+
                         // if (!empty($responseParent->response)) {
 
                         //     $replacers = explode("_", $variable->value);
