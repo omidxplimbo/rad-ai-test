@@ -19,7 +19,7 @@
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->business->name }}</td>
-                            <td>{{ $row->process->name }}</td>
+                            <td>{{ $row->process->name }} ({{  $row->index_value + 1 }})</td>
                             <td>{{ $row->orders }}</td>
                             <td>
                                 @switch($row->status)
@@ -43,9 +43,17 @@
                                 @endswitch
                             </td>
                             <td>
-                                <button type="button" class="btn btn-xs btn-primary" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
-                                    مشاهده خروجی
+                                <div  style="display:grid; row-gap: 5px;" >
+                                <button style="padding: 0 10px" type="button" class="btn btn-xs btn-warning" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
+                                     خروجی
                                 </button>
+                                <a style="padding: 0 10px" href="{{route("variables_reset", ["id" => $row->id, 'status' => "pending"])}}" type="button" class="btn btn-xs btn-info">
+                                  درانتظار
+                                </a>
+                                  <a style="padding: 0 10px" href="{{route("variables_reset", ["id" => $row->id, "status" => "ended"])}}" type="button" class="btn btn-xs btn-success">
+                                  موفق
+                                </a>
+                                </div>
 
                                 <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
