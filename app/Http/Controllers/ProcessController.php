@@ -189,7 +189,6 @@ class ProcessController extends Controller
 
                 $curl = str_replace("\r", "", $curl);
             }
-            dd($curl);
 
 
             $response = eval($curl);
