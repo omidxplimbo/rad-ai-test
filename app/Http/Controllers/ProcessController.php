@@ -228,6 +228,6 @@ class ProcessController extends Controller
 
         }
 
-        // return redirect()->route("variables_index");    
+        return redirect()->route("variables_index");    
     }
 }
