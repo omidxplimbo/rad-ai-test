@@ -7,6 +7,7 @@ use App\BusinessProcess;
 use App\BusinessVariable;
 use App\Collection;
 use App\Process;
+use Exception;
 use Illuminate\Http\Request;
 
 
@@ -82,16 +83,14 @@ class ProcessController extends Controller
 
         $processes = BusinessProcess::with("process")
             ->orderBy("orders", "asc")
-            ->orderBy("id", "asc")
+            ->orderBy("index_value", "asc")
             ->where("status", "!=",  "ended")
             ->with("variables", "process")
+            ->limit(10)
             ->get();
-
-        $compareOrder = 0;
-        $compareProcess = 0;
-        $activeUsageIndex = -1;
-
+        
         foreach ($processes as $process) {
+
 
             $curl = $process->process->request;
 
@@ -141,98 +140,97 @@ class ProcessController extends Controller
 
                         $parent_id = (int) str_replace("dynamic_", "", $variable->type);
 
+                        try{
 
-                        $responseParent = BusinessProcess::where([
-                            "business_id" => $process->business_id,
-                            "process_id" => $parent_id,
-                            "status" => "ended"
-                        ])->get();
-
-
-                        if (count($responseParent) == 1) {
-                            $responseParent = $responseParent[0];
-                        }else{
-
-                            if($compareProcess != $process->process_id){
-                                
-                            }   
-
-                            echo $process->process_id . "\n";
+                            $responseParent = BusinessProcess::where([
+                                "business_id" => $process->business_id,
+                                "process_id" => $parent_id,
+                                "status" => "ended"
+                            ])->first();
 
 
-                            // if ($compareProcess != $process->process_id) {
-                            //     if ($compareOrder != $process->orders) {
-                            //         $compareOrder = $process->orders;
-                            //         $compareProcess = $process->process_id;
-                            //         $activeUsageIndex = $activeUsageIndex + 1;
-                            //     }
-                            // } else {
-                            //     $activeUsageIndex = -1;
-                            // }
+                            if (!empty($responseParent->response)) {
 
-                            // if($activeUsageIndex <= count($responseParent) && !empty($responseParent[$activeUsageIndex])){
-                            //     if($responseParent[$activeUsageIndex]){
-                            //         $responseParent = $responseParent[$activeUsageIndex];
-                            //     }
-                            // }
-                            // echo $compareOrder . " ---- " . $compareProcess . " ---- " . $activeUsageIndex . "\n";
+
+                                $explodeResponse = json_decode($responseParent->response, true);
+
+                                $replacers = explode("_", $variable->value);
+
+                                if (array_first($replacers) == "fixed") {
+                                    $j = end($replacers);
+                                    $replacers  = explode(".", $replacers[1]);
+                                } else {
+                                    $replacers  = explode(".", $variable->value);
+                                    $j = $process->index_value;
+                                }
+
+                                $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
+
+                                $value = json_decode($setResponse, true);
+
+                                $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
+                                foreach ($replacers as $replace) {
+                                    if (!empty($arrayResult[$replace])) {
+                                        if (!is_array($arrayResult[$replace])) {
+                                            $setValue = $arrayResult[$replace];
+                                            break;
+                                        }
+                                    }
+                                    $arrayResult = $arrayResult[$replace] ?? "";
+                                }
+                            }
+
+                        }catch(Exception $e){
+                            dd($responseParent);
                         }
-                       
-                        // if (!empty($responseParent->response)) {
-
-                        //     $replacers = explode("_", $variable->value);
-
-                        //     if (array_first($replacers) == "fixed") {
-                        //         $replacers  = explode(".", $replacers[1]);
-                        //     } else {
-                        //         $replacers  = explode(".", $variable->value);
-                        //     }
-
-                        //     $value = json_decode($responseParent->response, true);
-
-                        //     $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
-                        //     foreach ($replacers as $replace) {
-                        //         if (!empty($arrayResult[$replace])) {
-                        //             if (!is_array($arrayResult[$replace])) {
-                        //                 $setValue = $arrayResult[$replace];
-                        //                 break;
-                        //             }
-                        //         }
-                        //         $arrayResult = $arrayResult[$replace] ?? "";
-                        //     }
-                        // }
                 }
 
                 $curl = str_replace("[" . $variable->name . "]", $setValue, $curl);
 
                 $curl = str_replace("\r", "", $curl);
             }
+            dd($curl);
 
-            $isGrant = false;
-            if (str_contains($curl, 'grants')) {
-                $isGrant  = true;
+
+            $response = eval($curl);
+
+            
+            $json = !empty($response) ? json_decode($response) : "";
+
+            if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
+                $cloneProcess = $process;
+                $process = BusinessProcess::find($process->repetitive_id);
             }
 
-            // echo $curl ."\n";
+            if (!empty($json->hasError) || !empty($json->error)) {
+                $process->status = "failed";
+                $process->response =  utf8_encode($response);
+                $process->save();
+                return redirect()->route("variables_index");
+            }
 
-            // $response = eval($curl);
+            $createResponse = [$response];
+            
+            if (!empty($process->response)) {
+                $createResponse = json_decode($process->response);
+                $createResponse[] = $response;
+            }
 
-            // $json = !empty($response) ? json_decode($response) : "";
+            $process->response = $createResponse;
 
-            // if ( !empty($json->hasError) || !empty($json->error) || ( empty($response) && !$isGrant) ) {
-            //     $process->status = "failed";
-            //     $process->error =  $response;
-            //     $process->save();
-            //     return redirect()->route("variables_index");
-            // }
+            $process->status = "ended";
 
-            // $process->response = $response;
+            $process->save();
 
-            // $process->status = "ended";
+            if (!empty($cloneProcess)) {
 
-            // $process->save();
+                $cloneProcess->status = "ended";
+                
+                $cloneProcess->save();
+            }
+
         }
 
-        // return redirect()->route("variables_index");
+        // return redirect()->route("variables_index");    
     }
 }
