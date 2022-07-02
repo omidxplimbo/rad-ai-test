@@ -7,6 +7,7 @@ use App\BusinessProcess;
 use App\BusinessVariable;
 use App\Collection;
 use App\Process;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
 
@@ -82,17 +83,14 @@ class ProcessController extends Controller
 
         $processes = BusinessProcess::with("process")
             ->orderBy("orders", "asc")
-            ->orderBy("id", "asc")
+            ->orderBy("index_value", "asc")
             ->where("status", "!=",  "ended")
             ->with("variables", "process")
+            ->limit(10)
             ->get();
-
-
-        $activeUsageIndex = -1;
-        $compareOrder = 0;
-        $compareProcess = 0;
-
+        
         foreach ($processes as $process) {
+
 
             $curl = $process->process->request;
 
@@ -142,95 +140,49 @@ class ProcessController extends Controller
 
                         $parent_id = (int) str_replace("dynamic_", "", $variable->type);
 
+                        try{
 
-                        $responseParent = BusinessProcess::where([
-                            "business_id" => $process->business_id,
-                            "process_id" => $parent_id,
-                            "status" => "ended"
-                        ])->get();
+                            $responseParent = BusinessProcess::where([
+                                "business_id" => $process->business_id,
+                                "process_id" => $parent_id,
+                                "status" => "ended"
+                            ])->first();
 
 
-                        if (count($responseParent) == 1) {
-                            $responseParent = $responseParent[0];
-                        } else {
+                            if (!empty($responseParent->response)) {
 
-                            if ($compareProcess != $process->process_id) {
 
-                                $compareProcess = $process->process_id;
+                                $explodeResponse = json_decode($responseParent->response, true);
 
-                                if ($compareProcess > 0) {
+                                $replacers = explode("_", $variable->value);
 
-                                    Redis::set($compareProcess, -1);
+                                if (array_first($replacers) == "fixed") {
+                                    $j = end($replacers);
+                                    $replacers  = explode(".", $replacers[1]);
+                                } else {
+                                    $replacers  = explode(".", $variable->value);
+                                    $j = $process->index_value;
+                                }
 
-                                    if ($compareOrder != $process->orders) {
+                                $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
 
-                                        $compareOrder = $process->orders;
+                                $value = json_decode($setResponse, true);
 
-                                        if ($compareOrder > 0) {
-
-                                            $prevActive = (int) Redis::get($process->process_id);
-
-                                            echo "prevActive:" . $process->process_id . " : " . $prevActive  . "\n";
-
-                                            Redis::set($compareProcess, $prevActive + 1);
+                                $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
+                                foreach ($replacers as $replace) {
+                                    if (!empty($arrayResult[$replace])) {
+                                        if (!is_array($arrayResult[$replace])) {
+                                            $setValue = $arrayResult[$replace];
+                                            break;
                                         }
                                     }
-                                }
-
-
-
-                                if ($compareOrder != $process->orders) {
-
-                                    $prevActive = (int) Redis::get($process->process_id);
-
-                                    Redis::set($compareProcess, $prevActive + 1);
+                                    $arrayResult = $arrayResult[$replace] ?? "";
                                 }
                             }
 
-                            echo $process->process_id . "----" . Redis::get($process->process_id) . "\n";
-
-                            // if($compareProcess != $process->process_id){
-
-                            //     $compareOrder = $process->orders;
-
-                            //     $compareProcess = $process->process_id;
-
-                            //     $activeUsageIndex = $activeUsageIndex + 1;
-
-                            //     $activeProcessIndex = Redis::set($process->process_id,);
-
-                            // }   
-
-                            if (!empty($responseParent[$activeUsageIndex])) {
-                                if ($responseParent[$activeUsageIndex]) {
-                                    $responseParent = $responseParent[$activeUsageIndex];
-                                }
-                            }
+                        }catch(Exception $e){
+                            dd($responseParent);
                         }
-
-                        // if (!empty($responseParent->response)) {
-
-                        //     $replacers = explode("_", $variable->value);
-
-                        //     if (array_first($replacers) == "fixed") {
-                        //         $replacers  = explode(".", $replacers[1]);
-                        //     } else {
-                        //         $replacers  = explode(".", $variable->value);
-                        //     }
-
-                        //     $value = json_decode($responseParent->response, true);
-
-                        //     $arrayResult = !empty($value["result"]) ? $value["result"] : $value;
-                        //     foreach ($replacers as $replace) {
-                        //         if (!empty($arrayResult[$replace])) {
-                        //             if (!is_array($arrayResult[$replace])) {
-                        //                 $setValue = $arrayResult[$replace];
-                        //                 break;
-                        //             }
-                        //         }
-                        //         $arrayResult = $arrayResult[$replace] ?? "";
-                        //     }
-                        // }
                 }
 
                 $curl = str_replace("[" . $variable->name . "]", $setValue, $curl);
@@ -238,31 +190,44 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
-            $isGrant = false;
-            if (str_contains($curl, 'grants')) {
-                $isGrant  = true;
+            $response = eval($curl);
+            
+            $json = !empty($response) ? json_decode($response) : "";
+
+            if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
+                $cloneProcess = $process;
+                $process = BusinessProcess::find($process->repetitive_id);
             }
 
-            // echo $curl ."\n";
+            if (!empty($json->hasError) || !empty($json->error)) {
+                $process->status = "failed";
+                $process->response =  utf8_encode($response);
+                $process->save();
+                return redirect()->route("variables_index");
+            }
 
-            // $response = eval($curl);
+            $createResponse = [$response];
+            
+            if (!empty($process->response)) {
+                $createResponse = json_decode($process->response);
+                $createResponse[] = $response;
+            }
 
-            // $json = !empty($response) ? json_decode($response) : "";
+            $process->response = $createResponse;
 
-            // if ( !empty($json->hasError) || !empty($json->error) || ( empty($response) && !$isGrant) ) {
-            //     $process->status = "failed";
-            //     $process->error =  $response;
-            //     $process->save();
-            //     return redirect()->route("variables_index");
-            // }
+            $process->status = "ended";
 
-            // $process->response = $response;
+            $process->save();
 
-            // $process->status = "ended";
+            if (!empty($cloneProcess)) {
 
-            // $process->save();
+                $cloneProcess->status = "ended";
+                
+                $cloneProcess->save();
+            }
+
         }
 
-        // return redirect()->route("variables_index");
+        // return redirect()->route("variables_index");    
     }
 }
