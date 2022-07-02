@@ -86,7 +86,7 @@ class ProcessController extends Controller
             ->orderBy("index_value", "asc")
             ->where("status", "!=",  "ended")
             ->with("variables", "process")
-            ->limit(10)
+            ->limit(50)
             ->get();
         
         foreach ($processes as $process) {
