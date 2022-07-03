@@ -29,7 +29,8 @@ class CloneBusinessServices extends command
 //             "parentBusinessId" => '17664',
 //             "serviceEntityId" => '118378',
 //             "archive" => 0,
-//             "update" => 1,
+//             "unArchive" => 1,
+//             "update" => 0,
 //             "error" => 0,
 //         ],[
 //             "subBusinessId" => '17664',
@@ -38,6 +39,7 @@ class CloneBusinessServices extends command
 //             "archive" => 0,
 //             "update" => 1,
 //             "error" => 0,
+//             "unArchive" => 0,
 //         ]]);
 //        $services = json_decode($items, true);
 
@@ -85,9 +87,13 @@ class CloneBusinessServices extends command
                             $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                             $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                         }
+                        $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                        $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
+                    } else {
+                        $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                        $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                     }
                 }
-                
             }
 
             if (!empty($endResult))
