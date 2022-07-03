@@ -491,7 +491,8 @@ return [
         'data' => 'دیتا',
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
         'parentCode' => 'کد والد برچسب درختی',
-        'prepaidPercent'=>'درصد علی‌الحساب'
+        'prepaidPercent' => 'درصد علی‌الحساب',
+        'route' => 'آدرس صفحه'
     ]
 
 ];
