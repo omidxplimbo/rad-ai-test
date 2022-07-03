@@ -31,9 +31,7 @@ return [
 /*
  *
  *
-        '/api/cms/tickets/issuing' => [
-            'type' => 'redis',
-            'ttl' => 28800
+        '/api/cms/tickets/issuing' => [currents
         ],
         '/api/cms/services' => [
             'type' => 'redis',
@@ -85,22 +83,22 @@ return [
     ],
 
     'ignore_del_cache' => [
-        '/api/cms/universals/current-date',
-        '/api/cms/users/currents',
+        // '/api/cms/universals/current-date',
+        // '/api/cms/users/currents',
         '/api/cms/users/handshake',
         '/api/cms/users/authorize',
         '/api/cms/users/authorize/verify',
         '/api/cms/users/authorize/token',
         '/api/cms/users/refresh_token',
-        '/api​/core​/invoices​',
-        '/api/core/invoices/cancel',
-        '/api/cms/tickets/reception_aggregate',
-        '/api/core/invoices/reduce',
-        '/api/cms/tickets/cancel',
-        '/api/core/invoices/multi-issuer',
-        '/api/cms/tickets/reception_aggregate',
-        '/api/core/carts',
-        '/api/core/carts/destroy'
+        // '/api/core/invoices',
+        // '/api/core/invoices/cancel',
+        // '/api/cms/tickets/reception_aggregate',
+        // '/api/core/invoices/reduce',
+        // '/api/cms/tickets/cancel',
+        // '/api/core/invoices/multi-issuer',
+        // '/api/cms/tickets/reception_aggregate',
+        // '/api/core/carts',
+        // '/api/core/carts/destroy'
     ],
 
     'unlimited_ttl' => 8640000
