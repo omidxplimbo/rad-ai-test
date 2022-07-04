@@ -94,7 +94,7 @@ return [
   'fieldCodeValueNotMatch' => 'مقدار وارد شده برای فیلد :fieldCode با کد فیلد :fieldTitle صحیح نیست',
   'fieldValueNotFound' => ' شناسه :fieldValue یافت نشد',
   'fieldsNotHave' => 'هیچ فیلدی برای نوع محتوای مذکور تعریف نشده است.',
-  'fieldInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
+  'fieldInvalid' => 'فیلد :codeمعتبر نمی باشد',
   'fieldCodeBeArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
   'fieldCodeNotArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
   'fieldCountMin' => 'حداقل تعداد مقادیر :fieldTitle باید :count تا باشد',
@@ -211,6 +211,8 @@ return [
   'igNotChange' => 'به دلیل وجود محصول با فیلد غیر مشترک، امکان تغییر نسخه قالب مشخصه محصول (ig) وجود ندارد.',
 
   'isPublicIsGuest' => 'نوع محتوا در عین واحد نمی‌تواند حالت عمومی (public) و مهمان (guest) باشد.',
+
+  'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
 
   /*
             * ---------------------------------------------CONTENT TYPES---------------------------------------------
