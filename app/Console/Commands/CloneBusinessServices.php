@@ -71,11 +71,11 @@ class CloneBusinessServices extends command
             if (!empty($result)){
                 $uniqueId = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
                 $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
-                if ($service->archive) {
+                if (isset($service->archive) && $service->archive) {
                     if (!empty($parentService->result[0]->id)) {
                         $endResult = Fanapium::_()->archive([$parentService->result[0]->id, '_token_' => $result->parent_api_token]);
                     }
-                }elseif($service->unArchive) {
+                }elseif(isset($service->unArchive) && $service->unArchive) {
                     $archived = Fanapium::_()->archivedList(['uniqueIds' =>  [$uniqueId], '_token_' => $result->parent_api_token]);
                     if (!empty($archived->result[0]->item)){
                         $endResult = Fanapium::_()->unArchive([$archived->result[0]->item->id, '_token_' => $result->parent_api_token]);
@@ -98,9 +98,17 @@ class CloneBusinessServices extends command
                                 $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                                 $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                             }
+                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                            $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
+                        } else {
+                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                            $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                         }
                     }
                 }
+
+                
+                
             }
 
             if (!empty($endResult))

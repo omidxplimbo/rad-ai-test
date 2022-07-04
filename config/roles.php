@@ -332,6 +332,8 @@ return [
             'Core\Packages\cart\src\controllers\CartPackageController@store',
             'cart_lists',
             'Core\Packages\cart\src\controllers\CartPackageController@lists',
+            'cart_destroy_cart',
+            'Core\Packages\cart\src\controllers\CartPackageController@destroyCart',
             'cart_destroy',
             'Core\Packages\cart\src\controllers\CartPackageController@destroy',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@installationRole',
@@ -1239,6 +1241,7 @@ return [
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
+                'cart_destroy_cart' => 'حذف سبد خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',

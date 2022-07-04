@@ -31,4 +31,5 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@getUserCredit',
     'Core\Packages\services\src\controllers\ServicePackageController@jobRunner',
     'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
+    'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updatePrepaidPercent',
 ];

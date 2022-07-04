@@ -493,7 +493,8 @@ return [
         'parentCode' => 'کد والد برچسب درختی',
         'prepaidPercent'=>'درصد علی‌الحساب',
         'isSearchable'=>'قابلیت سرچ',
-        'permissionType'=>'نوع دسترسی'
+        'permissionType'=>'نوع دسترسی',
+        'route' => 'آدرس صفحه'
     ]
 
 ];
