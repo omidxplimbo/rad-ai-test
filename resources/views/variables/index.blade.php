@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('content')
     <div>
-        <a href={{ route('process_running') }} class="btn btn-sm btn-primary">اجرای همه پردازش‌ها</a>
+
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -17,9 +17,11 @@
                 @isset($rows)
                     @foreach ($rows as $d => $row)
                         <tr>
-                            <td scope="row">{{ $d + 1 }}</td>
+                            <td scope="row">
+                                <div id="#current-proccess{{ $row->id }}">{{ $d + 1 }}</div>
+                            </td>
                             <td>{{ $row->business->name }}</td>
-                            <td>{{ $row->process->name }} ({{  $row->index_value + 1 }})</td>
+                            <td>{{ $row->process->name }} ({{ $row->index_value + 1 }})</td>
                             <td>{{ $row->orders }}</td>
                             <td>
                                 @switch($row->status)
@@ -43,16 +45,21 @@
                                 @endswitch
                             </td>
                             <td>
-                                <div  style="display:grid; row-gap: 5px;" >
-                                <button style="padding: 0 10px" type="button" class="btn btn-xs btn-warning" data-toggle="modal" data-target="#example{{ $row->id }}Modal">
-                                     خروجی
-                                </button>
-                                <a style="padding: 0 10px" href="{{route("variables_reset", ["id" => $row->id, 'status' => "pending"])}}" type="button" class="btn btn-xs btn-info">
-                                  درانتظار
-                                </a>
-                                  <a style="padding: 0 10px" href="{{route("variables_reset", ["id" => $row->id, "status" => "ended"])}}" type="button" class="btn btn-xs btn-success">
-                                  موفق
-                                </a>
+                                <div style="display:grid; row-gap: 5px;">
+                                    <button style="padding: 0 10px" type="button" class="btn btn-xs btn-warning"
+                                        data-toggle="modal" data-target="#example{{ $row->id }}Modal">
+                                        خروجی
+                                    </button>
+                                    <a style="padding: 0 10px"
+                                        href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'pending']) }}"
+                                        type="button" class="btn btn-xs btn-info">
+                                        درانتظار
+                                    </a>
+                                    <a style="padding: 0 10px"
+                                        href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'ended']) }}"
+                                        type="button" class="btn btn-xs btn-success">
+                                        موفق
+                                    </a>
                                 </div>
 
                                 <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
@@ -60,28 +67,28 @@
                                     <div class="modal-dialog modal-lg" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="exampleModalLabel">{{ $row->business->name }} --- {{ $row->process->name }}</h5>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                    aria-label="Close">
+                                                <h5 class="modal-title" id="exampleModalLabel">{{ $row->business->name }} ---
+                                                    {{ $row->process->name }}</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>
                                             </div>
                                             <div class="modal-body">
                                                 <p style="overflow-x:auto; overflow-y:auto; width: 100%; max-height:500px;">
                                                     @isset($row->response)
-                                                        <div class="alert alert-success">
-                                                            <code>
-                                                                {{ $row->response }}
-                                                            </code>
-                                                        </div>
-                                                    @endisset
-                                                    @isset($row->error)
-                                                        <div class="alert alert-danger">
-                                                            <code>
-                                                                {{ $row->error }}
-                                                            </code>
-                                                        </div>
-                                                    @endisset
+                                                    <div class="alert alert-success">
+                                                        <code>
+                                                            {{ $row->response }}
+                                                        </code>
+                                                    </div>
+                                                @endisset
+                                                @isset($row->error)
+                                                    <div class="alert alert-danger">
+                                                        <code>
+                                                            {{ $row->error }}
+                                                        </code>
+                                                    </div>
+                                                @endisset
                                                 </p>
                                             </div>
                                             <div class="modal-footer">
