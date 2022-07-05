@@ -518,7 +518,9 @@ return [
         'offset' => 'آفست',
         'level' => 'سطح شروع',
         'levelCount' => 'تعداد سطوح خروجی',
-        'prepaidPercent' => 'درصد علی‌الحساب',
+        'prepaidPercent'=>'درصد علی‌الحساب',
+        'isSearchable'=>'قابلیت سرچ',
+        'permissionType'=>'نوع دسترسی',
         'route' => 'آدرس صفحه'
     ]
 
