@@ -18,7 +18,6 @@ class VariableController extends Controller
 
         $lastActive = BusinessProcess::where("status", "ended")->orderBy("orders", "desc")->first();
 
-        
         $rows = BusinessProcess::with(["business"])->get();
 
         return view("variables.index", compact("rows", "lastActive"));
