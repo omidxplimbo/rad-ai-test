@@ -190,46 +190,57 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
+            try{
 
-            $response = eval($curl);
+                $isGrant = false;
+                if (str_contains($curl, 'grants')) {
+                    $isGrant  = true;
+                }
 
-            
-            $json = !empty($response) ? json_decode($response) : "";
+                $response = eval($curl);
 
-            if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
-                $cloneProcess = $process;
-                $process = BusinessProcess::find($process->repetitive_id);
-            }
+                $json = !empty($response) ? json_decode($response) : "";
 
-            if (!empty($json->hasError) || !empty($json->error)) {
-                $process->status = "failed";
-                $process->response =  utf8_encode($response);
+                if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
+                    $cloneProcess = $process;
+                    $process = BusinessProcess::find($process->repetitive_id);
+                }
+
+                if (!empty($json->hasError) || !empty($json->error) || ( ($response == false || $response == "") && !$isGrant ) ) {
+                    $process->status = "failed";
+                    $process->response =  utf8_encode($response);
+                    $process->save();
+                    return redirect()->route("variables_index");
+                }
+
+                $createResponse = [$response];
+
+                if (!empty($process->response)) {
+                    $createResponse = json_decode($process->response);
+                    $createResponse[] = $response;
+                }
+
+                $process->response = $createResponse;
+
+                $process->status = "ended";
+
                 $process->save();
-                return redirect()->route("variables_index");
-            }
 
-            $createResponse = [$response];
-            
-            if (!empty($process->response)) {
-                $createResponse = json_decode($process->response);
-                $createResponse[] = $response;
-            }
+                if (!empty($cloneProcess)) {
 
-            $process->response = $createResponse;
+                    $cloneProcess->status = "ended";
 
-            $process->status = "ended";
+                    $cloneProcess->save();
+                }
 
-            $process->save();
+            }catch(Exception $e){
 
-            if (!empty($cloneProcess)) {
+                dd($e->getMessage());
 
-                $cloneProcess->status = "ended";
-                
-                $cloneProcess->save();
             }
 
         }
 
-        // return redirect()->route("variables_index");    
+        return redirect()->route("variables_index");    
     }
 }
