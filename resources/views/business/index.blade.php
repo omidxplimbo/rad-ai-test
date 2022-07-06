@@ -3,7 +3,15 @@
 @section('content')
     <div>
         <a href="{{ route('business_deploy_create') }}" class="btn p-2  btn-sm btn-purple">ایجاد کسب و کار</a>
-        <div class="">
+        <div class="header">
+            <h2>جستجو</h2>
+            <form>
+<div class="form-group">
+                <label>نام کسب‌وکار </label>
+                <input type="text" name="name" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+            </form>
         </div>  
         <table class="mg-t-40  table">
             <thead>
@@ -37,8 +45,6 @@
                                         'id' => $row->id,
                                     ]) }}
                                         class="btn mr-2  btn-sm btn-danger">حذف پردازشهای قبل</a>
-
-
 
                                 </div>
 
