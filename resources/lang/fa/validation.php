@@ -214,7 +214,7 @@ return [
         'prices.*' => 'قیمت',
         'expireDate' => 'تاریخ انقضا',
         'count' => 'تعداد',
-        'discountPercentage' => 'تخفیف قیمت',
+        'discountPercentage' => 'درصد تخفیف',
         'dislike' => 'دوست نداشتن',
         'paymentType' => 'نوع پرداخت',
         'toUserIds' => 'شناسه کاربر',
@@ -531,7 +531,10 @@ return [
         'fetchProducts' => 'دریافت لیست محصولات',
         'used' => 'وضعیت استفاده شدن',
         'attValueCode' => 'لیست مقدار مشخصه‌ها',
-        'effectiveDates'=>'تاریخ موئر'
+        'effectiveDates' => 'تاریخ موئر',
+        'limitedConsumerId' => 'شناسه کاربر مصرف‌کننده',
+        'minInvoiceItemCount' => 'حداقل تعداد بندهای فاکتور',
+        'minInvoiceAmount' => 'حداقل مبلغ فاکتور'
     ]
 
 ];

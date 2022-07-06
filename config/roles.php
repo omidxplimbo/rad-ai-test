@@ -1695,6 +1695,7 @@ return [
                 'page_publish' => 'انتشار صفحه برای یک اپلیکیشن',
                 'page_unpublish' => 'عدم انتشار صفحه برای یک اپلیکیشن',
                 'voucher_manage_lists' => 'لیست کدتخفیف',
+                'voucher_manage_store' => 'ذخیره کدتخفیف',
             ]
         ]
     ]
