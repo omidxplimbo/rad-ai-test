@@ -210,7 +210,7 @@ class ProcessController extends Controller
                     $failed = true;
                 }
 
-                if ($response == false || $response == "" && !$isGrant) {
+                if (($response == false || $response == "") && !$isGrant) {
                     $failed = true;
                 }
 
