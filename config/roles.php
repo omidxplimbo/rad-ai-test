@@ -1680,7 +1680,7 @@ return [
                 'invoices_parent_cancel' => 'استرداد فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
-                'tags_tree_code_update'=>'ویرایش کد برچسب درختی',
+                'tags_tree_code_update' => 'ویرایش کد برچسب درختی',
                 'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
                 'parent-business' => 'والد',
                 'apps' => 'اپلیکیشن',
@@ -1697,6 +1697,8 @@ return [
                 'page_update' => 'ویرایش صفحه برای یک اپلیکیشن',
                 'page_publish' => 'انتشار صفحه برای یک اپلیکیشن',
                 'page_unpublish' => 'عدم انتشار صفحه برای یک اپلیکیشن',
+                'voucher_manage_lists' => 'لیست کدتخفیف',
+                'voucher_manage_store' => 'ذخیره کدتخفیف',
             ]
         ]
     ]
