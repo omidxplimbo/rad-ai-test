@@ -197,6 +197,7 @@ class ProcessController extends Controller
                 }
 
                 $response = eval($curl);
+
                 $json = !empty($response) ? json_decode($response) : "";
 
                 if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
@@ -205,19 +206,21 @@ class ProcessController extends Controller
                 }
 
                 $failed = false;
-
                 if (!empty($json->hasError) || !empty($json->error)) {
                     $failed = true;
                 }
-
                 if (($response == false || $response == "") && !$isGrant) {
                     $failed = true;
                 }
 
-                if ($failed) {
-                    if (!empty($cloneProcess)) {
-                        $process =  $cloneProcess;
-                    }
+                if ($failed && !empty($cloneProcess)) {
+                    $cloneProcess->response =  $response == false ? "" : $response;
+                    $cloneProcess->status = "failed";
+                    $cloneProcess->save();
+                    return redirect()->route("variables_index");
+                }
+
+                if ($failed && empty($cloneProcess)) {
                     $process->response =  $response == false ? "" : $response;
                     $process->status = "failed";
                     $process->save();
@@ -238,10 +241,11 @@ class ProcessController extends Controller
                 $process->save();
 
                 if (!empty($cloneProcess)) {
+
                     $cloneProcess->status = "ended";
+
                     $cloneProcess->save();
                 }
-                
             } catch (Exception $e) {
 
                 dd($e->getMessage());
