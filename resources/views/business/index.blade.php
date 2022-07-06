@@ -3,16 +3,17 @@
 @section('content')
     <div>
         <a href="{{ route('business_deploy_create') }}" class="btn p-2  btn-sm btn-purple">ایجاد کسب و کار</a>
-        <div class="header">
-            <h2>جستجو</h2>
+
+            <div  class="hero">
+            <h3>جستجو</h3>
             <form>
 <div class="form-group">
                 <label>نام کسب‌وکار </label>
                 <input type="text" name="name" class="form-control">
             </div>
             <button type="submit" class="btn btn-primary">ذخیره</button>
-            </form>
-        </div>  
+            </form> 
+            </div>
         <table class="mg-t-40  table">
             <thead>
                 <tr>

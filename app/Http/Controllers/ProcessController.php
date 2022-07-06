@@ -191,7 +191,6 @@ class ProcessController extends Controller
 
             try {
 
-
                 $cloneProcess = $process;
 
                 $isGrant = false;

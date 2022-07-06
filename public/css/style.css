@@ -12,6 +12,13 @@
     src: url("/../fonts/Pinar-Light.ttf");
 }
 
+.hero{
+    margin-top:10px; 
+    background:#f7f6f6; 
+    padding:20px;
+    border: solid 1px #ccc;
+}
+
 h1,
 h2,
 h3,
