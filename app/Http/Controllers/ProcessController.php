@@ -191,8 +191,6 @@ class ProcessController extends Controller
 
             try {
 
-                $cloneProcess = $process;
-
                 $isGrant = false;
                 if (str_contains($curl, 'grants')) {
                     $isGrant  = true;
@@ -200,8 +198,10 @@ class ProcessController extends Controller
 
                 $response = eval($curl);
                 $json = !empty($response) ? json_decode($response) : "";
+
                 if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
                     $process = BusinessProcess::find($process->repetitive_id);
+                    $cloneProcess = $process;
                 }
 
                 $failed = false;
@@ -215,9 +215,12 @@ class ProcessController extends Controller
                 }
 
                 if ($failed) {
-                    $cloneProcess->response =  $response == false ? "" : $response;
-                    $cloneProcess->status = "failed";
-                    $cloneProcess->save();
+                    if (!empty($cloneProcess)) {
+                        $process =  $cloneProcess;
+                    }
+                    $process->response =  $response == false ? "" : $response;
+                    $process->status = "failed";
+                    $process->save();
                     return redirect()->route("variables_index");
                 }
 
@@ -235,11 +238,10 @@ class ProcessController extends Controller
                 $process->save();
 
                 if (!empty($cloneProcess)) {
-
                     $cloneProcess->status = "ended";
-
                     $cloneProcess->save();
                 }
+                
             } catch (Exception $e) {
 
                 dd($e->getMessage());
