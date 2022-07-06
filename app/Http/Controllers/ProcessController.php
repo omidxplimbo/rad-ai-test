@@ -88,7 +88,7 @@ class ProcessController extends Controller
             ->with("variables", "process")
             ->limit(50)
             ->get();
-        
+
         foreach ($processes as $process) {
 
 
@@ -140,7 +140,7 @@ class ProcessController extends Controller
 
                         $parent_id = (int) str_replace("dynamic_", "", $variable->type);
 
-                        try{
+                        try {
 
                             $responseParent = BusinessProcess::where([
                                 "business_id" => $process->business_id,
@@ -179,8 +179,7 @@ class ProcessController extends Controller
                                     $arrayResult = $arrayResult[$replace] ?? "";
                                 }
                             }
-
-                        }catch(Exception $e){
+                        } catch (Exception $e) {
                             dd($responseParent);
                         }
                 }
@@ -190,7 +189,10 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
-            try{
+            try {
+
+
+                $cloneProcess = $process;
 
                 $isGrant = false;
                 if (str_contains($curl, 'grants')) {
@@ -198,16 +200,23 @@ class ProcessController extends Controller
                 }
 
                 $response = eval($curl);
-
                 $json = !empty($response) ? json_decode($response) : "";
-
                 if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
-                    $cloneProcess = $process;
                     $process = BusinessProcess::find($process->repetitive_id);
                 }
 
-                if (!empty($json->hasError) || !empty($json->error) ) {
-                    $cloneProcess->response =  $response;
+                $failed = false;
+
+                if (!empty($json->hasError) || !empty($json->error)) {
+                    $failed = true;
+                }
+
+                if ($response == false || $response == "" && !$isGrant) {
+                    $failed = true;
+                }
+
+                if ($failed) {
+                    $cloneProcess->response =  $response == false ? "" : $response;
                     $cloneProcess->status = "failed";
                     $cloneProcess->save();
                     return redirect()->route("variables_index");
@@ -232,15 +241,12 @@ class ProcessController extends Controller
 
                     $cloneProcess->save();
                 }
-
-            }catch(Exception $e){
+            } catch (Exception $e) {
 
                 dd($e->getMessage());
-
             }
-
         }
 
-        return redirect()->route("variables_index");    
+        return redirect()->route("variables_index");
     }
 }
