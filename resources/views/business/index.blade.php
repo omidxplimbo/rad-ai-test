@@ -2,7 +2,17 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_deploy_create') }}" class="btn btn-sm btn-warning">ایجاد کسب و کار</a>
+        <a href="{{ route('business_deploy_create') }}" class="btn p-2  btn-sm btn-purple">ایجاد کسب و کار</a>
+        <div class="header">
+            <h2>جستجو</h2>
+            <form>
+<div class="form-group">
+                <label>نام کسب‌وکار </label>
+                <input type="text" name="name" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+            </form>
+        </div>  
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -23,7 +33,7 @@
                                     <a href={{ route('variables_bulk', [
                                         'business_id' => $row->id,
                                     ]) }}
-                                        class="btn ml-2  btn-sm btn-primary">المان‌ها</a>
+                                        class="btn ml-2  btn-sm btn-purple">المان‌ها</a>
 
                                     <a href={{ route('business_deploy_view', [
                                         'id' => $row->id,
@@ -35,8 +45,6 @@
                                         'id' => $row->id,
                                     ]) }}
                                         class="btn mr-2  btn-sm btn-danger">حذف پردازشهای قبل</a>
-
-
 
                                 </div>
 

@@ -3,7 +3,7 @@
 
 @section('content')
     <div>
-        <a href="{{ route('process_create') }}"  class="btn btn-sm btn-warning">ایجاد
+        <a href="{{ route('process_create') }}"  class="btn p-2  btn-sm btn-purple">ایجاد
             پردازش</a>
         <table class="mg-t-40  table">
             <thead>

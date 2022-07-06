@@ -2,5 +2,5 @@
 
 
 @section('content')
-   <p class="alert mg-t-40 alert-info">به پنل نصب اتومات کسب ‌و کار‌های پادی خوش آمدید</p>
+   <p class="alert mg-t-40 alert-success">به پنل نصب اتومات کسب ‌و کار‌های صندلی خوش آمدید</p>
 @stop

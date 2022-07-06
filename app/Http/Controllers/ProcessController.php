@@ -206,14 +206,10 @@ class ProcessController extends Controller
                     $process = BusinessProcess::find($process->repetitive_id);
                 }
 
-                if (!empty($json->hasError) || !empty($json->error) || ( ($response == false || $response == "") && !$isGrant ) ) {
-                  
-                    $cloneProcess->response =  utf8_encode($response);
-                   
+                if (!empty($json->hasError) || !empty($json->error) ) {
+                    $cloneProcess->response =  $response;
                     $cloneProcess->status = "failed";
-
                     $cloneProcess->save();
-
                     return redirect()->route("variables_index");
                 }
 
