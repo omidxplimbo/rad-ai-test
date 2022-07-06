@@ -534,7 +534,9 @@ return [
         'effectiveDates' => 'تاریخ موئر',
         'limitedConsumerId' => 'شناسه کاربر مصرف‌کننده',
         'minInvoiceItemCount' => 'حداقل تعداد بندهای فاکتور',
-        'minInvoiceAmount' => 'حداقل مبلغ فاکتور'
+        'minInvoiceAmount' => 'حداقل مبلغ فاکتور',
+        'isSearchable'=>'قابلیت سرچ',
+        'permissionType'=>'نوع دسترسی',
     ]
 
 ];

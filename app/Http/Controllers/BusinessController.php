@@ -24,9 +24,19 @@ class BusinessController extends Controller
         return view("business.starter");
     }
 
+    
     public function index()
     {
-        $rows = Business::paginate(50);
+        $rows = Business::orderBy("id");
+
+        if(!empty(request()->get("name"))){
+            $rows = Business::where("name", "like", "%". request()->get("name")."%")
+                ->orWhere("name", "like", request()->get("name") . "%")
+                ->orWhere("name", "like", "%" . request()->get("name"));
+        }
+
+        $rows = $rows->paginate(50);
+
         return view("business.index", compact("rows"));
     }
 
