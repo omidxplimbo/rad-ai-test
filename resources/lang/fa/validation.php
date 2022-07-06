@@ -537,6 +537,7 @@ return [
         'minInvoiceAmount' => 'حداقل مبلغ فاکتور',
         'isSearchable'=>'قابلیت سرچ',
         'permissionType'=>'نوع دسترسی',
+
     ]
 
 ];
