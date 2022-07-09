@@ -35,4 +35,5 @@ return [
     'Core\Packages\services\src\controllers\ServicePackageController@jobRunner',
     'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updatePrepaidPercent',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
 ];

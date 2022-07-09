@@ -521,7 +521,8 @@ return [
         'prepaidPercent'=>'درصد علی‌الحساب',
         'isSearchable'=>'قابلیت سرچ',
         'permissionType'=>'نوع دسترسی',
-        'route' => 'آدرس صفحه'
+        'route' => 'آدرس صفحه',
+        'parentBusinessPercent' => 'درصد والد'
     ]
 
 ];
