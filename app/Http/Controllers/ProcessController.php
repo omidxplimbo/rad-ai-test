@@ -201,8 +201,8 @@ class ProcessController extends Controller
                 $json = !empty($response) ? json_decode($response) : "";
 
                 if (!empty($process->repetitive_id) && $process->repetitive_id > 0) {
-                    $process = BusinessProcess::find($process->repetitive_id);
                     $cloneProcess = $process;
+                    $process = BusinessProcess::find($process->repetitive_id);
                 }
 
                 $failed = false;
