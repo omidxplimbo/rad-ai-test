@@ -16,8 +16,9 @@
     margin-top:10px; 
     background:#f7f6f6; 
     padding:20px;
-    border: solid 1px #ccc;
+   box-shadow: 3px 3px 3px #eee;
 }
+
 
 h1,
 h2,
@@ -10811,7 +10812,7 @@ h5,
     position: fixed;
     height: 100vh;
     max-width: 300px;
-    background: #eee;
+    background: #f76763;
     border-left: solid 1px #ccc;
     color: #fff;
 }
@@ -10842,15 +10843,16 @@ h5,
 #sidebar ul li a {
     padding: 10px 0;
     display: block;
-    color: #333;
+    color: #fff;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: ShabnamBold;
 }
 #sidebar ul li a:hover {
-    color: #f8b739;
+    color: #21014A;
 }
 #sidebar ul li.active > a {
     background: transparent;
-    color: #f8b739;
+    color: #21014A;
 }
 @media (max-width: 991.98px) {
     #sidebar {
@@ -10861,8 +10863,31 @@ h5,
     }
 }
 
+
+
 a[data-toggle="collapse"] {
     position: relative;
+}
+
+.sidebar-logo{
+    display: flex; 
+    justify-content: center;
+    margin-top: 20px
+}
+
+.btn-fixed-sidebar{
+    width: 100%; 
+    padding:10px; 
+    font-family: ShabnamBold;
+    font-size: 1.3rem;
+    box-sizing: border-box;
+    background: #21014A !important;
+    color: white
+}
+
+.btn-fixed-sidebar:hover{
+    background: #7352d9 !important;
+    color: white
 }
 
 .dropdown-toggle::after {
@@ -10902,9 +10927,12 @@ a[data-toggle="collapse"] {
 }
 
 .btn-purple {
-    background: #4b1b87 !important;
-    border-color: #4b1b87 !important;
+    background: #7352d9 !important;
+    border-color: #7352d9 !important;
     color: white !important;
+    font-family: ShabnamBold;
+    padding: 10px !important;
+    min-width: 167px;
 }
 
 .footer p {

@@ -10,8 +10,8 @@
 <body>
     <div class="wrapper d-flex align-items-stretch">
         <nav id="sidebar">
-           <div style="display: flex; justify-content: center;">
-             <img width="150" src="{{asset('images/sandaly.svg')}}" />
+           <div class="sidebar-logo">
+             <img width="100" src="{{asset('images/logo-2.png')}}" />
            </div>
             <div class="pr-4 pl-4">
                 <ul class="list-unstyled components">
@@ -29,8 +29,8 @@
                     </li>
                 </ul>
                 <div class="footer">
-                    <a style="width: 100%; padding:10px; " href={{ route('process_running') }}
-                    class="btn btn-sm btn-primary">اجرای همه پردازش‌ها</a>
+                    <a  href={{ route('process_running') }}
+                    class="btn btn-sm btn-fixed-sidebar">اجرای همه پردازش‌ها</a>
                 </div>
             </div>
         </nav>

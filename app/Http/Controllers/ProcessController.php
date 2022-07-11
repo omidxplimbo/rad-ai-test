@@ -86,7 +86,7 @@ class ProcessController extends Controller
             ->orderBy("index_value", "asc")
             ->where("status", "!=",  "ended")
             ->with("variables", "process")
-            ->limit(50)
+            ->limit(1)
             ->get();
 
         foreach ($processes as $process) {
@@ -209,6 +209,7 @@ class ProcessController extends Controller
                 if (!empty($json->hasError) || !empty($json->error)) {
                     $failed = true;
                 }
+                
                 if (($response == false || $response == "") && !$isGrant) {
                     $failed = true;
                 }
@@ -246,8 +247,8 @@ class ProcessController extends Controller
 
                     $cloneProcess->save();
                 }
+                
             } catch (Exception $e) {
-
                 dd($e->getMessage());
             }
         }
