@@ -537,7 +537,8 @@ return [
         'minInvoiceAmount' => 'حداقل مبلغ فاکتور',
         'isSearchable'=>'قابلیت سرچ',
         'permissionType'=>'نوع دسترسی',
-
+        'route' => 'آدرس صفحه',
+        'parentBusinessPercent' => 'درصد والد'
     ]
 
 ];
