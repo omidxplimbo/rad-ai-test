@@ -21,7 +21,7 @@
                                 <div id="#current-proccess{{ $row->id }}">{{ $d + 1 }}</div>
                             </td>
                             <td>{{ $row->business->name }}</td>
-                            <td>{{ $row->process->name }} ({{ $row->index_value + 1 }})</td>
+                            <td>{{ $row->process->name }} @if( $row->index_value > 0 ) ({{ $row->index_value + 1 }}) @endif</td>
                             <td>{{ $row->orders }}</td>
                             <td>
                                 @switch($row->status)
