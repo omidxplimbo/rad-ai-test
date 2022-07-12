@@ -16,9 +16,19 @@
     margin-top:10px; 
     background:#f7f6f6; 
     padding:20px;
-   box-shadow: 3px 3px 3px #eee;
+    box-shadow: 3px 3px 3px #eee;
 }
 
+.grid-module{
+    display:grid; 
+    column-gap: 5px;
+    grid-auto-flow: column
+}
+
+.grid-module .btn{
+    padding: 5px;
+    font-family: ShabnamBold;
+}
 
 h1,
 h2,
@@ -10931,8 +10941,6 @@ a[data-toggle="collapse"] {
     border-color: #7352d9 !important;
     color: white !important;
     font-family: ShabnamBold;
-    padding: 10px !important;
-    min-width: 167px;
 }
 
 .footer p {

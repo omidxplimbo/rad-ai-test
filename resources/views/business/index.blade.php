@@ -2,18 +2,19 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_deploy_create') }}" class="btn p-2   btn-purple">ایجاد کسب و کار</a>
+        <a href="{{ route('business_deploy_create') }}" class="btn p-2    btn-purple">ایجاد کسب و کار</a>
 
-            <div  class="hero">
+        <div class="hero">
             <h3>جستجو</h3>
             <form>
-<div class="form-group">
-                <label>نام کسب‌وکار </label>
-                <input type="text" name="name" class="form-control">
-            </div>
-            <button type="submit" class="btn btn-primary">ذخیره</button>
-            </form> 
-            </div>
+                <div class="form-group">
+                    <label>نام کسب‌وکار </label>
+                    <input type="text" name="name" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">ذخیره</button>
+            </form>
+        </div>
+        
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -29,7 +30,7 @@
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
                             <td>
-                                <div style="display: flex; flex-direction: row;">
+                                <div class="grid-module">
 
                                     <a href={{ route('variables_bulk', [
                                         'business_id' => $row->id,

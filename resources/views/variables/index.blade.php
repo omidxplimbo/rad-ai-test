@@ -45,23 +45,20 @@
                                 @endswitch
                             </td>
                             <td>
-                                <div style="display:grid; row-gap: 5px;">
-                                    <button style="padding: 0 10px" type="button" class="btn btn-xs btn-warning"
+                                <div class="grid-module">
+                                    <button type="button" class="btn btn-xs btn-success"
                                         data-toggle="modal" data-target="#example{{ $row->id }}Modal">
-                                        خروجی
+                                        نتیجه عملیات
                                     </button>
-                                    <a style="padding: 0 10px"
-                                        href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'pending']) }}"
+                                    <a  href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'pending']) }}"
                                         type="button" class="btn btn-xs btn-info">
                                         درانتظار
                                     </a>
-                                    <a style="padding: 0 10px"
-                                        href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'ended']) }}"
-                                        type="button" class="btn btn-xs btn-success">
+                                    <a href="{{ route('variables_reset', ['id' => $row->id, 'status' => 'ended']) }}"
+                                        type="button" class="btn btn-xs btn-purple">
                                         موفق
                                     </a>
                                 </div>
-
                                 <div class="modal fade" id="example{{ $row->id }}Modal" tabindex="-1" role="dialog"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog modal-lg" role="document">

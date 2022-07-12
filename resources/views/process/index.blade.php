@@ -19,7 +19,7 @@
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
-                            <td>
+                            <td class="grid-module">
                                 <a href={{ route('process_view', ['id' => $row->id]) }}
                                     class="btn btn-sm btn-success">ویرایش</a>
                             </td>
