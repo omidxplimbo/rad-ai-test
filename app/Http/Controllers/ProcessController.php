@@ -30,7 +30,17 @@ class ProcessController extends Controller
 
     public function index()
     {
-        $rows = Process::orderBy("orders", "asc")->paginate(1000);
+
+        $rows = Process::orderBy("orders", "asc") ;
+
+        if (!empty(request()->get("name"))) {
+            $rows = Process::where("name", "like", "%" . request()->get("name") . "%")
+                ->orWhere("name", "like", request()->get("name") . "%")
+                ->orWhere("name", "like", "%" . request()->get("name"));
+        }
+
+        $rows = $rows->paginate(1000);
+        
         return view("process.index", compact("rows"));
     }
 

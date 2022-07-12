@@ -2,19 +2,11 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_deploy_create') }}" class="btn p-2    btn-purple">ایجاد کسب و کار</a>
-
-        <div class="hero">
-            <h3>جستجو</h3>
-            <form>
-                <div class="form-group">
-                    <label>نام کسب‌وکار </label>
-                    <input type="text" name="name" class="form-control">
-                </div>
-                <button type="submit" class="btn btn-primary">ذخیره</button>
-            </form>
-        </div>
-        
+        <a href="{{ route('business_deploy_create') }}" class="btn p-2 btn-purple">ایجاد کسب و کار</a>
+        @include('layouts.search', [
+            'label' => 'نام کسب‌وکار',
+            'name' => 'name',
+        ])
         <table class="mg-t-40  table">
             <thead>
                 <tr>

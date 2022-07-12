@@ -3,8 +3,12 @@
 
 @section('content')
     <div>
-        <a href="{{ route('process_create') }}"  class="btn p-2  btn-sm btn-purple">ایجاد
+        <a href="{{ route('process_create') }}" class="btn p-2 btn-purple">ایجاد
             پردازش</a>
+        @include('layouts.search', [
+            'label' => 'نام پردازش',
+            'name' => 'name',
+        ])
         <table class="mg-t-40  table">
             <thead>
                 <tr>

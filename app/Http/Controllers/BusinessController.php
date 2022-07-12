@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Business;
+use App\BusinessProcess;
+use App\Process;
 use Illuminate\Http\Request;
 
 class BusinessController extends Controller
@@ -21,7 +23,12 @@ class BusinessController extends Controller
     ];
 
     public function starter(){
-        return view("business.starter");
+        return view("business.starter",[
+            "totalBusinesses" => Business::count(),
+            "totalProcesses" => Process::count(),
+            "totalPendingProcesses" => BusinessProcess::where("status", "pending")->count(),
+            "totalActiveProcesses" => BusinessProcess::where("status", "ended")->count(),
+        ]);
     }
 
     
