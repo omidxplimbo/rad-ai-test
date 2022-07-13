@@ -492,7 +492,10 @@ return [
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
         'parentCode' => 'کد والد برچسب درختی',
         'prepaidPercent' => 'درصد علی‌الحساب',
-        'route' => 'آدرس صفحه'
+        'isSearchable' => 'قابلیت سرچ',
+        'permissionType' => 'نوع دسترسی',
+        'route' => 'آدرس صفحه',
+        'parentBusinessPercent' => 'درصد والد'
     ]
 
 ];

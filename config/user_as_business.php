@@ -14,6 +14,7 @@ return [
     'Core\Packages\invoice\src\controllers\InvoicePackageController@edit',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@close',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@reduce',
+    'Core\Packages\invoice\src\controllers\InvoicePackageController@prepaidSettlement',
 
     'Core\Packages\user\src\controllers\UserPackageController@signature',
     'Core\Packages\ticket\src\controllers\TicketPackageController@multiFactorInvoiceType',
