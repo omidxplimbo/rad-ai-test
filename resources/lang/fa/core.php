@@ -763,6 +763,7 @@ return [
     'justOneSection' => 'برای ایجاد محصول (تعریف روز-سانس)، فقط یک جایگاه میتواند تنظیم شده باشد.',
     'notSectionSize' => 'برای جایگاه های صندلی دار نمی توان از این  سرویس استفاده کرد',
     'notAllowedDate' => 'تاریخ ارسالی در بازه زمانی مجاز نمیباشد',
+    'notFoundServiceSetDate' => 'برای سرویس :serviceName زمان مجاز سرویس ست تنظیم نشده است',
     'notAllowedToSetData' => 'شما دسترسی مجاز برای ثبت اطلاعات را ندارید',
     'pageNotFoundWithUniqueId' => 'صفحه با شناسه یکتا :input برای اپلیکیشن با شناسه :appUniqueId  یافت نشد.',
     'pageNotEnableWithUniqueId' => 'صفحه با شناسه یکتا :input فعال نمی‌باشد.',
