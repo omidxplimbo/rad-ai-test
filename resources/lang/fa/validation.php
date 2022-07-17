@@ -538,7 +538,10 @@ return [
         'isSearchable'=>'قابلیت سرچ',
         'permissionType'=>'نوع دسترسی',
         'route' => 'آدرس صفحه',
-        'parentBusinessPercent' => 'درصد والد'
+        'parentBusinessPercent' => 'درصد والد',
+        'prepaid' => 'علی‌الحساب',
+        'fromDate' => 'از تاریخ',
+        'toDate' => 'تا تاریخ'
     ]
 
 ];
