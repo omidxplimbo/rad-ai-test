@@ -471,9 +471,10 @@ return [
         'callbackUrl' => 'آدرس کال‌بک',
         'dealerVerified' => 'تایید یا عدم تایید دسترسی محصول',
         'billNumbers' => 'شماره فاکتور',
-        'prepayPercent' => 'درصد علی‌الحساب',
+        'prepayPercent' => 'درصد پیش‌پرداخت',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
         'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
+<<<<<<< HEAD
         'prepaid_percent' => 'درصد علی‌الحساب',
         'nickName'=>'نام مستعار',
         'userName'=>'نام کاربری',
@@ -499,6 +500,9 @@ return [
         'registerZoneNumber'=>'شماره حوزه صدور شناسنامه',
         'jobs'=>'مشاغل',
         'jobDescriptions'=>'شرح مشاغل',
+=======
+        'prepaid_percent' => 'درصد پیش‌پرداخت',
+>>>>>>> 60daa9a8b061288fd8d5a1abcbddb981525b6314
         'guildCodes' => 'اصناف',
         'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
         'discountAmount' => 'مقدار تخفیف',
@@ -518,9 +522,9 @@ return [
         'offset' => 'آفست',
         'level' => 'سطح شروع',
         'levelCount' => 'تعداد سطوح خروجی',
-        'prepaidPercent'=>'درصد علی‌الحساب',
         'isSearchable'=>'قابلیت سرچ',
-        'permissionType'=>'نوع دسترسی',
+        'prepaidPercent'=>'درصد پیش‌پرداخت',
+        'permissionType' => 'نوع دسترسی',
         'route' => 'آدرس صفحه',
         'parentBusinessPercent' => 'درصد والد',
         'prepaid' => 'علی‌الحساب',
