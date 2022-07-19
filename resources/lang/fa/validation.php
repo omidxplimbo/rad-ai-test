@@ -525,7 +525,8 @@ return [
         'parentBusinessPercent' => 'درصد والد',
         'prepaid' => 'علی‌الحساب',
         'fromDate' => 'از تاریخ',
-        'toDate' => 'تا تاریخ'
+        'toDate' => 'تا تاریخ',
+        'loginAsUserId' => 'لاگین به عنوان شناسه کاربر'
     ]
 
 ];
