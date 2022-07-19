@@ -29,7 +29,8 @@ class CloneBusinessServices extends command
 //             "parentBusinessId" => '17664',
 //             "serviceEntityId" => '118378',
 //             "archive" => 0,
-//             "update" => 1,
+//             "unArchive" => 1,
+//             "update" => 0,
 //             "error" => 0,
 //         ],[
 //             "subBusinessId" => '17664',
@@ -38,6 +39,7 @@ class CloneBusinessServices extends command
 //             "archive" => 0,
 //             "update" => 1,
 //             "error" => 0,
+//             "unArchive" => 0,
 //         ]]);
 //        $services = json_decode($items, true);
 
@@ -69,11 +71,17 @@ class CloneBusinessServices extends command
             if (!empty($result)){
                 $uniqueId = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
                 $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
-                if ($service->archive) {
+                if (isset($service->archive) && $service->archive) {
                     if (!empty($parentService->result[0]->id)) {
                         $endResult = Fanapium::_()->archive([$parentService->result[0]->id, '_token_' => $result->parent_api_token]);
                     }
-                } else {
+                }elseif(isset($service->unArchive) && $service->unArchive) {
+                    $archived = Fanapium::_()->archivedList(['uniqueIds' =>  [$uniqueId], '_token_' => $result->parent_api_token]);
+                    if (!empty($archived->result[0]->item)){
+                        $endResult = Fanapium::_()->unArchive([$archived->result[0]->item->id, '_token_' => $result->parent_api_token]);
+                    }
+                }
+                else {
                     if (!empty($result->pivot_api_token)) {
                         $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
                         if (!empty($row->result)) {
@@ -90,9 +98,17 @@ class CloneBusinessServices extends command
                                 $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                                 $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                             }
+                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                            $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
+                        } else {
+                            $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
+                            $endResult = ApiRepository::_()->post('/posts', $parentServiceData);
                         }
                     }
                 }
+
+                
+                
             }
 
             if (!empty($endResult))

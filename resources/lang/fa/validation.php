@@ -491,7 +491,15 @@ return [
         'data' => 'دیتا',
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
         'parentCode' => 'کد والد برچسب درختی',
-        'prepaidPercent'=>'درصد پیش‌پرداخت'
+        'prepaidPercent'=>'درصد پیش‌پرداخت',
+        'isSearchable' => 'قابلیت سرچ',
+        'permissionType' => 'نوع دسترسی',
+        'route' => 'آدرس صفحه',
+        'parentBusinessPercent' => 'درصد والد',
+        'prepaid' => 'علی‌الحساب',
+        'fromDate' => 'از تاریخ',
+        'toDate' => 'تا تاریخ',
+        'loginAsUserId' => 'لاگین به عنوان شناسه کاربر'
     ]
 
 ];
