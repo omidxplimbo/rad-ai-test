@@ -662,5 +662,6 @@ return [
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
     'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
-    'userAuthorizeValidate' => 'ارسال همزمان پارامترهای لاگین به عنوان شناسه کاربر و لاگین به عنوان نام کاربری فرزند مقدور نمی‌باشد.'
+    'userAuthorizeValidate' => 'ارسال همزمان پارامترهای لاگین به عنوان شناسه کاربر و لاگین به عنوان نام کاربری فرزند مقدور نمی‌باشد.',
+    'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.'
 ];
