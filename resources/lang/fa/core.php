@@ -661,5 +661,7 @@ return [
     'notPermissionToUpdatePrePercent' => 'شمابه ویرایش درصد علی‌الحساب والد دسترسی ندارید.',
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
-    'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.'
+
+    'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
+    'userAuthorizeValidate' => 'ارسال همزمان پارامترهای لاگین به عنوان شناسه کاربر و لاگین به عنوان نام کاربری فرزند مقدور نمی‌باشد.'
 ];

@@ -307,8 +307,6 @@ return [
         'businessPercent' => 'درصد کسب و کار',
         'merchantPercent' => 'درصد خدمت دهنده',
         'businessTypePercent' => 'درصد سازمان',
-        'longitude' => 'طول جغرافيايي',
-        'latitude' => 'عرض جغرافيايي',
         'businessLevelPercent' => 'درصد فروشنده',
         'contentId' => 'محتوای مرتبط',
         'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
@@ -471,7 +469,7 @@ return [
         'callbackUrl' => 'آدرس کال‌بک',
         'dealerVerified' => 'تایید یا عدم تایید دسترسی محصول',
         'billNumbers' => 'شماره فاکتور',
-        'prepayPercent' => 'درصد علی‌الحساب',
+        'prepayPercent' => 'درصد پیش‌پرداخت',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
         'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
         'prepaid_percent' => 'درصد علی‌الحساب',
@@ -518,8 +516,6 @@ return [
         'offset' => 'آفست',
         'level' => 'سطح شروع',
         'levelCount' => 'تعداد سطوح خروجی',
-        'prepaidPercent' => 'درصد علی‌الحساب',
-        'route' => 'آدرس صفحه',
         'discountPercentageFrom' => 'حد پایین درصد کد‌تخفیف',
         'discountPercentageTo' => 'حد بالای درصد کدتخفیف',
         'callerId' => 'شناسه صادر‌کننده',
@@ -535,13 +531,15 @@ return [
         'limitedConsumerId' => 'شناسه کاربر مصرف‌کننده',
         'minInvoiceItemCount' => 'حداقل تعداد بندهای فاکتور',
         'minInvoiceAmount' => 'حداقل مبلغ فاکتور',
-        'isSearchable'=>'قابلیت سرچ',
-        'permissionType'=>'نوع دسترسی',
+        'isSearchable' => 'قابلیت سرچ',
+        'permissionType' => 'نوع دسترسی',
+        'prepaidPercent' => 'درصد پیش‌پرداخت',
         'route' => 'آدرس صفحه',
         'parentBusinessPercent' => 'درصد والد',
         'prepaid' => 'علی‌الحساب',
         'fromDate' => 'از تاریخ',
-        'toDate' => 'تا تاریخ'
+        'toDate' => 'تا تاریخ',
+        'loginAsUserId' => 'لاگین به عنوان شناسه کاربر'
     ]
 
 ];
