@@ -117,11 +117,11 @@ class ServiceRepair extends Command
             // ['name' => 'سالن منیرا بیوتی', 'bizId' => '1362905', 'serviceSetContentId' => '4301902', 'clientId' => '22875121b0836496a894aa155d725a26c', 'apiToken' => '3c94e7faded8400ba2676720a4dae093'],
             // ['name' => 'سالن مریم ', 'bizId' => '1365185', 'serviceSetContentId' => '4344134', 'clientId' => '22883933w07e440f6a6899ad547842fa5', 'apiToken' => '1152a9e95d6d4897831a7523c0abced1'],
             // ['name' => 'سالن گلاریس ', 'bizId' => '1365179', 'serviceSetContentId' => '4301634', 'clientId' => '22883744i794b4ecb8c011bb97978e6d1', 'apiToken' => '4f99d471b611421e9ae08f3d4568271b'],
-            // ['name' => 'سالن لوندر ', 'bizId' => '1365651', 'serviceSetContentId' => '4002568', 'clientId' => '22892675i8f614481beec80d1833f9eee', 'apiToken' => '0b039a15bca2482eb2d2a9e7dd17588f'],
+            ['name' => 'سالن لوندر ', 'bizId' => '1365651', 'serviceSetContentId' => '4002568', 'clientId' => '22892675i8f614481beec80d1833f9eee', 'apiToken' => '0b039a15bca2482eb2d2a9e7dd17588f'],
             // ['name' => 'سالن بانوی طوس', 'bizId' => '1365644', 'serviceSetContentId' => '3967773', 'clientId' => '22891150ld8fc4d7d85cca25ce5918377', 'apiToken' => '7051f262b3a74f1ea7d138770bbc2ecf'],
             // ['name' => 'سالن آوینا  ', 'bizId' => '1352439', 'serviceSetContentId' => '4078200', 'clientId' => '22834876q307549cd9557441aeccfb3e2', 'apiToken' => 'b477eba606fa4a16aaf762365efb6fd5'],
             // ['name' => 'سالن  فشیال آزاده2', 'bizId' => '1352427', 'serviceSetContentId' => '4066547', 'clientId' => '22833892e51cd44a08cce9631e2756ea5', 'apiToken' => '66d7e2f6d4cd44739bffc3aa7d484b1c'],
-            // ['name' => 'سالن مانو لی لی', 'bizId' => '1352423', 'serviceSetContentId' => '4007060', 'clientId' => '22833353q3527407caa2d5f7a87e244e2', 'apiToken' => 'cade808dc8c34f1ca5561b3b56fca1e9'],
+            ['name' => 'سالن مانو لی لی', 'bizId' => '1352423', 'serviceSetContentId' => '4007060', 'clientId' => '22833353q3527407caa2d5f7a87e244e2', 'apiToken' => 'cade808dc8c34f1ca5561b3b56fca1e9'],
             // ['name' => 'سالن سیب ', 'bizId' => '1349686', 'serviceSetContentId' => '3976748', 'clientId' => ' 22825129u3ce34cacaef99a0135b60aa0', 'apiToken' => '01ae00aad25f4e84a65ad8915f9709ed'],
             // ['name' => 'سالن سیما ', 'bizId' => '1352425', 'serviceSetContentId' => '4062822', 'clientId' => '22833679t974f45d5a9aef16c6ec9613c', 'apiToken' => '1f36b2c14c8e412688d2b79e296e6f9b'],
             // ['name' => 'سالن سعاده ', 'bizId' => '1346068', 'serviceSetContentId' => '4078282', 'clientId' => '22814953g39f4446fba598ac9170383f6', 'apiToken' => 'f9ef4f09d06c4c389a9869ad0ff1047d'],
@@ -139,7 +139,7 @@ class ServiceRepair extends Command
             // ['name' => 'سالن هنگامه', 'bizId' => '1365987', 'serviceSetContentId' => '4791685', 'clientId' => '22932819s75cd4653bce00f8d664ba138', 'apiToken' => '70a2e3b507ed4514a81e799fabcc7b5a'],
             // ['name' => 'سالن آلاله', 'bizId' => '1443740', 'serviceSetContentId' => '5381245', 'clientId' => ' 23262052z4bfe4d3bbfe24f4fe343dffb', 'apiToken' => '57e35429d8234b3b8b7145e5889fa1e7'],
             // ['name' => 'سالن نیکادل', 'bizId' => '1451808', 'serviceSetContentId' => '5567253', 'clientId' => '23326316af85c41bd8543f16a5d60361c', 'apiToken' => '3737ec1360c841028a18c4398440a6e1'],
-            // ['name' => 'سالن مینیاتور', 'bizId' => '1464167', 'serviceSetContentId' => '5569850', 'clientId' => '23360928x018746839411f7b84c92b837', 'apiToken' => '2506eed118f04fd69a296e6a1f7afde3'],
+            ['name' => 'سالن مینیاتور', 'bizId' => '1464167', 'serviceSetContentId' => '5569850', 'clientId' => '23360928x018746839411f7b84c92b837', 'apiToken' => '2506eed118f04fd69a296e6a1f7afde3'],
             // ['name' => 'سالن ماهک', 'bizId' => '1467647', 'serviceSetContentId' => '5570619', 'clientId' => '23370803z5a694235952193ceb596a25c', 'apiToken' => '9c38be7003424c95b193c24492682ce1'],
             // ['name' => 'سالن گیتی احمدی', 'bizId' => '1467659', 'serviceSetContentId' => '5598560', 'clientId' => '23372184f66db4385980769f8d6a0a9fc', 'apiToken' => 'a7098fc7064e42949e7ec5a47ca5733b'],
             // ['name' => 'سالن فیروزه صابونی', 'bizId' => '1423001', 'serviceSetContentId' => '5261516', 'clientId' => '23167286s4ad348739b91c68a1510bc94', 'apiToken' => '56bf9925700f426a8ad947fbf9a6f56f'],
@@ -148,7 +148,7 @@ class ServiceRepair extends Command
             // ['name' => 'سالن فرشته شایسته', 'bizId' => '1477811', 'serviceSetContentId' => '5146957', 'clientId' => '23413910pccbe484c9b209f6896ebb134', 'apiToken' => 'a6558acfa93045d2a74e52978329bc47'],
             // ['name' => 'سالن نسیم', 'bizId' => '1480466', 'serviceSetContentId' => '5146667', 'clientId' => '23423997r6480470099ca47bc000ff2e2', 'apiToken' => '40f0a4ad0cde4735ab2c7399656c6332'],
             // ['name' => 'سالن مهناز بهمنی', 'bizId' => '1493990', 'serviceSetContentId' => '5608969', 'clientId' => '23463130s19764b77905c270f6c6675c1', 'apiToken' => '7b7dbc734d30457d955d93cf6845bc09'],
-            // ['name' => 'سالن نایس', 'bizId' => '1520857', 'serviceSetContentId' => '5600193', 'clientId' => '23544501l4503497da28436cb52aa754e', 'apiToken' => 'b8ff604e4ec54f6cad04856541c5914d'],
+            ['name' => 'سالن نایس', 'bizId' => '1520857', 'serviceSetContentId' => '5600193', 'clientId' => '23544501l4503497da28436cb52aa754e', 'apiToken' => 'b8ff604e4ec54f6cad04856541c5914d'],
             // ['name' => 'سالن ثنا', 'bizId' => '1520842', 'serviceSetContentId' => '5667163', 'clientId' => '23543299d172f4b5dbcf407c299b6ffaf', 'apiToken' => '7586ee6d9b5146bcb052c9c2dd40f61f']
         ];
 
@@ -162,7 +162,7 @@ class ServiceRepair extends Command
 
         $business = (object) $business;
 
-        for ($i = 0; $i <= 50; $i += 50) {
+        for ($i = 0; $i <= 100; $i += 50) {
 
             $curl = curl_init();
             curl_setopt_array($curl, array(
@@ -218,6 +218,7 @@ class ServiceRepair extends Command
 
         $serviceData = [
             "name" => $service->name,
+            "agentId" => $service->metadata->agentId ?? "",
             "location" => $service->metadata->location,
             "description" => $service->data,
             "condition" => $service->metadata->condition,
