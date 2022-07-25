@@ -1703,7 +1703,9 @@ return [
                 'page_publish' => 'انتشار صفحه برای یک اپلیکیشن',
                 'page_unpublish' => 'عدم انتشار صفحه برای یک اپلیکیشن',
                 'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان',
-                'ticket_manage_update' => 'ویرایش مدیریتی بلیت'
+                'ticket_manage_update' => 'ویرایش مدیریتی بلیت',
+                'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
+                'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار'
             ]
         ]
     ]
