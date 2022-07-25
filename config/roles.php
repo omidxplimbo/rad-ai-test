@@ -1445,7 +1445,7 @@ return [
                 'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
                 'service_market_edit' => 'دریافت تکی سرویس‌های مارکت والد',
                 'service_market_update' => 'ویرایش سرویس مارکت توسط والد',
-                'service_agent_list' => 'لیست سرویس های اترزی نماینده (agent)',
+                'service_agent_list' => 'لیست سرویس های اترزی نماینده',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
