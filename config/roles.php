@@ -96,6 +96,7 @@ return [
             'variables_update',
             'variables_argument',
             'variables_delete',
+            'variables_reset',
             'variables_create',
             'variables_index',
             'process_update',
@@ -784,7 +785,12 @@ return [
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@clientList',
             'sub_business_client_lists',
             'sub_business_client_store',
-            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@client'
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@client',
+            'ticket_manage_update',
+            'Core\Packages\invoice\src\controllers\InvoicePackageController@manageClose',
+            'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
+            'invoices_manage_close',
+            'invoices_manage_cancel'
         ],
         'translate' => [
             'pages' => [
@@ -1704,7 +1710,8 @@ return [
                 'page_unpublish' => 'عدم انتشار صفحه برای یک اپلیکیشن',
                 'voucher_manage_lists' => 'لیست کدتخفیف',
                 'voucher_manage_store' => 'ذخیره کدتخفیف',
-                'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان'
+                'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان',
+                'ticket_manage_update' => 'ویرایش مدیریتی بلیت'
             ]
         ]
     ]
