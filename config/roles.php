@@ -96,6 +96,7 @@ return [
             'variables_update',
             'variables_argument',
             'variables_delete',
+            'variables_reset',
             'variables_create',
             'variables_index',
             'process_update',
