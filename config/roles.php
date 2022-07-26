@@ -1450,7 +1450,7 @@ return [
                 'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
                 'service_market_edit' => 'دریافت تکی سرویس‌های مارکت والد',
                 'service_market_update' => 'ویرایش سرویس مارکت توسط والد',
-                'service_agent_list' => 'لیست سرویس های اترزی نماینده (agent)',
+                'service_agent_list' => 'لیست سرویس های اترزی نماینده',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1711,7 +1711,9 @@ return [
                 'voucher_manage_lists' => 'لیست کدتخفیف',
                 'voucher_manage_store' => 'ذخیره کدتخفیف',
                 'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان',
-                'ticket_manage_update' => 'ویرایش مدیریتی بلیت'
+                'ticket_manage_update' => 'ویرایش مدیریتی بلیت',
+                'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
+                'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار'
             ]
         ]
     ]

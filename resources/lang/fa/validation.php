@@ -501,6 +501,8 @@ return [
         'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
         'discountAmount' => 'مقدار تخفیف',
         'score' => 'امتیاز',
+        'serviceSetOffDates' => 'تاریخ‌های تعطیل سرویس ست',
+        'serviceSetOffDays' => 'روزهای تعطیل سرویس ست',
         'serviceSetFromDate' => 'زمان مجاز سرویس ست از تاریخ',
         'serviceSetToDate' => 'زمان مجاز سرویس ست تا تاریخ',
         'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
@@ -539,7 +541,9 @@ return [
         'prepaid' => 'علی‌الحساب',
         'fromDate' => 'از تاریخ',
         'toDate' => 'تا تاریخ',
-        'loginAsUserId' => 'لاگین به عنوان شناسه کاربر'
+        'loginAsUserId' => 'لاگین به عنوان شناسه کاربر',
+        'offDays' => 'روزهای تعطیل',
+        'offDates' => 'تاریخ‌های تعطیل'
     ]
 
 ];
