@@ -1705,7 +1705,12 @@ return [
                 'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان',
                 'ticket_manage_update' => 'ویرایش مدیریتی بلیت',
                 'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
-                'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار'
+                'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار',
+                'ai_advance_search' => 'جستجوی هوشمند پیشرفته',
+                'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
+                'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
+                'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
+                'ai-service' => 'هوش‌مصنوعی'
             ]
         ]
     ]
