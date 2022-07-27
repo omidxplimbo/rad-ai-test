@@ -80,7 +80,7 @@ return [
     'itemArray' => 'لطفا :input را به صورت آرایه وارد نمایید.',
     'itemNotValid' => ':input ارسال شده نامعتبر است.',
     'notValidType' => 'نوع انتخاب شده صحیح نمی‌باشد.',
-    'invalidSignature' => 'الگوی اختصاصی معتبر نمی‌باشد.',
+    'invalidSignature' => 'امضای دیجیتال معتبر نمی‌باشد.',
 
     'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
     'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
