@@ -1164,6 +1164,7 @@ return [
                 'v2_service_edit' => 'نمایش فرم ویرایش سرویس‌',
                 'service_update' => 'ویرایش سرویس',
                 'v2_service_update' => 'ویرایش سرویس',
+                'service_update_manage' => 'ویرایش سرویس مدیریتی',
                 'service_enable' => 'فعال کردن سرویس',
                 'v2_service_enable' => 'فعال کردن سرویس',
                 'service_disable' => 'غیرفعال کردن سرویس',
