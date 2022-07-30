@@ -1294,7 +1294,7 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
-                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
+//                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
 
