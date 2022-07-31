@@ -8,7 +8,7 @@
 
             <div style="display: flex;  margin-top: 30px;" >
 
-                <input class="form-control" placeholder="از شمار پردازش" name="formProcess" />
+                <input class="form-control" placeholder="از شمار پردازش" name="fromProcess" />
                 <input class="form-control" placeholder="تا شمار پردازش" name="toProcess" />
 
             </div>
