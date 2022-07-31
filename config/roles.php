@@ -93,6 +93,7 @@ return [
             'variables_store',
             'variables_view',
             'variables_bulk',
+            'variables_bulk_update',
             'variables_update',
             'variables_argument',
             'variables_delete',
