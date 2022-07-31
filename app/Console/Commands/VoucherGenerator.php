@@ -42,7 +42,7 @@ class VoucherGenerator extends Command
     public function handle()
     {
         $businesses = [
-            ['name' => 'سالن طره', 'bizId' => '1224509', 'serviceSetContentId' => '3478243', 'clientId' => '22270168f158c4f3e95610816a49b7e02', 'apiToken' => '4f450d6224f4420daedd8d2887415568'],
+            ['name' => 'کیوسی', 'bizId' => '8131',  'clientId' => '17959574q2f0347718971594ccd86f3f4', 'apiToken' => '0be610219c7841ee8864d943318ebd4b'],
         ];
 
         foreach ($businesses as $business) {
@@ -117,7 +117,7 @@ class VoucherGenerator extends Command
 
             if (!empty($createdVoucher->result)) {
 
-                echo  "\t" . $code . " : " . $createdVoucher->result->id . "Generated \n";
+                echo  "\t" . $code . " : " . $createdVoucher->result[0]->id . " Generated \n";
             }
         }
     }
