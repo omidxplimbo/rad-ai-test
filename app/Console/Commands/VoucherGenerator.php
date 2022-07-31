@@ -42,7 +42,10 @@ class VoucherGenerator extends Command
     public function handle()
     {
         $businesses = [
-            ['name' => 'کیوسی', 'bizId' => '8131',  'clientId' => '17959574q2f0347718971594ccd86f3f4', 'apiToken' => '0be610219c7841ee8864d943318ebd4b'],
+            [
+                'clientId' => '17959574q2f0347718971594ccd86f3f4', 
+                'apiToken' => '0be610219c7841ee8864d943318ebd4b'
+            ],
         ];
 
         foreach ($businesses as $business) {
@@ -57,13 +60,19 @@ class VoucherGenerator extends Command
 
         $business = (object) $business;
 
+        $getBusiness = \DB::table("pivot_businesses")
+            ->select("sub_businesses.business_id as bizId")
+            ->join("sub_businesses", "sub_businesses.id", "pivot_businesses.sub_business_id")
+            ->where("api_token", $business->apiToken)->first();
+
+
         $voucherCodes = [
-            "sandaly-marjan-" . $this->voucherSuffix . "-" . $business->bizId,
-            "sandaly-saba-" . $this->voucherSuffix  . "-" . $business->bizId,
-            "sandaly-milad-" . $this->voucherSuffix  . "-" . $business->bizId,
+            "sandaly-marjan-" . $this->voucherSuffix . "-" . $getBusiness->bizId,
+            "sandaly-saba-" . $this->voucherSuffix  . "-" . $getBusiness->bizId,
+            "sandaly-milad-" . $this->voucherSuffix  . "-" . $getBusiness->bizId,
         ];
 
-        echo "Generating Voucher Business : " . $business->bizId . "\n";
+        echo "Generating Voucher Business : " . $getBusiness->bizId . "\n";
 
         foreach ($voucherCodes as $code) {
 
@@ -77,7 +86,7 @@ class VoucherGenerator extends Command
                 "guildCode" =>  "TOURISM_GUILD",
                 "count" =>  1,
                 "voucherType" =>  "percent",
-                "discountPercentage" =>  "20",
+                "discountPercentage" =>  $this->voucherSuffix,
                 "amount" =>  "1000000000000000",
                 "expireDate" =>  "1403/12/30",
                 "description" =>  "کد تخفیف برای بلاگر " . $explodeVoucher[1] . "",
