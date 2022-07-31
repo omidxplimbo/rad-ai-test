@@ -172,13 +172,9 @@ class VariableController extends Controller
 
         if (!empty(request("fromProcess")) && !empty(request("toProcess"))) {
 
-            $items = BusinessProcess::where('id', ">=",  (int) request("fromProcess"))
-                ->where('id', "<=",  (int) request("toProcess"))
-                ->count();
-
-
-            $items->update(["status" => $status]);
-        
+            BusinessProcess::where("orders", ">=", request("fromProcess"))
+                ->where("orders", "<=", request("toProcess"))
+                ->update(["status" => $status]);
         }
 
 
