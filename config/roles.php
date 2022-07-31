@@ -1721,7 +1721,11 @@ return [
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
-                'ai-service' => 'هوش‌مصنوعی'
+                'ai-service' => 'هوش‌مصنوعی',
+                'bundle_store'=> 'ذخیره تخفیف گروهی',
+                'bundle_update'=> 'ویرایش تخفیف گروهی',
+                'bundle_edit'=> 'نمایش تخفیف گروهی',
+                'bundle_list'=> 'لیست تخفیف گروهی'
             ]
         ]
     ]
