@@ -43,36 +43,39 @@ class VoucherGenerator extends Command
     {
         $businesses = [
             [
-                'clientId' => '17959574q2f0347718971594ccd86f3f4', 
+                'clientId' => '17959574q2f0347718971594ccd86f3f4',
                 'apiToken' => '0be610219c7841ee8864d943318ebd4b'
             ],
         ];
 
         foreach ($businesses as $business) {
 
-            $this->voucherGeneratorPerBusiness($business);
+            $getBusiness =  $this->getBusinessData($business["apiToken"]);
+
+            if ($getBusiness->hasError) {
+
+                echo $business["apiToken"] . "Not Found" ;
+
+                continue;
+            }
+
+            $this->voucherGeneratorPerBusiness($business,  $getBusiness->result->id);
         }
     }
 
 
-    public function voucherGeneratorPerBusiness($business)
+    public function voucherGeneratorPerBusiness($business,$businessId)
     {
 
         $business = (object) $business;
 
-        $getBusiness = \DB::table("pivot_businesses")
-            ->select("sub_businesses.business_id as bizId")
-            ->join("sub_businesses", "sub_businesses.id", "pivot_businesses.sub_business_id")
-            ->where("api_token", $business->apiToken)->first();
-
-
         $voucherCodes = [
-            "sandaly-marjan-" . $this->voucherSuffix . "-" . $getBusiness->bizId,
-            "sandaly-saba-" . $this->voucherSuffix  . "-" . $getBusiness->bizId,
-            "sandaly-milad-" . $this->voucherSuffix  . "-" . $getBusiness->bizId,
+            "sandaly-marjan-" . $this->voucherSuffix . "-" . $businessId,
+            "sandaly-saba-" . $this->voucherSuffix  . "-" . $businessId,
+            "sandaly-milad-" . $this->voucherSuffix  . "-" . $businessId,
         ];
 
-        echo "Generating Voucher Business : " . $getBusiness->bizId . "\n";
+        echo "Generating Voucher Business : " . $businessId . "\n";
 
         foreach ($voucherCodes as $code) {
 
@@ -103,7 +106,7 @@ class VoucherGenerator extends Command
             ];
 
             curl_setopt_array($curl, array(
-                CURLOPT_URL => 'https://rad-sandbox.pod.ir/api/cms/vouchers',
+                CURLOPT_URL => 'https://rad-services.pod.ir/api/cms/vouchers',
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
                 CURLOPT_MAXREDIRS => 10,
@@ -124,10 +127,34 @@ class VoucherGenerator extends Command
 
             $createdVoucher  = json_decode($response);
 
+
             if (!empty($createdVoucher->result)) {
 
                 echo  "\t" . $code . " : " . $createdVoucher->result[0]->id . " Generated \n";
             }
         }
+    }
+
+    public function getBusinessData($apiToken)
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => 'https://api.pod.ir/srv/core/nzh/biz/getBusiness/',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'GET',
+            CURLOPT_HTTPHEADER => array(
+                'accept: application/json',
+                '_token_: ' . $apiToken,
+                '_token_issuer_: 1'
+            ),
+        ));
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response);
     }
 }
