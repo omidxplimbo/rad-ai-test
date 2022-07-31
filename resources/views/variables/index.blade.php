@@ -5,11 +5,21 @@
             "status" => "ended"
         ])}}">
 
-            <button type="submit" class="btn btn-xs btn-success">موفق کردن دسته‌ای</button>
 
-            <div style="display: block; margin-top: 30px;">
+            <div style="display: flex;  margin-top: 30px;" >
+
+                <input class="form-control" placeholder="از شمار پردازش" name="formProcess" />
+                <input class="form-control" placeholder="تا شمار پردازش" name="toProcess" />
+
+            </div>
+
+            <div style="display: block; margin-bottom: 30px;margin-top: 30px;">
                 <input type="checkbox" id="select-all" style="margin-left: 5px" /> انتخاب همه
             </div>
+
+
+            <button type="submit" class="btn btn-xs btn-success">موفق کردن دسته‌ای</button>
+
 
             <table class="mg-t-40  table">
                 <thead>

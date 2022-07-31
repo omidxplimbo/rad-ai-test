@@ -170,6 +170,14 @@ class VariableController extends Controller
             BusinessProcess::whereIn("id", request("items"))->update(["status" => $status]);
         }
 
+        if (!empty(request("formProcess")) && !empty(request("toProcess"))) {
+
+            BusinessProcess::where("id", ">=", request("formProcess"))
+                ->where("id", "<=", request("toProcess"))
+                ->update(["status" => $status]);
+        }
+
+
         return redirect()->route("variables_index");
     }
 }
