@@ -2,9 +2,10 @@
 
 return [
 
+
     /*
-       * ---------------------------------------------GLOBAL---------------------------------------------
-       */
+     * ---------------------------------------------GLOBAL---------------------------------------------
+     */
     'ssoNotFound' => 'شناسه کاربر یافت نشد',
 
     'tagsArray' => ' تگ می بایست به صورت آرایه باشد',
@@ -79,7 +80,7 @@ return [
     'itemArray' => 'لطفا :input را به صورت آرایه وارد نمایید.',
     'itemNotValid' => ':input ارسال شده نامعتبر است.',
     'notValidType' => 'نوع انتخاب شده صحیح نمی‌باشد.',
-    'invalidSignature' => 'الگوی اختصاصی معتبر نمی‌باشد.',
+    'invalidSignature' => 'امضای دیجیتال معتبر نمی‌باشد.',
 
     'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
     'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
@@ -94,7 +95,7 @@ return [
     'fieldCodeValueNotMatch' => 'مقدار وارد شده برای فیلد :fieldCode با کد فیلد :fieldTitle صحیح نیست',
     'fieldValueNotFound' => ' شناسه :fieldValue یافت نشد',
     'fieldsNotHave' => 'هیچ فیلدی برای نوع محتوای مذکور تعریف نشده است.',
-    'fieldInvalid' => 'فیلد :fieldCodeمعتبر نمی باشد',
+    'fieldInvalid' => 'فیلد :codeمعتبر نمی باشد',
     'fieldCodeBeArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCodeNotArray' => 'مقدار فیلد :fieldTitle باید آرایه باشد. کد فیلد: :fieldCode ',
     'fieldCountMin' => 'حداقل تعداد مقادیر :fieldTitle باید :count تا باشد',
@@ -177,19 +178,48 @@ return [
     'contentTypeHaveDraft' => 'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
 
 
+    'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
+
+    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+
+    /*
+       * ---------------------------------------------CONTENT---------------------------------------------
+       */
+    'entityIdNotEnable' => 'شناسه موجودیت  :entityId در حالت منتشر شده است',
+
+    'codeNotRelated' => 'فیلد :code نمیتواند جز فیلد های مرتبط مربوط به این نوع :type باشد.',
+
+    'relatedContentNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+    'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+
+    'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
+
+    'contentIsGuestStore' => 'امکان ذخیره محتوای مهمان (isGuest: True) با استفاده از این سرویس وجود ندارد. برای ایجاد این نوع از محتوا، از سرویس مختص ایجاد محتوای مهمان استفاده نمایید.',
+    'contentIsGuest' => 'امکان :text وجود ندارد.',
+    'contentNotGuest' => 'نوع محتوای ارسالی باید از نوع Guest یا مهمان باشد.',
+
+    /*
+    * ---------------------------------------------CONTENT TYPES---------------------------------------------
+    */
+
+    'contentIsNotPossible' => 'امکان :service وجود ندارد.',
+
+
     'productTypeUsed' => 'از این نوع محصول در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
     'productTypeUsed2' => 'برای نوع محصول :postId چندین محصول ثبت شده است',
 
 
     'postIdNotContentType' => 'پست :postId مربوط به نوع محتوا نمی باشد',
 
-    'contentIsNotPossible' => 'امکان :service وجود ندارد.',
-
-
     'productCustomNotRegister' => 'نوع محصول سفارشی نمی توان ثبت کرد',
 
     'productNotPublic' => 'امکان عمومی کردن محصول وجود ندارد',
 
+    'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
+
+    /*
+              * ---------------------------------------------CONTENT TYPES---------------------------------------------
+              */
     'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
 
     'requireFieldNotOptional' => 'فیلد اجباری پیش‌فرض را نمی توان اختیاری کرد.',
@@ -210,7 +240,9 @@ return [
 
     'igNotChange' => 'به دلیل وجود محصول با فیلد غیر مشترک، امکان تغییر نسخه قالب مشخصه محصول (ig) وجود ندارد.',
 
+
     'isPublicIsGuest' => 'نوع محتوا در عین واحد نمی‌تواند حالت عمومی (public) و مهمان (guest) باشد.',
+
 
     /*
               * ---------------------------------------------CONTENT TYPES---------------------------------------------
@@ -271,6 +303,111 @@ return [
     'voucherValidate' => 'شناسه کد تخفیف صحیح نمی‌باشد.',
     'voucherBlackListValidate' => 'محصول با شناسه :productId در لیست کدتخفیف قرار دارد.',
 
+
+    /*
+          * ---------------------------------------------service---------------------------------------------
+          */
+    'notPossibleToSearch-1' => ' امکان جستجو همزمان روی کد و نام تگ تری وجود ندارد ',
+    'notPossibleToSearch-2' => ' امکان جستجو همزمان روی کلمه کلیدی و نام وجود ندارد ',
+    'notPossibleToSearch-3' => ' امکان جستجو همزمان روی کلمه کلیدی و وضعیت سرویس وجود ندارد ',
+    'notPossibleToSearch-4' => ' امکان فیلتر هم‌زمان عبارت کلیدی، شناسه کسب‌وکار خدمت‌دهنده و وضعیت سرویس وجود ندارد ',
+    'notPossibleToSearch-5' => ' امکان جستجو همزمان روی شناسه و نام تگ تری وجود ندارد ',
+    'notPossibleToSearch-6' => ' امکان جستجو همزمان روی کلمه کلیدی و شناسه کسب و کار خدمت‌دهنده وجود ندارد ',
+    'serviceNotFound' => ' سرویس یافت نشد ',
+    'serviceNotActive' => ' سرویس فعال نمیباشد ',
+    'PercentageSharing' => ' درصد تسهیم باید ۱۰۰ باشد ',
+    'businessOwnerCannotBeDuplicated' => ' مالک کسب و کار نمی تواند تکراری باشد ',
+    'RefundPercentageCannotBeMoreThan100' => ' درصد استرداد نباید بیشتر از ۱۰۰ باشد ',
+    'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
+    'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
+    'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
+
+
+    /*
+            * ---------------------------------------------product start---------------------------------------------
+           */
+    'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
+    'cannotLoadIg' => 'عدم امکان دریافت قالب مشخصه :igCode',
+    'relatedPostIdIsNotValid' => "شناسه محتوای مرتبط صحیح نمی باشد",
+    'relatedProductIdIsNotValid' => "شناسه محصول مرتبط صحیح نمی باشد",
+    'relatedPostFormatIsNotValid' => "ساختار محتوای مرتبط معتبر نمی باشد",
+    'relatedProductFormatIsNotValid' => "ساختار محصول مرتبط معتبر نمی باشد",
+
+    'priceFieldMostBeNumeric' => "فیلدِ قیمت از باید بصورت عدد وارد شود",
+    'priceToFieldMostBeNumeric' => "فیلدِ قیمت تا باید بصورت عدد وارد شود",
+    'priceFromFieldMostBeNumeric' => "فیلد قیمت از نباید بزرگتر از فیلد قیمت تا باشد",
+    'priceFromAndPriceToFieldValidate' => "فیلد قیمت تا نباید کوچکتر از فیلد قیمت از باشد",
+
+    'fieldValueIsNotValid' => "مقدار وارد شده برای فیلد :fieldTitle با کد :filedCode صحیح نمی باشد",
+    'fieldValueIsNotValidWithValue' => "محتوای ':fieldValue' که برای فیلدِِ ':fieldTitle' با شناسه‌ی ':filedCode'وارد شده معتبر نیست",
+
+    'businessNotAllowedToCreateProduct' => 'کسب و کار دسترسی ایجاد محصول ندارد.',
+    'businessNotAllowedToUpdateProduct' => 'کسب و کار دسترسی ویرایش محصول ندارد.',
+    'userNotAllowedToUpdateProduct' => 'کاربر اجازه تغییر وضعیت ویرایش محصول را ندارد.',
+    'businessNotAllowedToArchiveProduct' => 'کسب و کار دسترسی آرشیو محصول ندارد.',
+    'businessNotAllowedToUnArchiveProduct' => 'کسب و کار دسترسی بازگردانی محصول ندارد.',
+    'businessNotAllowedToUpdateSubProduct' => 'کسب و کار دسترسی ویرایش زیر محصول ندارد.',
+    'businessNotAllowedToPublishProduct' => 'کسب و کار دسترسی انتشار محصول ندارد.',
+    'youNotAllowedToThisProduct' => "شما به این محصول دسترسی ندارید.",
+    'youNotAllowedToThisProductEntityId' => "کاربر اجازه ویرایش محصول با شناسه :entityId را ندارد.",
+    'productStructureIsNotValid' => "ساختار محصول صحیح نمی باشد.",
+    'cannotCreateSubProductForThisProduct' => "این محصول امکان ایجاد زیر محصول ندارد.",
+    'codeFieldMostBeArray' => " فیلدِ کد می بایست به صورت آرایه باشد",
+    'tagFieldMostBeArray' => " تگ می بایست به صورت آرایه باشد",
+    'guildFieldMostBeArray' => "کد صنف باید به صورت آرایه باشد",
+    'tagTreesFieldMostBeArray' => "نام تگ های درختی باید به صورت آرایه باشد",
+    'tagTreeCodesFieldMostBeArray' => "کد تگ های درختی باید به صورت آرایه باشد",
+    'entityIdFieldMostBeArray' => " شناسه موجودیت باید به صورت آرایه باشد",
+    'thisProductTypeIsNotExists' => 'نوع محصول :uniqueId وجود ندارد.',
+    'thisContentTypeIsNotProductType' => 'نوع کانتنت تایپ :uniqueId محصول نمی باشد.',
+    'providerIsNotActive' => 'خدمت دهنده فعال نمی باشد.',
+    'noInfoForThisUniqueId' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد.',
+    'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
+    'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
+    'productIsNotActive' => "محصول فعال نمی باشد.",
+    'productUniqueIdError' => "محصول از نوع :uniqueId نمی باشد.",
+    'youAreNotProvider' => "ایجاد، ویرایش و دریافت لیست محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
+    'entityIdIsNotProduct' => "شناسه وارد شده از نوع محصول نمی باشد.",
+    'entityIdIsNotProductWithId' => "پست :id مربوط به محصول نمی باشد",
+    'productArchiveNotPossibleForContentType' => 'امکان آرشیو وجود ندارد زیرا نوع محصول :uniqueId آرشیو شده است',
+    'productAtLeastFieldError' => "کاربر گرامی، علاوه بر فیلدهای تعداد موجودی، قیمت، نام و توضیحات محصول، ورود اطلاعات حداقل یکی از فیلدهای دیگر الزامی است.",
+    'productAtLeastHomatFieldError' => "کاربر گرامی، علاوه بر فیلدِهای تعداد موجودی، قیمت، نام و توضیحات محصول، حداقل یک فیلدِ از مشخصه های (هومتی) محصول باید به نوع محصول اضافه و مقداردهی شود.",
+    'fieldIsNotInProductType' => "فیلدی با کد :fieldCode در نوع محصول یافت نشد.",
+    'fieldIsCommonCantChange' => "فیلدِ :fieldCode مشترک می باشد و امکان تغییر آن در زیر محصول وجود ندارد.",
+    'unlimitedProductError' => "محصول نامحدود نمی تواند موجودی محدود داشته باشد.",
+    'fieldValueMostBeArray' => "مقدار فیلدِ :fieldTitle با کد :codeMsg باید از نوع آرایه باشد.",
+    'fieldValueMostNotBeArray' => "مقدار فیلدِ :fieldTitle با کد :codeMsg نمی تواند از نوع آرایه باشد.",
+    'productFieldMultiValueMinError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند کمتر از :fieldMultiValueMin باشد.",
+    'productFieldMultiValueMaxError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند بیشتر از :fieldMultiValueMax باشد.",
+    'productFieldSizeLimitError' => "مقدار فیلدِ :fieldTitle با کد :fieldCode باید کمتر از :limit بایت باشد.",
+    'productDiscountFieldRangeError' => "فیلدِ تخفیف باید بین ۰ تا ۱۰۰ باشد.",
+    'productTagTreeIsNotValid' => "تگ تری نوع محصول صحیح نمی باشد.",
+    'productHomatIgsInvalid' => "شناسه طبقه بندی اشتباه است.",
+    'productHasNoSubProduct' => "این محصول زیر محصول ندارد.",
+    'productEntityIdInvalid' => "شناسه وارد شده صحیح نمی باشد.",
+    'userIsNotProvider' => "کاربر خدمت دهنده نیست.",
+    'productGroupInvalid' => "گروه محصول مورد نظر یافت نشد",
+    'relatedProductIsNotActive' => "محصول با شناسه :entityId فعال نمی باشد و نمی توان از آن بعنوان محصول مرتبط استفاده کرد.",
+    'relatedContentIsNotActive' => "محتوا با شناسه :entityId فعال نمی باشد و نمی توان از آن بعنوان محتوای مرتبط استفاده کرد.",
+    'relatedProductUniqueIdIsNotSame' => ":productName مربوط به نوع محصول :relatedProductTypeTitle نمی باشد. شناسه محصول :entityId",
+    'relatedContentUniqueIdIsNotSame' => ":contentName مربوط به نوع محتوا :relatedContentTypeTitle نمی باشد. شناسه محتوای :entityId",
+    'productTypeNotFound' => "نوع محصول با کد :productTypeUniqueId پیدا نشد.",
+    'contentTypeNotFoundP' => "نوع محتوا با کد :contentTypeUniqueId پیدا نشد.",
+    'createSubProductAccessError' => "شما به ذخیره زیرمحصول از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
+    'listSubProductAccessError' => "شما به نمایش لیست زیرمحصولات از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
+    'editSubProductAccessError' => "شما به ویرایش زیرمحصول از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
+
+    /*
+          * ---------------------------------------------Movie---------------------------------------------
+          */
+
+    'movieNotFound' => 'پست با شناسه وارد شده برای محتوای فیلم یافت نشد.',
+    'actorArray' => 'لطفا لیست بازیگران را به صورت آرایه‌ وارد نمایید.',
+    'factorsArray' => 'لطفا لیست عوامل را به صورت آرایه‌ وارد نمایید.',
+    'hashArray' => 'لطفا هش تصاویر را به صورت آرایه‌ وارد نمایید.',
+    'filmNotFound' => 'محتوای فیلم با شناسه :id یافت نشد.',
+
+
     /*
         * ---------------------------------------------agents---------------------------------------------
         */
@@ -278,8 +415,10 @@ return [
     'agentStored' => '  نماینده ذخیره شد و به کاربر پادی با کد ملی :nationalId متصل شد ',
     'agentNotStored' => '  نماینده ذخیره شد. ولی به دلیل عدم وجود کاربری با کد ملی :nationalId به کاربر پادی متصل نشد ',
     'inputBooleanEnable' => 'لطفا ورودی enable را به شکل صحیح true یا false وارد نمایید.',
+    'agentNotAllowdToDisable' => ' این نماینده روی سرویس :name تعریف شده است. در صورت نیاز به غیرفعال کردن نماینده، ابتدا نماینده سرویس را تغییر دهید ',
 
     'excludeFieldNotMandatory' => 'فیلدکد code: جزء فیلدهای اجباری پیش‌فرض است. امکان جلوگیری از اضافه شدن فیلد اجباری پیش‌فرض وجود ندارد.',
+
 
     /* ---------------------------------------------Tag---------------------------------------------
 
@@ -296,6 +435,9 @@ return [
     'tagTreeHandleExclude' => 'در صورت وارد کردن پارامترها نمایش درختی باید غیرفعال باشد',
     'tagTreeNotPublish' => 'برچسب درختی ارسالی منتشر شده نیست و امکان دریافت برچسب منتشر نشده وجود ندارد.',
     'tagTreeNameValidate' => 'استفاده از کاما در نام برچسب درختی مجاز نیست',
+    'tagTreeCodeValidate' => 'کد برچسب درختی وارد شده مجاز نیست.',
+    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
+    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
 
 
     /*
@@ -425,96 +567,6 @@ return [
     'promotionNotReserved' => 'شما در این پروموشن شرکت نکرده‌اید.',
     'promotionNotValidWithCategory' => 'دسته‌بندی محصول با پروموشن تطابق ندارد.',
 
-
-    /*
-           * ---------------------------------------------product start---------------------------------------------
-          */
-    'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
-    'cannotLoadIg' => 'عدم امکان دریافت قالب مشخصه :igCode',
-    'relatedPostIdIsNotValid' => "شناسه محتوای مرتبط صحیح نمی باشد",
-    'relatedProductIdIsNotValid' => "شناسه محصول مرتبط صحیح نمی باشد",
-    'relatedPostFormatIsNotValid' => "ساختار محتوای مرتبط معتبر نمی باشد",
-    'relatedProductFormatIsNotValid' => "ساختار محصول مرتبط معتبر نمی باشد",
-
-    'priceFieldMostBeNumeric' => "فیلدِ قیمت از باید بصورت عدد وارد شود",
-    'priceToFieldMostBeNumeric' => "فیلدِ قیمت تا باید بصورت عدد وارد شود",
-    'priceFromFieldMostBeNumeric' => "فیلد قیمت از نباید بزرگتر از فیلد قیمت تا باشد",
-    'priceFromAndPriceToFieldValidate' => "فیلد قیمت تا نباید کوچکتر از فیلد قیمت از باشد",
-
-    'fieldValueIsNotValid' => "مقدار وارد شده برای فیلد :fieldTitle با کد :filedCode صحیح نمی باشد",
-    'fieldValueIsNotValidWithValue' => "محتوای ':fieldValue' که برای فیلدِِ ':fieldTitle' با شناسه‌ی ':filedCode'وارد شده معتبر نیست",
-
-    'businessNotAllowedToCreateProduct' => 'کسب و کار دسترسی ایجاد محصول ندارد.',
-    'businessNotAllowedToUpdateProduct' => 'کسب و کار دسترسی ویرایش محصول ندارد.',
-    'userNotAllowedToUpdateProduct' => 'کاربر اجازه تغییر وضعیت ویرایش محصول را ندارد.',
-    'businessNotAllowedToArchiveProduct' => 'کسب و کار دسترسی آرشیو محصول ندارد.',
-    'businessNotAllowedToUnArchiveProduct' => 'کسب و کار دسترسی بازگردانی محصول ندارد.',
-    'businessNotAllowedToUpdateSubProduct' => 'کسب و کار دسترسی ویرایش زیر محصول ندارد.',
-    'businessNotAllowedToPublishProduct' => 'کسب و کار دسترسی انتشار محصول ندارد.',
-    'youNotAllowedToThisProduct' => "شما به این محصول دسترسی ندارید.",
-    'youNotAllowedToThisProductEntityId' => "کاربر اجازه ویرایش محصول با شناسه :entityId را ندارد.",
-    'productStructureIsNotValid' => "ساختار محصول صحیح نمی باشد.",
-    'cannotCreateSubProductForThisProduct' => "این محصول امکان ایجاد زیر محصول ندارد.",
-    'codeFieldMostBeArray' => " فیلدِ کد می بایست به صورت آرایه باشد",
-    'tagFieldMostBeArray' => " برچسب می بایست به صورت آرایه باشد",
-    'guildFieldMostBeArray' => "کد صنف باید به صورت آرایه باشد",
-    'tagTreesFieldMostBeArray' => "نام برچسب های درختی باید به صورت آرایه باشد",
-    'tagTreeCodesFieldMostBeArray' => "کد برچسب های درختی باید به صورت آرایه باشد",
-    'entityIdFieldMostBeArray' => " شناسه موجودیت باید به صورت آرایه باشد",
-    'thisProductTypeIsNotExists' => 'نوع محصول :uniqueId وجود ندارد.',
-    'thisContentTypeIsNotProductType' => 'نوع کانتنت تایپ :uniqueId محصول نمی باشد.',
-    'providerIsNotActive' => 'خدمت دهنده فعال نمی باشد.',
-    'noInfoForThisUniqueId' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد.',
-    'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
-    'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
-    'productIsNotActive' => "محصول فعال نمی باشد.",
-    'productUniqueIdError' => "محصول از نوع :uniqueId نمی باشد.",
-    'youAreNotProvider' => "ایجاد، ویرایش و دریافت لیست محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
-    'entityIdIsNotProduct' => "شناسه وارد شده از نوع محصول نمی باشد.",
-    'entityIdIsNotProductWithId' => "پست :id مربوط به محصول نمی باشد",
-    'productArchiveNotPossibleForContentType' => 'امکان آرشیو وجود ندارد زیرا نوع محصول :uniqueId آرشیو شده است',
-    'productAtLeastFieldError' => "کاربر گرامی، علاوه بر فیلدهای تعداد موجودی، قیمت، نام و توضیحات محصول، ورود اطلاعات حداقل یکی از فیلدهای دیگر الزامی است.",
-    'productAtLeastHomatFieldError' => "کاربر گرامی، علاوه بر فیلدِهای تعداد موجودی، قیمت، نام و توضیحات محصول، حداقل یک فیلدِ از مشخصه های (هومتی) محصول باید به نوع محصول اضافه و مقداردهی شود.",
-    'fieldIsNotInProductType' => "فیلدی با کد :fieldCode در نوع محصول یافت نشد.",
-    'fieldIsCommonCantChange' => "فیلدِ :fieldCode مشترک می باشد و امکان تغییر آن در زیر محصول وجود ندارد.",
-    'unlimitedProductError' => "محصول نامحدود نمی تواند موجودی محدود داشته باشد.",
-    'fieldValueMostBeArray' => "مقدار فیلدِ :fieldTitle با کد :codeMsg باید از نوع آرایه باشد.",
-    'fieldValueMostNotBeArray' => "مقدار فیلدِ :fieldTitle با کد :codeMsg نمی تواند از نوع آرایه باشد.",
-    'productFieldMultiValueMinError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند کمتر از :fieldMultiValueMin باشد.",
-    'productFieldMultiValueMaxError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند بیشتر از :fieldMultiValueMax باشد.",
-    'productFieldSizeLimitError' => "مقدار فیلدِ :fieldTitle با کد :fieldCode باید کمتر از :limit بایت باشد.",
-    'productDiscountFieldRangeError' => "فیلدِ تخفیف باید بین ۰ تا ۱۰۰ باشد.",
-    'productTagTreeIsNotValid' => "برچسب نوع محصول صحیح نمی باشد.",
-    'productHomatIgsInvalid' => "شناسه طبقه بندی اشتباه است.",
-    'productHasNoSubProduct' => "این محصول زیر محصول ندارد.",
-    'productEntityIdInvalid' => "شناسه وارد شده صحیح نمی باشد.",
-    'userIsNotProvider' => "کاربر خدمت دهنده نیست.",
-    'productGroupInvalid' => "گروه محصول مورد نظر یافت نشد",
-    'relatedProductIsNotActive' => "محصول با شناسه :entityId فعال نمی باشد و نمی توان از آن بعنوان محصول مرتبط استفاده کرد.",
-    'relatedContentIsNotActive' => "محتوا با شناسه :entityId فعال نمی باشد و نمی توان از آن بعنوان محتوای مرتبط استفاده کرد.",
-    'relatedProductUniqueIdIsNotSame' => ":productName مربوط به نوع محصول :relatedProductTypeTitle نمی باشد. شناسه محصول :entityId",
-    'relatedContentUniqueIdIsNotSame' => ":contentName مربوط به نوع محتوا :relatedContentTypeTitle نمی باشد. شناسه محتوای :entityId",
-    'productTypeNotFound' => "نوع محصول با کد :productTypeUniqueId پیدا نشد.",
-    'contentTypeNotFoundP' => "نوع محتوا با کد :contentTypeUniqueId پیدا نشد.",
-    'createSubProductAccessError' => "شما به ذخیره زیرمحصول از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
-    'listSubProductAccessError' => "شما به نمایش لیست زیرمحصولات از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
-    'editSubProductAccessError' => "شما به ویرایش زیرمحصول از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
-
-
-    /*
-             * ---------------------------------------------Movie---------------------------------------------
-             */
-
-    'movieNotFound' => 'پست با شناسه وارد شده برای محتوای فیلم یافت نشد.',
-    'actorArray' => 'لطفا لیست بازیگران را به صورت آرایه‌ وارد نمایید.',
-    'factorsArray' => 'لطفا لیست عوامل را به صورت آرایه‌ وارد نمایید.',
-    'hashArray' => 'لطفا هش تصاویر را به صورت آرایه‌ وارد نمایید.',
-    'filmNotFound' => 'محتوای فیلم با شناسه :id یافت نشد.',
-
-    /*
-        * ---------------------------------------------Entertainment---------------------------------------------
-        */
-
     'entertainmentNotFound' => 'محتوای سرگرمی با شناسه :id یافت نشد.',
 
     /*
@@ -528,6 +580,8 @@ return [
     'userPhoneNotValid' => 'تلفن همراه کاربر تایید نشده است.',
     'userHaveNotRole' => 'کاربر هیچ نقشی ندارد.',
     'userHaveNotPermissionContentType' => 'کاربر یه هیچ نوع محتوا/محصول دسترسی ندارد.',
+
+    'userNotAllowToConfirmUpdateProfile' => 'کاربر جاری اجازه تایید ویرایش پروفایل را ندارد.',
 
 
     /*
@@ -543,8 +597,6 @@ return [
 
     'cannotChangeNationalId' => '  به دلیل اتصال نماینده کسب‌وکار به کاربر پادی، امکان ویرایش کد ملی وجود ندارد ',
 
-    'tagNotValid' => 'شناسه :input وارد شده یافت نشد.',
-    'tagTreeCodeNotValid' => 'استفاده از نام‌های رزرو شده برای کد برچسب درختی مجاز نیست.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
@@ -592,9 +644,12 @@ return [
     'justOneSection' => 'برای ایجاد محصول (تعریف روز-سانس)، فقط یک جایگاه میتواند تنظیم شده باشد.',
     'notSectionSize' => 'برای جایگاه های صندلی دار نمی توان از این  سرویس استفاده کرد',
     'notAllowedDate' => 'تاریخ ارسالی در بازه زمانی مجاز نمیباشد',
+    'notFoundServiceSetDate' => 'برای سرویس :serviceName زمان مجاز سرویس ست تنظیم نشده است',
     'notAllowedToSetData' => 'شما دسترسی مجاز برای ثبت اطلاعات را ندارید',
     'pageNotFoundWithUniqueId' => 'صفحه با شناسه یکتا :input برای اپلیکیشن با شناسه :appUniqueId  یافت نشد.',
     'pageNotEnableWithUniqueId' => 'صفحه با شناسه یکتا :input فعال نمی‌باشد.',
+    'isOnOffDatesList' => 'امکان فروش در روزهای تعطیل وجود ندارد',
+    'isOnOffDatesCreate' => 'امکان ایجاد محصول در روزهای تعطیل وجود ندارد',
 
     /*
        * ---------------------------------------------Services---------------------------------------------
@@ -609,4 +664,7 @@ return [
     'notPermissionToUpdatePrePercent' => 'شمابه ویرایش درصد علی‌الحساب والد دسترسی ندارید.',
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
+    'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
+    'userAuthorizeValidate' => 'ارسال همزمان پارامترهای لاگین به عنوان شناسه کاربر و لاگین به عنوان نام کاربری فرزند مقدور نمی‌باشد.',
+    'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.'
 ];

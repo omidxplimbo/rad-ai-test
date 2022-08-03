@@ -212,6 +212,10 @@ return [
     'invoices_parent_lists',
     'invoices_parent_close',
     'invoices_parent_cancel',
-    'parent_business_sub'
+    'parent_business_sub',
+    'ai_advance_search',
+    'ai_custom_field_store',
+    'ai_custom_field_lists',
+    'ai_custom_field_delete',
 
 ];
