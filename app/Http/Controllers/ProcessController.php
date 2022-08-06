@@ -199,6 +199,7 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
+
             try {
 
                 $isGrant = false;
@@ -207,6 +208,11 @@ class ProcessController extends Controller
                 }
 
                 $response = eval($curl);
+
+ 
+                if(!empty($response["response"])){
+                    $response = $response["response"];
+                }
 
                 $json = !empty($response) ? json_decode($response) : "";
 
@@ -224,6 +230,14 @@ class ProcessController extends Controller
                     $failed = true;
                 }
 
+
+                $checkStatusCode = !empty($response["info"]) ? $response["info"] : "";
+
+                if (!empty($checkStatusCode) && $checkStatusCode == 200) {
+                    $failed = true;
+                }
+
+                
                 if ($failed && !empty($cloneProcess)) {
                     $cloneProcess->response =  $response == false ? "" : $response;
                     $cloneProcess->status = "failed";
@@ -265,4 +279,7 @@ class ProcessController extends Controller
 
         return redirect()->route("variables_index");
     }
+
+
+    
 }
