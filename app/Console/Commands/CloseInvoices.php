@@ -64,13 +64,10 @@ class CloseInvoices extends Command
             $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
             if (isset($invoices->result)) {
                 foreach ($invoices->result as $invoice) {
-                    $closed = Fanapium::_()->closeInvoice([
+                    Fanapium::_()->closeInvoice([
                         'invoice_id' => $invoice->id,
                         '_token_' => $apiToken->api_token
                     ]);
-                    if(!empty($closed->result) && $closed->result){
-                        echo  $invoice->billNumber . " Done \n";
-                    }
                 }
             }
         }
