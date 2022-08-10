@@ -100,8 +100,8 @@ class ServiceRepair extends Command
             // ['name' => 'سالن مهدیس', 'bizId' => '1365208', 'serviceSetContentId' => '4210054', 'clientId' => '22884837g32a94fd6889a8f7a1c3fbd82', 'apiToken' => 'dcb6abb76b134b228df860c4c9120c77'],
             // ['name' => 'سالن سمن رخ  ', 'bizId' => '1365647', 'serviceSetContentId' => '3961776', 'clientId' => '22891573bd23c4ebfa8e046e1e89164b0', 'apiToken' => '05e08408958b4ca09bf1b0f3f258c137'],
             // ['name' => 'سالن مریم گلشنی', 'bizId' => '1365650', 'serviceSetContentId' => '4301487', 'clientId' => '22892525zc3fb408d8082a976fc94f27a', 'apiToken' => '791e48ac6e19494396aebe4d45c1db9e'],
-            // ['name' => 'سالن مونا یزدانی وی ای پی', 'bizId' => '1360885', 'serviceSetContentId' => '4058937', 'clientId' => '22868462s188240eda5f020fd4f38968c', 'apiToken' => '7240742fd3174146a6d28f140f8ab1d1'],
-            // ['name' => 'سالن مونا یزدانی', 'bizId' => '1360838', 'serviceSetContentId' => '4302021', 'clientId' => '22866701nd02a4f58a60d622b566a9ad1', 'apiToken' => 'e6baec7aa15442b8888589d73f841b64'],
+            ['name' => 'سالن مونا یزدانی وی ای پی', 'bizId' => '1360885', 'serviceSetContentId' => '4058937', 'clientId' => '22868462s188240eda5f020fd4f38968c', 'apiToken' => '7240742fd3174146a6d28f140f8ab1d1'],
+            ['name' => 'سالن مونا یزدانی', 'bizId' => '1360838', 'serviceSetContentId' => '4302021', 'clientId' => '22866701nd02a4f58a60d622b566a9ad1', 'apiToken' => 'e6baec7aa15442b8888589d73f841b64'],
             // ['name' => 'سالن ایده', 'bizId' => '1333685', 'serviceSetContentId' => '4302256', 'clientId' => '22760636b53454a8fbe095498c0e6f695', 'apiToken' => '17f62343b963446d81a53b005f898f4d'],
             // ['name' => 'سالن لوشه', 'bizId' => '1333688', 'serviceSetContentId' => '4303575', 'clientId' => '22761229d3e5f49b19874ab9a0215b872', 'apiToken' => '86a4f3a929d648e397ef3e457654d61a'],
             // ['name' => 'سالن پگاه  پاسداران', 'bizId' => '1365697', 'serviceSetContentId' => '4307814', 'clientId' => '22901942u07e24fc9b3af5b4795171244', 'apiToken' => '9fc46b1e61734ea78cc124c2df1aa97a'],
@@ -109,7 +109,7 @@ class ServiceRepair extends Command
             // ['name' => 'سالن سایان ', 'bizId' => '1355198', 'serviceSetContentId' => '4307907', 'clientId' => '22844122t864e4670b673a9cd1a1c1bd0', 'apiToken' => 'd2002f5671a74e0da0b957065326ca64'],
             // ['name' => 'سالن مریم سپهوند', 'bizId' => '1355187', 'serviceSetContentId' => '4301821', 'clientId' => ' 22843198k7c234382b7eab1d0fddf2c81', 'apiToken' => 'f6d4961d1152411088c9a0a1dc1a8ad6'],
             // ['name' => 'سالن ماتیک سارینا ', 'bizId' => '1354672', 'serviceSetContentId' => '4078031', 'clientId' => '22841942x665948ca8a8dc9018c9f723f', 'apiToken' => 'f2fa908d54c9409d9cc072c6dd7e67f5'],
-            // ['name' => 'سالن افسون ', 'bizId' => '1357527', 'serviceSetContentId' => '4307992', 'clientId' => '22850986o64de4f998169dabd6f839cb0', 'apiToken' => '504f1a10e3264210bc93c35edfb2438a'],
+            ['name' => 'سالن افسون ', 'bizId' => '1357527', 'serviceSetContentId' => '4307992', 'clientId' => '22850986o64de4f998169dabd6f839cb0', 'apiToken' => '504f1a10e3264210bc93c35edfb2438a'],
             // ['name' => 'سالن نارگل ', 'bizId' => '1355261', 'serviceSetContentId' => '4355085', 'clientId' => '22848223ve94c46e9becee5ece1c114fa', 'apiToken' => 'c73db6e52d014660bf976ebd3cecf8cb'],
             // ['name' => 'سالن باقری', 'bizId' => '1360857', 'serviceSetContentId' => '4309710', 'clientId' => '22867549a076c4a5caafe7cab8552e8dc', 'apiToken' => '475470acf9034161951ebc4007f99596'],
             // ['name' => 'سالن پگاه ', 'bizId' => '1360846', 'serviceSetContentId' => '3970741', 'clientId' => '22866873j6bdb4c3fb459ef1c1e90d14c', 'apiToken' => '72efaa6663ae403c8ba784c690c942a9'],
@@ -117,11 +117,11 @@ class ServiceRepair extends Command
             // ['name' => 'سالن منیرا بیوتی', 'bizId' => '1362905', 'serviceSetContentId' => '4301902', 'clientId' => '22875121b0836496a894aa155d725a26c', 'apiToken' => '3c94e7faded8400ba2676720a4dae093'],
             // ['name' => 'سالن مریم ', 'bizId' => '1365185', 'serviceSetContentId' => '4344134', 'clientId' => '22883933w07e440f6a6899ad547842fa5', 'apiToken' => '1152a9e95d6d4897831a7523c0abced1'],
             // ['name' => 'سالن گلاریس ', 'bizId' => '1365179', 'serviceSetContentId' => '4301634', 'clientId' => '22883744i794b4ecb8c011bb97978e6d1', 'apiToken' => '4f99d471b611421e9ae08f3d4568271b'],
-            ['name' => 'سالن لوندر ', 'bizId' => '1365651', 'serviceSetContentId' => '4002568', 'clientId' => '22892675i8f614481beec80d1833f9eee', 'apiToken' => '0b039a15bca2482eb2d2a9e7dd17588f'],
+            // ['name' => 'سالن لوندر ', 'bizId' => '1365651', 'serviceSetContentId' => '4002568', 'clientId' => '22892675i8f614481beec80d1833f9eee', 'apiToken' => '0b039a15bca2482eb2d2a9e7dd17588f'],
             // ['name' => 'سالن بانوی طوس', 'bizId' => '1365644', 'serviceSetContentId' => '3967773', 'clientId' => '22891150ld8fc4d7d85cca25ce5918377', 'apiToken' => '7051f262b3a74f1ea7d138770bbc2ecf'],
             // ['name' => 'سالن آوینا  ', 'bizId' => '1352439', 'serviceSetContentId' => '4078200', 'clientId' => '22834876q307549cd9557441aeccfb3e2', 'apiToken' => 'b477eba606fa4a16aaf762365efb6fd5'],
             // ['name' => 'سالن  فشیال آزاده2', 'bizId' => '1352427', 'serviceSetContentId' => '4066547', 'clientId' => '22833892e51cd44a08cce9631e2756ea5', 'apiToken' => '66d7e2f6d4cd44739bffc3aa7d484b1c'],
-            ['name' => 'سالن مانو لی لی', 'bizId' => '1352423', 'serviceSetContentId' => '4007060', 'clientId' => '22833353q3527407caa2d5f7a87e244e2', 'apiToken' => 'cade808dc8c34f1ca5561b3b56fca1e9'],
+            // ['name' => 'سالن مانو لی لی', 'bizId' => '1352423', 'serviceSetContentId' => '4007060', 'clientId' => '22833353q3527407caa2d5f7a87e244e2', 'apiToken' => 'cade808dc8c34f1ca5561b3b56fca1e9'],
             // ['name' => 'سالن سیب ', 'bizId' => '1349686', 'serviceSetContentId' => '3976748', 'clientId' => ' 22825129u3ce34cacaef99a0135b60aa0', 'apiToken' => '01ae00aad25f4e84a65ad8915f9709ed'],
             // ['name' => 'سالن سیما ', 'bizId' => '1352425', 'serviceSetContentId' => '4062822', 'clientId' => '22833679t974f45d5a9aef16c6ec9613c', 'apiToken' => '1f36b2c14c8e412688d2b79e296e6f9b'],
             // ['name' => 'سالن سعاده ', 'bizId' => '1346068', 'serviceSetContentId' => '4078282', 'clientId' => '22814953g39f4446fba598ac9170383f6', 'apiToken' => 'f9ef4f09d06c4c389a9869ad0ff1047d'],
@@ -161,6 +161,8 @@ class ServiceRepair extends Command
     {
 
         $business = (object) $business;
+
+        echo "Generating Service Business : " . $business->bizId . "\n";
 
         for ($i = 0; $i <= 100; $i += 50) {
 
