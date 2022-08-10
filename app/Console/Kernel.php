@@ -26,7 +26,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
         $schedule->command("businessNameUpdate:start")->daily();
-        $schedule->command("closeInvoices:start")->daily();
+        $schedule->command("closeInvoices:start")->everyTenMinutes();
     }
 
     /**
