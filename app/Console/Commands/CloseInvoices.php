@@ -49,7 +49,7 @@ class CloseInvoices extends Command
         if (empty($apiTokens)) {
             return;
         }
-
+        
         
         foreach ($apiTokens as $apiToken) {
             $data = [
@@ -64,7 +64,7 @@ class CloseInvoices extends Command
             $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
             if (isset($invoices->result)) {
                 foreach ($invoices->result as $invoice) {
-                    $this->closeInvoice([
+                    Fanapium::_()->closeInvoice([
                         'invoice_id' => $invoice->id,
                         '_token_' => $apiToken->api_token
                     ]);
