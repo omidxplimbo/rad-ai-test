@@ -558,6 +558,7 @@ return [
         'fieldName' => 'نام فیلد سفارشی',
         'defaultValue' => 'مقدار پیش‌فرض',
         'isFacet' => 'دسته‌بندی نتایج',
+        'nationalcode' => 'کدملی'
     ]
 
 ];
