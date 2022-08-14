@@ -1725,7 +1725,9 @@ return [
                 'bundle_store'=> 'ذخیره تخفیف گروهی',
                 'bundle_update'=> 'ویرایش تخفیف گروهی',
                 'bundle_edit'=> 'نمایش تخفیف گروهی',
-                'bundle_list'=> 'لیست تخفیف گروهی'
+                'bundle_list'=> 'لیست تخفیف گروهی',
+                'bundle_publish'=> 'انتشار تخفیف گروهی',
+                'bundle_unpublish'=>'عدم انتشار تخفیف گروهی',
             ]
         ]
     ]
