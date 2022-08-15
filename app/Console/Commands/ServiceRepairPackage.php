@@ -38,8 +38,6 @@ class ServiceRepairPackage extends Command
      */
     public function handle()
     {
-        // $jsonFile = file_get_contents(public_path("service-struc.json"));
-        // $businesses = json_decode($jsonFile);
 
         $businesses = [
             // ['name' => 'سالن طره', 'bizId' => '1224509', 'serviceSetContentId' => '3478243', 'clientId' => '22270168f158c4f3e95610816a49b7e02', 'apiToken' => '4f450d6224f4420daedd8d2887415568'],
@@ -101,7 +99,7 @@ class ServiceRepairPackage extends Command
             // ['name' => 'سالن سمن رخ  ', 'bizId' => '1365647', 'serviceSetContentId' => '3961776', 'clientId' => '22891573bd23c4ebfa8e046e1e89164b0', 'apiToken' => '05e08408958b4ca09bf1b0f3f258c137'],
             // ['name' => 'سالن مریم گلشنی', 'bizId' => '1365650', 'serviceSetContentId' => '4301487', 'clientId' => '22892525zc3fb408d8082a976fc94f27a', 'apiToken' => '791e48ac6e19494396aebe4d45c1db9e'],
             // ['name' => 'سالن مونا یزدانی وی ای پی', 'bizId' => '1360885', 'serviceSetContentId' => '4058937', 'clientId' => '22868462s188240eda5f020fd4f38968c', 'apiToken' => '7240742fd3174146a6d28f140f8ab1d1'],
-            ['name' => 'سالن مونا یزدانی', 'bizId' => '1360838', 'serviceSetContentId' => '4302021', 'clientId' => '22866701nd02a4f58a60d622b566a9ad1', 'apiToken' => 'e6baec7aa15442b8888589d73f841b64'],
+            // ['name' => 'سالن مونا یزدانی', 'bizId' => '1360838', 'serviceSetContentId' => '4302021', 'clientId' => '22866701nd02a4f58a60d622b566a9ad1', 'apiToken' => 'e6baec7aa15442b8888589d73f841b64'],
             // ['name' => 'سالن ایده', 'bizId' => '1333685', 'serviceSetContentId' => '4302256', 'clientId' => '22760636b53454a8fbe095498c0e6f695', 'apiToken' => '17f62343b963446d81a53b005f898f4d'],
             // ['name' => 'سالن لوشه', 'bizId' => '1333688', 'serviceSetContentId' => '4303575', 'clientId' => '22761229d3e5f49b19874ab9a0215b872', 'apiToken' => '86a4f3a929d648e397ef3e457654d61a'],
             // ['name' => 'سالن پگاه  پاسداران', 'bizId' => '1365697', 'serviceSetContentId' => '4307814', 'clientId' => '22901942u07e24fc9b3af5b4795171244', 'apiToken' => '9fc46b1e61734ea78cc124c2df1aa97a'],
@@ -134,6 +132,7 @@ class ServiceRepairPackage extends Command
             // ['name' => 'سالن مائده عرب', 'bizId' => '1440063', 'serviceSetContentId' => '5075661', 'clientId' => '23220690b9ce64d09b6f63fabed9b38fa', 'apiToken' => '0ec7744e061f48d380d95e0cedfad615'],
             // ['name' => 'سالن جلیبا', 'bizId' => '1423005', 'serviceSetContentId' => '5080554', 'clientId' => '23167915r867747018edeca88f29e3dee', 'apiToken' => '95ad9bd9499c4d25895dbf9af2fe5a04'],
             // ['name' => 'سالن مریم طهرانی', 'bizId' => '1428908', 'serviceSetContentId' => '5363149', 'clientId' => '23180631n621747448467f38e6898e328', 'apiToken' => 'e425ec08c93d419b87853f74f8d01a23'],
+            // ['name' => 'سالن موکات', 'bizId' => '1443727', 'serviceSetContentId' => '5742284', 'clientId' => '23260112l43b94f87830e5647f3aca5ca', 'apiToken' => '21cbf566a4de4b4283f0df389af73f4a'],
             // ['name' => 'سالن لیان', 'bizId' => '1443629', 'serviceSetContentId' => '5080823', 'clientId' => '23253418n1137457dbde45169f5ad032e', 'apiToken' => '428a24107b744b1d921dbf4257ffa261'],
             // ['name' => 'سالن ربانی', 'bizId' => '1443427', 'serviceSetContentId' => '5075928', 'clientId' => '23243735a6cae4fb09aa884fb0a3b8360', 'apiToken' => 'd6823da4fec243ad81cecfdf7883abe1'],
             // ['name' => 'سالن هنگامه', 'bizId' => '1365987', 'serviceSetContentId' => '4791685', 'clientId' => '22932819s75cd4653bce00f8d664ba138', 'apiToken' => '70a2e3b507ed4514a81e799fabcc7b5a'],
@@ -149,8 +148,22 @@ class ServiceRepairPackage extends Command
             // ['name' => 'سالن نسیم', 'bizId' => '1480466', 'serviceSetContentId' => '5146667', 'clientId' => '23423997r6480470099ca47bc000ff2e2', 'apiToken' => '40f0a4ad0cde4735ab2c7399656c6332'],
             // ['name' => 'سالن مهناز بهمنی', 'bizId' => '1493990', 'serviceSetContentId' => '5608969', 'clientId' => '23463130s19764b77905c270f6c6675c1', 'apiToken' => '7b7dbc734d30457d955d93cf6845bc09'],
             // ['name' => 'سالن نایس', 'bizId' => '1520857', 'serviceSetContentId' => '5600193', 'clientId' => '23544501l4503497da28436cb52aa754e', 'apiToken' => 'b8ff604e4ec54f6cad04856541c5914d'],
-            // ['name' => 'سالن ثنا', 'bizId' => '1520842', 'serviceSetContentId' => '5667163', 'clientId' => '23543299d172f4b5dbcf407c299b6ffaf', 'apiToken' => '7586ee6d9b5146bcb052c9c2dd40f61f']
+            // ['name' => 'سالن رزا بیگی', 'bizId' => '1440075', 'serviceSetContentId' => '5741003', 'clientId' => '23221896t63a94b21b1a8133681687bbc', 'apiToken' => '86341fc2d9e84d7ab442dacd75a66f76'],
+            // ['name' => 'سالن سمیرا مرتضوی', 'bizId' => '1509142', 'serviceSetContentId' => '5741317', 'clientId' => '23513969yf6604239b3da31e8ca9bc73f', 'apiToken' => '0662634708ce4b5d903f61dc0be74dd6'],
+            // ['name' => 'سالن ثنا', 'bizId' => '1520842', 'serviceSetContentId' => '5667163', 'clientId' => '23543299d172f4b5dbcf407c299b6ffaf', 'apiToken' => '7586ee6d9b5146bcb052c9c2dd40f61f'],
+            // ['name' => 'سالن فرح', 'bizId' => '1524600', 'serviceSetContentId' => '5793009', 'clientId' => '23580871p58d74794ae5e721ddeb39ac5', 'apiToken' => '74a88e002f664e24a1e2f28a58f66906'],
+            // ['name' => 'سالن مون لایت 2', 'bizId' => '1530489', 'serviceSetContentId' => '5793423', 'clientId' => '23598398v4cf44eaebc8f9cb77a7a69e7', 'apiToken' => '4d3133f211f24f5993ccf65a7c0f1415'],
+            // ['name' => 'سالن غزل', 'bizId' => '1541037', 'serviceSetContentId' => '5792337', 'clientId' => '23649690ea8534fe29443764c65e19049', 'apiToken' => '05e0b8365f3e4d5f9015a88382025fa9'],
+            // ['name' => 'سالن نخل کویر', 'bizId' => '1556514', 'serviceSetContentId' => '5798347', 'clientId' => '23730583d360c4fa7a38314dd9bd21264', 'apiToken' => '6c22ad1b7e6643409e62594e07293c4c'],
+            // ['name' => 'سالن آرس اکستنشن', 'bizId' => '1563629', 'serviceSetContentId' => '5798599', 'clientId' => '23765602n14fb43e6843c52d456c1b816', 'apiToken' => 'ef7b804e7e99406e8f83aed689cfafeb'],
+            // ['name' => 'سالن آلما', 'bizId' => '1569615', 'serviceSetContentId' => '5799808', 'clientId' => '23801109kfe5d4b368b4b7f57a62b29f3', 'apiToken' => '4468e845cde344e0b6fb24a8c26a1177'],
+            // ['name' => 'سالن الناز احمدی', 'bizId' => '1567646', 'serviceSetContentId' => '5800113', 'clientId' => '23798082pf88d46ef886121676a88ef61', 'apiToken' => 'ecb23de8bc9241d799336917ca861700'],
+            // ['name' => 'سالن سودابه احدی', 'bizId' => '1541035', 'serviceSetContentId' => '5817227', 'clientId' => '23648275y1f654a218efb9c551746af00', 'apiToken' => 'b5358800ae754a909c7cd89e61dabc69'],
+            // ['name' => 'سالن پریسا', 'bizId' => '1600063', 'serviceSetContentId' => '5817535', 'clientId' => '23945673y75c84d7b8f347ffaae392f32', 'apiToken' => 'd1a7562cd4444008b3443eb75188071a'],
+            // ['name' => 'کلینیک ارکیده', 'bizId' => '1516265', 'serviceSetContentId' => '5818234', 'clientId' => '23529385mb5b640e397191e54397d3e78', 'apiToken' => 'b11e2a705f5b485f9cf7c087414c6291'],
+            // ['name' => 'کلینیک النا', 'bizId' => '1556512', 'serviceSetContentId' => '5825624', 'clientId' => '23730092eb3fb499e9accff3f5eafff0d', 'apiToken' => 'e5f2f38fb3574e9ba579d19042facb19']
         ];
+
 
         foreach ($businesses as $business) {
             $this->manageServices($business);
