@@ -548,8 +548,6 @@ return [
         'loginAsUserId' => 'لاگین به عنوان شناسه کاربر',
         'offDays' => 'روزهای تعطیل',
         'offDates' => 'تاریخ‌های تعطیل',
-        'size' => 'سایز',
-        'offset' => 'آفست',
         'userId' => 'شناسه کاربر',
         'query' => 'محتوای جستجو',
         'advance' => 'جستجوی پیشرفته',
@@ -558,7 +556,12 @@ return [
         'fieldName' => 'نام فیلد سفارشی',
         'defaultValue' => 'مقدار پیش‌فرض',
         'isFacet' => 'دسته‌بندی نتایج',
-        'nationalcode' => 'کدملی'
+        'nationalcode' => 'کدملی',
+        'apiToken' => 'توکن',
+        'clientId' => 'شناسه مشتری',
+        'clientSecret' => 'رمز مشتری',
+        'creatorBusinessId' => 'شناسه کسب‌وکار ایجاد کننده',
+        'registered' => 'وضعیت ثبت',
     ]
 
 ];

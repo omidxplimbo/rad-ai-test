@@ -791,7 +791,8 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageClose',
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
-            'invoices_manage_cancel'
+            'invoices_manage_cancel',
+            'temporary_business_manage_lists'
         ],
         'translate' => [
             'pages' => [
@@ -1721,7 +1722,13 @@ return [
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
-                'ai-service' => 'هوش‌مصنوعی'
+                'ai-service' => 'هوش‌مصنوعی',
+                'temporary_business_lists' => 'لیست کسب‌وکارهای موقت',
+                'temporary_business_store' => 'ذخیره کسب‌وکار موقت',
+                'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
+                'temporary_business_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت',
+                'temporary_business_manage_lists' => 'لیست مدیریتی کسب‌وکارهای موقت',
+                'temporary-businesses' => 'کسب‌وکار موقت'
             ]
         ]
     ]
