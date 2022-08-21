@@ -152,14 +152,14 @@ class ServiceRepair extends Command
             // ['name' => 'سالن سمیرا مرتضوی', 'bizId' => '1509142', 'serviceSetContentId' => '5741317', 'clientId' => '23513969yf6604239b3da31e8ca9bc73f', 'apiToken' => '0662634708ce4b5d903f61dc0be74dd6'],
             // ['name' => 'سالن ثنا', 'bizId' => '1520842', 'serviceSetContentId' => '5667163', 'clientId' => '23543299d172f4b5dbcf407c299b6ffaf', 'apiToken' => '7586ee6d9b5146bcb052c9c2dd40f61f'],
             // ['name' => 'سالن فرح', 'bizId' => '1524600', 'serviceSetContentId' => '5793009', 'clientId' => '23580871p58d74794ae5e721ddeb39ac5', 'apiToken' => '74a88e002f664e24a1e2f28a58f66906'],
-            // ['name' => 'سالن مون لایت 2', 'bizId' => '1530489', 'serviceSetContentId' => '5793423', 'clientId' => '23598398v4cf44eaebc8f9cb77a7a69e7', 'apiToken' => '4d3133f211f24f5993ccf65a7c0f1415'],
+            ['name' => 'سالن مون لایت 2', 'bizId' => '1530489', 'serviceSetContentId' => '5793423', 'clientId' => '23598398v4cf44eaebc8f9cb77a7a69e7', 'apiToken' => '4d3133f211f24f5993ccf65a7c0f1415'],
             // ['name' => 'سالن غزل', 'bizId' => '1541037', 'serviceSetContentId' => '5792337', 'clientId' => '23649690ea8534fe29443764c65e19049', 'apiToken' => '05e0b8365f3e4d5f9015a88382025fa9'],
-            ['name' => 'سالن نخل کویر', 'bizId' => '1556514', 'serviceSetContentId' => '5798347', 'clientId' => '23730583d360c4fa7a38314dd9bd21264', 'apiToken' => '6c22ad1b7e6643409e62594e07293c4c'],
+            // ['name' => 'سالن نخل کویر', 'bizId' => '1556514', 'serviceSetContentId' => '5798347', 'clientId' => '23730583d360c4fa7a38314dd9bd21264', 'apiToken' => '6c22ad1b7e6643409e62594e07293c4c'],
             // ['name' => 'سالن آرس اکستنشن', 'bizId' => '1563629', 'serviceSetContentId' => '5798599', 'clientId' => '23765602n14fb43e6843c52d456c1b816', 'apiToken' => 'ef7b804e7e99406e8f83aed689cfafeb'],
             // ['name' => 'سالن آلما', 'bizId' => '1569615', 'serviceSetContentId' => '5799808', 'clientId' => '23801109kfe5d4b368b4b7f57a62b29f3', 'apiToken' => '4468e845cde344e0b6fb24a8c26a1177'],
             // ['name' => 'سالن الناز احمدی', 'bizId' => '1567646', 'serviceSetContentId' => '5800113', 'clientId' => '23798082pf88d46ef886121676a88ef61', 'apiToken' => 'ecb23de8bc9241d799336917ca861700'],
             // ['name' => 'سالن سودابه احدی', 'bizId' => '1541035', 'serviceSetContentId' => '5817227', 'clientId' => '23648275y1f654a218efb9c551746af00', 'apiToken' => 'b5358800ae754a909c7cd89e61dabc69'],
-            // ['name' => 'سالن پریسا', 'bizId' => '1600063', 'serviceSetContentId' => '5817535', 'clientId' => '23945673y75c84d7b8f347ffaae392f32', 'apiToken' => 'd1a7562cd4444008b3443eb75188071a'],
+            ['name' => 'سالن پریسا', 'bizId' => '1600063', 'serviceSetContentId' => '5817535', 'clientId' => '23945673y75c84d7b8f347ffaae392f32', 'apiToken' => 'd1a7562cd4444008b3443eb75188071a'],
             // ['name' => 'کلینیک ارکیده', 'bizId' => '1516265', 'serviceSetContentId' => '5818234', 'clientId' => '23529385mb5b640e397191e54397d3e78', 'apiToken' => 'b11e2a705f5b485f9cf7c087414c6291'],
             // ['name' => 'کلینیک النا', 'bizId' => '1556512', 'serviceSetContentId' => '5825624', 'clientId' => '23730092eb3fb499e9accff3f5eafff0d', 'apiToken' => 'e5f2f38fb3574e9ba579d19042facb19']
         ];
