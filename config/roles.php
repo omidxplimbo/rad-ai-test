@@ -1728,7 +1728,8 @@ return [
                 'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
                 'temporary_business_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت',
                 'temporary_business_manage_lists' => 'لیست مدیریتی کسب‌وکارهای موقت',
-                'temporary-businesses' => 'کسب‌وکار موقت'
+                'temporary-businesses' => 'کسب‌وکار موقت',
+                'businesses_user_business_store' => 'ذخیره کاربر و کسب‌وکار',
             ]
         ]
     ]

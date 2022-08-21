@@ -159,7 +159,7 @@ return [
         'availableCount' => 'موجودی',
         'discount' => 'درصد تخفیف',
         'price' => 'قیمت',
-        'businessName' => 'نام کسب و کار',
+        'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
         'economicCode' => 'کد اقتصادی',
         'guildCode' => 'صنف',
@@ -562,6 +562,9 @@ return [
         'clientSecret' => 'رمز مشتری',
         'creatorBusinessId' => 'شناسه کسب‌وکار ایجاد کننده',
         'registered' => 'وضعیت ثبت',
+        'stateId' => 'شناسه استان',
+        'cityId' => 'شناسه شهر',
+        'countryId' => 'شناسه کشور'
     ]
 
 ];

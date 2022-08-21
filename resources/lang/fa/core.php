@@ -676,5 +676,6 @@ return [
     'notFoundBusinessInfo' => 'اطلاعات کسب‌وکار درخواست‌دهنده یافت نشد.',
     'tempBusinessNotFound' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'uniqueTempBusinessForSub' => 'شناسه کسب‌وکار موقت درخواست دهنده تکراری می‌باشد.',
+    'agentNotValid' => 'کسب‌وکار وارد شده به عنوان نماینده ثبت نشده است.',
 
 ];
