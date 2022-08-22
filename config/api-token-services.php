@@ -219,6 +219,6 @@ return [
     'ai_custom_field_store',
     'ai_custom_field_lists',
     'ai_custom_field_delete',
-    'configurations_business_store'
-
+    'configurations_business_store',
+    'businesses_user_business_store',
 ];

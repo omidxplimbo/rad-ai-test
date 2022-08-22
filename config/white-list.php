@@ -36,4 +36,5 @@ return [
     'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updatePrepaidPercent',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageLists',
 ];
