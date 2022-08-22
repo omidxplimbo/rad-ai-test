@@ -321,6 +321,9 @@ return [
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
+    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
+    'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
     /*
@@ -677,5 +680,8 @@ return [
     'tempBusinessNotFound' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'uniqueTempBusinessForSub' => 'شناسه کسب‌وکار موقت درخواست دهنده تکراری می‌باشد.',
     'agentNotValid' => 'کسب‌وکار وارد شده به عنوان نماینده ثبت نشده است.',
+    /** ---------------------------------------------COMMENT---------------------------------------------*/
+    'userIdShouldBeInt' => 'شناسه کاربر باید از نوع عدد باشد.',
+    'postTypeInCommentList' => 'نوع پست فقط میتواند محصول، پست سفارشی و پست کاربر باشد.',
 
 ];
