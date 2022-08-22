@@ -570,6 +570,8 @@ return [
         'main' => 'سازمان',
         'provider' => 'خدمت دهنده',
         'seller' => 'فروشنده',
+        'timeLimitValue' => 'مقدار محدودیت زمانی',
+        'timeLimitType' => 'نوع محدودیت زمانی',
     ]
 
 ];
