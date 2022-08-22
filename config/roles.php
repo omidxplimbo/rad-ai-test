@@ -1310,6 +1310,7 @@ return [
                 'contenttypes_lists_my' => 'دریافت لیست نوع محتواهای من',
                 'contenttypes_update_my' => 'ویرایش نوع محتوای من ',
                 'contenttypes_edit' => 'دریافت یک نوع محتوا',
+                'contenttypes_edit_enable' => 'دریافت تکی نوع محتوای کاربر نهایی',
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
 
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
@@ -1733,6 +1734,12 @@ return [
                 'temporary_business_manage_lists' => 'لیست مدیریتی کسب‌وکارهای موقت',
                 'temporary-businesses' => 'کسب‌وکار موقت',
                 'businesses_user_business_store' => 'ذخیره کاربر و کسب‌وکار',
+                'bundle_list' => 'لیست تخفیف گروهی',
+                'bundle_edit' => 'دریافت تکی تخفیف گروهی',
+                'bundle_store' => 'ذخیره تخفیف گروهی',
+                'bundle_update' => 'ویرایش تخفیف گروهی',
+                'bundle_publish' => 'انتشار تخفیف گروهی',
+                'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
             ]
         ]
     ]
