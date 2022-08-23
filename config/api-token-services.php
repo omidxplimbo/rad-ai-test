@@ -115,6 +115,7 @@ return [
     'contenttypes_lists_my',
     'contenttypes_update_my',
     'contenttypes_edit',
+    'contenttypes_edit_enable',
     'contenttypes_related',
     'contenttypes_fields',
     'fields_get_attribute_template_info',
@@ -214,6 +215,17 @@ return [
     'invoices_parent_lists',
     'invoices_parent_close',
     'invoices_parent_cancel',
-    'parent_business_sub'
-
+    'parent_business_sub',
+    'ai_advance_search',
+    'ai_custom_field_store',
+    'ai_custom_field_lists',
+    'ai_custom_field_delete',
+    'configurations_business_store',
+    'businesses_user_business_store',
+    'bundle_list',
+    'bundle_edit',
+    'bundle_store',
+    'bundle_update',
+    'bundle_publish',
+    'bundle_unpublish',
 ];

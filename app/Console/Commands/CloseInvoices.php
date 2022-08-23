@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Fanap\Platform\Fanapium;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+
+class CloseInvoices extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'closeInvoices:start';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Command description';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return mixed
+     */
+    public function handle()
+    {
+
+        try {
+            $apiTokens = DB::table('pivot_businesses')->get('api_token')->toArray();
+        } catch (\Exception $exception) {
+            return;
+        }
+
+        if (empty($apiTokens)) {
+            return;
+        }
+        
+        
+        foreach ($apiTokens as $apiToken) {
+            $data = [
+                'metaQuery' => json_encode([
+                    'field' => 'canCloseAfter',
+                    'lte' => strtotime(now())
+                ]),
+                'isClosed' => false,
+                'size' => 50,
+                '_token_' => $apiToken->api_token
+            ];
+            $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
+            if (isset($invoices->result)) {
+                foreach ($invoices->result as $invoice) {
+                    Fanapium::_()->closeInvoice([
+                        'invoice_id' => $invoice->id,
+                        '_token_' => $apiToken->api_token
+                    ]);
+                }
+            }
+        }
+
+    }
+}

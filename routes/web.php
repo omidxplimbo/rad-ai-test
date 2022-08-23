@@ -192,6 +192,12 @@ Route::group(['prefix' => 'variables'], function () {
         'as' => 'variables_reset'
     ]);
 
+    Route::post('/bulk-success/{status}', [
+        'uses' => 'VariableController@bulkUpdate',
+        'as' => 'variables_bulk_update'
+    ]);
+
+
 
     Route::get('/argument/{id}', [
         'uses' => 'VariableController@arguments',
