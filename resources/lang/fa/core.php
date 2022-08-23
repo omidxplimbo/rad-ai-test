@@ -690,6 +690,6 @@ return [
     'tempClientIdRequired' => 'شناسه مشتری الزامی است.',
     'tempClientSecretRequired' => 'رمز مشتری الزامی است.',
     'tempSubHasRegistered' => 'کسب‌وکار موقت درخواست شده قبلا به عنوان سازمان ثبت شده است.',
-    'tempSubNotFound' => 'کسبوکار موقت با توکن درخواست شده یافت نشد.',
+    'tempSubNotFound' => 'کسب‌وکار موقت با توکن درخواست شده یافت نشد.',
 
 ];
