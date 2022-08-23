@@ -791,7 +791,8 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageClose',
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
-            'invoices_manage_cancel'
+            'invoices_manage_cancel',
+            'temporary_business_manage_lists'
         ],
         'translate' => [
             'pages' => [
@@ -1309,6 +1310,7 @@ return [
                 'contenttypes_lists_my' => 'دریافت لیست نوع محتواهای من',
                 'contenttypes_update_my' => 'ویرایش نوع محتوای من ',
                 'contenttypes_edit' => 'دریافت یک نوع محتوا',
+                'contenttypes_edit_enable' => 'دریافت تکی نوع محتوای کاربر نهایی',
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
 
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
@@ -1454,6 +1456,9 @@ return [
                 'service_market_edit' => 'دریافت تکی سرویس‌های مارکت والد',
                 'service_market_update' => 'ویرایش سرویس مارکت توسط والد',
                 'service_agent_list' => 'لیست سرویس های اترزی نماینده',
+                'service_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
+                'service_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
+                'service_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1722,12 +1727,19 @@ return [
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
                 'ai-service' => 'هوش‌مصنوعی',
-                'bundle_store'=> 'ذخیره تخفیف گروهی',
-                'bundle_update'=> 'ویرایش تخفیف گروهی',
-                'bundle_edit'=> 'نمایش تخفیف گروهی',
-                'bundle_list'=> 'لیست تخفیف گروهی',
-                'bundle_publish'=> 'انتشار تخفیف گروهی',
-                'bundle_unpublish'=>'عدم انتشار تخفیف گروهی',
+                'temporary_business_lists' => 'لیست کسب‌وکارهای موقت',
+                'temporary_business_store' => 'ذخیره کسب‌وکار موقت',
+                'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
+                'temporary_business_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت',
+                'temporary_business_manage_lists' => 'لیست مدیریتی کسب‌وکارهای موقت',
+                'temporary-businesses' => 'کسب‌وکار موقت',
+                'businesses_user_business_store' => 'ذخیره کاربر و کسب‌وکار',
+                'bundle_list' => 'لیست تخفیف گروهی',
+                'bundle_edit' => 'دریافت تکی تخفیف گروهی',
+                'bundle_store' => 'ذخیره تخفیف گروهی',
+                'bundle_update' => 'ویرایش تخفیف گروهی',
+                'bundle_publish' => 'انتشار تخفیف گروهی',
+                'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
             ]
         ]
     ]
