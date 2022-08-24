@@ -1740,6 +1740,7 @@ return [
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
+                'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان'
             ]
         ]
     ]
