@@ -518,6 +518,9 @@ return [
         'fieldName' => 'نام فیلد سفارشی',
         'defaultValue' => 'مقدار پیش‌فرض',
         'isFacet' => 'دسته‌بندی نتایج',
+        'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
+        'imageOrder' => 'ترتیب',
+        'imageOrder.*' => 'ترتیب',
     ]
 
 ];
