@@ -572,6 +572,7 @@ return [
         'seller' => 'فروشنده',
         'timeLimitValue' => 'مقدار محدودیت زمانی',
         'timeLimitType' => 'نوع محدودیت زمانی',
+        'hasTemporaryBusiness' => 'نمایش وضعیت ثبت شدن به عنوان کسب‌وکار موقت',
     ]
 
 ];
