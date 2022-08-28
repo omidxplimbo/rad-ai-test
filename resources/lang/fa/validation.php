@@ -573,6 +573,9 @@ return [
         'timeLimitValue' => 'مقدار محدودیت زمانی',
         'timeLimitType' => 'نوع محدودیت زمانی',
         'hasTemporaryBusiness' => 'نمایش وضعیت ثبت شدن به عنوان کسب‌وکار موقت',
+        'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
+        'imageOrder' => 'ترتیب',
+        'imageOrder.*' => 'ترتیب',
     ]
 
 ];
