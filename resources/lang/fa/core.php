@@ -691,5 +691,6 @@ return [
     'tempClientSecretRequired' => 'رمز مشتری الزامی است.',
     'tempSubHasRegistered' => 'کسب‌وکار موقت درخواست شده قبلا به عنوان سازمان ثبت شده است.',
     'tempSubNotFound' => 'کسب‌وکار موقت با توکن درخواست شده یافت نشد.',
+    'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
 
 ];
