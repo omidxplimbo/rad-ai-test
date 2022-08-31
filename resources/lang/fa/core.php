@@ -107,10 +107,12 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
-    'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is باشد',
+    'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is یا startWith یا endWith باشد',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
+
+    'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
 
     'relatedContentEntityIdInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
     'relatedContentStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
