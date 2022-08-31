@@ -1743,6 +1743,8 @@ return [
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'فرم نمایش ویرایش کسب‌وکاری که مالک آن هستیم',
+                'businesses_user_business_edit' => 'فرم نمایش ویرایش کسب‌وکار کاربر جاری',
+                'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت'
             ]
         ]
     ]
