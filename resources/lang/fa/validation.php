@@ -561,6 +561,11 @@ return [
         'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
         'imageOrder' => 'ترتیب',
         'imageOrder.*' => 'ترتیب',
+        'discountFromDate' => 'زمان مجاز تخفیف از تاریخ',
+        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
+        'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
+        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
+
     ]
 
 ];
