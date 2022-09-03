@@ -576,6 +576,7 @@ return [
         'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
         'imageOrder' => 'ترتیب',
         'imageOrder.*' => 'ترتیب',
+        'bundles' => 'تخفیف گروهی'
     ]
 
 ];
