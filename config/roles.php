@@ -800,6 +800,7 @@ return [
                 'store' => 'ذخیره',
                 'status' => 'تعیین وضعیت',
                 'edit' => 'نمایش فرم ویرایش',
+                'bundles' => 'تخفیف گروهی',
                 'archive_store' => 'آرشیو',
                 'archive_lists' => 'لیست آرشیو',
                 'unarchive' => 'بازیابی',
