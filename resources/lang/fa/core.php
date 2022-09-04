@@ -696,5 +696,8 @@ return [
     'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
     'tempNotFoundWithBizId' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'tempUploadError' => 'آپلود فایل برای کسب‌وکار موقت با خطا مواجه شد.',
+    'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
+    'hashNotFound' => 'هش با شناسه :input یافت نشد.',
+    'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
 
 ];
