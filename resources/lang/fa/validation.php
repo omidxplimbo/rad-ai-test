@@ -581,6 +581,7 @@ return [
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
         'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
- ]
+        'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت'
+    ]
 
 ];

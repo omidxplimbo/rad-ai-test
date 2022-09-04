@@ -1456,10 +1456,10 @@ return [
                 'service_market_manage_list' => 'لیست سرویس‌های مارکت والد',
                 'service_market_edit' => 'دریافت تکی سرویس‌های مارکت والد',
                 'service_market_update' => 'ویرایش سرویس مارکت توسط والد',
-                'service_agent_list' => 'لیست سرویس های اترزی نماینده',
-                'service_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
-                'service_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
-                'service_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
+                'service_agent_list' => 'لیست سرویس‌های نماینده',
+                'service_add_multi_invoice_percent' => 'افزودن درصد تسهیم',
+                'service_update_multi_invoice_percent' => 'ویرایش درصد تسهیم',
+                'service_delete_multi_invoice_percent' => 'حذف درصد تسهیم',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1744,6 +1744,23 @@ return [
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'فرم نمایش ویرایش کسب‌وکاری که مالک آن هستیم',
+                'businesses_user_business_edit' => 'فرم نمایش ویرایش کسب‌وکار کاربر جاری',
+                'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت',
+                'file_root' => 'مسیر اصلی فایل منیجر',
+                'file_upload' => 'آپلود فایل',
+                'file_folder_create' => 'ایجاد پوشه',
+                'files_archive_list' => 'لیست فایل های آرشیو شده',
+                'files_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
+                'files_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
+                'files_storage' => 'مشخصات فضای ذخیره سازی کاربر',
+                'files_search' =>  'جست و جو در فایل ها و پوشه ها',
+                'files_details' => 'جزییات فایل یا فولدر',
+                'files_foler_children' => 'محتوای پوشه',
+                'files_rename' => 'تغییر نام فایل یا پوشه',
+                'files_delete' =>  'حذف فایل یا پوشه ',
+                'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
+                'files_download' => 'دانلود فایل',
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
             ]
         ]
     ]
