@@ -1743,6 +1743,23 @@ return [
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'فرم نمایش ویرایش کسب‌وکاری که مالک آن هستیم',
+                'businesses_user_business_edit' => 'فرم نمایش ویرایش کسب‌وکار کاربر جاری',
+                'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت',
+                'file_root' => 'مسیر اصلی فایل منیجر',
+                'file_upload' => 'آپلود فایل',
+                'file_folder_create' => 'ایجاد پوشه',
+                'files_archive_list' => 'لیست فایل های آرشیو شده',
+                'files_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
+                'files_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
+                'files_storage' => 'مشخصات فضای ذخیره سازی کاربر',
+                'files_search' =>  'جست و جو در فایل ها و پوشه ها',
+                'files_details' => 'جزییات فایل یا فولدر',
+                'files_foler_children' => 'محتوای پوشه',
+                'files_rename' => 'تغییر نام فایل یا پوشه',
+                'files_delete' =>  'حذف فایل یا پوشه ',
+                'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
+                'files_download' => 'دانلود فایل',
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
             ]
         ]
     ]
