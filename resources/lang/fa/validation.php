@@ -576,7 +576,12 @@ return [
         'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
         'imageOrder' => 'ترتیب',
         'imageOrder.*' => 'ترتیب',
-        'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت'
+        'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت',
+        'requestId' => 'شناسه درخواست',
+        'requestFromDate' => 'از تاریخ درخواست',
+        'requestToDate' => 'تا تاریخ درخواست',
+        'determineFromDate' => 'از تاریخ تعیین وضعیت',
+        'determineToDate' => 'تا تاریخ تعیین وضعیت',
     ]
 
 ];

@@ -1742,9 +1742,12 @@ return [
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
-                'businesses_owner_edit' => 'فرم نمایش ویرایش کسب‌وکاری که مالک آن هستیم',
-                'businesses_user_business_edit' => 'فرم نمایش ویرایش کسب‌وکار کاربر جاری',
-                'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت'
+                'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
+                'businesses_user_business_edit' => 'نمایش کسب‌وکار کاربر جاری',
+                'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت',
+                'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
+                'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار موقت',
+                'temporary_business_confirmation_request_cancel' => 'رد درخواست ارسال شده برای تایید کسب‌وکار موقت',
             ]
         ]
     ]
