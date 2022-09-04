@@ -581,7 +581,20 @@ return [
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
         'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
-        'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت'
+        'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت',
+        'file'=>'فایل',
+        'folderHash'=>'کد پوشه',
+        'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
+        'postProcess' => 'انجام فرآیند‌های بعد از آپلود',
+        'userMetadata'=>'اطلاعات همراه فایل',
+        'newName' => 'نام جدید',
+        'after'=>'از زمان',
+        'before'=>'تا زمان',
+        'desc' => 'نزولی',
+        'maxSize'=>'سایز تا',
+        'minSize'=>'سایز از',
+        'start'=>'شروع',
+        'words'=>'کلمه ها',
     ]
 
 ];
