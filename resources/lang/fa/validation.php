@@ -582,6 +582,9 @@ return [
         'requestToDate' => 'تا تاریخ درخواست',
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
+        'bundles' => 'تخفیف گروهی',
+        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
+        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
     ]
 
 ];

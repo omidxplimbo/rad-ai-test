@@ -800,6 +800,7 @@ return [
                 'store' => 'ذخیره',
                 'status' => 'تعیین وضعیت',
                 'edit' => 'نمایش فرم ویرایش',
+                'bundles' => 'تخفیف گروهی',
                 'archive_store' => 'آرشیو',
                 'archive_lists' => 'لیست آرشیو',
                 'unarchive' => 'بازیابی',
@@ -1748,6 +1749,21 @@ return [
                 'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
                 'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار موقت',
                 'temporary_business_confirmation_request_cancel' => 'رد درخواست ارسال شده برای تایید کسب‌وکار موقت',
+                'file_root' => 'مسیر اصلی فایل منیجر',
+                'file_upload' => 'آپلود فایل',
+                'file_folder_create' => 'ایجاد پوشه',
+                'files_archive_list' => 'لیست فایل های آرشیو شده',
+                'files_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
+                'files_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
+                'files_storage' => 'مشخصات فضای ذخیره سازی کاربر',
+                'files_search' =>  'جست و جو در فایل ها و پوشه ها',
+                'files_details' => 'جزییات فایل یا فولدر',
+                'files_foler_children' => 'محتوای پوشه',
+                'files_rename' => 'تغییر نام فایل یا پوشه',
+                'files_delete' =>  'حذف فایل یا پوشه ',
+                'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
+                'files_download' => 'دانلود فایل',
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
             ]
         ]
     ]
