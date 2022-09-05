@@ -1763,7 +1763,11 @@ return [
                 'files_delete' =>  'حذف فایل یا پوشه ',
                 'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
                 'files_download' => 'دانلود فایل',
-                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل',
+                'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
+                'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
+                'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
+                'temporary_business_user_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت کاربر',
             ]
         ]
     ]
