@@ -1760,7 +1760,12 @@ return [
                 'files_delete' =>  'حذف فایل یا پوشه ',
                 'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
                 'files_download' => 'دانلود فایل',
-                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل',
+                'voucher_parent_manager_list'=>'لیست مدیریتی تخفیف های والد',
+                'voucher_parent_list'=>'لیست تخفیف های والد',
+                'voucher_parent_create'=>'ایجاد تخفیف والد',
+                'voucher_parent_delete'=>'حذف تخفیف والد',
+                'voucher_parent_edit'=>'ویرایش تخفیف والد'
             ]
         ]
     ]
