@@ -1748,9 +1748,9 @@ return [
                 'businesses_owner_edit' => 'فرم نمایش ویرایش کسب‌وکاری که مالک آن هستیم',
                 'businesses_user_business_edit' => 'فرم نمایش ویرایش کسب‌وکار کاربر جاری',
                 'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت',
-                'file_root' => 'مسیر اصلی فایل منیجر',
-                'file_upload' => 'آپلود فایل',
-                'file_folder_create' => 'ایجاد پوشه',
+                'files_root' => 'مسیر اصلی فایل منیجر',
+                'files_upload' => 'آپلود فایل',
+                'files_folder_create' => 'ایجاد پوشه',
                 'files_archive_list' => 'لیست فایل های آرشیو شده',
                 'files_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
                 'files_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
@@ -1762,7 +1762,12 @@ return [
                 'files_delete' =>  'حذف فایل یا پوشه ',
                 'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
                 'files_download' => 'دانلود فایل',
-                'files_thumbnail' =>  'دانلود تصویر کوچک فایل'
+                'files_thumbnail' =>  'دانلود تصویر کوچک فایل',
+                'voucher_parent_manager_list'=>'لیست مدیریتی تخفیف های والد',
+                'voucher_parent_list'=>'لیست تخفیف های والد',
+                'voucher_parent_create'=>'ایجاد تخفیف والد',
+                'voucher_parent_delete'=>'حذف تخفیف والد',
+                'voucher_parent_edit'=>'ویرایش تخفیف والد'
             ]
         ]
     ]
