@@ -583,9 +583,7 @@ return [
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
         'bundles' => 'تخفیف گروهی',
-        'discountFromDate' => 'زمان مجاز تخفیف از تاریخ',
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
-        'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
@@ -600,6 +598,7 @@ return [
         'minSize'=>'سایز از',
         'start'=>'شروع',
         'words'=>'کلمه ها',
-        ]
+        'checkCanRegisterBusiness' => 'بررسی امکان تبدیل کسب‌وکار موقت به سازمان',
+    ]
 
 ];
