@@ -583,8 +583,23 @@ return [
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
         'bundles' => 'تخفیف گروهی',
+        'discountFromDate' => 'زمان مجاز تخفیف از تاریخ',
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
+        'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
-    ]
+        'file'=>'فایل',
+        'folderHash'=>'کد پوشه',
+        'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
+        'postProcess' => 'انجام فرآیند‌های بعد از آپلود',
+        'userMetadata'=>'اطلاعات همراه فایل',
+        'newName' => 'نام جدید',
+        'after'=>'از زمان',
+        'before'=>'تا زمان',
+        'desc' => 'نزولی',
+        'maxSize'=>'سایز تا',
+        'minSize'=>'سایز از',
+        'start'=>'شروع',
+        'words'=>'کلمه ها',
+        ]
 
 ];

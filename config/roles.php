@@ -1741,6 +1741,8 @@ return [
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
+                'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
+                'bundle_list_enable' => 'لیست مدیریتی تخفیف گروهی کاربر نهایی',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
@@ -1752,6 +1754,9 @@ return [
                 'file_root' => 'مسیر اصلی فایل منیجر',
                 'file_upload' => 'آپلود فایل',
                 'file_folder_create' => 'ایجاد پوشه',
+                'files_root' => 'مسیر اصلی فایل منیجر',
+                'files_upload' => 'آپلود فایل',
+                'files_folder_create' => 'ایجاد پوشه',
                 'files_archive_list' => 'لیست فایل های آرشیو شده',
                 'files_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
                 'files_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
@@ -1768,6 +1773,11 @@ return [
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
                 'temporary_business_user_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت کاربر',
+                'voucher_parent_manager_list'=>'لیست مدیریتی تخفیف های والد',
+                'voucher_parent_list'=>'لیست تخفیف های والد',
+                'voucher_parent_create'=>'ایجاد تخفیف والد',
+                'voucher_parent_delete'=>'حذف تخفیف والد',
+                'voucher_parent_edit'=>'ویرایش تخفیف والد',
             ]
         ]
     ]
