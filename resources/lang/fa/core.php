@@ -305,10 +305,10 @@ return [
     'voucherValidate' => 'شناسه کد تخفیف صحیح نمی‌باشد.',
     'voucherBlackListValidate' => 'محصول با شناسه :productId در لیست کدتخفیف قرار دارد.',
 
-    'voucherParentCanNotBeDeleted'=>'کد تخفیف والد به علت استفاده، قابل حذف شدن نیست.',
-    'voucherParentNotFound'=>'کد تخفیف والد وجود ندارد.',
-    'voucherParentCanNotBeEdited'=>'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
-    'userNotManager'=>'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
+    'voucherParentCanNotBeDeleted' => 'کد تخفیف والد به علت استفاده، قابل حذف شدن نیست.',
+    'voucherParentNotFound' => 'کد تخفیف والد وجود ندارد.',
+    'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
+    'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
 
 
     /*
@@ -701,5 +701,9 @@ return [
     'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
     'tempNotFoundWithBizId' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'tempUploadError' => 'آپلود فایل برای کسب‌وکار موقت با خطا مواجه شد.',
+    'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
+    'hashNotFound' => 'هش با شناسه :input یافت نشد.',
+    'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
+    'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد',
 
 ];
