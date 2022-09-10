@@ -26,7 +26,7 @@ return [
 
     'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
-    'fieldDuplicate' => "فیلد :field  تکراری می باشد",
+    'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
 
     'fieldNotFound' => 'فیلد یافت نشد',
 
@@ -107,10 +107,12 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
-    'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is باشد',
+    'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is یا startWith یا endWith باشد',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
+
+    'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
 
     'relatedContentEntityIdInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
     'relatedContentStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
@@ -303,6 +305,11 @@ return [
     'voucherValidate' => 'شناسه کد تخفیف صحیح نمی‌باشد.',
     'voucherBlackListValidate' => 'محصول با شناسه :productId در لیست کدتخفیف قرار دارد.',
 
+    'voucherParentCanNotBeDeleted' => 'کد تخفیف والد به علت استفاده، قابل حذف شدن نیست.',
+    'voucherParentNotFound' => 'کد تخفیف والد وجود ندارد.',
+    'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
+    'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
+
 
     /*
           * ---------------------------------------------service---------------------------------------------
@@ -321,6 +328,9 @@ return [
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
+    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
+    'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
     /*
@@ -667,5 +677,33 @@ return [
 
     'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
     'userAuthorizeValidate' => 'ارسال همزمان پارامترهای لاگین به عنوان شناسه کاربر و لاگین به عنوان نام کاربری فرزند مقدور نمی‌باشد.',
-    'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.'
+    'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.',
+    'validateTempBusinessStore' => 'ایجاد کسب‌وکار موقت با خطا مواجه شد.',
+    'validateTempBusinessUpdate' => 'ویرایش کسب‌وکار موقت با خطا مواجه شد.',
+    'validateTempBusinessToken' => 'شناسه کسب‌وکار توکن ارسال شده با شناسه کسب‌وکار موقت ذخیره شده مغایرت دارد.',
+    'validateTempBusinessRegister' => 'اجازه ویرایش کسب‌وکار ثبت شده به عنوان سازمان را ندارید.',
+    'tempBusinessToken' => 'توکن ارائه شده برای کسب‌وکار موقت معتبر نمی‌باشد.',
+    'notFoundBusinessInfo' => 'اطلاعات کسب‌وکار درخواست‌دهنده یافت نشد.',
+    'tempBusinessNotFound' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
+    'uniqueTempBusinessForSub' => 'شناسه کسب‌وکار موقت درخواست دهنده تکراری می‌باشد.',
+    'agentNotValid' => 'کسب‌وکار وارد شده به عنوان نماینده ثبت نشده است.',
+    /** ---------------------------------------------COMMENT---------------------------------------------*/
+    'userIdShouldBeInt' => 'شناسه کاربر باید از نوع عدد باشد.',
+    'postTypeInCommentList' => 'نوع پست فقط میتواند محصول، پست سفارشی و پست کاربر باشد.',
+
+    'tempNotValidParent' => 'والد کسب‌وکار درخواست دهنده یافت نشد.',
+    'tempSubNotActive' => 'کسب‌وکار درخواست شده برای ثبت به عنوان سازمان در پاد فعال نمی‌باشد.',
+    'tempSubNotFoundPod' => 'کسب‌وکار درخواست شده در پاد یافت نشد.',
+    'tempClientIdRequired' => 'شناسه مشتری الزامی است.',
+    'tempClientSecretRequired' => 'رمز مشتری الزامی است.',
+    'tempSubHasRegistered' => 'کسب‌وکار موقت درخواست شده قبلا به عنوان سازمان ثبت شده است.',
+    'tempSubNotFound' => 'کسب‌وکار موقت با توکن درخواست شده یافت نشد.',
+    'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
+    'tempNotFoundWithBizId' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
+    'tempUploadError' => 'آپلود فایل برای کسب‌وکار موقت با خطا مواجه شد.',
+    'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
+    'hashNotFound' => 'هش با شناسه :input یافت نشد.',
+    'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
+    'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد',
+
 ];
