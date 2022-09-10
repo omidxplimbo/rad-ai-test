@@ -576,12 +576,15 @@ return [
         'orderByImageOrder' => 'مقدار فیلد مرتب سازی',
         'imageOrder' => 'ترتیب',
         'imageOrder.*' => 'ترتیب',
-        'bundles' => 'تخفیف گروهی',
-        'discountFromDate' => 'زمان مجاز تخفیف از تاریخ',
-        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
-        'discountToDate' => 'زمان مجاز تخفیف تا تاریخ',
-        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'noDiscountOnPrepay' => 'عدم تخفیف پیش‌پرداخت',
+        'requestId' => 'شناسه درخواست',
+        'requestFromDate' => 'از تاریخ درخواست',
+        'requestToDate' => 'تا تاریخ درخواست',
+        'determineFromDate' => 'از تاریخ تعیین وضعیت',
+        'determineToDate' => 'تا تاریخ تعیین وضعیت',
+        'bundles' => 'تخفیف گروهی',
+        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
+        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
         'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
@@ -595,6 +598,7 @@ return [
         'minSize'=>'سایز از',
         'start'=>'شروع',
         'words'=>'کلمه ها',
+        'checkCanRegisterBusiness' => 'بررسی امکان تبدیل کسب‌وکار موقت به سازمان',
     ]
 
 ];
