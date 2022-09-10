@@ -1145,7 +1145,7 @@ return [
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
-                'v2_service_lists' => 'لیست سرویس‌ها',
+//                'v2_service_lists' => 'لیست سرویس‌ها',
                 'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'v2_service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت‌دهنده',
