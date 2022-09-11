@@ -1769,6 +1769,8 @@ return [
                 'files_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
                 'files_download' => 'دانلود فایل',
                 'files_thumbnail' =>  'دانلود تصویر کوچک فایل',
+                'files_copy' =>  'کپی کردن فایل یا پوشه',
+                'files_cut' =>  'جابه جایی فایل یا پوشه',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
