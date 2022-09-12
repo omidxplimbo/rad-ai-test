@@ -600,6 +600,10 @@ return [
         'words'=>'کلمه ها',
         'hashes'=>'کد فایل ها',
         'checkCanRegisterBusiness' => 'بررسی امکان تبدیل کسب‌وکار موقت به سازمان',
+        'policy'=>'سیاست',
+        'destFolderHash'=>'کد پوشه مقصد',
+        'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
         'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی'
     ]
+
 ];

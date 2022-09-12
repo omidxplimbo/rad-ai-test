@@ -1767,6 +1767,8 @@ return [
                 'drives_breadcrumbs' =>  'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
                 'drives_thumbnail' =>  'دانلود تصویر کوچک فایل',
+                'drives_copy' =>  'کپی کردن فایل یا پوشه',
+                'drives_cut' =>  'جابه جایی فایل یا پوشه',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
