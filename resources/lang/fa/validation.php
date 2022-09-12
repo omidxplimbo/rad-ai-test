@@ -603,6 +603,7 @@ return [
         'policy'=>'سیاست',
         'destFolderHash'=>'کد پوشه مقصد',
         'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
+        'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی'
     ]
 
 ];
