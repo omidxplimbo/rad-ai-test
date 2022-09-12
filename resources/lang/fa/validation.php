@@ -600,6 +600,6 @@ return [
         'words'=>'کلمه ها',
         'hashes'=>'کد فایل ها',
         'checkCanRegisterBusiness' => 'بررسی امکان تبدیل کسب‌وکار موقت به سازمان',
+        'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی'
     ]
-
 ];
