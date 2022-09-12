@@ -704,6 +704,7 @@ return [
     'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
     'hashNotFound' => 'هش با شناسه :input یافت نشد.',
     'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
-    'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد',
+    'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد.',
+    'getClientMapperWithError' => 'دریافت اطلاعات نماینده کسب‌وکار با خطا مواجه شد.',
 
 ];
