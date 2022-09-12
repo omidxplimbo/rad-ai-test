@@ -44,110 +44,37 @@ class GrantGenerator extends Command
         $businesses = config("businesses");
 
         foreach ($businesses as $business) {
-
-            $getBusiness =  $this->getBusinessData($business["apiToken"]);
-
-            if ($getBusiness->hasError) {
-
-                echo " \t " . $business["apiToken"] . " Not Found \n ";
-
-                continue;
-            }
-
-            $this->voucherGeneratorPerBusiness($business,  $getBusiness->result->id);
+            $this->createGrant($business);
         }
     }
 
+    public function createGrant($business){
 
-    public function voucherGeneratorPerBusiness($business, $businessId)
-    {
+        $business = (object) $business ;
 
-        $business = (object) $business;
-
-        $voucherCodes = [
-            "sandaly-zibatarsho2-" . $this->voucherSuffix . "-" . $businessId,
-            // "sandaly-kourosh-" . $this->voucherSuffix  . "-" . $businessId,
-        ];
-
-        echo "Generating Voucher Business : " . $businessId . "\n";
-
-        foreach ($voucherCodes as $code) {
-
-            $explodeVoucher = explode("-", $code);
-
-            $curl = curl_init();
-
-            $voucherData = [
-                "hash" =>  $code,
-                "name" =>  $explodeVoucher[1],
-                "guildCode" =>  "TOURISM_GUILD",
-                "count" =>  1,
-                "voucherType" =>  "percent",
-                "discountPercentage" =>  $this->voucherSuffix,
-                "amount" =>  "1000000",
-                "expireDate" =>  "1403/12/30",
-                "description" =>  "کد تخفیف " . $explodeVoucher[1] . "",
-                "productId" =>  [],
-                "limitedConsumerId" =>  "",
-                "effectiveDates" =>  "",
-                "minInvoiceItemCount" =>  "",
-                "minInvoiceAmount" =>  "",
-                "currencyCode" =>  "",
-                "type" =>  "8",
-                "perUserUsageLimitCount" => [
-                    "1"
-                ]
-            ];
-
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => 'https://rad-services.pod.ir/api/cms/vouchers',
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS =>  http_build_query($voucherData),
-                CURLOPT_HTTPHEADER => array(
-                    'access-token: ' . $business->apiToken,
-                    'client-id: ' . $business->clientId,
-                ),
-            ));
-
-            $response = curl_exec($curl);
-
-            curl_close($curl);
-
-            $createdVoucher  = json_decode($response);
-
-            if (!empty($createdVoucher->result)) {
-
-                echo  "\t" . $code . " : " . $createdVoucher->result[0]->id . " Generated \n";
-            }
-        }
-    }
-
-    public function getBusinessData($apiToken)
-    {
         $curl = curl_init();
+
         curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://api.pod.ir/srv/core/nzh/biz/getBusiness/',
+            CURLOPT_URL => 'https://accounts.pod.ir/oauth2/grants/users/09214694417?identityType=phone_number&client_id=' . $business->clientId,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
             CURLOPT_TIMEOUT => 0,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'GET',
+            CURLOPT_CUSTOMREQUEST => 'PUT',
             CURLOPT_HTTPHEADER => array(
-                'accept: application/json',
-                '_token_: ' . $apiToken,
-                '_token_issuer_: 1'
+                'Content-Type: application/x-www-form-urlencoded',
+                'Authorization: Bearer ' . $business->apiToken
             ),
         ));
+
         $response = curl_exec($curl);
+
         curl_close($curl);
-        return json_decode($response);
+
+        echo $response . "\n"; 
+
     }
+    
 }

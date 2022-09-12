@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use Exception;
 use Illuminate\Console\Command;
 
 class LikeGenerator extends Command
@@ -41,98 +40,32 @@ class LikeGenerator extends Command
      */
     public function handle()
     {
-        $businesses = config("businesses");
 
-        foreach ($businesses as $business) {
+        $businesses = $this->getBusinessData();
 
-            $getBusiness =  $this->getBusinessData($business["apiToken"]);
+        if (!empty($businesses->result)) {
 
-            if ($getBusiness->hasError) {
+            foreach ($businesses->result  as $business) {
 
-                echo " \t " . $business["apiToken"] . " Not Found \n ";
+                echo "\n businessId " . $business->id . " ------ " . "\n\n";
 
-                continue;
-            }
+                $this->enableCommentOnPost($business);
 
-            $this->voucherGeneratorPerBusiness($business,  $getBusiness->result->id);
-        }
-    }
+                $this->enableLikePost($business);
+            
+                $this->enableRatePost($business);
 
-
-    public function voucherGeneratorPerBusiness($business, $businessId)
-    {
-
-        $business = (object) $business;
-
-        $voucherCodes = [
-            "sandaly-zibatarsho2-" . $this->voucherSuffix . "-" . $businessId,
-            // "sandaly-kourosh-" . $this->voucherSuffix  . "-" . $businessId,
-        ];
-
-        echo "Generating Voucher Business : " . $businessId . "\n";
-
-        foreach ($voucherCodes as $code) {
-
-            $explodeVoucher = explode("-", $code);
-
-            $curl = curl_init();
-
-            $voucherData = [
-                "hash" =>  $code,
-                "name" =>  $explodeVoucher[1],
-                "guildCode" =>  "TOURISM_GUILD",
-                "count" =>  1,
-                "voucherType" =>  "percent",
-                "discountPercentage" =>  $this->voucherSuffix,
-                "amount" =>  "1000000",
-                "expireDate" =>  "1403/12/30",
-                "description" =>  "کد تخفیف " . $explodeVoucher[1] . "",
-                "productId" =>  [],
-                "limitedConsumerId" =>  "",
-                "effectiveDates" =>  "",
-                "minInvoiceItemCount" =>  "",
-                "minInvoiceAmount" =>  "",
-                "currencyCode" =>  "",
-                "type" =>  "8",
-                "perUserUsageLimitCount" => [
-                    "1"
-                ]
-            ];
-
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => 'https://rad-services.pod.ir/api/cms/vouchers',
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS =>  http_build_query($voucherData),
-                CURLOPT_HTTPHEADER => array(
-                    'access-token: ' . $business->apiToken,
-                    'client-id: ' . $business->clientId,
-                ),
-            ));
-
-            $response = curl_exec($curl);
-
-            curl_close($curl);
-
-            $createdVoucher  = json_decode($response);
-
-            if (!empty($createdVoucher->result)) {
-
-                echo  "\t" . $code . " : " . $createdVoucher->result[0]->id . " Generated \n";
             }
         }
     }
 
-    public function getBusinessData($apiToken)
+
+    public function getBusinessData()
     {
         $curl = curl_init();
+
         curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://api.pod.ir/srv/core/nzh/biz/getBusiness/',
+            CURLOPT_URL => 'https://rad-services.pod.ir/api/cms/businesses/sub/enable?offset=100&size=50',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
@@ -141,13 +74,96 @@ class LikeGenerator extends Command
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'GET',
             CURLOPT_HTTPHEADER => array(
-                'accept: application/json',
-                '_token_: ' . $apiToken,
-                '_token_issuer_: 1'
+                'accept: application/json, text/plain, /',
+                'access-token: a48694151c2e4cf5b3637c4d45df82d7.XzIwMjI5',
+                'client-id: 19587064j7b27442c839dd63053857654',
             ),
         ));
+
         $response = curl_exec($curl);
-        curl_close($curl);
+
         return json_decode($response);
+
+    }
+
+
+    public function enableCommentOnPost($business)
+    {
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => 'http://api.pod.ir/srv/core/nzh/biz/enableCommentOnPost/?postIds=' . $business->relatedPost->id,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_HTTPHEADER => array(
+                'accept: application/json',
+                '_token_: dee74b6f39174956aae6924ebae4a422',
+                '_token_issuer_: 1',
+            ),
+        ));
+
+        $response = curl_exec($curl);
+
+        echo "\t" . $response . "\n";
+
+    }
+
+    public function enableLikePost($business)
+    {
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => 'http://api.pod.ir/srv/core/nzh/biz/enableLikePost/?postIds=' . $business->relatedPost->id,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_HTTPHEADER => array(
+                'accept: application/json',
+                '_token_: dee74b6f39174956aae6924ebae4a422',
+                '_token_issuer_: 1',
+            ),
+        ));
+
+        $response = curl_exec($curl);
+
+        echo "\t" . $response . "\n";
+    }
+
+
+    public function enableRatePost($business)
+    {
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => 'http://api.pod.ir/srv/core/nzh/biz/enableRatePost/?postIds=' . $business->relatedPost->id,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_HTTPHEADER => array(
+                'accept: application/json',
+                '_token_: dee74b6f39174956aae6924ebae4a422',
+                '_token_issuer_: 1',
+            ),
+        ));
+
+        $response = curl_exec($curl);
+
+        echo "\t" . $response . "\n";
     }
 }
