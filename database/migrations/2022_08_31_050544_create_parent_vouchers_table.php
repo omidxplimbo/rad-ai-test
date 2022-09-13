@@ -29,7 +29,7 @@ class CreateParentVouchersTable extends Migration
             $table->integer('updater_sso_id')->nullable();
             $table->timestamp('update_date')->nullable();
             $table->json('voucher_info')->nullable();
-            $table->unique(array('business_id', 'amount'));
+            $table->unique(array('business_id', 'hash'));
             $table->timestamps();
         });
     }
