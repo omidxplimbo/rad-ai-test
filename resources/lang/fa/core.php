@@ -218,6 +218,7 @@ return [
     'productNotPublic' => 'امکان عمومی کردن محصول وجود ندارد',
 
     'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
+    'permissionTypeNotValid' => 'فیلد مجوز دسترسی معتبر نمی باشد(member,guest,general)',
 
     /*
               * ---------------------------------------------CONTENT TYPES---------------------------------------------
