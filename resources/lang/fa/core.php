@@ -706,5 +706,6 @@ return [
     'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
     'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد.',
     'getClientMapperWithError' => 'دریافت اطلاعات نماینده کسب‌وکار با خطا مواجه شد.',
+    'subBusinessPercentNotSet' => 'درصد سهم والد برای کسب‌وکارهای سازمان ثبت نشده است.',
 
 ];
