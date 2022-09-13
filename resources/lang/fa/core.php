@@ -671,7 +671,7 @@ return [
 
     'pathNotFound' => 'صفحه با مسیر :input یافت نشد.',
     'pathUnpublish' => 'صفحه با مسیر :input غیرفعال می‌باشد.',
-    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش درصد علی‌الحساب والد دسترسی ندارید.',
+    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش والد دسترسی ندارید.',
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
 
