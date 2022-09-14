@@ -33,7 +33,7 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@getUserCredit',
     'Core\Packages\services\src\controllers\ServicePackageController@jobRunner',
     'Core\Packages\app\src\controllers\AppPackageController@editEndUser',
-    'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updatePrepaidPercent',
+    'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updateParent',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageLists',
 ];
