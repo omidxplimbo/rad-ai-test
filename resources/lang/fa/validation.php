@@ -603,7 +603,8 @@ return [
         'policy'=>'سیاست',
         'destFolderHash'=>'کد پوشه مقصد',
         'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
-        'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی'
+        'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی',
+        'subBusinessPercent' => 'درصد سهم والد از کسب‌وکارهای سازمان',
     ]
 
 ];

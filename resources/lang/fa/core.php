@@ -672,7 +672,7 @@ return [
 
     'pathNotFound' => 'صفحه با مسیر :input یافت نشد.',
     'pathUnpublish' => 'صفحه با مسیر :input غیرفعال می‌باشد.',
-    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش درصد علی‌الحساب والد دسترسی ندارید.',
+    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش والد دسترسی ندارید.',
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
 
@@ -707,5 +707,6 @@ return [
     'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
     'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد.',
     'getClientMapperWithError' => 'دریافت اطلاعات نماینده کسب‌وکار با خطا مواجه شد.',
+    'subBusinessPercentNotSet' => 'درصد سهم والد برای کسب‌وکارهای سازمان ثبت نشده است.',
 
 ];
