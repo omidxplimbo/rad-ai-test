@@ -20,7 +20,6 @@ class CreateParentVouchersTable extends Migration
             $table->string('name');
             $table->string('amount');
             $table->bigInteger('business_id')->unsigned();
-            $table->foreign('business_id')->references('id')->on('businesses');
             $table->enum('voucher_type',["percent","amount"]);
             $table->boolean('used')->default(false);
             $table->integer('allowed_times')->nullable();
