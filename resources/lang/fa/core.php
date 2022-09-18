@@ -708,5 +708,9 @@ return [
     'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد.',
     'getClientMapperWithError' => 'دریافت اطلاعات نماینده کسب‌وکار با خطا مواجه شد.',
     'subBusinessPercentNotSet' => 'درصد سهم والد برای کسب‌وکارهای سازمان ثبت نشده است.',
-
+    'getUserInfoError' => 'دریافت اطلاعات کسب‌وکار کاربر جاری با خطا مواجه شد.',
+    'userHasNotClientScope' => 'کاربر وارد شده اسکوپ‌های client و client:write را ندارد.',
+    'redirectUrlRequired' => 'آدرس بازگشت الزامی است.',
+    'redirectUrlArray' => 'آدرس بازگشت باید آرایه باشد.',
+    'createSubFromTempError' => 'تبدیل کسب‌وکار موقت به سازمان با خطا مواجه شد.',
 ];
