@@ -1778,6 +1778,9 @@ return [
                 'voucher_parent_create' => 'ایجاد تخفیف والد',
                 'voucher_parent_delete' => 'حذف تخفیف والد',
                 'voucher_parent_edit' => 'ویرایش تخفیف والد',
+                'voucher_parent_get' => 'دریافت تکی تخفیف والد',
+                'voucher_parent_active' => 'فعال کردن تخفیف والد',
+                'voucher_parent_deactive' => 'غیرفعال کردن تخفیف والد',
                 'temporary_sub_business_client_store' => 'نبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
             ]
         ]
