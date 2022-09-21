@@ -48,4 +48,7 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@userUpdate',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@userStoreSubBusiness',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeClientAndSubBusiness',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeConfirmationRequest',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@confirmationRequestLists',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@confirmationRequestCancel',
 ];
