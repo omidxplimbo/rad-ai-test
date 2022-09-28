@@ -551,8 +551,6 @@ return [
         'loginAsUserId' => 'لاگین به عنوان شناسه کاربر',
         'offDays' => 'روزهای تعطیل',
         'offDates' => 'تاریخ‌های تعطیل',
-        'size' => 'سایز',
-        'offset' => 'آفست',
         'userId' => 'شناسه کاربر',
         'query' => 'محتوای جستجو',
         'advance' => 'جستجوی پیشرفته',
@@ -623,8 +621,6 @@ return [
         'accessTokenExpiryTime' => 'زمان انقضا توکن',
         'refreshTokenExpiryTime' => 'زمان انقضا رفرش توکن',
         'cssEnabled' => 'فعال‌بودن css',
-        'lat' => 'عرض جغرافیایی',
-        'lng' => 'طول جغرافیایی',
         'loginUrl' => 'آدرس لاگین',
         'fromDiscount' => 'از تخفیف',
         'toDiscount' => 'تا تخفیف',
@@ -639,6 +635,6 @@ return [
         'useCountLimitFrom' => 'محدودیت تعداد استفاده از',
         'useCountLimitTo' => 'محدودیت تعداد استفاده تا',
         'hash' => 'هش کد',
+        'content_id' => 'شناسه محتوای مرتبط',
     ]
-
 ];
