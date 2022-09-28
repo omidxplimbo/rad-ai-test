@@ -1778,7 +1778,7 @@ return [
                 'voucher_parent_create' => 'ایجاد تخفیف والد',
                 'voucher_parent_delete' => 'حذف تخفیف والد',
                 'voucher_parent_edit' => 'ویرایش تخفیف والد',
-                'temporary_sub_business_client_store' => 'نبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
+                'temporary_sub_business_client_store' => 'تبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
             ]
         ]
     ]
