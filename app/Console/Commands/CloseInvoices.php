@@ -3,11 +3,16 @@
 namespace App\Console\Commands;
 
 use Fanap\Platform\Fanapium;
+use Illuminate\Bus\Queueable;
 use Illuminate\Console\Command;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
 class CloseInvoices extends Command
 {
+    use Dispatchable, Queueable, SerializesModels;
+
     /**
      * The name and signature of the console command.
      *
@@ -39,7 +44,6 @@ class CloseInvoices extends Command
      */
     public function handle()
     {
-
         try {
             $apiTokens = DB::table('pivot_businesses')->get('api_token')->toArray();
         } catch (\Exception $exception) {
@@ -49,20 +53,23 @@ class CloseInvoices extends Command
         if (empty($apiTokens)) {
             return;
         }
-        
-        
+
         foreach ($apiTokens as $apiToken) {
             $data = [
                 'metaQuery' => json_encode([
                     'field' => 'canCloseAfter',
                     'lte' => strtotime(now())
                 ]),
-                'isClosed' => false,
+                'isClosed' => 'false',
+                'isCanceled' => 'false',
+                'isPayed' => 'true',
                 'size' => 50,
                 '_token_' => $apiToken->api_token
             ];
+
             $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
-            if (isset($invoices->result)) {
+
+            if (!empty($invoices->result)) {
                 foreach ($invoices->result as $invoice) {
                     Fanapium::_()->closeInvoice([
                         'invoice_id' => $invoice->id,
