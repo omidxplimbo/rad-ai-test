@@ -459,7 +459,6 @@ return [
         'Client-Id' => 'شناسه مشتری',
         'publicName' => 'نام و نام خانوادگی',
         'discountValue' => 'مقدار تخفیف',
-        'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountType' => 'نوع تخفیف',
         'discountDescription' => 'توضیحات تخفیف',
@@ -583,8 +582,6 @@ return [
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
         'bundles' => 'تخفیف گروهی',
-        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
-        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
         'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
@@ -605,6 +602,9 @@ return [
         'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
         'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی',
         'subBusinessPercent' => 'درصد سهم والد از کسب‌وکارهای سازمان',
+        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
+        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
+        'vatEnabled' => 'نمایش ارزش افزوده',
     ]
 
 ];
