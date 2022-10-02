@@ -1782,7 +1782,7 @@ return [
                 'temporary_sub_business_client_store' => 'نبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
                 'clients' => 'پذیرنده‌ها',
                 'client_store' => 'ذخیره پذیرنده',
-                'client_lists' => 'لیست پذیرنده‌های کاربر',
+                'client_lists' => 'لیست پذیرنده‌های کسب‌وکار',
                 'client_edit' => 'فرم نمایش ویرایش پذیرنده',
                 'client_update' => 'ویرایش پذیرنده',
                 'client_delete' => 'حذف پذیرنده',
