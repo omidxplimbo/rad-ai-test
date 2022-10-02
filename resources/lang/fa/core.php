@@ -714,4 +714,5 @@ return [
     'redirectUrlArray' => 'آدرس بازگشت باید آرایه باشد.',
     'createSubFromTempError' => 'تبدیل کسب‌وکار موقت به سازمان با خطا مواجه شد.',
     'notValidTwoParamRefreshToken' => 'ارسال همزمان کد تایید کننده و شناسه کلید امکان پذیر نمی‌باشد.',
+    'validateTokenAndRefreshToken' => 'زمان انقضا توکن نمی‌تواند از زمان انقضا رفرش توکن بیشتر باشد.',
 ];
