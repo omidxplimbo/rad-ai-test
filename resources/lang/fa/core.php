@@ -218,6 +218,7 @@ return [
     'productNotPublic' => 'امکان عمومی کردن محصول وجود ندارد',
 
     'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
+    'permissionTypeNotValid' => 'فیلد مجوز دسترسی معتبر نمی باشد(member,guest,private)',
 
     /*
               * ---------------------------------------------CONTENT TYPES---------------------------------------------
@@ -304,6 +305,11 @@ return [
     'hashValidateCount' => 'تعداد کاراکترهای مجاز برای هش 50 کاراکتر می‌باشد.',
     'voucherValidate' => 'شناسه کد تخفیف صحیح نمی‌باشد.',
     'voucherBlackListValidate' => 'محصول با شناسه :productId در لیست کدتخفیف قرار دارد.',
+
+    'voucherParentCanNotBeDeleted' => 'کد تخفیف والد به علت استفاده، قابل حذف شدن نیست.',
+    'voucherParentNotFound' => 'کد تخفیف والد وجود ندارد.',
+    'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
+    'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
 
 
     /*
@@ -666,7 +672,7 @@ return [
 
     'pathNotFound' => 'صفحه با مسیر :input یافت نشد.',
     'pathUnpublish' => 'صفحه با مسیر :input غیرفعال می‌باشد.',
-    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش درصد علی‌الحساب والد دسترسی ندارید.',
+    'notPermissionToUpdatePrePercent' => 'شمابه ویرایش والد دسترسی ندارید.',
     'updatePrePercentHasError' => 'ویرایش درصد علی‌الحساب والد با خطا مواجه شد.',
     'parentNotFoundWithBusinessId' => 'والد با شناسه کسب‌وکار :input یافت نشد.',
 
@@ -696,5 +702,16 @@ return [
     'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
     'tempNotFoundWithBizId' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'tempUploadError' => 'آپلود فایل برای کسب‌وکار موقت با خطا مواجه شد.',
-
+    'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
+    'hashNotFound' => 'هش با شناسه :input یافت نشد.',
+    'temporaryConformationRequestNotFound' => 'درخواست تایید با شناسه :input یافت نشد.',
+    'getTempBizErrorFromPod' => 'دریافت اطلاعات کسب‌وکارهای موقت با خطا مواجه شد.',
+    'getClientMapperWithError' => 'دریافت اطلاعات نماینده کسب‌وکار با خطا مواجه شد.',
+    'subBusinessPercentNotSet' => 'درصد سهم والد برای کسب‌وکارهای سازمان ثبت نشده است.',
+    'getUserInfoError' => 'دریافت اطلاعات کسب‌وکار کاربر جاری با خطا مواجه شد.',
+    'userHasNotClientScope' => 'کاربر وارد شده اسکوپ‌های client و client:write را ندارد.',
+    'redirectUrlRequired' => 'آدرس بازگشت الزامی است.',
+    'redirectUrlArray' => 'آدرس بازگشت باید آرایه باشد.',
+    'createSubFromTempError' => 'تبدیل کسب‌وکار موقت به سازمان با خطا مواجه شد.',
+    'notValidTwoParamRefreshToken' => 'ارسال همزمان کد تایید کننده و شناسه کلید امکان پذیر نمی‌باشد.',
 ];
