@@ -582,7 +582,6 @@ return [
         'requestToDate' => 'تا تاریخ درخواست',
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
-        'bundles' => 'تخفیف گروهی',
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
         'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
