@@ -205,6 +205,7 @@ return [
         'invoices' => 'فاکتورها',
         'verifyNeeded' => 'تعیین وضعیت مراحل پرداخت',
         'date' => 'تاریخ',
+        'date.*' => 'تاریخ',
         'ids' => 'شناسه ها',
         'invoiceId' => 'شناسه فاکتور',
         'type' => 'نوع',
@@ -303,6 +304,7 @@ return [
         'entity_ids' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
+        'enable.*' => 'وضعیت انتشار',
         'active' => 'فعال',
         'canComment' => 'اجازه ثبت کامنت',
         'canLike' => 'اجازه لایک',
@@ -462,8 +464,11 @@ return [
         'Client-Id' => 'شناسه مشتری',
         'publicName' => 'نام و نام خانوادگی',
         'discountValue' => 'مقدار تخفیف',
+<<<<<<< HEAD
         'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
+=======
+>>>>>>> a19d100 (task-7870)
         'discountType' => 'نوع تخفیف',
         'discountDescription' => 'توضیحات تخفیف',
         'discountPercent' => 'درصد تخفیف',
@@ -584,6 +589,14 @@ return [
         'requestToDate' => 'تا تاریخ درخواست',
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
+<<<<<<< HEAD
+=======
+        'bundles' => 'تخفیف گروهی',
+        'discountFromDate' => 'تاریخ شروع تخفیف',
+        'discountToDate' => 'تاریخ اتمام تخفیف',
+        'discountFromDate.*' => 'تاریخ شروع تخفیف',
+        'discountToDate.*' => 'تاریخ اتمام تخفیف',
+>>>>>>> a19d100 (task-7870)
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
         'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
@@ -604,9 +617,12 @@ return [
         'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
         'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی',
         'subBusinessPercent' => 'درصد سهم والد از کسب‌وکارهای سازمان',
+<<<<<<< HEAD
         'allowedScope' => 'اسکو‌پ‌های مجاز',
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
+=======
+>>>>>>> a19d100 (task-7870)
         'vatEnabled' => 'نمایش ارزش افزوده',
         'redirectUri' => 'آدرس بازگشت',
         'icon' => 'آیکون',
@@ -636,5 +652,21 @@ return [
         'useCountLimitTo' => 'محدودیت تعداد استفاده تا',
         'hash' => 'هش کد',
         'content_id' => 'شناسه محتوای مرتبط',
+        'pricesUniqueId' => 'شناسه یکتای قیمت',
+        'pricesValue' => 'مقدار قیمت',
+        'pricesDiscount' => 'درصد تخفیف',
+        'seatState' => 'وضعیت صندلی',
+        'seatUniqueId' => 'شناسه یکتای صندلی',
+        'product_id' => 'شناسه محصول',
+        'product_id.*' => 'شناسه محصول',
+        'start_time' => 'زمان شروع',
+        'start_time.*' => 'زمان شروع',
+        'min_capacity' => 'حداقل ظرفیت',
+        'min_capacity.*' => 'حداقل ظرفیت',
+        'min_age' => 'حداقل سن',
+        'min_age.*' => 'حداقل سن',
+        'max_age' => 'حداکثر سن',
+        'max_age.*' => 'حداکثر سن',
+
     ]
 ];
