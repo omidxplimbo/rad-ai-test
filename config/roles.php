@@ -1759,7 +1759,7 @@ return [
                 'drives_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
                 'drives_archive_delete' => 'حذف دائمی فایل یا پوشه ها از آرشیو',
                 'drives_storage' => 'مشخصات فضای ذخیره سازی کاربر',
-                'drives_search' => 'جست وجو در فایل ها و پوشه ها',
+                'drives_search' => 'جست‌وجو در فایل ها و پوشه ها',
                 'drives_details' => 'جزییات فایل یا فولدر',
                 'drives_folder_children' => 'محتوای پوشه',
                 'drives_rename' => 'تغییر نام فایل یا پوشه',
@@ -1773,13 +1773,15 @@ return [
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
                 'temporary_business_user_edit' => 'فرم نمایش ویرایش کسب‌وکار موقت کاربر',
-                'voucher_parent_manager_list' => 'لیست مدیریتی تخفیف های والد',
-                'voucher_parent_list' => 'لیست تخفیف های والد',
+                'voucher_parent_manage_list' => 'لیست مدیریتی تخفیف‌های والد',
+                'voucher_parent_list' => 'لیست تخفیف‌های والد',
                 'voucher_parent_create' => 'ایجاد تخفیف والد',
                 'voucher_parent_delete' => 'حذف تخفیف والد',
                 'voucher_parent_edit' => 'ویرایش تخفیف والد',
                 'temporary_sub_business_client_store' => 'تبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
                 'voucher_parent_get' => 'دریافت تکی تخفیف والد',
+                'voucher_parent_active' => 'فعال کردن تخفیف والد',
+                'voucher_parent_deactive' => 'غیرفعال کردن تخفیف والد',
             ]
         ]
     ]
