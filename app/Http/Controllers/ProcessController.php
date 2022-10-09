@@ -207,12 +207,9 @@ class ProcessController extends Controller
                     $isGrant  = true;
                 }
 
-                $response = eval($curl);
-
+                $curlResponse = eval($curl);
  
-                if(!empty($response["response"])){
-                    $response = $response["response"];
-                }
+                $response = $curlResponse["response"];
 
                 $json = !empty($response) ? json_decode($response) : "";
 
@@ -231,9 +228,8 @@ class ProcessController extends Controller
                 }
 
 
-                $checkStatusCode = !empty($response["info"]) ? $response["info"] : "";
-
-                if (!empty($checkStatusCode) && $checkStatusCode == 200) {
+                $checkStatusCode = !empty($curlResponse["info"]) ? $curlResponse["info"] : "";
+                if (!empty($checkStatusCode) && $checkStatusCode != 200) {
                     $failed = true;
                 }
 

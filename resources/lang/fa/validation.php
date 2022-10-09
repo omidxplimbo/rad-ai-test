@@ -607,6 +607,11 @@ return [
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'vatEnabled' => 'نمایش ارزش افزوده',
+        'fromDiscount' => 'از تخفیف',
+        'toDiscount' => 'تا تخفیف',
+        'fromPrice' => 'از قیمت',
+        'toPrice' => 'تا قیمت',
+
     ]
 
 ];
