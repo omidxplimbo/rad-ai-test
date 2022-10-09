@@ -222,18 +222,13 @@ class ProcessController extends Controller
                 if (!empty($json->hasError) || !empty($json->error)) {
                     $failed = true;
                 }
-                
                 if (($response == false || $response == "") && !$isGrant) {
                     $failed = true;
                 }
-
-
-                $checkStatusCode = !empty($curlResponse["info"]) ? $curlResponse["info"] : "";
-                if (!empty($checkStatusCode) && $checkStatusCode != 200) {
+                if ($curlResponse["info"] != 200) {
                     $failed = true;
                 }
 
-                
                 if ($failed && !empty($cloneProcess)) {
                     $cloneProcess->response =  $response == false ? "" : $response;
                     $cloneProcess->status = "failed";
