@@ -52,4 +52,5 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@confirmationRequestLists',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@confirmationRequestCancel',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@upload',
+    'Core\Packages\drives\src\controllers\DrivesController@uploadImage',
 ];
