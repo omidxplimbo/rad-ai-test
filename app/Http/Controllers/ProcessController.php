@@ -200,7 +200,7 @@ class ProcessController extends Controller
                                 }
                             }
                         } catch (Exception $e) {
-                            dd($responseParent);
+                            dd("beforeRunning", $e->getMessage());
                         }
                 }
 
@@ -291,7 +291,7 @@ class ProcessController extends Controller
                     $cloneProcess->save();
                 }
             } catch (Exception $e) {
-                dd($e->getMessage());
+                dd("afterRunning", $e->getMessage());
             }
         }
 
