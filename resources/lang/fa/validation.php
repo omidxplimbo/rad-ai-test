@@ -607,6 +607,10 @@ return [
         'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
         'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
         'vatEnabled' => 'نمایش ارزش افزوده',
+        'fromDiscount' => 'از تخفیف',
+        'toDiscount' => 'تا تخفیف',
+        'fromPrice' => 'از قیمت',
+        'toPrice' => 'تا قیمت',
         'useCountLimit' => 'محدودیت تعداد استفاده',
         'expireDateFrom' => 'تاریخ انقضا از',
         'expireDateTo' => 'تاریخ انقضا تا',
@@ -615,6 +619,7 @@ return [
         'useCountLimitFrom' => 'محدودیت تعداد استفاده از',
         'useCountLimitTo' => 'محدودیت تعداد استفاده تا',
         'hash' => 'هش کد',
+
     ]
 
 ];
