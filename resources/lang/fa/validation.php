@@ -611,6 +611,14 @@ return [
         'toDiscount' => 'تا تخفیف',
         'fromPrice' => 'از قیمت',
         'toPrice' => 'تا قیمت',
+        'useCountLimit' => 'محدودیت تعداد استفاده',
+        'expireDateFrom' => 'تاریخ انقضا از',
+        'expireDateTo' => 'تاریخ انقضا تا',
+        'consumeDateFrom' => 'تاریخ مصرف از',
+        'consumeDateTo' => 'تاریخ مصرف تا',
+        'useCountLimitFrom' => 'محدودیت تعداد استفاده از',
+        'useCountLimitTo' => 'محدودیت تعداد استفاده تا',
+        'hash' => 'هش کد',
 
     ]
 
