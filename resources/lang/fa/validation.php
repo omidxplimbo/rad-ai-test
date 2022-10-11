@@ -615,10 +615,6 @@ return [
         'useCountLimitFrom' => 'محدودیت تعداد استفاده از',
         'useCountLimitTo' => 'محدودیت تعداد استفاده تا',
         'hash' => 'هش کد',
-        'fromDiscount' => 'از تخفیف',
-        'toDiscount' => 'تا تخفیف',
-        'fromPrice' => 'از قیمت',
-        'toPrice' => 'تا قیمت',
     ]
 
 ];
