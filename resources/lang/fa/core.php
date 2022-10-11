@@ -311,6 +311,8 @@ return [
     'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
     'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
     'voucherParentCanNotBeFind' => 'کدتخفیف وارد شده وجود ندارد.',
+    'voucherParentHashExists'=>'هش وارد شده تکراری است.',
+
 
 
     /*
