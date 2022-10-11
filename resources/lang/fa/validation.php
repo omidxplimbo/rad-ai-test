@@ -619,7 +619,6 @@ return [
         'toDiscount' => 'تا تخفیف',
         'fromPrice' => 'از قیمت',
         'toPrice' => 'تا قیمت',
-
     ]
 
 ];
