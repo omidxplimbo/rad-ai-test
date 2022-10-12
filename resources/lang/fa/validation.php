@@ -233,7 +233,9 @@ return [
         'serial' => 'سریال',
         'businessType' => 'نوع فروشنده',
         'latitude' => 'عرض جغرافیایی',
+        'lat' => 'عرض جغرافیایی',
         'longitude' => 'طول جغرافیایی',
+        'lng' => 'طول جغرافیایی',
         'tsp_serial' => 'سریال tsp',
         'gateway_serial' => 'سریال دروازه',
         'sso_id' => 'شناسه sso',
@@ -305,6 +307,7 @@ return [
         'canComment' => 'اجازه ثبت کامنت',
         'canLike' => 'اجازه لایک',
         'canRate' => 'اجازه امتیازدهی',
+        'rate' => 'امتیاز',
         'templateCode' => 'کد قالب',
         'businessPercent' => 'درصد کسب و کار',
         'merchantPercent' => 'درصد خدمت دهنده',
@@ -610,6 +613,7 @@ return [
         'toDiscount' => 'تا تخفیف',
         'fromPrice' => 'از قیمت',
         'toPrice' => 'تا قیمت',
+        'publish' => 'وضعیت انتشار پست',
 
     ]
 
