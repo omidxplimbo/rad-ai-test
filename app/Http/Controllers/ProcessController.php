@@ -31,7 +31,7 @@ class ProcessController extends Controller
     public function index()
     {
 
-        $rows = Process::orderBy("orders", "asc") ;
+        $rows = Process::orderBy("orders", "asc");
 
         if (!empty(request()->get("name"))) {
             $rows = Process::where("name", "like", "%" . request()->get("name") . "%")
@@ -40,7 +40,7 @@ class ProcessController extends Controller
         }
 
         $rows = $rows->paginate(1000);
-        
+
         return view("process.index", compact("rows"));
     }
 
@@ -50,6 +50,13 @@ class ProcessController extends Controller
         $orderNumber = $this->getLastOrder();
         return view("process.create", compact("parents", "orderNumber"));
     }
+
+    function is_rtl($string)
+    {
+        $rtl_chars_pattern = '/[\x{0590}-\x{05ff}\x{0600}-\x{06ff}]/u';
+        return preg_match($rtl_chars_pattern, $string);
+    }
+
 
     public function store(Request $request)
     {
@@ -161,7 +168,6 @@ class ProcessController extends Controller
 
                             if (!empty($responseParent->response)) {
 
-
                                 $explodeResponse = json_decode($responseParent->response, true);
 
                                 $replacers = explode("_", $variable->value);
@@ -174,7 +180,11 @@ class ProcessController extends Controller
                                     $j = $process->index_value;
                                 }
 
-                                $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
+                                if (!is_array($explodeResponse)) {
+                                    $setResponse = $explodeResponse;
+                                } else {
+                                    $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
+                                }
 
                                 $value = json_decode($setResponse, true);
 
@@ -190,7 +200,7 @@ class ProcessController extends Controller
                                 }
                             }
                         } catch (Exception $e) {
-                            dd($responseParent);
+                            dd("beforeRunning", $e->getMessage());
                         }
                 }
 
@@ -207,8 +217,28 @@ class ProcessController extends Controller
                     $isGrant  = true;
                 }
 
+                preg_match('#https:\/\/.*#', $curl, $url);
+                $urlDetails = parse_url($url[0]);
+                if (!empty($urlDetails["query"])) {
+                    $query = substr($urlDetails["query"], 0, -2);
+                    if (!empty($query)) {
+                        $newCurl = str_replace($query, "AAAAACCCCCCC", $curl);
+                        $items = explode("&", $query);
+                        foreach ($items as $i => $item) {
+                            $val = explode("=", $item);
+                            if ($this->is_rtl($val[1])) {
+                                $val[1] = urlencode($val[1]);
+                            }
+                            $val = implode("=", $val);
+                            $items[$i] = $val;
+                        }
+                        $items = implode("&", $items);
+                        $curl = str_replace("AAAAACCCCCCC", $items, $newCurl);
+                    }
+                }
+
                 $curlResponse = eval($curl);
- 
+
                 $response = $curlResponse["response"];
 
                 $json = !empty($response) ? json_decode($response) : "";
@@ -222,18 +252,13 @@ class ProcessController extends Controller
                 if (!empty($json->hasError) || !empty($json->error)) {
                     $failed = true;
                 }
-                
                 if (($response == false || $response == "") && !$isGrant) {
                     $failed = true;
                 }
-
-
-                $checkStatusCode = !empty($curlResponse["info"]) ? $curlResponse["info"] : "";
-                if (!empty($checkStatusCode) && $checkStatusCode != 200) {
+                if ($curlResponse["info"] != 200) {
                     $failed = true;
                 }
 
-                
                 if ($failed && !empty($cloneProcess)) {
                     $cloneProcess->response =  $response == false ? "" : $response;
                     $cloneProcess->status = "failed";
@@ -262,20 +287,14 @@ class ProcessController extends Controller
                 $process->save();
 
                 if (!empty($cloneProcess)) {
-
                     $cloneProcess->status = "ended";
-
                     $cloneProcess->save();
                 }
-                
             } catch (Exception $e) {
-                dd($e->getMessage());
+                dd("afterRunning", $e->getMessage());
             }
         }
 
         return redirect()->route("variables_index");
     }
-
-
-    
 }
