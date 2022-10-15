@@ -163,6 +163,11 @@ return [
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
 
     'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
+
+    'uploadFolderDontExist' => 'به منظور بارگذاری فایل‌های محتوای کاربر مهمان، ابتدا محل ذخیره فایل در نوع محتوا را تکمیل نمایید.',
+    'fieldCodeMustFile' => 'فیلد :fieldCode مورد نظر باید از نوع فایل باشد',
+    'fieldCodeMaxFileSize' => 'حداکثر سایز فایل برای فیلد :fieldCode باید 2M باشد',
+    'fieldCodeAllowExtensions' => 'فایل آپلود شده برای فیلد :fieldCode معتبر نمی باشد . فایل های مجاز(:allowExtensions)',
     /*
           * ---------------------------------------------CONTENT TYPES---------------------------------------------
           */
@@ -717,4 +722,6 @@ return [
     'redirectUrlArray' => 'آدرس بازگشت باید آرایه باشد.',
     'createSubFromTempError' => 'تبدیل کسب‌وکار موقت به سازمان با خطا مواجه شد.',
     'notValidTwoParamRefreshToken' => 'ارسال همزمان کد تایید کننده و شناسه کلید امکان پذیر نمی‌باشد.',
+    'validateTokenAndRefreshToken' => 'زمان انقضا توکن نمی‌تواند از زمان انقضا رفرش توکن بیشتر باشد.',
+    'userClientMetaNotFoundInEnv' => 'اطلاعات کاربر در محیط :input بافت نشد. لطفا کاربر مورد نظر را یکبار ویرایش نمایید.',
 ];
