@@ -107,6 +107,8 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
+    'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
+
     'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is یا startWith یا endWith باشد',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
