@@ -41,8 +41,12 @@ class VariableController extends Controller
 
     public function bulk()
     {
-        $processes = $this->appendVariables(Process::orderBy("orders", "asc")->get());
+
         $business = Business::find(request("business_id"));
+
+        $processes = $this->appendVariables(Process::with("collections")->whereHas("collections", function($query) use( $business){
+            $query->where("collection_id", $business->collection_id);
+        })->orderBy("orders", "asc")->get());
 
         return view("variables.bulk", compact("processes", "business"));
     }

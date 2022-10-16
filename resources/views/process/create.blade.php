@@ -26,6 +26,15 @@
                 </select>
             </div>
             <div class="form-group">
+                <label>پوشه‌بندی</label>
+                <select multiple="multiple" id="my-select" name="collections[]">
+                    @foreach ($collections as $item)
+                        <option @if (!empty($updateCollections) && in_array($item->id, $updateCollections)) selected @endif value={{ $item->id }}>
+                            {{ $item->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group">
                 <label>درخواست (CURL)</label>
                 <textarea rows="10" class="form-control" name="request">{{ $row->request ?? '' }}</textarea>
             </div>
@@ -33,7 +42,7 @@
                 <label>چک کننده</label>
                 <select name="checker" class="form-control">
                     @foreach ($parents as $parent)
-                    <option value="{{ $parent->id }}">{{ $parent->name }}</option>
+                        <option value="{{ $parent->id }}">{{ $parent->name }}</option>
                     @endforeach
                 </select>
             </div>

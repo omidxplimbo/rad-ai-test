@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Business;
 use App\BusinessProcess;
+use App\Collection;
 use App\Process;
 use Illuminate\Http\Request;
 
@@ -13,6 +14,7 @@ class BusinessController extends Controller
         'api_token' => 'required',
         'website' => 'required',
         'footer' => "required",
+        'collection_id' => "required",
         'panel' => 'required',
         'client_id' => 'required',
         "environment" => "required",
@@ -31,7 +33,7 @@ class BusinessController extends Controller
         ]);
     }
 
-    
+
     public function index()
     {
         $rows = Business::orderBy("id");
@@ -49,7 +51,9 @@ class BusinessController extends Controller
 
     public function create()
     {
-        return view("business.create");
+        $collections = Collection::all();
+
+        return view("business.create", compact("collections"));
     }
 
     public function store(Request $request)
@@ -66,7 +70,9 @@ class BusinessController extends Controller
     public function view($id)
     {
         $row = Business::find($id);
-        return view("business.create", compact("row"));
+        $collections = Collection::all();
+
+        return view("business.create", compact("row", "collections"));
     }
 
     public function update(Request $request, $id)

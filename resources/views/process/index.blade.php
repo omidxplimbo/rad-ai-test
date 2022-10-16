@@ -14,6 +14,7 @@
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">نام پردازش</th>
+                    <th scope="col">پوشه‌بندی</th>
                     <th scope="col">عملیات</th>
                 </tr>
             </thead>
@@ -23,6 +24,11 @@
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
+                            <td>
+                                @foreach ($row->collections as $collection)
+                                    <span class="badge badge-warning">{{ $collection->collection->name }}</span>
+                                @endforeach
+                            </td>
                             <td class="grid-module">
                                 <a href={{ route('process_view', ['id' => $row->id]) }}
                                     class="btn btn-sm btn-success">ویرایش</a>

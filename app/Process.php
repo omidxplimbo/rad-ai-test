@@ -10,9 +10,15 @@ class Process extends Model
         "name",
         "request",
         "orders",
-        "repetitive",   
+        "repetitive",
         "variables"
     ];
+
+
+    public function collections()
+    {
+        return $this->hasMany(ProcessCollection::class);
+    }
 
     public static function getProcessArguments($row, $fixed  = false)
     {
@@ -28,7 +34,9 @@ class Process extends Model
         ])->first();
 
 
-        
+        array_pop($arguments);
+
+
         if (!empty($arguments)) {
             foreach ($arguments as $ar => $argument) {
 
@@ -75,4 +83,7 @@ class Process extends Model
 
         return !empty($fixedElements) ? $fixedElements :  $elements;
     }
+
+
+
 }

@@ -7,6 +7,7 @@ use App\BusinessProcess;
 use App\BusinessVariable;
 use App\Collection;
 use App\Process;
+use App\ProcessCollection;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
@@ -15,6 +16,7 @@ class ProcessController extends Controller
 {
     protected $rules = [
         'name' => 'required',
+        'collections' => 'array|required',
         'request' => 'required',
     ];
 
@@ -31,7 +33,7 @@ class ProcessController extends Controller
     public function index()
     {
 
-        $rows = Process::orderBy("orders", "asc");
+        $rows = Process::with("collections.collection")->orderBy("orders", "asc");
 
         if (!empty(request()->get("name"))) {
             $rows = Process::where("name", "like", "%" . request()->get("name") . "%")
@@ -47,8 +49,10 @@ class ProcessController extends Controller
     public function create()
     {
         $parents = Process::all();
+        $collections = Collection::all();
+
         $orderNumber = $this->getLastOrder();
-        return view("process.create", compact("parents", "orderNumber"));
+        return view("process.create", compact("parents", "orderNumber", "collections"));
     }
 
     function is_rtl($string)
@@ -64,7 +68,17 @@ class ProcessController extends Controller
 
         $data = $request->all();
 
-        Process::create($data);
+        $process = Process::create($data);
+
+        ProcessCollection::where("process_id",  $process->id)->delete();
+
+        foreach ($data["collections"] as $collection) {
+            ProcessCollection::create([
+                "process_id" => $process->id,
+                "collection_id" => $collection,
+            ]);
+        }
+
 
         return redirect()->route("process_index");
     }
@@ -73,11 +87,15 @@ class ProcessController extends Controller
     {
         $parents = Process::all();
 
-        $row = Process::find($id);
+        $collections = Collection::all();
+
+        $row = Process::where("id", $id)->first();
+
+        $updateCollections = ProcessCollection::where("process_id", $id)->pluck("collection_id")->toArray();
 
         $orderNumber = $this->getLastOrder();
 
-        return view("process.create", compact("row", "parents", "orderNumber"));
+        return view("process.create", compact("row","updateCollections", "parents", "orderNumber", "collections"));
     }
 
     public function update(Request $request, $id)
@@ -90,7 +108,18 @@ class ProcessController extends Controller
             $data["variables"] = json_encode($data["variables"]);
         }
 
-        Process::find($id)->update($data);
+        $process = Process::find($id);
+
+        $process->update($data);
+
+        ProcessCollection::where("process_id",  $process->id)->delete();
+
+        foreach ($data["collections"] as $collection) {
+            ProcessCollection::create([
+                "process_id" => $process->id,
+                "collection_id" => $collection,
+            ]);
+        }
 
         return redirect()->route("process_index");
     }

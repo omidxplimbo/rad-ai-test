@@ -9,4 +9,8 @@ class Collection extends Model
     protected $fillable = [
         "name",
     ];
+
+    public function collection(){
+        return $this->belongsTo(Collection::class);
+    }
 }

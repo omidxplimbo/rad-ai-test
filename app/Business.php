@@ -12,6 +12,7 @@ class Business extends Model
         "api_token",
         "website",
         "panel",
+        "collection_id",
         "footer",
         "slug",
         "full_name",

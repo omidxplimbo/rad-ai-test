@@ -2,13 +2,13 @@
 
 @section('content')
     <div>
-        <a href="{{ route('collection_deploy_create') }}" class="btn p-2 btn-purple">ایجاد پوشه</a>
+        <a href="{{ route('collection_deploy_create') }}" class="btn p-2 btn-purple">ایجاد دسته‌بندی</a>
 
         <table class="mg-t-40  table">
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">نام کسب و کار</th>
+                    <th scope="col">نام</th>
                     <th scope="col">عملیات</th>
                 </tr>
             </thead>

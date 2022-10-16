@@ -13,14 +13,14 @@
 }
 
 .hero{
-    margin-top:10px; 
-    background:#f7f6f6; 
+    margin-top:10px;
+    background:#f7f6f6;
     padding:20px;
     box-shadow: 3px 3px 3px #eee;
 }
 
 .grid-module{
-    display:grid; 
+    display:grid;
     column-gap: 5px;
     grid-auto-flow: column
 }
@@ -10942,14 +10942,14 @@ a[data-toggle="collapse"] {
 }
 
 .sidebar-logo{
-    display: flex; 
+    display: flex;
     justify-content: center;
     margin-top: 20px
 }
 
 .btn-fixed-sidebar{
-    width: 100%; 
-    padding:10px; 
+    width: 100%;
+    padding:10px;
     font-family: ShabnamBold;
     font-size: 1.3rem;
     box-sizing: border-box;

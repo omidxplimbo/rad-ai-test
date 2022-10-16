@@ -12,7 +12,7 @@
             </div>
         @endif
         <form method="post"
-            action="{{ !empty($row->id) ? route('business_deploy_update', ['id' => $row->id]) : route('business_deploy_store') }}"
+            action="{{ !empty($row->id) ? route('collection_deploy_update', ['id' => $row->id]) : route('collection_deploy_store') }}"
             class="pd-t-40">
             <div class="form-group">
                 <label>نام</label>

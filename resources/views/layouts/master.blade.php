@@ -4,6 +4,8 @@
     <title>سیستم راه‌‌اندازی کسب و کار صندلی - @yield('title')</title>
     <link rel="stylesheet" type="text/css" href="{{ asset('css/bootstrap.min.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('js/multi-select/css/multi-select.css') }}" />
+
     @csrf
 </head>
 
@@ -19,13 +21,13 @@
                         <a href="{{ route('starter') }}">خانه</a>
                     </li>
                     <li>
-                        <a href="{{ route('collection_deploy_index') }}">پوشه‌بندی</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('business_deploy_index') }}">کسب و کار‌ها</a>
+                        <a href="{{ route('collection_deploy_index') }}">دسته‌بندی</a>
                     </li>
                     <li>
                         <a href="{{ route('process_index') }}"> پردازش‌‌ها </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('business_deploy_index') }}">کسب و کار‌ها</a>
                     </li>
                     <li>
                         <a href="{{ route('variables_index') }}"> المان‌ها </a>
@@ -65,6 +67,7 @@
 
     <script src="{{ asset('js/jquery.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/bootstrap.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/multi-select/js/jquery.multi-select.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/app.js') }}" type="text/javascript"></script>
     <script type="text/javascript">
         $('#select-all').click(function(event) {
@@ -73,6 +76,9 @@
             } else {
                 $(':checkbox').prop('checked', false);
             }
+        });
+        $('#my-select').multiSelect({
+            rtl: true
         });
     </script>
 

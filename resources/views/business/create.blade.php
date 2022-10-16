@@ -47,6 +47,15 @@
                 <input type="text" value="{{ $row->client_id ?? '' }}" name="client_id" class="form-control">
             </div>
             <div class="form-group">
+                <label>دسته‌بندی</label>
+                <select class="form-control" name="collection_id">
+                    @foreach ($collections as $collection)
+                        <option @if (!empty($row->collection_id) && $collection->id == $row->collection_id) selected @endif value="{{ $collection->id }}">
+                            {{ $collection->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group">
                 <label>کلاینت سکرت (ClientSecret)</label>
                 <input type="text" value="{{ $row->client_secret ?? '' }}" name="client_secret" class="form-control">
             </div>
