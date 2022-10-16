@@ -656,6 +656,7 @@ return [
         'max_age.*' => 'حداکثر سن',
         'images' => 'تصاویر',
         'license' => 'مجوز',
+        'collection_id' => 'دسته‌بندی',
         'permit' => 'پروانه',
         'startActivityDate' => 'زمان شروع فعالیت',
         'endActivityDate' => 'زمان اتمام فعالیت',
