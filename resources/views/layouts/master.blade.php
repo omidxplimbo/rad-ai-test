@@ -19,6 +19,9 @@
                         <a href="{{ route('starter') }}">خانه</a>
                     </li>
                     <li>
+                        <a href="{{ route('collection_deploy_index') }}">پوشه‌بندی</a>
+                    </li>
+                    <li>
                         <a href="{{ route('business_deploy_index') }}">کسب و کار‌ها</a>
                     </li>
                     <li>

@@ -229,7 +229,6 @@ return [
         'services.*' => 'سرویس ها',
         'gateways' => 'دروازه',
         'gateways.*' => 'دروازه',
-        'license' => 'پلاک',
         'payment_id' => 'شناسه پرداخت',
         'vehicle_class' => 'کلاس خودرو',
         'serial' => 'سریال',
@@ -542,9 +541,9 @@ return [
         'limitedConsumerId' => 'شناسه کاربر مصرف‌کننده',
         'minInvoiceItemCount' => 'حداقل تعداد بندهای فاکتور',
         'minInvoiceAmount' => 'حداقل مبلغ فاکتور',
+        'prepaidPercent' => 'درصد پیش‌پرداخت',
         'isSearchable' => 'قابلیت سرچ',
         'permissionType' => 'نوع دسترسی',
-        'prepaidPercent' => 'درصد پیش‌پرداخت',
         'route' => 'آدرس صفحه',
         'parentBusinessPercent' => 'درصد والد',
         'prepaid' => 'علی‌الحساب',
@@ -586,7 +585,6 @@ return [
         'requestToDate' => 'تا تاریخ درخواست',
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
-        'bundles' => 'تخفیف گروهی',
         'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountFromDate.*' => 'تاریخ شروع تخفیف',
@@ -656,6 +654,10 @@ return [
         'min_age.*' => 'حداقل سن',
         'max_age' => 'حداکثر سن',
         'max_age.*' => 'حداکثر سن',
-
+        'images' => 'تصاویر',
+        'license' => 'مجوز',
+        'permit' => 'پروانه',
+        'startActivityDate' => 'زمان شروع فعالیت',
+        'endActivityDate' => 'زمان اتمام فعالیت',
     ]
 ];
