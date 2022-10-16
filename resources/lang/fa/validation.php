@@ -466,11 +466,6 @@ return [
         'Client-Id' => 'شناسه مشتری',
         'publicName' => 'نام و نام خانوادگی',
         'discountValue' => 'مقدار تخفیف',
-<<<<<<< HEAD
-        'discountFromDate' => 'تاریخ شروع تخفیف',
-        'discountToDate' => 'تاریخ اتمام تخفیف',
-=======
->>>>>>> a19d100 (task-7870)
         'discountType' => 'نوع تخفیف',
         'discountDescription' => 'توضیحات تخفیف',
         'discountPercent' => 'درصد تخفیف',
@@ -591,14 +586,11 @@ return [
         'requestToDate' => 'تا تاریخ درخواست',
         'determineFromDate' => 'از تاریخ تعیین وضعیت',
         'determineToDate' => 'تا تاریخ تعیین وضعیت',
-<<<<<<< HEAD
-=======
         'bundles' => 'تخفیف گروهی',
         'discountFromDate' => 'تاریخ شروع تخفیف',
         'discountToDate' => 'تاریخ اتمام تخفیف',
         'discountFromDate.*' => 'تاریخ شروع تخفیف',
         'discountToDate.*' => 'تاریخ اتمام تخفیف',
->>>>>>> a19d100 (task-7870)
         'file'=>'فایل',
         'folderHash'=>'کد پوشه',
         'isPublic' => 'اشتراک گذاری فایل بصورت عمومی',
@@ -619,12 +611,7 @@ return [
         'checkUserGroupAccess'=>'بررسی دسترسی گروه کاربر ',
         'excludeSizeLimit' => 'حذف محدودیت تعداد خروجی',
         'subBusinessPercent' => 'درصد سهم والد از کسب‌وکارهای سازمان',
-<<<<<<< HEAD
         'allowedScope' => 'اسکو‌پ‌های مجاز',
-        'discountFromDate.*' => 'زمان مجاز تخفیف از تاریخ',
-        'discountToDate.*' => 'زمان مجاز تخفیف تا تاریخ',
-=======
->>>>>>> a19d100 (task-7870)
         'vatEnabled' => 'نمایش ارزش افزوده',
         'redirectUri' => 'آدرس بازگشت',
         'icon' => 'آیکون',
