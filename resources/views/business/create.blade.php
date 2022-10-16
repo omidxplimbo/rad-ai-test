@@ -49,6 +49,7 @@
             <div class="form-group">
                 <label>دسته‌بندی</label>
                 <select class="form-control" name="collection_id">
+                    <option value="">انتخاب کنید</option>
                     @foreach ($collections as $collection)
                         <option @if (!empty($row->collection_id) && $collection->id == $row->collection_id) selected @endif value="{{ $collection->id }}">
                             {{ $collection->name }}</option>

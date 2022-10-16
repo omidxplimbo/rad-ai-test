@@ -78,7 +78,8 @@
             }
         });
         $('#my-select').multiSelect({
-            rtl: true
+            selectableHeader: "انتخاب نشده‌ها",
+            selectionHeader:"انتخاب شده‌ها"
         });
     </script>
 
