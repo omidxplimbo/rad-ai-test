@@ -228,7 +228,6 @@ return [
         'services.*' => 'سرویس ها',
         'gateways' => 'دروازه',
         'gateways.*' => 'دروازه',
-        'license' => 'پلاک',
         'payment_id' => 'شناسه پرداخت',
         'vehicle_class' => 'کلاس خودرو',
         'serial' => 'سریال',
@@ -501,7 +500,7 @@ return [
         'data' => 'دیتا',
         'appUniqueId' => 'شناسه یکتا اپلیکیشن',
         'parentCode' => 'کد والد برچسب درختی',
-        'prepaidPercent'=>'درصد پیش‌پرداخت',
+        'prepaidPercent' => 'درصد پیش‌پرداخت',
         'isSearchable' => 'قابلیت سرچ',
         'permissionType' => 'نوع دسترسی',
         'route' => 'آدرس صفحه',
@@ -533,6 +532,11 @@ return [
         'fromPrice' => 'از قیمت',
         'toPrice' => 'تا قیمت',
         'publish' => 'وضعیت انتشار پست',
+        'images' => 'تصاویر',
+        'license' => 'مجوز',
+        'permit' => 'پروانه',
+        'startActivityDate' => 'زمان شروع فعالیت',
+        'endActivityDate' => 'زمان اتمام فعالیت'
 
     ]
 
