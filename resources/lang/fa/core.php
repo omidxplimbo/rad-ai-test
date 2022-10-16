@@ -107,8 +107,6 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
-    'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
-
     'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is یا startWith یا endWith باشد',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
@@ -165,11 +163,6 @@ return [
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
 
     'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
-
-    'uploadFolderDontExist' => 'به منظور بارگذاری فایل‌های محتوای کاربر مهمان، ابتدا محل ذخیره فایل در نوع محتوا را تکمیل نمایید.',
-    'fieldCodeMustFile' => 'فیلد :fieldCode مورد نظر باید از نوع فایل باشد',
-    'fieldCodeMaxFileSize' => 'حداکثر سایز فایل برای فیلد :fieldCode باید 2M باشد',
-    'fieldCodeAllowExtensions' => 'فایل آپلود شده برای فیلد :fieldCode معتبر نمی باشد . فایل های مجاز(:allowExtensions)',
     /*
           * ---------------------------------------------CONTENT TYPES---------------------------------------------
           */
@@ -317,9 +310,6 @@ return [
     'voucherParentNotFound' => 'کد تخفیف والد وجود ندارد.',
     'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
     'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
-    'voucherParentCanNotBeFind' => 'کدتخفیف وارد شده وجود ندارد.',
-    'voucherParentHashExists'=>'هش وارد شده تکراری است.',
-
 
 
     /*
@@ -724,6 +714,8 @@ return [
     'redirectUrlArray' => 'آدرس بازگشت باید آرایه باشد.',
     'createSubFromTempError' => 'تبدیل کسب‌وکار موقت به سازمان با خطا مواجه شد.',
     'notValidTwoParamRefreshToken' => 'ارسال همزمان کد تایید کننده و شناسه کلید امکان پذیر نمی‌باشد.',
-    'validateTokenAndRefreshToken' => 'زمان انقضا توکن نمی‌تواند از زمان انقضا رفرش توکن بیشتر باشد.',
-    'userClientMetaNotFoundInEnv' => 'اطلاعات کاربر در محیط :input بافت نشد. لطفا کاربر مورد نظر را یکبار ویرایش نمایید.',
+
+    /** ---------------------------------------------Drive---------------------------------------------*/
+    'fileCantBeDeleted'=>'فایل قابل حذف شدن نیست',
+
 ];
