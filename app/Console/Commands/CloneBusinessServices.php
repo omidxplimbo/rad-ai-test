@@ -24,29 +24,8 @@ class CloneBusinessServices extends command
      */
     public function handle()
     {
-        //         $items = json_encode([[
-        //             "subBusinessId" => '20328',
-        //             "parentBusinessId" => '17664',
-        //             "serviceEntityId" => '118378',
-        //             "archive" => 0,
-        //             "unArchive" => 1,
-        //             "update" => 0,
-        //             "error" => 0,
-        //         ],[
-        //             "subBusinessId" => '17664',
-        //             "parentBusinessId" => '17664',
-        //             "serviceEntityId" => '119264',
-        //             "archive" => 0,
-        //             "update" => 1,
-        //             "error" => 0,
-        //             "unArchive" => 0,
-        //         ]]);
-        //        $services = json_decode($items, true);
-
         $services = json_decode(Redis::get("serviceMarkers"), true);
-
         foreach ($services as $serviceKey => $service) {
-
             $service = (object) $service;
 
             if ($service->error) {
@@ -81,7 +60,6 @@ class CloneBusinessServices extends command
                         $endResult = Fanapium::_()->unArchive([$archived->result[0]->item->id, '_token_' => $result->parent_api_token]);
                     }
                 } else {
-                    //dd($result);
                     if (!empty($result->pivot_api_token)) {
                         $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
                         if (!empty($row->result)) {
@@ -90,8 +68,18 @@ class CloneBusinessServices extends command
                                 if (!empty($parentService->result[0]->metadata)) {
                                     $metadata = json_decode($parentService->result[0]->metadata);
                                     $parentServiceData['metadata']->priority = $metadata->priority ?? '';
+                                    $parentServiceData['metadata']->banner = $metadata->banner ?? '';
+                                    $parentServiceData['metadata']->activities = $metadata->activities ?? [];
+                                    $parentServiceData['metadata']->services = $metadata->services ?? [];
                                     $parentServiceData['metadata']->created = $metadata->created ?? '';
                                 }
+                                $tagTrees = [];
+                                if (!empty($parentService->result[0]->tagTrees)) {
+                                    foreach ($parentService->result[0]->tagTrees as $tagTree) {
+                                        $tagTrees[] = $tagTree->name;
+                                    }
+                                }
+                                $parentServiceData['tagTrees'] = implode(',', $tagTrees);
                                 $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                                 $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
                             } else {
@@ -127,6 +115,8 @@ class CloneBusinessServices extends command
         if (is_int($search)) {
             unset($row->tags[$search]);
         }
+        $data['lat'] = $row->latitude;
+        $data['lng'] = $row->longitude;
         $data['tags'] = $row->tags;
         $data['tags'][] = 'marketServices';
         $data['metadata'] = json_decode($row->metadata) ?? '';
@@ -137,6 +127,7 @@ class CloneBusinessServices extends command
         $data['metadata']->servicesTagTree = $row->tagTrees;
         $data['metadata']->priority = '';
         $data['metadata']->marketEnable = false;
+        $data['metadata']->postEnable = $row->enable;
         $data['metadata']->serviceCreated = $data['metadata']->created ?? [];
         $data['metadata']->serviceUpdated = $data['metadata']->updated ?? [];
         $data['metadata']->servicePublished = $data['metadata']->published ?? [];
