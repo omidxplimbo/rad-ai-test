@@ -36,7 +36,7 @@ return [
     'yourBusinessIsNotSeller' => ' کسب و کار شما فروشنده نمی باشد ',
 
     'BusinessIdNotFound' => ' شناسه بیزینس یافت نشد ',
-    'BusinessNotFound' => ' کسب و کار مورد نظر یافت نشد ',
+    'BusinessNotFound' => ' کسب‌وکار مورد نظر یافت نشد ',
     'itemNumeric' => ':item باید عددی باشد.',
     'itemPercent' => ':item باید عددی بین 0 تا 100 باشد.',
     'timeNotValid' => 'تاریخ شروع نمی‌تواند بعد از تاریخ اتمام باشد.',
@@ -310,6 +310,9 @@ return [
     'voucherParentNotFound' => 'کد تخفیف والد وجود ندارد.',
     'voucherParentCanNotBeEdited' => 'کد تخفیف والد به علت استفاده، قابل ویرایش نیست.',
     'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
+    'voucherParentCanNotBeFind' => 'کدتخفیف وارد شده وجود ندارد.',
+    'voucherParentHashExists' => 'هش وارد شده تکراری است.',
+
 
 
     /*
@@ -718,4 +721,9 @@ return [
     /** ---------------------------------------------Drive---------------------------------------------*/
     'fileCantBeDeleted'=>'فایل قابل حذف شدن نیست',
 
+    'cantUpdatePost' => 'امکان ویرایش پست با این سرویس وجود ندارد.',
+    'businessDisable' => 'کسب‌وکار مورد نظر فعال نمی‌باشد.',
+    'businessNotValidOrDisable' => 'شناسه کسب‌وکار در پاد موجود نیست یا فعال نشده است.',
+    'tagTreeNotFoundInput' => 'برچسب درختی :input معتبر نمی‌باشد.',
+    'notAllowedUseTag' => 'استفاده از نام رزرو شده :input به عنوان برچسب غیرمجاز است.',
 ];

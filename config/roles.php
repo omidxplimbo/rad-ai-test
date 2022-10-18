@@ -1782,6 +1782,10 @@ return [
                 'voucher_parent_active' => 'فعال کردن تخفیف والد',
                 'voucher_parent_deactive' => 'غیرفعال کردن تخفیف والد',
                 'temporary_sub_business_client_store' => 'نبدیل کسب‌وکار موقت به سازمان به همراه ایجاد شناسه و رمز مشتری',
+                'drives_upload_image' => 'آپلود تصویر',
+                'businesses_provider_lists' => 'لیست مدیریتی خدمت‌‌دهنده‌ها',
+                'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
+                'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
             ]
         ]
     ]
