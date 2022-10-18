@@ -1,0 +1,31 @@
+<?php
+
+$config = config('oauth.tree');
+$array = [
+    'action',
+    'content',
+    'product',
+    'invoice_types',
+    'promotions',
+    'tourismServices',
+    'content_product_type',
+    'product_type',
+    'condition',
+    'roles',
+    'pages',
+    'order_status',
+    'movie',
+    'entertainment',
+    'sales_list',
+    'business_configuration',
+    'attresConfig',
+    'business_tags',
+    'businessLevel',
+    'business',
+    'appConfig',
+    'business_agent'
+
+];
+
+
+return array_values(array_unique(array_merge(array_keys($config), $array)));
