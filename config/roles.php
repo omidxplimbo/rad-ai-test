@@ -1795,6 +1795,10 @@ return [
                 'client_edit' => 'نمایش فرم ویرایش پذیرنده',
                 'client_update' => 'ویرایش پذیرنده',
                 'client_delete' => 'حذف پذیرنده',
+                'group_sales_manage_list'=>'لیست مدیریتی درخواست های گروهی ',
+                'group_sales_manage_update'=>'ویرایش درخواست گروهی',
+                'group_sales_manage_get'=>'دریافت تکی مدیریتی درخواست گروهی',
+                'group_sales_manage_enable'=>'فعال/غیرفعال کردن درخواست گروهی',
             ]
         ]
     ]

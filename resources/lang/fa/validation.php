@@ -666,5 +666,11 @@ return [
         'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
         'distance' => 'فاصله',
         'videos' => 'فیلم‌ها',
+        'grade'=>'مقطع',
+        'agentName'=>'نام مسئول',
+        'agentMobile'=>'موبایل مسئول',
+        'agentEmail'=>'ایمیل مسئول',
+        'counts'=>'تعداد',
+        'files'=>'فایل ها',
     ]
 ];
