@@ -179,6 +179,7 @@ return [
     'contentTypeHaveArchive' => 'برای نوع محتوای :uniqueId چندین :typeName آرشیو شده وجود دارد',
     'contentTypeHaveDraft' => 'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
 
+    'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
 
     'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
 
