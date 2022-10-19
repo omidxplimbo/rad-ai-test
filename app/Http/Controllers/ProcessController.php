@@ -9,7 +9,7 @@ use App\Collection;
 use App\Process;
 use Exception;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Redis;
 
 class ProcessController extends Controller
 {
@@ -30,7 +30,17 @@ class ProcessController extends Controller
 
     public function index()
     {
-        $rows = Process::orderBy("orders", "asc")->paginate(1000);
+
+        $rows = Process::orderBy("orders", "asc");
+
+        if (!empty(request()->get("name"))) {
+            $rows = Process::where("name", "like", "%" . request()->get("name") . "%")
+                ->orWhere("name", "like", request()->get("name") . "%")
+                ->orWhere("name", "like", "%" . request()->get("name"));
+        }
+
+        $rows = $rows->paginate(1000);
+
         return view("process.index", compact("rows"));
     }
 
@@ -40,6 +50,13 @@ class ProcessController extends Controller
         $orderNumber = $this->getLastOrder();
         return view("process.create", compact("parents", "orderNumber"));
     }
+
+    function is_rtl($string)
+    {
+        $rtl_chars_pattern = '/[\x{0590}-\x{05ff}\x{0600}-\x{06ff}]/u';
+        return preg_match($rtl_chars_pattern, $string);
+    }
+
 
     public function store(Request $request)
     {
@@ -86,9 +103,9 @@ class ProcessController extends Controller
             ->orderBy("index_value", "asc")
             ->where("status", "!=",  "ended")
             ->with("variables", "process")
-            ->limit(10)
+            ->limit(50)
             ->get();
-        
+
         foreach ($processes as $process) {
 
 
@@ -140,7 +157,7 @@ class ProcessController extends Controller
 
                         $parent_id = (int) str_replace("dynamic_", "", $variable->type);
 
-                        try{
+                        try {
 
                             $responseParent = BusinessProcess::where([
                                 "business_id" => $process->business_id,
@@ -150,7 +167,6 @@ class ProcessController extends Controller
 
 
                             if (!empty($responseParent->response)) {
-
 
                                 $explodeResponse = json_decode($responseParent->response, true);
 
@@ -164,7 +180,11 @@ class ProcessController extends Controller
                                     $j = $process->index_value;
                                 }
 
-                                $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
+                                if (!is_array($explodeResponse)) {
+                                    $setResponse = $explodeResponse;
+                                } else {
+                                    $setResponse = count($explodeResponse) > 1  ? $explodeResponse[$j] : $explodeResponse[0];
+                                }
 
                                 $value = json_decode($setResponse, true);
 
@@ -179,9 +199,8 @@ class ProcessController extends Controller
                                     $arrayResult = $arrayResult[$replace] ?? "";
                                 }
                             }
-
-                        }catch(Exception $e){
-                            dd($responseParent);
+                        } catch (Exception $e) {
+                            dd("beforeRunning", $e->getMessage());
                         }
                 }
 
@@ -190,14 +209,37 @@ class ProcessController extends Controller
                 $curl = str_replace("\r", "", $curl);
             }
 
-            try{
+
+            try {
 
                 $isGrant = false;
                 if (str_contains($curl, 'grants')) {
                     $isGrant  = true;
                 }
 
-                $response = eval($curl);
+                preg_match('#https:\/\/.*#', $curl, $url);
+                $urlDetails = parse_url($url[0]);
+                if (!empty($urlDetails["query"])) {
+                    $query = substr($urlDetails["query"], 0, -2);
+                    if (!empty($query)) {
+                        $newCurl = str_replace($query, "AAAAACCCCCCC", $curl);
+                        $items = explode("&", $query);
+                        foreach ($items as $i => $item) {
+                            $val = explode("=", $item);
+                            if ($this->is_rtl($val[1])) {
+                                $val[1] = urlencode($val[1]);
+                            }
+                            $val = implode("=", $val);
+                            $items[$i] = $val;
+                        }
+                        $items = implode("&", $items);
+                        $curl = str_replace("AAAAACCCCCCC", $items, $newCurl);
+                    }
+                }
+
+                $curlResponse = eval($curl);
+
+                $response = $curlResponse["response"];
 
                 $json = !empty($response) ? json_decode($response) : "";
 
@@ -206,9 +248,27 @@ class ProcessController extends Controller
                     $process = BusinessProcess::find($process->repetitive_id);
                 }
 
-                if (!empty($json->hasError) || !empty($json->error) || ( ($response == false || $response == "") && !$isGrant ) ) {
+                $failed = false;
+                if (!empty($json->hasError) || !empty($json->error)) {
+                    $failed = true;
+                }
+                if (($response == false || $response == "") && !$isGrant) {
+                    $failed = true;
+                }
+                if ($curlResponse["info"] != 200) {
+                    $failed = true;
+                }
+
+                if ($failed && !empty($cloneProcess)) {
+                    $cloneProcess->response =  $response == false ? "" : $response;
+                    $cloneProcess->status = "failed";
+                    $cloneProcess->save();
+                    return redirect()->route("variables_index");
+                }
+
+                if ($failed && empty($cloneProcess)) {
+                    $process->response =  $response == false ? "" : $response;
                     $process->status = "failed";
-                    $process->response =  utf8_encode($response);
                     $process->save();
                     return redirect()->route("variables_index");
                 }
@@ -227,20 +287,14 @@ class ProcessController extends Controller
                 $process->save();
 
                 if (!empty($cloneProcess)) {
-
                     $cloneProcess->status = "ended";
-
                     $cloneProcess->save();
                 }
-
-            }catch(Exception $e){
-
-                dd($e->getMessage());
-
+            } catch (Exception $e) {
+                dd("afterRunning", $e->getMessage());
             }
-
         }
 
-        return redirect()->route("variables_index");    
+        return redirect()->route("variables_index");
     }
 }

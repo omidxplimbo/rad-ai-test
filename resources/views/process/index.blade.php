@@ -3,8 +3,12 @@
 
 @section('content')
     <div>
-        <a href="{{ route('process_create') }}"  class="btn btn-sm btn-warning">ایجاد
+        <a href="{{ route('process_create') }}" class="btn p-2 btn-purple">ایجاد
             پردازش</a>
+        @include('layouts.search', [
+            'label' => 'نام پردازش',
+            'name' => 'name',
+        ])
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -19,7 +23,7 @@
                         <tr>
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
-                            <td>
+                            <td class="grid-module">
                                 <a href={{ route('process_view', ['id' => $row->id]) }}
                                     class="btn btn-sm btn-success">ویرایش</a>
                             </td>

@@ -24,6 +24,9 @@ class CreateBusinessProcesses extends Migration
             $table->integer("error")->nullable();
             $table->integer("orders")->default(0);
             
+            $table->integer("repetitive_id")->default(0);
+            $table->integer("index_value")->default(0);
+            
             $table->foreign('business_id')->references('id')->on('businesses');
 
             $table->foreign('process_id')->references('id')->on('processes');

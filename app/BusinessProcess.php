@@ -12,7 +12,6 @@ class BusinessProcess extends Model
     
     protected $fillable = [
         "business_id",
-        "collection_id",
         "repetitive_id",
         "index_value",
         "process_id",

@@ -2,7 +2,11 @@
 
 @section('content')
     <div>
-        <a href="{{ route('business_deploy_create') }}" class="btn btn-sm btn-warning">ایجاد کسب و کار</a>
+        <a href="{{ route('business_deploy_create') }}" class="btn p-2 btn-purple">ایجاد کسب و کار</a>
+        @include('layouts.search', [
+            'label' => 'نام کسب‌وکار',
+            'name' => 'name',
+        ])
         <table class="mg-t-40  table">
             <thead>
                 <tr>
@@ -18,25 +22,23 @@
                             <td scope="row">{{ $d + 1 }}</td>
                             <td>{{ $row->name }}</td>
                             <td>
-                                <div style="display: flex; flex-direction: row;">
+                                <div class="grid-module">
 
                                     <a href={{ route('variables_bulk', [
                                         'business_id' => $row->id,
                                     ]) }}
-                                        class="btn ml-2  btn-sm btn-primary">المان‌ها</a>
+                                        class="btn ml-2   btn-purple">المان‌ها</a>
 
                                     <a href={{ route('business_deploy_view', [
                                         'id' => $row->id,
                                     ]) }}
-                                        class="btn btn-sm btn-success">ویرایش</a>
+                                        class="btn  btn-success">ویرایش</a>
 
 
                                     <a href={{ route('variables_delete', [
                                         'id' => $row->id,
                                     ]) }}
-                                        class="btn mr-2  btn-sm btn-danger">حذف پردازشهای قبل</a>
-
-
+                                        class="btn mr-2  btn-danger">حذف پردازشهای قبل</a>
 
                                 </div>
 
