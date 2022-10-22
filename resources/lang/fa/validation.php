@@ -630,6 +630,7 @@ return [
         'operationTags' => 'عبارت شرطی برچسب‌ها',
         'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
         'distance' => 'فاصله',
+        'videos' => 'فیلم‌ها',
     ]
 
 ];
