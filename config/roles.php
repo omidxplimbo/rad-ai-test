@@ -1789,6 +1789,12 @@ return [
                 'businesses_seller_lists' => 'لیست مدیریتی فروشنده‌ها',
                 'businesses_seller_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری فروشنده',
                 'businesses_seller_store' => 'تخصیص نقش کسب‌وکاری فروشنده',
+                'clients' => 'پذیرنده‌ها',
+                'client_store' => 'ذخیره پذیرنده',
+                'client_lists' => 'لیست پذیرنده‌های کسب‌وکار',
+                'client_edit' => 'نمایش فرم ویرایش پذیرنده',
+                'client_update' => 'ویرایش پذیرنده',
+                'client_delete' => 'حذف پذیرنده',
             ]
         ]
     ]
