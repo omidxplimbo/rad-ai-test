@@ -1786,6 +1786,12 @@ return [
                 'businesses_provider_lists' => 'لیست مدیریتی خدمت‌‌دهنده‌ها',
                 'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
+                'clients' => 'پذیرنده‌ها',
+                'client_store' => 'ذخیره پذیرنده',
+                'client_lists' => 'لیست پذیرنده‌های کسب‌وکار',
+                'client_edit' => 'نمایش فرم ویرایش پذیرنده',
+                'client_update' => 'ویرایش پذیرنده',
+                'client_delete' => 'حذف پذیرنده',
             ]
         ]
     ]
