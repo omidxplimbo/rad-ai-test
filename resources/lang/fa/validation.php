@@ -627,6 +627,9 @@ return [
         'permit' => 'پروانه',
         'startActivityDate' => 'زمان شروع فعالیت',
         'endActivityDate' => 'زمان اتمام فعالیت',
+        'operationTags' => 'عبارت شرطی برچسب‌ها',
+        'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
+        'distance' => 'فاصله',
     ]
 
 ];
