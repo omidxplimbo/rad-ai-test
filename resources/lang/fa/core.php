@@ -107,7 +107,7 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
-    'operationHasIs' => 'عبارت شرطی فقط میتواند has یا is یا startWith یا endWith باشد',
+    'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
@@ -313,7 +313,6 @@ return [
     'userNotManager' => 'کاربر درخواستی اجازه دسترسی به لیست مدیریتی تخفیف والد را ندارد.',
     'voucherParentCanNotBeFind' => 'کدتخفیف وارد شده وجود ندارد.',
     'voucherParentHashExists' => 'هش وارد شده تکراری است.',
-
 
 
     /*
@@ -727,4 +726,5 @@ return [
     'businessNotValidOrDisable' => 'شناسه کسب‌وکار در پاد موجود نیست یا فعال نشده است.',
     'tagTreeNotFoundInput' => 'برچسب درختی :input معتبر نمی‌باشد.',
     'notAllowedUseTag' => 'استفاده ازمقدار :input به عنوان برچسب، غیرمجاز است.',
+    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.'
 ];
