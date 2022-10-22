@@ -1787,6 +1787,9 @@ return [
                 'businesses_provider_lists' => 'لیست مدیریتی خدمت‌‌دهنده‌ها',
                 'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
+                'businesses_seller_lists' => 'لیست مدیریتی فروشنده‌ها',
+                'businesses_seller_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری فروشنده',
+                'businesses_seller_store' => 'تخصیص نقش کسب‌وکاری فروشنده',
             ]
         ]
     ]
