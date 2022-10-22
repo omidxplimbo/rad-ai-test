@@ -629,7 +629,9 @@ return [
         'endActivityDate' => 'زمان اتمام فعالیت',
         'location' => 'محل ارائه خدمت',
         'video' => 'ویدئو',
-        'distance' => 'مسافت',
+        'operationTags' => 'عبارت شرطی برچسب‌ها',
+        'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
+        'distance' => 'فاصله',
     ]
 
 ];
