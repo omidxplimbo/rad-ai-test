@@ -629,6 +629,7 @@ return [
         'endActivityDate' => 'زمان اتمام فعالیت',
         'location' => 'محل ارائه خدمت',
         'video' => 'ویدئو',
+        'distance' => 'مسافت',
     ]
 
 ];
