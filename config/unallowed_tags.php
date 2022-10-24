@@ -25,7 +25,7 @@ $array = [
     'appConfig',
     'business_agent',
     '',
-
+    'content_type'
 ];
 
 
