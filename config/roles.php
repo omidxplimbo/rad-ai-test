@@ -1786,6 +1786,10 @@ return [
                 'businesses_provider_lists' => 'لیست مدیریتی خدمت‌‌دهنده‌ها',
                 'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
+                'group_sales_manage_list'=>'لیست مدیریتی درخواست های گروهی ',
+                'group_sales_manage_update'=>'ویرایش درخواست گروهی',
+                'group_sales_manage_get'=>'دریافت تکی مدیریتی درخواست گروهی',
+                'group_sales_manage_enable'=>'فعال/غیرفعال کردن درخواست گروهی',
                 'businesses_seller_lists' => 'لیست مدیریتی فروشنده‌ها',
                 'businesses_seller_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری فروشنده',
                 'businesses_seller_store' => 'تخصیص نقش کسب‌وکاری فروشنده',
@@ -1795,10 +1799,6 @@ return [
                 'client_edit' => 'نمایش فرم ویرایش پذیرنده',
                 'client_update' => 'ویرایش پذیرنده',
                 'client_delete' => 'حذف پذیرنده',
-                'group_sales_manage_list'=>'لیست مدیریتی درخواست های گروهی ',
-                'group_sales_manage_update'=>'ویرایش درخواست گروهی',
-                'group_sales_manage_get'=>'دریافت تکی مدیریتی درخواست گروهی',
-                'group_sales_manage_enable'=>'فعال/غیرفعال کردن درخواست گروهی',
             ]
         ]
     ]
