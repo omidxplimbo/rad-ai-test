@@ -32,6 +32,8 @@ return [
 
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
 
+    'tagTreesCategoryValuesSame' => 'تعداد تگ تری ها و گروه تگ تری باید یکسان باشد',
+
     'businessIsNotSeller' => ' کسب و کار مورد نظر از نوع فروشنده نمی باشد ',
     'yourBusinessIsNotSeller' => ' کسب و کار شما فروشنده نمی باشد ',
 
