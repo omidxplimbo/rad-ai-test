@@ -666,5 +666,9 @@ return [
         'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
         'distance' => 'فاصله',
         'videos' => 'فیلم‌ها',
+        'podNameOperator' => 'عملگر جستجوی نام پاد',
+        'nameOperator' => 'عملگر جستجوی نام',
+        'usernameOperator' => 'عملگر جستجوی نام کاربری',
+        'clientIdOperator' => 'عملگر جستجوی شناسه مشتری'
     ]
 ];
