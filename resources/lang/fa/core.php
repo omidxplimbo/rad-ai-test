@@ -110,6 +110,7 @@ return [
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
+    'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
