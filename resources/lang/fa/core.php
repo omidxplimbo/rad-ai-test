@@ -32,6 +32,8 @@ return [
 
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
 
+    'tagTreesCategoryValuesSame' => 'تعداد تگ تری ها و گروه تگ تری باید یکسان باشد',
+
     'businessIsNotSeller' => ' کسب و کار مورد نظر از نوع فروشنده نمی باشد ',
     'yourBusinessIsNotSeller' => ' کسب و کار شما فروشنده نمی باشد ',
 
@@ -108,6 +110,7 @@ return [
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
+    'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
@@ -163,6 +166,11 @@ return [
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
 
     'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
+
+    'uploadFolderDontExist' => 'به منظور بارگذاری فایل‌های محتوای کاربر مهمان، ابتدا محل ذخیره فایل در نوع محتوا را تکمیل نمایید.',
+    'fieldCodeMustFile' => 'فیلد :fieldCode مورد نظر باید از نوع فایل باشد',
+    'fieldCodeMaxFileSize' => 'حداکثر سایز فایل برای فیلد :fieldCode باید 2M باشد',
+    'fieldCodeAllowExtensions' => 'فایل آپلود شده برای فیلد :fieldCode معتبر نمی باشد . فایل های مجاز(:allowExtensions)',
     /*
           * ---------------------------------------------CONTENT TYPES---------------------------------------------
           */
