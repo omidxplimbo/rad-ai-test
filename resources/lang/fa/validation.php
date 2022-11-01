@@ -666,5 +666,7 @@ return [
         'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
         'distance' => 'فاصله',
         'videos' => 'فیلم‌ها',
+        'smsContentType' => 'نوع محتوای پیامک',
+        'redirectUri' => 'آدرس جهت انتقال کاربر پس از پرداخت',
     ]
 ];
