@@ -670,5 +670,7 @@ return [
         'nameOperator' => 'عملگر جستجوی نام',
         'usernameOperator' => 'عملگر جستجوی نام کاربری',
         'clientIdOperator' => 'عملگر جستجوی شناسه مشتری'
+        'smsContentType' => 'نوع محتوای پیامک',
+        'redirectUri' => 'آدرس جهت انتقال کاربر پس از پرداخت',
     ]
 ];

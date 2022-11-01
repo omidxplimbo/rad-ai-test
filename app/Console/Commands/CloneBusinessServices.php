@@ -62,7 +62,15 @@ class CloneBusinessServices extends command
                 } else {
                     if (!empty($result->pivot_api_token)) {
                         $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
-                        if (!empty($row->result)) {
+                        if (!empty($row->result[0])){
+                            if (!in_array('tourismServices', $row->result[0]->tags)) {
+                                unset($services[$serviceKey]);
+                                continue;
+                            }
+                            if (empty($row->result[0]->metadata)) {
+                                unset($services[$serviceKey]);
+                                continue;
+                            }
                             $parentServiceData = $this->prepareData($row->result[0], $service, $result);
                             if ($service->update and !empty($parentService->result)) {
                                 if (!empty($parentService->result[0]->metadata)) {
@@ -99,8 +107,8 @@ class CloneBusinessServices extends command
                     unset($services[$serviceKey]);
                 }
             }
-            Redis::set("serviceMarkers", json_encode($services));
         }
+        Redis::set("serviceMarkers", json_encode($services));
     }
 
     public function prepareData($row, $service, $result)
@@ -119,7 +127,7 @@ class CloneBusinessServices extends command
         $data['lng'] = $row->longitude;
         $data['tags'] = $row->tags;
         $data['tags'][] = 'marketServices';
-        $data['metadata'] = json_decode($row->metadata) ?? '';
+        $data['metadata'] = json_decode($row->metadata);
         $data['metadata']->serviceId = $row->id;
         $data['metadata']->serviceEntityId = $service->serviceEntityId;
         $data['metadata']->serviceOwnerBusinessId = $service->subBusinessId;
