@@ -62,11 +62,15 @@ class CloneBusinessServices extends command
                 } else {
                     if (!empty($result->pivot_api_token)) {
                         $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
-                        if (empty($row->result[0]->metadata)) {
-                            $service->error = true;
-                            $services[$serviceKey] =  $service;
-                        }
-                        if (!empty($row->result[0]->metadata)){
+                        if (!empty($row->result[0])){
+                            if (!in_array('tourismServices', $row->result[0]->tags)) {
+                                unset($services[$serviceKey]);
+                                continue;
+                            }
+                            if (empty($row->result[0]->metadata)) {
+                                unset($services[$serviceKey]);
+                                continue;
+                            }
                             $parentServiceData = $this->prepareData($row->result[0], $service, $result);
                             if ($service->update and !empty($parentService->result)) {
                                 if (!empty($parentService->result[0]->metadata)) {
