@@ -611,7 +611,6 @@ return [
         'subBusinessPercent' => 'درصد سهم والد از کسب‌وکارهای سازمان',
         'allowedScope' => 'اسکو‌پ‌های مجاز',
         'vatEnabled' => 'نمایش ارزش افزوده',
-        'redirectUri' => 'آدرس بازگشت',
         'icon' => 'آیکون',
         'url' => 'آدرس سایت',
         'implicitAllowed' => 'توکن یک‌مرحله‌ای',
@@ -675,7 +674,7 @@ return [
         'podNameOperator' => 'عملگر جستجوی نام پاد',
         'nameOperator' => 'عملگر جستجوی نام',
         'usernameOperator' => 'عملگر جستجوی نام کاربری',
-        'clientIdOperator' => 'عملگر جستجوی شناسه مشتری'
+        'clientIdOperator' => 'عملگر جستجوی شناسه مشتری',
         'smsContentType' => 'نوع محتوای پیامک',
         'redirectUri' => 'آدرس جهت انتقال کاربر پس از پرداخت',
     ]
