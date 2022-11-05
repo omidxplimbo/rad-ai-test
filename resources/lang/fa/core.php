@@ -108,6 +108,7 @@ return [
     'fieldRequiredAll' => ' مقدار همه فیلد های الزامی زیر باید وارد شود : :fields  ',
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
+    'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
