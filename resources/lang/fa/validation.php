@@ -668,5 +668,9 @@ return [
         'videos' => 'فیلم‌ها',
         'smsContentType' => 'نوع محتوای پیامک',
         'redirectUri' => 'آدرس جهت انتقال کاربر پس از پرداخت',
+        'useBeforeStartTime' => 'زمان مجاز قبل از شروع سانس',
+        'useBeforeEndTime' => 'زمان مجاز قبل از پایان سانس',
+        'allowedUseStartTime' => 'زمان مجاز استفاده بلیت نسبت به شروع سانس',
+        'allowedUseEndTime' => 'زمان مجاز استفاده بلیت نسبت به پایان سانس',
     ]
 ];

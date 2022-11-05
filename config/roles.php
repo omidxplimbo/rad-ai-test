@@ -1797,6 +1797,7 @@ return [
                 'client_edit' => 'نمایش فرم ویرایش پذیرنده',
                 'client_update' => 'ویرایش پذیرنده',
                 'client_delete' => 'حذف پذیرنده',
+                'sub_business_client_lists' => 'لیست مدیریتی پذیرنده‌ها',
             ]
         ]
     ]
