@@ -734,5 +734,6 @@ return [
     'businessNotValidOrDisable' => 'شناسه کسب‌وکار در پاد موجود نیست یا فعال نشده است.',
     'tagTreeNotFoundInput' => 'برچسب درختی :input معتبر نمی‌باشد.',
     'notAllowedUseTag' => 'استفاده ازمقدار :input به عنوان برچسب، غیرمجاز است.',
-    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.'
+    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.',
+    'tagTreeNameNotValid' => 'نام انتخاب شده برای برچسب درختی معتبر نمی‌باشد.',
 ];
