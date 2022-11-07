@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
+    'tokenRequired' => 'ورودی توکن کاربر اجباری است.',
+    'productNotFound' => 'محصول ارسال شده یافت نشد.',
+    'productValidate' => ':input نمی‌تواند شامل سرویس، جایگاه، قیمت و صندلی باشد.',
+    'notEnoughSupply' => 'موجودی :input کافی نیست.',
+    'notFoundServiceInfo' => 'اطلاعات سرویس :input یافت نشد.',
+    'notFoundService' => 'سرویس مرتبط :input یافت نشد. ',
+    'notEqualService' => 'سرویس ارسالی با سرویس :input یکسان نمی‌باشد.',
+    'notFoundPrice' => 'قیمت :input یافت نشد.',
+    'notFoundSection' => 'جایگاه :input یافت نشد',
+    'notSetPrice' => 'برای :input قیمت ثبت نشده است.',
+    'notFoundPriceInProduct' => 'قیمت محصول در قیمت :input یافت نشد.',
+    'notEqualSection' => 'جایگاه :input با جایگاه ارسالی یکسان نمی‌باشد.',
+    'productCantHasSeat' => 'محصول :input نمی‌تواند شامل صندلی باشد.',
+    'notSetSize' => 'ردیف و صندلی :input مورد نظر مشخص نشده است.',
+    'seatValidate' => 'تعداد صندلی :input فقط می‌تواند صفر و یک باشد.',
+    'notSetSeat' => 'برای :input صندلی ثبت نشده است.',
+    'notValidRow' => 'ردیف :row وجود ندارد.',
+    'notValidCell' => 'در ردیف :row صندلی :cell وجود ندارد.',
+    'notEqualWithInput' => 'تعداد پارامترهای :input و :input1 همخوانی ندارد.'
+
+];

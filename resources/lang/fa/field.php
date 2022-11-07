@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
+    'fieldNotFound' => 'فیلد یافت نشد',
+    'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
+    'requireFieldNotOptional' => 'فیلد اجباری پیش‌فرض را نمی توان اختیاری کرد.',
+    'singleValueNotMultiValue' => "امکان تغییر مشخصه تک مقداری به چندمقداری، برای فیلد :title با کد :code وجود ندارد.",
+    'haveManyCPNoChangeMultiValueField' => "برای نوع :typeName :uniqueId چندین :typeName ثبت شده است" .
+        " امکان تغییر فیلد چند مقداری وجود ندارد ",
+
+    'noCommon' => "فیلد های نوع محتوا نمی توانند مشترک یا غیر مشترک باشند.",
+    'fieldNoCommon' => "فیلد :title نمی تواند مشترک باشد.",
+    'fieldNoNotCommon' => "فیلد :title نمی تواند غیر مشترک باشد.",
+    'haveManyProductNoChangeCommonField' => " امکان تغییر فیلد :code غیر مشترک به  مشترک در نوع محصول داری محصول وجود ندارد",
+    'haveManyProductNoChangeCommonField2' => "از روی نوع محصول :uniqueId محصول ایجاد شده است. امکان حذف فیلدِ غیرمشترک :title با کد :code از نوع محصول وجود ندارد.",
+    'productFieldNoNotCommon' => "فیلد سفارشی نوع محصول نمی تواند غیر مشترک باشد.",
+    'sizeMinMax' => " مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
+    'checkSize' => " مقدار برای کد :code نباید از :count بزرگتر باشد",
+    'homatError' => 'خطا در دریافت اطلاعات از هومت',
+    'homatRequired' => 'شناسه هومت را وارد نمایید',
+    'homatArray' => 'شناسه هومت را به صورت آرایه وارد نمایید',
+    'formatInvalid' => 'فرمت درخواست صحیح نمی باشد',
+    'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+    'fieldNoDelete' => "امکان حذف فیلد :title با کد :code وجود ندارد.",
+    'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
+    'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
+    'fieldNoCustomNotEdit' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا ویرایش کرد.",
+    'fieldNoChange' => "نوع این فیلد :code قابل تغییر نمی‌باشد.",
+    'fieldNoEdit' => "فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
+    'fieldNoDuplicate' => "مقادیر فیلد نباید کد تکراری داشته باشند.",
+    'haveManyContentNoEditField' => "قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
+    'fieldNotValues' => "این نوع فیلد نمی تواند مقادیر داشته باشد.",
+    'fieldNotCommonNoDelete' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
+    'uiTypeFieldNotMatch' => "نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
+    'fieldNotExistMultiple' => "سایز نوع فیلد  :uiTypeبصورت multiple موجود نمی باشد.",
+    'fieldNotExistSingle' => "سایز نوع فیلد  :uiTypeبصورت single موجود نمی باشد.",
+    'fieldNotCustomCode' => "کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
+    'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
+    'codeReservedSystemName' => 'کد :code جز کلمات رزرو شده سیستم می باشد',
+    'fieldCodeNotRelated'=>'فیلد :fieldCode نمی تواند مشابه فیلدهای نوع :type مرتبط :uniqueId باشد',
+
+];
