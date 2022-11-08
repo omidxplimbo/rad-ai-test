@@ -24,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $serverIpSeperateArray = explode('.', request()->server('SERVER_ADDR'));
+        $id = end($serverIpSeperateArray) . uniqid();
+        $_SERVER["parentId"] = $id;
         Schema::defaultStringLength(191);
     }
 }
