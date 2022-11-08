@@ -681,5 +681,7 @@ return [
         'useBeforeEndTime' => 'زمان مجاز قبل از پایان سانس',
         'allowedUseStartTime' => 'زمان مجاز استفاده بلیت نسبت به شروع سانس',
         'allowedUseEndTime' => 'زمان مجاز استفاده بلیت نسبت به پایان سانس',
+        'voucherHashs' => 'کد تخفیف',
+        'voucherHashs.*' => 'مقادیر داخل کد تخفیف',
     ]
 ];
