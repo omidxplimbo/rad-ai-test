@@ -51,11 +51,8 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if (!($exception instanceof CoreException)) {
-            if (env('APP_ENV') != 'local') {
-                logException($exception);
-                throw new CoreException(__("error_handler.undefinedError"), 999);
-            }
+        if (!($exception instanceof CoreException) && env('APP_ENV') != 'local') {
+            throw new CoreException(__("error_handler.undefinedError"), 999);
         }
         return parent::render($request, $exception);
     }
