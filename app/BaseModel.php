@@ -59,6 +59,7 @@ class BaseModel extends Model
             }
             return $this->modelResponse(['data' => [$record]]);
         } catch (\Exception $e) {
+            logException($e);
             return $this->errorHandler($e->getMessage());
         }
     }
@@ -69,6 +70,7 @@ class BaseModel extends Model
             $response = $this->create($payload);
             return $this->modelResponse(['data' => $response]);
         } catch (\Exception $e) {
+            logException($e);
             return $this->errorHandler($e->getMessage());
         }
     }
@@ -126,6 +128,7 @@ class BaseModel extends Model
             $record->update($payload);
             return $this->modelResponse(['data' => $record]);
         } catch (\Exception $e) {
+            logException($e);
             return $this->errorHandler($e->getMessage());
         }
     }
