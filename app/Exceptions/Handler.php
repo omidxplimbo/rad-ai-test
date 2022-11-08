@@ -2,8 +2,10 @@
 
 namespace App\Exceptions;
 
+use Carbon\Carbon;
 use Core\System\Exceptions\CoreException;
 use Exception;
+use Fanap\Platform\Fanapium;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
@@ -49,12 +51,8 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if (!($exception instanceof CoreException)) {
-            if (env('APP_ENV') != 'local') {
-                $requestLogFileException = storage_path('logs/requestLogger_exception.log');
-                shell_exec("echo 'message:" . json_encode($exception->getMessage(), true) . "' >> " . $requestLogFileException);
-                throw new CoreException(__("error_handler.undefinedError"),999);
-            }
+        if (!($exception instanceof CoreException) && env('APP_ENV') != 'local') {
+            throw new CoreException(__("error_handler.undefinedError"), 999);
         }
         return parent::render($request, $exception);
     }
