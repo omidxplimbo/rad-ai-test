@@ -5,8 +5,7 @@ namespace App\Exceptions;
 use Core\System\Exceptions\CoreException;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 
 class Handler extends ExceptionHandler
 {
@@ -49,12 +48,9 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if (!($exception instanceof CoreException)) {
-            if (env('APP_ENV') != 'local') {
-                $requestLogFileException = storage_path('logs/requestLogger_exception.log');
-                shell_exec("echo 'message:" . json_encode($exception->getMessage(), true) . "' >> " . $requestLogFileException);
-                throw new CoreException(__("error_handler.undefinedError"),999);
-            }
+        if (!($exception instanceof CoreException) && !($exception instanceof ValidationException) && env('APP_ENV') != 'local') {
+            logException($exception);
+            throw new CoreException(__("error_handler.undefinedError"), 999);
         }
         return parent::render($request, $exception);
     }

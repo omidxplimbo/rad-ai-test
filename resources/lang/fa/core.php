@@ -740,4 +740,5 @@ return [
     'notAllowedUseTag' => 'استفاده ازمقدار :input به عنوان برچسب، غیرمجاز است.',
     'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.',
     'tagTreeNameNotValid' => 'نام انتخاب شده برای برچسب درختی معتبر نمی‌باشد.',
+    'userClientMetaNotFoundInEnv' => 'اطلاعات متادیتای کاربر در محیط :input یافت نشد.',
 ];
