@@ -5,6 +5,7 @@ namespace App\Exceptions;
 use Core\System\Exceptions\CoreException;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\ValidationException;
 
 class Handler extends ExceptionHandler
 {
@@ -47,7 +48,7 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if (!($exception instanceof CoreException) && env('APP_ENV') != 'local') {
+        if (!($exception instanceof CoreException) && !($exception instanceof ValidationException) && env('APP_ENV') != 'local') {
             logException($exception);
             throw new CoreException(__("error_handler.undefinedError"), 999);
         }
