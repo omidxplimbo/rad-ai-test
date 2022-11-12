@@ -302,6 +302,7 @@ return [
         'uniqueId' => 'شناسه یکتا',
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
+        'entityIds' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
