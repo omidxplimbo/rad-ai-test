@@ -302,6 +302,7 @@ return [
         'uniqueId' => 'شناسه یکتا',
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
+        'entityIds' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
@@ -672,5 +673,7 @@ return [
         'useBeforeEndTime' => 'زمان مجاز قبل از پایان سانس',
         'allowedUseStartTime' => 'زمان مجاز استفاده بلیت نسبت به شروع سانس',
         'allowedUseEndTime' => 'زمان مجاز استفاده بلیت نسبت به پایان سانس',
+        'voucherHashs' => 'کد تخفیف',
+        'voucherHashs.*' => 'مقادیر داخل کد تخفیف',
     ]
 ];
