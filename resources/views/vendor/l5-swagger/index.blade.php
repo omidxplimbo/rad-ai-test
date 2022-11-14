@@ -3,14 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{config('l5-swagger.api.title')}}</title>
+    <title>{{config('l5-swagger.documentations.'.$documentation.'.api.title')}}</title>
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset('swagger-ui.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-16x16.png') }}" sizes="16x16"/>
+    <link rel="stylesheet" type="text/css" href="{{ l5_swagger_asset($documentation, 'swagger-ui.css') }}">
+    <link rel="icon" type="image/png" href="{{ l5_swagger_asset($documentation, 'favicon-32x32.png') }}" sizes="32x32"/>
+    <link rel="icon" type="image/png" href="{{ l5_swagger_asset($documentation, 'favicon-16x16.png') }}" sizes="16x16"/>
     <style>
 
         body {
@@ -18,19 +17,18 @@
             background: #fafafa;
         }
 
-        .col-3 {
-            background-color: #ffffff;
-            border-right: solid 1px #CCC;
+        .row{
+            width: 100%;
         }
 
-
-        .col-9 {
-            padding: 0;
+        .col-3{
+            width: 20%;
+            float: left;
         }
 
-        .apiItems {
-            padding: 0;
-
+        .col-9{
+            width: 80%;
+            float: right;
         }
 
         .apiItems li {
@@ -41,7 +39,7 @@
         .apiItems li a {
             color: #337ab7;
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 1.1rem;
 
         }
 
@@ -89,29 +87,26 @@
 
     </defs>
 </svg>
-
 @if(!empty($tags))
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-3">
-                <h2 style="text-align: center;margin-top: 20px">Service Categories </h2>
-                <ul class="apiItems">
-                    <li><a href="{{url(config('l5-swagger.routes.api'))}}">_ALL_</a></li>
-                    @foreach($tags as $item)
-                        <li>
-                            <a href="{{url(config('l5-swagger.routes.api').'?tag='.strtolower($item))}}">{{strtolower($item)}}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="col-9" id="swagger-ui"></div>
+    <div class="row">
+        <div class="col-3">
+            <h2 style="text-align: center;margin-top: 20px">Service Categories </h2>
+            <ul class="apiItems">
+                <li><a href="{{url(config('l5-swagger.documentations.default.routes.api'))}}">_ALL_</a></li>
+                @foreach($tags as $item)
+                    <li>
+                        <a href="{{url(config('l5-swagger.documentations.default.routes.api').'?tag='.strtolower($item))}}">{{strtolower($item)}}</a>
+                    </li>
+                @endforeach
+            </ul>
         </div>
+        <div class="col-9" id="swagger-ui"></div>
     </div>
 @endif
 
 
-<script src="{{ l5_swagger_asset('swagger-ui-bundle.js') }}"></script>
-<script src="{{ l5_swagger_asset('swagger-ui-standalone-preset.js') }}"></script>
+<script src="{{ l5_swagger_asset($documentation, 'swagger-ui-bundle.js') }}"></script>
+<script src="{{ l5_swagger_asset($documentation, 'swagger-ui-standalone-preset.js') }}"></script>
 <script>
     window.onload = function () {
         const CaseInsensitiveFilterPlugin = function (system) {
@@ -122,17 +117,17 @@
                     }
                 }
             }
-        };
+        }
         // Build a system
         const ui = SwaggerUIBundle({
             dom_id: '#swagger-ui',
             deepLinking: true,
-            filter: '{{$filter}}',
+            filter: "{{$filter}}",
             url: "{!! $urlToDocs !!}",
             operationsSorter: {!! isset($operationsSorter) ? '"' . $operationsSorter . '"' : 'null' !!},
             configUrl: {!! isset($configUrl) ? '"' . $configUrl . '"' : 'null' !!},
             validatorUrl: {!! isset($validatorUrl) ? '"' . $validatorUrl . '"' : 'null' !!},
-            oauth2RedirectUrl: "{{ route('l5-swagger.oauth2_callback') }}",
+            oauth2RedirectUrl: "{{ route('l5-swagger.'.$documentation.'.oauth2_callback', [], $useAbsolutePath) }}",
 
             requestInterceptor: function (request) {
                 request.headers['X-CSRF-TOKEN'] = '{{ csrf_token() }}';
@@ -149,8 +144,11 @@
                 CaseInsensitiveFilterPlugin
             ],
 
-            layout: "StandaloneLayout"
+            layout: "StandaloneLayout",
+
+            persistAuthorization: {!! config('l5-swagger.defaults.persist_authorization') ? 'true' : 'false' !!},
         })
+
         window.ui = ui
     }
 </script>

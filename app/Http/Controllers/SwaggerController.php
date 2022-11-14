@@ -7,34 +7,58 @@ use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Request as RequestFacade;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Response as ResponseFacade;
 use L5Swagger\Exceptions\L5SwaggerException;
-use L5Swagger\Generator;
+use L5Swagger\GeneratorFactory;
 
 class SwaggerController extends BaseController
 {
     /**
+     * @var GeneratorFactory
+     */
+    protected $generatorFactory;
+
+    public function __construct(GeneratorFactory $generatorFactory)
+    {
+        $this->generatorFactory = $generatorFactory;
+    }
+
+    /**
      * Dump api-docs content endpoint. Supports dumping a json, or yaml file.
      *
-     * @param string $file
+     * @param \Illuminate\Http\Request $request
+     * @param  string  $file
+     * @return \Illuminate\Http\Response
      *
-     * @return \Response
+     * @throws L5SwaggerException
      */
-    public function docs(string $file = null)
+    public function docs(Request $request, string $file = null)
     {
-        $extension = 'json';
-        $targetFile = config('l5-swagger.paths.docs_json', 'api-docs.json');
+        $documentation = request()->get('documentation');
+        $config = request()->get('config');
 
-        if (!is_null($file)) {
+        $targetFile = $config['paths']['docs_json'] ?? 'api-docs.json';
+        $yaml = false;
+
+        if (! is_null($file)) {
             $targetFile = $file;
-            $extension = explode('.', $file)[1];
+            $parts = explode('.', $file);
+
+            if (! empty($parts)) {
+                $extension = array_pop($parts);
+                $yaml = strtolower($extension) === 'yaml';
+            }
         }
 
-        $filePath = config('l5-swagger.paths.docs') . '/' . $targetFile;
+        $filePath = $config['paths']['docs'].'/'.$targetFile;
 
-        if (config('l5-swagger.generate_always') || !File::exists($filePath)) {
+        if ($config['generate_always']) {
+            $generator = $this->generatorFactory->make($documentation);
+
             try {
-                Generator::generateDocs();
+                $generator->generateDocs();
             } catch (\Exception $e) {
                 Log::error($e);
 
@@ -49,16 +73,20 @@ class SwaggerController extends BaseController
             }
         }
 
+        if (! file_exists($filePath)) {
+            abort(404, sprintf('Unable to locate documentation file at: "%s"', $filePath));
+        }
+
         $content = File::get($filePath);
 
-        if ($extension === 'yaml') {
-            return Response::make($content, 200, [
+        if ($yaml) {
+            return ResponseFacade::make($content, 200, [
                 'Content-Type' => 'application/yaml',
                 'Content-Disposition' => 'inline',
             ]);
         }
 
-        return Response::make($content, 200, [
+        return ResponseFacade::make($content, 200, [
             'Content-Type' => 'application/json',
         ]);
     }
@@ -66,49 +94,88 @@ class SwaggerController extends BaseController
     /**
      * Display Swagger API page.
      *
+     * @param  Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function api()
+    public function api(Request $request)
     {
         $prepareData = $this->prepareFilters();
-        if ($proxy = config('l5-swagger.proxy')) {
-            if (!is_array($proxy)) {
+        $documentation = request()->get('documentation');
+        $config = request()->get('config');
+        if ($proxy = $config['proxy']) {
+            if (! is_array($proxy)) {
                 $proxy = [$proxy];
             }
-            \Illuminate\Http\Request::setTrustedProxies($proxy, \Illuminate\Http\Request::HEADER_X_FORWARDED_ALL);
+            Request::setTrustedProxies($proxy, Request::HEADER_X_FORWARDED_ALL);
         }
+
+        $urlToDocs = $this->generateDocumentationFileURL($documentation, $config);
+        $useAbsolutePath = config('l5-swagger.documentations.'.$documentation.'.paths.use_absolute_path', true);
+
         // Need the / at the end to avoid CORS errors on Homestead systems.
-        $response = Response::make(
+        return ResponseFacade::make(
             view('l5-swagger::index', [
-                'secure' => Request::secure(),
+                'documentation' => $documentation,
+                'secure' => RequestFacade::secure(),
                 'filter' => $prepareData['filter'],
                 'tags' => isset($prepareData['tags']) ? $prepareData['tags'] : null,
-                'urlToDocs' => route('l5-swagger.docs', config('l5-swagger.paths.docs_json', 'api-docs.json')),
-                'operationsSorter' => config('l5-swagger.operations_sort'),
-                'configUrl' => config('l5-swagger.additional_config_url'),
-                'validatorUrl' => config('l5-swagger.validator_url'),
+                'urlToDocs' => $urlToDocs,
+                'operationsSorter' => $config['operations_sort'],
+                'configUrl' => $config['additional_config_url'],
+                'validatorUrl' => $config['validator_url'],
+                'useAbsolutePath' => $useAbsolutePath,
             ]),
             200
         );
-        return $response;
     }
 
     /**
      * Display Oauth2 callback pages.
      *
+     * @param  Request  $request
      * @return string
+     *
      * @throws L5SwaggerException
      */
-    public function oauth2Callback()
+    public function oauth2Callback(Request $request)
     {
-        return File::get(swagger_ui_dist_path('oauth2-redirect.html'));
+        $documentation = $request->offsetGet('documentation');
+
+        return File::get(swagger_ui_dist_path($documentation, 'oauth2-redirect.html'));
+    }
+
+    /**
+     * Generate URL for documentation file.
+     *
+     * @param  string  $documentation
+     * @param  array  $config
+     * @return string
+     */
+    protected function generateDocumentationFileURL(string $documentation, array $config)
+    {
+        $fileUsedForDocs = $config['paths']['docs_json'] ?? 'api-docs.json';
+
+        if (! empty($config['paths']['format_to_use_for_docs'])
+            && $config['paths']['format_to_use_for_docs'] === 'yaml'
+            && $config['paths']['docs_yaml']
+        ) {
+            $fileUsedForDocs = $config['paths']['docs_yaml'];
+        }
+
+        $useAbsolutePath = config('l5-swagger.documentations.'.$documentation.'.paths.use_absolute_path', true);
+
+        return route(
+            'l5-swagger.'.$documentation.'.docs',
+            $fileUsedForDocs,
+            $useAbsolutePath
+        );
     }
 
     private function prepareFilters()
     {
         // prepare filter api by tags, each api in one page
-        $targetFile = config('l5-swagger.paths.docs_json', 'api-docs.json');
-        $filePath = config('l5-swagger.paths.docs') . '/' . $targetFile;
+        $targetFile = config('l5-swagger.documentations.default.paths.docs_json', 'api-docs.json');
+        $filePath = config('l5-swagger.defaults.paths.docs') . '/' . $targetFile;
         if (File::exists($filePath)) {
             $file = File::get($filePath);
             $data = json_decode($file, true);
