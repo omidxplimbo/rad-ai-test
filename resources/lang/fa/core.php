@@ -111,7 +111,7 @@ return [
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
-    'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
+    'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
