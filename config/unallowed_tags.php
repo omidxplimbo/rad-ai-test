@@ -28,5 +28,8 @@ $array = [
     'content_type'
 ];
 
-
-return array_values(array_unique(array_merge(array_keys($config), $array)));
+if (!empty($config)) {
+    return array_values(array_unique(array_merge(array_keys($config), $array)));
+} else {
+    return $array;
+}

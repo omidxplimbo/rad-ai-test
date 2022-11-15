@@ -7,10 +7,9 @@
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ asset('/css/swagger-ui.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-32x32.png') }}" sizes="32x32"/>
-    <link rel="icon" type="image/png" href="{{ l5_swagger_asset('favicon-16x16.png') }}" sizes="16x16"/>
+    <link rel="stylesheet" type="text/css" href="{{asset('/css/swagger-ui.css')}}">
+    <link rel="icon" type="image/png" href="{{ l5_swagger_asset($documentation, 'favicon-32x32.png') }}" sizes="32x32"/>
+    <link rel="icon" type="image/png" href="{{ l5_swagger_asset($documentation, 'favicon-16x16.png') }}" sizes="16x16"/>
     <style>
 
         body {
@@ -106,8 +105,6 @@
 @endif
 
 
-//<script src="{{ l5_swagger_asset($documentation, 'swagger-ui-bundle.js') }}"></script>
-//<script src="{{ l5_swagger_asset($documentation, 'swagger-ui-standalone-preset.js') }}"></script>
 <script src="{{ asset('/js/swagger-ui-bundle.js') }}"></script>
 <script src="{{ asset('/js/swagger-ui-standalone-preset.js') }}"></script>
 <script>

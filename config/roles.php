@@ -797,7 +797,12 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
             'invoices_manage_cancel',
-            'temporary_business_manage_lists'
+            'temporary_business_manage_lists',
+            'l5-swagger.default.api',
+            'l5-swagger.default.docs',
+            'l5-swagger.default.asset',
+            'l5-swagger.default.oauth2_callback',
+            'ignition.updateConfig'
         ],
         'translate' => [
             'pages' => [
