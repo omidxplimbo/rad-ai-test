@@ -1809,6 +1809,7 @@ return [
                 'client_update' => 'ویرایش پذیرنده',
                 'client_delete' => 'حذف پذیرنده',
                 'sub_business_client_lists' => 'لیست مدیریتی پذیرنده‌ها',
+                'product_manage_archive_get'=>'دریافت تکی محصول آرشیو شده',
             ]
         ]
     ]
