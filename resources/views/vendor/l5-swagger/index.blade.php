@@ -22,7 +22,7 @@
         }
 
         .col-3{
-            width: 20%;
+            width: 19%;
             float: left;
         }
 
@@ -31,6 +31,9 @@
             float: right;
         }
 
+        .apiItems {
+            padding-left: 6%;
+        }
         .apiItems li {
             list-style: none;
             padding: 6px 5px;
@@ -39,8 +42,7 @@
         .apiItems li a {
             color: #337ab7;
             text-decoration: none;
-            font-size: 1.1rem;
-
+            font-size: 1.2rem;
         }
 
     </style>
@@ -90,7 +92,7 @@
 @if(!empty($tags))
     <div class="row">
         <div class="col-3">
-            <h2 style="text-align: center;margin-top: 20px">Service Categories </h2>
+            <h1 style="text-align: center;margin-top: 20px">Service Categories </h1>
             <ul class="apiItems">
                 <li><a href="{{url(config('l5-swagger.documentations.default.routes.api'))}}">_ALL_</a></li>
                 @foreach($tags as $item)
@@ -100,7 +102,7 @@
                 @endforeach
             </ul>
         </div>
-        <div class="col-9" id="swagger-ui"></div>
+        <div class="col-9" style="border-left: solid" id="swagger-ui"></div>
     </div>
 @endif
 
