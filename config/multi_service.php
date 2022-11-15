@@ -1,0 +1,13 @@
+<?php
+
+return [
+    'updateCustomPost' => '/nzh/biz/updateCustomPost',
+    'updateTagTreeName' => '/nzh/biz/updateTagTreeName',
+    'updateTagTreeParent' => '/nzh/biz/updateTagTreeParent',
+    'updateTagTreeCode' => '/nzh/biz/updateTagTreeCode',
+    'updateTagTreeMetadata' => '/nzh/biz/updateTagTreeMetadata',
+    'updateTagTreeSiblingOrder' => '/nzh/biz/updateTagTreeSiblingOrder',
+    'updateInvoiceMetadata' => '/nzh/biz/updateInvoiceMetadata',
+    'getBusiness' => '/nzh/getBusiness',
+
+];
