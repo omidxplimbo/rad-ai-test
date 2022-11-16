@@ -22,7 +22,7 @@ return [
     'idNotFound' => 'شناسه :id یافت نشد',
 
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
-    'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
+    'postIdNotArchived' => 'پست :postId آرشیو نشده است',
 
     'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
