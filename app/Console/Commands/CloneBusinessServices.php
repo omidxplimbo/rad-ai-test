@@ -38,7 +38,7 @@ class CloneBusinessServices extends command
                     ->where('sub.business_id', $service->subBusinessId)
                     ->join('parent_businesses as parent', 'pivot.parent_business_id', '=', 'parent.id')
                     ->where('parent.business_id', $service->parentBusinessId)
-                    ->select(['pivot.api_token as pivot_api_token', 'parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
+                    ->select(['pivot.api_token as pivot_api_token', 'pivot.rootName', 'parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
                     ->get()->toArray()[0];
             } catch (\Exception $e) {
             }
@@ -62,7 +62,7 @@ class CloneBusinessServices extends command
                 } else {
                     if (!empty($result->pivot_api_token)) {
                         $row = Fanapium::_()->listTimelineWithResult(['entityId' => $service->serviceEntityId, '_token_' => $result->pivot_api_token]);
-                        if (!empty($row->result[0])){
+                        if (!empty($row->result[0])) {
                             if (!in_array('tourismServices', $row->result[0]->tags)) {
                                 unset($services[$serviceKey]);
                                 continue;
@@ -88,6 +88,7 @@ class CloneBusinessServices extends command
                                     }
                                 }
                                 $parentServiceData['tagTrees'] = implode(',', $tagTrees);
+                                $parentServiceData['tagTreeCategoryName'] = $result->rootName;
                                 $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                                 $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
                             } else {
