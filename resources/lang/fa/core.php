@@ -22,7 +22,7 @@ return [
     'idNotFound' => 'شناسه :id یافت نشد',
 
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
-    'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
+    'postIdNotArchived' => 'پست :postId آرشیو نشده است',
 
     'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
@@ -108,8 +108,10 @@ return [
     'fieldRequiredAll' => ' مقدار همه فیلد های الزامی زیر باید وارد شود : :fields  ',
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
+    'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
+    'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
 
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
@@ -698,6 +700,9 @@ return [
     'tempBusinessNotFound' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
     'uniqueTempBusinessForSub' => 'شناسه کسب‌وکار موقت درخواست دهنده تکراری می‌باشد.',
     'agentNotValid' => 'کسب‌وکار وارد شده به عنوان نماینده ثبت نشده است.',
+    'notAllowedTwoParams' => 'پارامترهای زمان مجاز قبل از شروع سانس و زمان مجاز قبل از پایان سانس نمیتوانند همزمان باپارامترهای زمان مجاز استفاده بلیت نسبت به شروع سانس و زمان مجاز استفاده بلیت نسبت به پایان سانس ارسال شوند',
+    'wrongAllowedUseTime' => 'یکی از زمان‌های مجاز استفاده‌ی ارسال شده مجاز نمی باشد. شروع زمان مجاز استفاده در سانس :startTime نمی‌تواند بزرگتر از پایان زمان مجاز استفاده باشد',
+
     /** ---------------------------------------------COMMENT---------------------------------------------*/
     'userIdShouldBeInt' => 'شناسه کاربر باید از نوع عدد باشد.',
     'postTypeInCommentList' => 'نوع پست فقط میتواند محصول، پست سفارشی و پست کاربر باشد.',
@@ -733,5 +738,7 @@ return [
     'businessNotValidOrDisable' => 'شناسه کسب‌وکار در پاد موجود نیست یا فعال نشده است.',
     'tagTreeNotFoundInput' => 'برچسب درختی :input معتبر نمی‌باشد.',
     'notAllowedUseTag' => 'استفاده ازمقدار :input به عنوان برچسب، غیرمجاز است.',
-    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.'
+    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.',
+    'tagTreeNameNotValid' => 'نام انتخاب شده برای برچسب درختی معتبر نمی‌باشد.',
+    'userClientMetaNotFoundInEnv' => 'اطلاعات متادیتای کاربر در محیط :input یافت نشد.',
 ];
