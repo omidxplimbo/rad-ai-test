@@ -1808,6 +1808,7 @@ return [
                 'sub_business_client_lists' => 'لیست مدیریتی پذیرنده‌ها',
                 'product_manage_archive_get'=>'دریافت تکی محصول آرشیو شده',
                 'temporary_business_client_store' => 'ایجاد شناسه و رمز مشتری برای کسب‌وکار موقت',
+                'sub_product_list'=>'لیست زیرمحصولات خدمت دهنده',
                 'group_sales_request'=>'ثبت درخواست گروهی',
                 'group_sales_list'=>'لیست درخواست های گروهی کاربر',
                 'group_sales_get'=>'دریافت تکی درخواست گروهی',
