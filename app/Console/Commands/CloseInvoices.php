@@ -61,6 +61,7 @@ class CloseInvoices extends Command
                     'lte' => strtotime(now())
                 ]),
                 'isClosed' => 'false',
+                'isCusomerInvoice' => 'true',
                 'isCanceled' => 'false',
                 'isPayed' => 'true',
                 'size' => 50,
