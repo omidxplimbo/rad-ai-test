@@ -684,5 +684,6 @@ return [
         'allowedUseEndTime' => 'زمان مجاز استفاده بلیت نسبت به پایان سانس',
         'voucherHashs' => 'کد تخفیف',
         'voucherHashs.*' => 'مقادیر داخل کد تخفیف',
+        'checkHasClient'=>'بررسی وضعیت ثبت‌ شدن شناسه و رمز مشتری',
     ]
 ];
