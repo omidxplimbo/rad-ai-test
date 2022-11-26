@@ -1812,6 +1812,7 @@ return [
                 'group_sales_request'=>'ثبت درخواست گروهی',
                 'group_sales_list'=>'لیست درخواست های گروهی کاربر',
                 'group_sales_get'=>'دریافت تکی درخواست گروهی',
+
             ]
         ]
     ]
