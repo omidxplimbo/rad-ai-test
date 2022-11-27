@@ -1797,6 +1797,7 @@ return [
                 'businesses_seller_store' => 'تخصیص نقش کسب‌وکاری فروشنده',
                 'sub_business_client_lists' => 'لیست مدیریتی پذیرنده‌ها',
                 'temporary_business_client_store' => 'ایجاد شناسه و رمز مشتری برای کسب‌وکار موقت',
+                'user_info' => 'دریافت اطلاعات کاربر',
             ]
         ]
     ]
