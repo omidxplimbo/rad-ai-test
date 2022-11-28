@@ -1810,7 +1810,7 @@ return [
                 'temporary_business_client_store' => 'ایجاد شناسه و رمز مشتری برای کسب‌وکار موقت',
                 'group_sales_request'=>'ثبت درخواست گروهی',
                 'group_sales_list'=>'لیست درخواست های گروهی کاربر',
-                'group_sales_get'=>'دریافت تکی درخواست گروهی',
+                'group_sales'=>'درخواست گروهی',
             ]
         ]
     ]
