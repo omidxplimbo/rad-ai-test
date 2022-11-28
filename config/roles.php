@@ -89,6 +89,8 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'content_store_enable',
+            'content_enable_user_show',
             'content_by_content_unique_id_enable',
             'variables_store',
             'variables_view',
@@ -1302,7 +1304,7 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
-//                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
+                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
 
@@ -1811,6 +1813,9 @@ return [
                 'group_sales_request'=>'ثبت درخواست گروهی',
                 'group_sales_list'=>'لیست درخواست های گروهی کاربر',
                 'group_sales_get'=>'دریافت تکی درخواست گروهی',
+                'user_info' => 'دریافت اطلاعات کاربر',
+                'group-sales'=>'درخواست گروهی',
+
             ]
         ]
     ]
