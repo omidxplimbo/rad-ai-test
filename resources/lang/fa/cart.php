@@ -4,6 +4,7 @@ return [
     'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
     'tokenRequired' => 'ورودی توکن کاربر اجباری است.',
     'productNotFound' => 'محصول ارسال شده یافت نشد.',
+    'productNotFound-1' => 'محصول با شناسه :entityId یافت نشد.',
     'productValidate' => ':input نمی‌تواند شامل سرویس، جایگاه، قیمت و صندلی باشد.',
     'notEnoughSupply' => 'موجودی :input کافی نیست.',
     'notFoundServiceInfo' => 'اطلاعات سرویس :input یافت نشد.',
