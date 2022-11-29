@@ -1306,7 +1306,7 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
-                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
+//                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
 
@@ -1812,11 +1812,16 @@ return [
                 'sub_business_client_lists' => 'لیست مدیریتی پذیرنده‌ها',
                 'product_manage_archive_get'=>'دریافت تکی محصول آرشیو شده',
                 'temporary_business_client_store' => 'ایجاد شناسه و رمز مشتری برای کسب‌وکار موقت',
+                'sub_product_list'=>'لیست زیرمحصولات خدمت دهنده',
                 'group_sales_request'=>'ثبت درخواست گروهی',
                 'group_sales_list'=>'لیست درخواست های گروهی کاربر',
                 'group_sales_get'=>'دریافت تکی درخواست گروهی',
                 'user_info' => 'دریافت اطلاعات کاربر',
                 'group-sales'=>'درخواست گروهی',
+                'gallery_manage_lists'=>'لیست مدیریتی گالری محصول',
+                'gallery_manage_store'=>'ذخیره مدیریتی گالری محصول',
+                'gallery_manage_delete'=>'حذف مدیریتی گالری محصول'
+
 
             ]
         ]

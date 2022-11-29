@@ -226,4 +226,9 @@ return [
     'bundle_update',
     'bundle_publish',
     'bundle_unpublish',
+    'sub_product_update',
+    'sub_product_store',
+    'gallery_manage_lists',
+    'gallery_manage_store',
+    'gallery_manage_delete'
 ];
