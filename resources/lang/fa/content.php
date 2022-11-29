@@ -64,6 +64,8 @@ return [
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
+    'operationHasIs3' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist)',
+    'operationHasIs4' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'tagsArray' => ' برچسب باید به صورت آرایه باشد',
