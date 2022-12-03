@@ -233,6 +233,9 @@ return [
     'gallery_manage_delete',
     'product_archive_manage',
     'product_unarchive_manage',
+    'gallery_manage_delete',
+    'product_archive_manage',
+    'product_unarchive_manage',
     'product_manage_update',
 
 ];
