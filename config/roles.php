@@ -1609,7 +1609,7 @@ return [
                 'v2_provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
                 'v2_provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
-                'all_business_lists' => 'لیست همه خدمت‌دهنده و فروشنده ها',
+                'all_business_lists' => 'لیست همه خدمت دهنده و فروشنده ها',
                 'signature' => 'الگو',
                 'ticket_force_logs' => 'لاگ فورس بلیت',
                 'business_reseller' => 'دریافت فروشنده کسب‌وکار',
@@ -1823,6 +1823,7 @@ return [
                 'gallery_manage_delete'=>'حذف مدیریتی گالری محصول',
                 'product_archive_manage'=>'آرشیو مدیریتی محصولات توسط سازمان',
                 'product_unarchive_manage'=>'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
+                'product_manage_update'=>'ویرایش مدیریتی محصول',
 
             ]
         ]
