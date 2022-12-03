@@ -1599,6 +1599,7 @@ return [
                 'invoices_manage_list' => 'لیست فاکتورهای مدیریتی',
                 'invoices_issuer_list' => 'لیست فاکتورهای سازمان',
                 'invoices_seller_list' => 'لیست فاکتورهای فروشنده',
+                'invoices_seller_personal_list' => 'لیست فاکتورهای فروشنده',
                 'invoices_provider_lists' => 'لیست فاکتورهای خدمت‌دهنده',
                 'tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
