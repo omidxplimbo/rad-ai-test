@@ -355,6 +355,11 @@ return [
     'priceFromFieldMostBeNumeric' => "فیلد قیمت از نباید بزرگتر از فیلد قیمت تا باشد",
     'priceFromAndPriceToFieldValidate' => "فیلد قیمت تا نباید کوچکتر از فیلد قیمت از باشد",
 
+    'discountFieldMostBeNumeric' => "فیلدِ تخفیف از باید بصورت عدد وارد شود",
+    'discountToFieldMostBeNumeric' => "فیلدِ تخفیف تا باید بصورت عدد وارد شود",
+    'discountFromFieldMostBeNumeric' => "فیلد تخفیف از نباید بزرگتر از فیلد تخفیف تا باشد",
+    'discountFromAndDiscountToFieldValidate' => "فیلد تخفیف تا نباید کوچکتر از فیلد تخفیف از باشد",
+
     'fieldValueIsNotValid' => "مقدار وارد شده برای فیلد :fieldTitle با کد :filedCode صحیح نمی باشد",
     'fieldValueIsNotValidWithValue' => "محتوای ':fieldValue' که برای فیلدِِ ':fieldTitle' با شناسه‌ی ':filedCode'وارد شده معتبر نیست",
 
