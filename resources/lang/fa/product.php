@@ -28,6 +28,7 @@ return [
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
     'operationHasIs3' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist)',
     'operationHasIs4' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte)',
+    'operationHasIs5' => 'عبارت شرطی مجاز(is, has, startWith, endWith)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
     'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
