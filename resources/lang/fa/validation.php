@@ -695,6 +695,7 @@ return [
         'metaDescription' => 'مقدار توضیحی متا',
         'productDescription' => 'توضیحات محصول',
         'tagTrees.*' => 'مقادیر وارد شده برای برچسب درختی',
-
+        'queryOperationValue' => 'عملگر جستجوی محتوای کلیدی',
+        'nameOperationValue' => 'عملگر جستجوی نام'
     ]
 ];
