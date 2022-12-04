@@ -1820,9 +1820,8 @@ return [
                 'group-sales'=>'درخواست گروهی',
                 'gallery_manage_lists'=>'لیست مدیریتی گالری محصول',
                 'gallery_manage_store'=>'ذخیره مدیریتی گالری محصول',
-                'gallery_manage_delete'=>'حذف مدیریتی گالری محصول'
-
-
+                'gallery_manage_delete'=>'حذف مدیریتی گالری محصول',
+                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها'
             ]
         ]
     ]
