@@ -687,5 +687,7 @@ return [
         'counts.*'=>'مقادیر وارد شده برای تعداد',
         'checkHasClient' => 'بررسی وضعیت ثبت‌ شدن شناسه و رمز مشتری',
         'identity' => 'شناسه کاربر',
+        'queryOperationValue' => 'عملگر جستجوی محتوای کلیدی',
+        'nameOperationValue' => 'عملگر جستجوی نام'
     ]
 ];
