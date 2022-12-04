@@ -1824,7 +1824,9 @@ return [
                 'product_archive_manage'=>'آرشیو مدیریتی محصولات توسط سازمان',
                 'product_unarchive_manage'=>'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
                 'product_manage_update'=>'ویرایش مدیریتی محصول',
-                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها'
+                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
+                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
+
             ]
         ]
     ]
