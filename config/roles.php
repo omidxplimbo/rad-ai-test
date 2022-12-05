@@ -1830,6 +1830,8 @@ return [
                 'product_manage_update'=>'ویرایش مدیریتی محصول',
                 'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
                 'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
+                'group_sales_cancel'=>'لغو کردن یک درخواست گروهی',
+                'group_sales_update'=>'ویرایش یک درخواست گروهی'
 
             ]
         ]
