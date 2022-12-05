@@ -355,6 +355,11 @@ return [
     'priceFromFieldMostBeNumeric' => "فیلد قیمت از نباید بزرگتر از فیلد قیمت تا باشد",
     'priceFromAndPriceToFieldValidate' => "فیلد قیمت تا نباید کوچکتر از فیلد قیمت از باشد",
 
+    'discountFieldMostBeNumeric' => "فیلدِ تخفیف از باید بصورت عدد وارد شود",
+    'discountToFieldMostBeNumeric' => "فیلدِ تخفیف تا باید بصورت عدد وارد شود",
+    'discountFromFieldMostBeNumeric' => "فیلد تخفیف از نباید بزرگتر از فیلد تخفیف تا باشد",
+    'discountFromAndDiscountToFieldValidate' => "فیلد تخفیف تا نباید کوچکتر از فیلد تخفیف از باشد",
+
     'fieldValueIsNotValid' => "مقدار وارد شده برای فیلد :fieldTitle با کد :filedCode صحیح نمی باشد",
     'fieldValueIsNotValidWithValue' => "محتوای ':fieldValue' که برای فیلدِِ ':fieldTitle' با شناسه‌ی ':filedCode'وارد شده معتبر نیست",
 
@@ -727,5 +732,11 @@ return [
     'businessNotValidOrDisable' => 'شناسه کسب‌وکار در پاد موجود نیست یا فعال نشده است.',
     'tagTreeNotFoundInput' => 'برچسب درختی :input معتبر نمی‌باشد.',
     'notAllowedUseTag' => 'استفاده ازمقدار :input به عنوان برچسب، غیرمجاز است.',
-    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.'
+    'providerNotEnableFound' => 'خدمت‌دهنده فعال با شناسه کسب‌وکار :input یافت نشد.',
+
+
+    /** ---------------------------------------------BUNDLE---------------------------------------------*/
+    'notEnableEntityId' => 'شناسه موجودیت  :entityId فعال نمی باشد ',
+    'expireDate' => ' شناسه موجودیت  :entityId در بازه زمانی مجاز نمیباشد',
+
 ];

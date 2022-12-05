@@ -1748,7 +1748,7 @@ return [
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
-//                'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
+                'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
                 'bundle_list_enable' => 'لیست مدیریتی تخفیف گروهی کاربر نهایی',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
