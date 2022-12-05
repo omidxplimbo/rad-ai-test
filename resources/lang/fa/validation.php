@@ -687,6 +687,14 @@ return [
         'counts.*'=>'مقادیر وارد شده برای تعداد',
         'checkHasClient' => 'بررسی وضعیت ثبت‌ شدن شناسه و رمز مشتری',
         'identity' => 'شناسه کاربر',
+        'postIds.*'=>'مقادیر وارد شده برای شناسه پست',
+        'productTypeUniqueId'=>'نوع محصول',
+        'fieldValue.*' => 'مقادیر وارد شده برای فیلد مقدار',
+        'keyword' => 'کلمات کلیدی',
+        'keyword.*' => 'مقادیر وارد شده برای کلمات کلیدی',
+        'metaDescription' => 'مقدار توضیحی متا',
+        'productDescription' => 'توضیحات محصول',
+        'tagTrees.*' => 'مقادیر وارد شده برای برچسب درختی',
         'queryOperationValue' => 'عملگر جستجوی محتوای کلیدی',
         'nameOperationValue' => 'عملگر جستجوی نام'
     ]

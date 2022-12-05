@@ -1825,7 +1825,12 @@ return [
                 'gallery_manage_lists'=>'لیست مدیریتی گالری محصول',
                 'gallery_manage_store'=>'ذخیره مدیریتی گالری محصول',
                 'gallery_manage_delete'=>'حذف مدیریتی گالری محصول',
-                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها'
+                'product_archive_manage'=>'آرشیو مدیریتی محصولات توسط سازمان',
+                'product_unarchive_manage'=>'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
+                'product_manage_update'=>'ویرایش مدیریتی محصول',
+                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
+                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
+
             ]
         ]
     ]
