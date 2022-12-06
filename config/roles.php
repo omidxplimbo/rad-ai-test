@@ -1468,6 +1468,7 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
                 'service_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
                 'service_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
+                'service_clone' => 'کپی سرویس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
