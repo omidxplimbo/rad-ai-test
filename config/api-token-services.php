@@ -230,5 +230,12 @@ return [
     'sub_product_store',
     'gallery_manage_lists',
     'gallery_manage_store',
-    'gallery_manage_delete'
+    'gallery_manage_delete',
+    'product_archive_manage',
+    'product_unarchive_manage',
+    'gallery_manage_delete',
+    'product_archive_manage',
+    'product_unarchive_manage',
+    'product_manage_update',
+
 ];

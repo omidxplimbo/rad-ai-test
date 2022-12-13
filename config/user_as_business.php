@@ -57,4 +57,6 @@ return [
     'Core\packages\group_sales\src\controllers\GroupSalesPackageController@getRequest',
     'Core\packages\group_sales\src\controllers\GroupSalesPackageController@listRequest',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeClient',
+    'Core\packages\group_sales\src\controllers\GroupSalesPackageController@updateRequest',
+    'Core\packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
 ];

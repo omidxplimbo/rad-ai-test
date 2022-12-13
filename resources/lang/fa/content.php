@@ -64,6 +64,9 @@ return [
 
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
+    'operationHasIs3' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist)',
+    'operationHasIs4' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte)',
+    'operationHasIs5' => 'عبارت شرطی مجاز(is, has, startWith, endWith)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'tagsArray' => ' برچسب باید به صورت آرایه باشد',
@@ -144,5 +147,5 @@ return [
     'tagTreeArray' => ' برچسب درختی باید به صورت آرایه باشد',
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
     'entityIdsNotNull'=>'مقدار شناسه موجودیت نمی‌تواند خالی باشد',
-    'postIdsMaxCount' => 'جداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشند',
+    'postIdsMaxCount' => 'حداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشند',
 ];

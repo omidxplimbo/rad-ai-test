@@ -73,8 +73,8 @@ class GrantGenerator extends Command
 
         curl_close($curl);
 
-        echo $response . "\n"; 
+        echo $business->apiToken . " ----- ". $response . "\n";
 
     }
-    
+
 }

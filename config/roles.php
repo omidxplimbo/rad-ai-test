@@ -1124,14 +1124,14 @@ return [
                 'ticket_groups' => 'دریافت گروهی بلیت‌های فاکتور',
                 'ticket_cancel' => 'استرداد بلیت فاکتور',
                 'ticket_single_use' => 'استفاده بلیت',
-                'v2_ticket_single_use' => 'استفاده بلیت',
+                'tickets_single_use' => 'استفاده بلیت',
                 'ticket_reception_aggregate' => ' صدور بلیت‌های یک فاکتور (تک مرحله ای)',
                 'ticket_single_cancel' => 'استرداد بلیت',
                 'ticket_search' => 'جستجوی بلیت‌ها',
                 'ticket_exporter' => 'لیست بلیت‌های من',
                 'ticket_exporter_invoice' => 'صندوق من',
                 'ticket_uses' => 'استفاده بلیت فاکتور',
-                'v2_ticket_uses' => 'استفاده بلیت فاکتور',
+                'tickets_invoice_use' => 'استفاده بلیت فاکتور',
                 'ticket_pay_invoice' => 'پرداخت فاکتور',
                 'ticket_verify' => 'تایید بلیت',
                 'ticket_get_price' => 'دریافت قیمت فاکتور برای پرداخت',
@@ -1468,6 +1468,7 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
                 'service_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
                 'service_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
+                'service_clone' => 'کپی سرویس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
@@ -1825,8 +1826,14 @@ return [
                 'group-sales'=>'درخواست گروهی',
                 'gallery_manage_lists'=>'لیست مدیریتی گالری محصول',
                 'gallery_manage_store'=>'ذخیره مدیریتی گالری محصول',
-                'gallery_manage_delete'=>'حذف مدیریتی گالری محصول'
-
+                'gallery_manage_delete'=>'حذف مدیریتی گالری محصول',
+                'product_archive_manage'=>'آرشیو مدیریتی محصولات توسط سازمان',
+                'product_unarchive_manage'=>'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
+                'product_manage_update'=>'ویرایش مدیریتی محصول',
+                'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
+                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
+                'group_sales_cancel'=>'لغو کردن یک درخواست گروهی',
+                'group_sales_update'=>'ویرایش یک درخواست گروهی'
 
             ]
         ]
