@@ -237,5 +237,7 @@ return [
     'product_archive_manage',
     'product_unarchive_manage',
     'product_manage_update',
-
+//    'content_type_add_multi_invoice_percent',
+//    'content_type_update_multi_invoice_percent',
+//    'content_type_delete_multi_invoice_percent',
 ];
