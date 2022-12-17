@@ -109,5 +109,8 @@ return [
     'dateFrom' => 'فیلد تاریخ از معتبر نمی باشد',
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
     'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
-    'productNotFound'=>'محصول یافت نشد'
+    'productNotFound'=>'محصول یافت نشد',
+    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentNotAdded' => 'برای این محصول، ساختار درصد تسهیم وجود ندارد. ',
+    'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
     ];
