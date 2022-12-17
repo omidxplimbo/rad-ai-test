@@ -1606,6 +1606,7 @@ return [
                 'invoices_seller_issuer_list' => 'لیست فاکتورهای صادرکننده',
                 'invoices_provider_lists' => 'لیست فاکتورهای خدمت‌دهنده',
                 'tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
+                'tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
