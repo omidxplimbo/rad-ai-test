@@ -87,8 +87,12 @@ class CloneBusinessServices extends command
                                         $tagTrees[] = $tagTree->name;
                                     }
                                 }
-                                $parentServiceData['tagTrees'] = implode(',', $tagTrees);
-                                $parentServiceData['tagTreeCategoryName'] = $result->rootName;
+
+                                if (!empty($tagTrees)){
+                                    $parentServiceData['tagTrees'] = implode(',', $tagTrees);
+                                    $parentServiceData['tagTreeCategoryName'] = $result->rootName;
+                                }
+
                                 $parentServiceData['metadata'] = json_encode($parentServiceData['metadata']);
                                 $endResult = ApiRepository::_()->post('/posts/' . $parentService->result[0]->entityId, $parentServiceData);
                             } else {
