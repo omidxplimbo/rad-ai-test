@@ -697,7 +697,16 @@ return [
         'tagTrees.*' => 'مقادیر وارد شده برای برچسب درختی',
         'queryOperationValue' => 'عملگر جستجوی محتوای کلیدی',
         'nameOperationValue' => 'عملگر جستجوی نام',
+        'checkNationalCode' => 'بررسی فروش به ازای کد ملی',
         'assignProvider' => 'ایجاد دسترسی خدمت دهنده',
         'assignSeller' => 'ایجاد دسترسی فروشنده',
+        'buyerNationalCodes' => 'کد ملی',
+        'buyerNickNames' => 'نام مستعار',
+        'buyerNationalCodes.*' => 'کد ملی',
+        'buyerNickNames.*' => 'نام مستعار',
+        'buyerNationalCodes.*.*' => 'کد ملی',
+        'buyerNickNames.*.*' => 'نام مستعار',
+
+
     ]
 ];

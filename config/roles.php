@@ -1468,6 +1468,9 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
                 'service_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
                 'service_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
+                'content_type_add_multi_invoice_percent' => 'افزودن درصدتسهیم',
+                'content_type_update_multi_invoice_percent' => 'ویرایش درصدتسهیم',
+                'content_type_delete_multi_invoice_percent' => 'حذف درصدتسهیم',
                 'service_clone' => 'کپی سرویس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
@@ -1603,6 +1606,7 @@ return [
                 'invoices_seller_issuer_list' => 'لیست فاکتورهای صادرکننده',
                 'invoices_provider_lists' => 'لیست فاکتورهای خدمت‌دهنده',
                 'tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
+                'tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
@@ -1832,7 +1836,11 @@ return [
                 'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
                 'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
                 'group_sales_cancel'=>'لغو کردن یک درخواست گروهی',
-                'group_sales_update'=>'ویرایش یک درخواست گروهی'
+                'group_sales_update'=>'ویرایش یک درخواست گروهی',
+                'product_manage_add_multi_invoice_percent'=>'ایجاد درصد تسهیم برای محصول',
+                'product_manage_update_multi_invoice_percent'=>'ویرایش درصد تسهیم محصول',
+                'product_manage_delete_multi_invoice_percent'=>'حذف درصد تسهیم محصول',
+
 
             ]
         ]
