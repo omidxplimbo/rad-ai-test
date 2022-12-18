@@ -480,6 +480,34 @@ return [
             ],
         ],
     ],
+    'JSON_TYPE' => [
+        [
+            'type' => 'TextArea',
+            'size' => [
+                'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ]
+            ]
+        ],
+        [
+            'type' => 'codeEditor',
+            'size' => [
+                'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ]
+            ]
+        ],
+    ],
 
 ];
 
