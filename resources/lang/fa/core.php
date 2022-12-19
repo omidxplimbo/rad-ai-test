@@ -20,6 +20,9 @@ return [
     'uniqueIdNotFound' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد',
 
     'idNotFound' => 'شناسه :id یافت نشد',
+    'invalidPaginationBool' => 'نوع ورودی حذف صفحه‌بندی نادرست است',
+    'ignorePaginationSize' => 'حذف صفحه‌بندی و سایز و افست نمی‌تواند همزمان ارسال شود',
+
 
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
     'postIdNotArchived' => 'پست :postId آرشیو نشده است',
