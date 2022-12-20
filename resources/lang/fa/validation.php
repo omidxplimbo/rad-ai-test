@@ -454,6 +454,8 @@ return [
         'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
         'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
         'startTime' => 'زمان شروع',
+        'startTimes' => 'زمان شروع',
+        'startTimes.*' => 'زمان شروع',
         'width' => 'طول صندلی‌های جایگاه',
         'height' => 'عرض صندلی‌های جایگاه',
         'rtl' => 'جهت چینش صندلی‌ها',
@@ -706,7 +708,7 @@ return [
         'buyerNickNames.*' => 'نام مستعار',
         'buyerNationalCodes.*.*' => 'کد ملی',
         'buyerNickNames.*.*' => 'نام مستعار',
-
-
+        'totalSales' => 'فروش کل',
+        'ruleUniqueId' => 'شناسه یکتای محدودیت فروش',
     ]
 ];
