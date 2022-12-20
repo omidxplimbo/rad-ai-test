@@ -710,6 +710,5 @@ return [
         'buyerNickNames.*.*' => 'نام مستعار',
         'totalSales' => 'فروش کل',
         'ruleUniqueId' => 'شناسه یکتای محدودیت فروش',
-
     ]
 ];
