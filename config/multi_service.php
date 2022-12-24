@@ -9,5 +9,5 @@ return [
     'updateTagTreeSiblingOrder' => '/nzh/biz/updateTagTreeSiblingOrder',
     'updateInvoiceMetadata' => '/nzh/biz/updateInvoiceMetadata',
     'getBusiness' => '/nzh/getBusiness',
-
+    'updateProduct'=>'/nzh/biz/updateProducts'
 ];
