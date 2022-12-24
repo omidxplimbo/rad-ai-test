@@ -6,6 +6,7 @@ return [
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'requireFieldNotOptional' => 'فیلد اجباری پیش‌فرض را نمی توان اختیاری کرد.',
     'singleValueNotMultiValue' => "امکان تغییر مشخصه تک مقداری به چندمقداری، برای فیلد :title با کد :code وجود ندارد.",
+    'NotMultiValue' => "امکان چندمقداری، برای فیلد :title با کد :code وجود ندارد.",
     'haveManyCPNoChangeMultiValueField' => "برای نوع :typeName :uniqueId چندین :typeName ثبت شده است" .
         " امکان تغییر فیلد چند مقداری وجود ندارد ",
 

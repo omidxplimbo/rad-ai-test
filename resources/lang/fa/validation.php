@@ -454,6 +454,8 @@ return [
         'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
         'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
         'startTime' => 'زمان شروع',
+        'startTimes' => 'زمان شروع',
+        'startTimes.*' => 'زمان شروع',
         'width' => 'طول صندلی‌های جایگاه',
         'height' => 'عرض صندلی‌های جایگاه',
         'rtl' => 'جهت چینش صندلی‌ها',
@@ -687,8 +689,8 @@ return [
         'counts.*' => 'مقادیر وارد شده برای تعداد',
         'checkHasClient' => 'بررسی وضعیت ثبت‌ شدن شناسه و رمز مشتری',
         'identity' => 'شناسه کاربر',
-        'postIds.*'=>'مقادیر وارد شده برای شناسه پست',
-        'productTypeUniqueId'=>'نوع محصول',
+        'postIds.*' => 'مقادیر وارد شده برای شناسه پست',
+        'productTypeUniqueId' => 'نوع محصول',
         'fieldValue.*' => 'مقادیر وارد شده برای فیلد مقدار',
         'keyword' => 'کلمات کلیدی',
         'keyword.*' => 'مقادیر وارد شده برای کلمات کلیدی',
@@ -706,7 +708,12 @@ return [
         'buyerNickNames.*' => 'نام مستعار',
         'buyerNationalCodes.*.*' => 'کد ملی',
         'buyerNickNames.*.*' => 'نام مستعار',
-
+        'totalSales' => 'فروش کل',
+        'ruleUniqueId' => 'شناسه یکتای محدودیت فروش',
+        'smsMessage' => 'پیامک',
+        'emailMessage' => 'پیام ایمیل',
+        'ssoIds' => 'شناسه sso',
+        'ssoIdNickNames' => 'نام مستعار شناسه sso',
 
     ]
 ];

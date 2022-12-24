@@ -1812,6 +1812,10 @@ return [
                 'businesses_seller_lists' => 'لیست مدیریتی فروشنده‌ها',
                 'businesses_seller_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری فروشنده',
                 'businesses_seller_store' => 'تخصیص نقش کسب‌وکاری فروشنده',
+                'businesses_sale_rule_store' => 'ایجاد محدودیت فروش برای فروشنده',
+                'businesses_sale_rule_edit' => 'دریافت محدودیت فروش برای فروشنده',
+                'businesses_sale_rule_delete' => 'حذف محدودیت فروش برای فروشنده',
+                'businesses_sale_rule_update' => 'ویرایش محدودیت فروش برای فروشنده',
                 'clients' => 'پذیرنده‌ها',
                 'client_store' => 'ذخیره پذیرنده',
                 'client_lists' => 'لیست پذیرنده‌های کسب‌وکار',
@@ -1840,7 +1844,12 @@ return [
                 'product_manage_add_multi_invoice_percent'=>'ایجاد درصد تسهیم برای محصول',
                 'product_manage_update_multi_invoice_percent'=>'ویرایش درصد تسهیم محصول',
                 'product_manage_delete_multi_invoice_percent'=>'حذف درصد تسهیم محصول',
-
+                'product_manage_batch_publish'=>'انتشار دسته ای مدیریتی محصولات',
+                'product_manage_batch_unpublish'=>'عدم انتشار دسته ای محصولات',
+                'product_batch_content_type_publish'=>'انتشار دسته ای محصولات بر اساس نوع محصول',
+                'product_batch_content_type_unpublish'=>'عدم انتشار دسته ای محصولات بر اساس نوع محصول',
+                'product_batch_publish'=>'انتشار دسته ای محصولات',
+                'product_batch_unpublish'=>'عدم انتشار دسته ای محصولات',
 
             ]
         ]

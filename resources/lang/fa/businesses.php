@@ -12,5 +12,16 @@ return [
     'agentNotValid' => 'کسب‌وکار وارد شده به عنوان نماینده ثبت نشده است.',
     'subNotFoundWithId' => 'کسب‌وکار با شناسه :businessId یافت نشد.',
     'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
-
+    'paramMustBeArray' => 'محتوای فیلد :param باید به صورت آرایه باشد',
+    'paramsNotMach-1' => 'تعداد ورودی‌های شناسه سرویس و جایگاه همخوانی ندارد.',
+    'paramsNotMach-2' => 'تعداد ورودی‌های شناسه سرویس و زمان شروع همخوانی ندارد.',
+    'businessDisable' => 'کسب‌وکار مورد نظر فعال نمی‌باشد.',
+    'BusinessNotFound' => ' کسب‌وکار مورد نظر یافت نشد ',
+    'relatedPostNotFound' => ' پست مرتبط کسب‌وکارمورد نظر یافت نشد ',
+    'paramCountMustBeEqual' => ' تعداد پارامترهای ورودی همخوانی ندارد ',
+    'justOneUnlimited' => 'تنها امکان ایجاد یک محدودیت فروش بدون انتخاب سرویس وجود دارد ',
+    'countORtotalSales' => 'یکی از دو ورودی محدودیت تعداد یا محدودیت مبلغ اجباری است',
+    'sectionNotFound' => ' شناسه جایگاه :sectionUId معتبر نیست ',
+    'startTimeNotFound' => ' زمان شروع :startTime معتبر نیست ',
+    'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
 ];
