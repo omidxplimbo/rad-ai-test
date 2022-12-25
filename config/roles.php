@@ -69,6 +69,8 @@ return [
             'store',
             'update',
             'publish',
+            'batch_publish',
+            'batch_unpublish',
             'publish_lists',
             'unpublish',
             'unpublish_lists',
@@ -805,6 +807,8 @@ return [
             'pages' => [
                 'lists' => 'لیست',
                 'store' => 'ذخیره',
+                'batch_publish' => 'انتشار دسته‌ای',
+                'batch_unpublish' => 'غیرانتشار دسته‌ای',
                 'status' => 'تعیین وضعیت',
                 'edit' => 'نمایش فرم ویرایش',
                 'bundles' => 'تخفیف گروهی',
