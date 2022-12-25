@@ -713,7 +713,7 @@ return [
         'smsMessage' => 'پیامک',
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
-        'ssoIdNickNames' => 'نام مستعار شناسه sso',
+        'ssoIdNickNames' => 'نام شناسه sso',
 
     ]
 ];
