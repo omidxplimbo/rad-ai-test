@@ -5,6 +5,7 @@ return [
     'entityIdArray' => ' شناسه موجودیت باید به صورت آرایه باشد',
     'entityIdRequired' => 'مقادیر شناسه موجودیت را وارد نمایید',
     'entityIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد',
+    'entityIdsNotFound' => 'اطلاعاتی برای شناسه موجودیت های :entityIds یافت نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
     'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
@@ -87,11 +88,13 @@ return [
     'relatedProductStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
     'notValidFilter' => 'فیلتر :input معتبر نمی‌باشد.',
     'uniqueIdContentEntityIdNotMatch' => 'شناسه :entityId مربوط به نوع محتوای :uniqueId نمی باشد',
+    'uniqueIdContentEntityIdsNotMatch' => 'شناسه های زیر مربوط به نوع محتوای :uniqueId نمی باشند : :entityIds',
 
     'contentNotFound' => 'چنین محتوایی وجود ندارد ',
     'contentEnableNotFound' => 'محتوا با شناسه :fieldValue در محتواهای منتشر شده از نوع :fieldTitle وجود ندارد',
     'contentNotDraft' => 'محتوا نمی تواند از نوع پیش نویس باشد',
     'contentAbility' => 'این امکان فقط برای محتوا امکان پذیر است ',
+    'contentsAbility' => 'شناسه موجودیت های زیر از نوع محتوا نمی باشند : :entityIds',
     'contentNotAccess' => 'دسترسی به محتوا مورد نظر وجود ندارد',
     'contentNotEdit' => 'کاربر اجازه تغییر وضعیت ویرایش محتوا را ندارد.',
     'contentNotAccessEditUser' => ' کاربر اجازه ویرایش محتوا با شناسه :entityId را ندارد. ',
@@ -99,6 +102,7 @@ return [
     'contentNotEnable' => 'محتوا با شناسه :entityId فعال نمی‌باشد.',
 
     'draftNotAbility' => 'این امکان برای پیش نویس ها امکان پذیر نمی باشد ',
+    'draftsNotAbility' => 'شناسه محتواهای زیر از نوع پیش نویس می باشند: :entityIds',
     'draftNotEdit' => ' کاربر اجازه ویرایش پیش‌نویس محتوا با شناسه :entityId را ندارد. ',
 
     'uniqueIdNotContent' => 'شناسه یکتا :uniqueId از نوع محتوا نیست',
@@ -148,5 +152,6 @@ return [
     'tagTreeArray' => ' برچسب درختی باید به صورت آرایه باشد',
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
     'entityIdsNotNull'=>'مقدار شناسه موجودیت نمی‌تواند خالی باشد',
-    'postIdsMaxCount' => 'حداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشند',
+    'postIdsMaxCount' => 'حداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشد',
+    'entityIdsMaxCount' => 'حداکثر تعداد شناسه موجودیت های ارسالی می بایست 50 تا باشد',
 ];
