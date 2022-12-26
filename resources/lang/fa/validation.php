@@ -714,6 +714,7 @@ return [
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
+        'emailTitle'=>'عنوان ایمیل'
 
     ]
 ];

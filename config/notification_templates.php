@@ -8,6 +8,7 @@ return [
         'ssoIdConfigurable' => true,
         'ssoIdRequired' => false,
         'type' => 'business',
+        'defaultEmailTitle' => 'اعلان درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => ' درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time توسط کاربر ارسال شد. ',
         'defaultEmailMessage' => 'درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time توسط کاربر ارسال شد. می‌توانید وضعیت درخواست تایید کسب‌وکار را از طریق لینک زیر بررسی نمایید.
 لینک پنل مدیریت: https://#parentBusinessPanelDomain/cms/business/temporary-business ',
@@ -42,7 +43,7 @@ return [
         'type' => 'business',
         'defaultSmsMessage' => '',
         'defaultEmailMessage' => '',
-
+        'defaultEmailTitle' => '',
         'variables' => [
             [
                 'key' => 'businessName',
@@ -69,6 +70,7 @@ return [
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
         'type' => 'user',
+        'defaultEmailTitle' => 'اعلان درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time ارسال شد. درخواست شما تا یک روز کاری آینده بررسی شده و نتیجه از طریق پیامک به شما اطلاع‌رسانی می‌گردد.',
         'defaultEmailMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time ارسال شد. درخواست شما تا یک روز کاری آینده بررسی شده و نتیجه از طریق پیامک به شما اطلاع‌رسانی می‌گردد.',
         'variables' => [
@@ -97,6 +99,7 @@ return [
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
         'type' => 'user',
+        'defaultEmailTitle' => 'اعلان رد درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time رد شد.
 برای مشاهده علت رد درخواست و ارسال درخواست جدید به سایت مراجعه فرمایید.',
         'defaultEmailMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time رد شد.
@@ -135,6 +138,7 @@ return [
         'ssoIdConfigurable' => true,
         'ssoIdRequired' => false,
         'type' => 'business',
+        'defaultEmailTitle' => '',
         'defaultSmsMessage' => '',
         'defaultEmailMessage' => '',
         'variables' => [
@@ -168,6 +172,7 @@ return [
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
         'type' => 'user',
+        'defaultEmailTitle' => 'اعلان تایید درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تایید شد.',
         'defaultEmailMessage' => 'کاربر گرامی، کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تایید شد.',
         'variables' => [
