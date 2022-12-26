@@ -113,4 +113,5 @@ return [
     'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAdded' => 'برای این محصول، ساختار درصد تسهیم وجود ندارد. ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
+    'JsonTypeValueIsIncorrect' => ' محتوای فیلد از نوع json باید از نوع json باشد. ',
     ];
