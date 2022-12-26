@@ -714,6 +714,6 @@ return [
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
-
+        'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
     ]
 ];
