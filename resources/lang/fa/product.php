@@ -109,5 +109,6 @@ return [
     'dateFrom' => 'فیلد تاریخ از معتبر نمی باشد',
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
     'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
-    'productNotFound'=>'محصول یافت نشد'
+    'productNotFound'=>'محصول یافت نشد',
+    'tokenInvalid'=>'توکن معتبر نیست'
     ];
