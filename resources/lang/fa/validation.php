@@ -717,5 +717,6 @@ return [
         'excludeItems'=>'مقادیر حذفی از محصول',
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
+
     ]
 ];
