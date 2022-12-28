@@ -10,8 +10,8 @@ return [
         'type' => 'business',
         'defaultEmailTitle' => 'اعلان درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => ' درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time توسط کاربر ارسال شد. ',
-        'defaultEmailMessage' => 'درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time توسط کاربر ارسال شد. می‌توانید وضعیت درخواست تایید کسب‌وکار را از طریق لینک زیر بررسی نمایید.
-لینک پنل مدیریت: https://#parentBusinessPanelDomain/cms/business/temporary-business ',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time توسط کاربر ارسال شد. می‌توانید وضعیت درخواست تایید کسب‌وکار را از طریق لینک زیر بررسی نمایید.</p>
+<p>لینک پنل مدیریت: https://#parentBusinessPanelDomain/cms/business/temporary-business</p></div>',
         'variables' => [
             [
                 'key' => 'businessName',
@@ -72,7 +72,7 @@ return [
         'type' => 'user',
         'defaultEmailTitle' => 'اعلان درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time ارسال شد. درخواست شما تا یک روز کاری آینده بررسی شده و نتیجه از طریق پیامک به شما اطلاع‌رسانی می‌گردد.',
-        'defaultEmailMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time ارسال شد. درخواست شما تا یک روز کاری آینده بررسی شده و نتیجه از طریق پیامک به شما اطلاع‌رسانی می‌گردد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time ارسال شد. درخواست شما تا یک روز کاری آینده بررسی شده و نتیجه از طریق پیامک به شما اطلاع‌رسانی می‌گردد.</p></div>',
         'variables' => [
             [
                 'key' => 'businessName',
@@ -102,10 +102,12 @@ return [
         'defaultEmailTitle' => 'اعلان رد درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time رد شد.
 برای مشاهده علت رد درخواست و ارسال درخواست جدید به سایت مراجعه فرمایید.',
-        'defaultEmailMessage' => 'کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time رد شد.
-علت رد درخواست:
-# confirmerDescription
-برای مشاهده جزییات درخواست و ارسال درخواست جدید به سایت مراجعه فرمایید.',
+        'defaultEmailMessage' => '<div style="direction: rtl">
+<p>کاربر گرامی، درخواست تایید کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time رد شد.</p>
+<p>علت رد درخواست:</p>
+<p>#confirmerDescription</p>
+<p>برای مشاهده جزییات درخواست و ارسال درخواست جدید به سایت مراجعه فرمایید.</p>
+</div>',
 
         'variables' => [
             [
@@ -125,7 +127,7 @@ return [
                 'value' => 'ساعت رد درخواست'
             ],
             [
-                'key' => ' confirmerDescription',
+                'key' => 'confirmerDescription',
                 'value' => 'علت رد درخواست'
             ],
 
@@ -159,7 +161,7 @@ return [
                 'value' => 'ساعت رد درخواست'
             ],
             [
-                'key' => ' confirmerDescription',
+                'key' => 'confirmerDescription',
                 'value' => 'علت رد درخواست'
             ],
 
@@ -174,7 +176,7 @@ return [
         'type' => 'user',
         'defaultEmailTitle' => 'اعلان تایید درخواست تایید کسب‌وکار',
         'defaultSmsMessage' => 'کاربر گرامی، کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تایید شد.',
-        'defaultEmailMessage' => 'کاربر گرامی، کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تایید شد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>کاربر گرامی، کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تایید شد.</p></div>',
         'variables' => [
             [
                 'key' => 'businessName',
