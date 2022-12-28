@@ -21,6 +21,7 @@ return [
     'paramCountMustBeEqual' => ' تعداد پارامترهای ورودی همخوانی ندارد ',
     'justOneUnlimited' => 'تنها امکان ایجاد یک محدودیت فروش بدون انتخاب سرویس وجود دارد ',
     'countORtotalSales' => 'یکی از دو ورودی محدودیت تعداد یا محدودیت مبلغ اجباری است',
+    'notAllowedDuplicate' => 'قانون فروش تکراری است. ترکیب سرویس، جایگاه و زمان شروع نباید تکراری باشد.',
     'sectionNotFound' => ' شناسه جایگاه :sectionUId معتبر نیست ',
     'startTimeNotFound' => ' زمان شروع :startTime معتبر نیست ',
     'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
