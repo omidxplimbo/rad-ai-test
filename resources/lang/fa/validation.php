@@ -714,6 +714,7 @@ return [
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
+        'emailTitle'=>'عنوان ایمیل',
         'excludeItems'=>'مقادیر حذفی از محصول',
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
