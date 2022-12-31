@@ -25,7 +25,8 @@ $array = [
     'appConfig',
     'business_agent',
     '',
-    'content_type'
+    'content_type',
+    'group_sales'
 ];
 
 if (!empty($config)) {

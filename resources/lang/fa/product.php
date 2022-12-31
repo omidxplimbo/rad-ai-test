@@ -26,6 +26,9 @@ return [
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
+    'operationHasIs3' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist)',
+    'operationHasIs4' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte)',
+    'operationHasIs5' => 'عبارت شرطی مجاز(is, has, startWith, endWith)',
     'operationAndOr' => 'عبارت شرطی فقط میتواند and یا or باشد',
     'tagTreesCodeArray' => ' کد برچسب‌های درختی می بایست به صورت آرایه باشد',
     'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
@@ -106,5 +109,9 @@ return [
     'dateFrom' => 'فیلد تاریخ از معتبر نمی باشد',
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',
     'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
-    'productNotFound'=>'محصول یافت نشد'
+    'productNotFound'=>'محصول یافت نشد',
+    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentNotAdded' => 'برای این محصول، ساختار درصد تسهیم وجود ندارد. ',
+    'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
+    'JsonTypeValueIsIncorrect' => ' محتوای فیلد از نوع json باید از نوع json باشد. ',
     ];

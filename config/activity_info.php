@@ -1,0 +1,14 @@
+<?php
+return [
+    'content_enable_user_list',
+    'content_enable_user_show',
+    'content_enable_list',
+    'content_edit_enable',
+    'content_edit_enable_entityId',
+    'content_by_content_unique_id_enable',
+    'content_edit_enable',
+    'service_market_edit_enable',
+    'service_market_enable_list',
+    'v2_service_edit_enable',
+    'v2_service_enable_lists',
+];

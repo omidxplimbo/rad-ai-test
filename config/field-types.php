@@ -68,6 +68,19 @@ return [
                 ],
             ],
         ],
+        [
+            'type' => 'timestamp',
+            'size' => [
+                'single' => [
+                    'userSize' => 10, // bytes
+                    'fieldSize' => 70, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
+                ],
+            ],
+        ],
     ],
     'NUMBER_TYPE' => [
         [
@@ -85,6 +98,19 @@ return [
         ],
         [
             'type' => 'CommaSeparator',
+            'size' => [
+                'single' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 50, // bytes
+                    'fieldSize' => 80, // bytes
+                ],
+            ],
+        ],
+        [
+            'type' => 'NonCommaSeperator',
             'size' => [
                 'single' => [
                     'userSize' => 50, // bytes
@@ -478,6 +504,34 @@ return [
                     'fieldSize' => 542, // bytes
                 ],
             ],
+        ],
+    ],
+    'JSON_TYPE' => [
+        [
+            'type' => 'TextArea',
+            'size' => [
+                'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ]
+            ]
+        ],
+        [
+            'type' => 'codeEditor',
+            'size' => [
+                'single' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ],
+                'multiple' => [
+                    'userSize' => 2056, // bytes
+                    'fieldSize' => 2086, // bytes
+                ]
+            ]
         ],
     ],
 

@@ -40,5 +40,9 @@ return [
     'postIdNotContentType' => 'پست :postId مربوط به نوع محتوا نمی باشد',
     'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
     'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
+    'onlyProduct' => 'شناسه :uniqueId از نوع محصول نمی باشد',
+    'multiInvoicePercentSumMust100' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
+    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
 
 ];

@@ -53,8 +53,10 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@confirmationRequestCancel',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@upload',
     'Core\Packages\drives\src\controllers\DrivesController@uploadImage',
-    'Core\packages\group_sales\src\controllers\GroupSalesPackageController@request',
-    'Core\packages\group_sales\src\controllers\GroupSalesPackageController@getRequest',
-    'Core\packages\group_sales\src\controllers\GroupSalesPackageController@listRequest',
+    'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@request',
+    'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@getRequest',
+    'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@listRequest',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeClient',
+    'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@updateRequest',
+    'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
 ];
