@@ -154,4 +154,6 @@ return [
     'entityIdsNotNull'=>'مقدار شناسه موجودیت نمی‌تواند خالی باشد',
     'postIdsMaxCount' => 'حداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشد',
     'entityIdsMaxCount' => 'حداکثر تعداد شناسه موجودیت های ارسالی می بایست 50 تا باشد',
+    'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
+    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
 ];
