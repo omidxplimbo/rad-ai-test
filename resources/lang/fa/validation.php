@@ -176,6 +176,7 @@ return [
         'endDate' => 'تاریخ پایان',
         'dealerBizId' => 'شناسه کسب و کار فروشنده',
         'productId' => 'شناسه محصول',
+        'productId.*' => 'شناسه محصول',
         'entityId' => 'شناسه',
         'year' => 'سال',
         'month' => 'ماه',
