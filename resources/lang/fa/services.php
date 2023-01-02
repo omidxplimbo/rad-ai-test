@@ -63,6 +63,7 @@ return [
     'tagTreeIdArray' => 'شناسه تگ درختی باید آٰرایه باشد',
     'serviceNotFound-1' => ' سرویس با شناسه :serviceId یافت نشد ',
     'serviceUsedInBundle' => ' سرویس :serviceName با شناسه پست :postId نمی‌تواند آرشیو شود، زیرا در تخفیف گروهی  :bundleName استفاده شده است ',
+    'ignorePaginationSize' => ' در صورتی که فیلد ignorePagination (نادیده گرفتن صفحه‌بندی) برابر با true ارسال شود، فیلد آفست و سایز نباید مقداردهی شود. ',
 
 
 ];

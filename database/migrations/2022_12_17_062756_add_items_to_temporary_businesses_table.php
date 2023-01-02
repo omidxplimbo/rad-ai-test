@@ -14,7 +14,7 @@ class AddItemsToTemporaryBusinessesTable extends Migration
     public function up()
     {
         Schema::table('temporary_businesses', function (Blueprint $table) {
-            $table->enum('confirmation_request', ['pending', 'confirmed', 'registered', 'canceled'])->nullable();
+            $table->enum('confirmation_request', ['pending', 'confirmed', 'rejected', 'canceled'])->nullable();
             $table->bigInteger('confirmation_request_id')->nullable();
         });
     }
