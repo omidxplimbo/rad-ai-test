@@ -19,6 +19,7 @@ return [
     'tempSubNotFound' => 'کسب‌وکار موقت با توکن درخواست شده یافت نشد.',
     'userBusinessNotFound' => 'کاربر جاری از نوع کسب‌وکار نیست.',
     'tempNotFoundWithBizId' => 'کسب‌وکار موقت با شناسه :input یافت نشد.',
+    'tempOrSubNotFoundWithBizId' => 'کسب‌وکار با شناسه :input برای کاربر درخواست دهنده یافت نشد.',
     'tempUploadError' => 'آپلود فایل برای کسب‌وکار موقت با خطا مواجه شد.',
     'notEqualNameAndHash' => 'تعداد پارامترهای نام و هش ارسال شده باهم برابر نیستند.',
     'hashNotFound' => 'هش با شناسه :input یافت نشد.',
