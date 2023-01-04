@@ -28,7 +28,7 @@ class CloneBusinessServices extends command
         foreach ($services as $serviceKey => $service) {
             $service = (object) $service;
 
-            if ($service->error) {
+            if (isset($service->error) and $service->error) {
                 continue;
             }
 
