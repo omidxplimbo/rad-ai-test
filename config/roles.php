@@ -1850,6 +1850,8 @@ return [
                 'product_batch_unpublish_manage'=>'عدم انتشار دسته ای محصولات',
                 'product_batch_publish'=>'انتشار دسته ای محصولات',
                 'product_batch_unpublish'=>'عدم انتشار دسته ای محصولات',
+                'product_provider_batch_publish'=>'انتشار دسته ای محصولات',
+                'product_provider_batch_unpublish'=>'عدم انتشار دسته ای محصولات',
                 'notification_template_store' => 'ذخیره قالب ارسال نوتیفیکیشن',
                 'notification_template_lists' => 'لیست قالب‌های ارسال نوتیفیکیشن',
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
