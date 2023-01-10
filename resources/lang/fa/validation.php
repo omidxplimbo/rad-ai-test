@@ -304,6 +304,7 @@ return [
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
         'entityIds' => 'شناسه موجودیت',
+        'entityIds.*' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
@@ -719,6 +720,8 @@ return [
         'excludeItems'=>'مقادیر حذفی از محصول',
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
+        'entityIds.*'=>'مقادیر شناسه موجودیت',
+
 
     ]
 ];
