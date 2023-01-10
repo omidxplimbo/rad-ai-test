@@ -39,14 +39,23 @@ class StompQueue extends Command
     public function handle()
     {
         $factory = new StompConnectionFactory([
-            'host' => 'example.com',
-            'port' => 1000,
-            'login' => 'theLogin',
+            'host' => '10.56.12.25',
+            'port' => 5672,
+            'login' => 'root',
+            'password' => 'royLhAvLRdG1lObqPcprODFwm'
         ]);
 
         $context = $factory->createContext();
 
-        dd($context);
+        $fooQueue = $context->createQueue('foo');
+
+        $consumer = $context->createConsumer($fooQueue);
+
+        dd($consumer);
+
+        $message = $consumer->receive();
+
+        $consumer->acknowledge($message);
 
     }
 }
