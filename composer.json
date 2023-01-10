@@ -9,10 +9,12 @@
     "license": "MIT",
     "require": {
         "php": "^7.2",
+        "ext-json": "*",
         "anetwork/validation": "^2.2",
         "core/system": "@dev",
         "darkaonline/l5-swagger": "6.*",
         "digiaonline/graphql": "^1.1",
+        "enqueue/stomp": "^0.10.16",
         "facade/ignition": "^1.4",
         "fanap/platform": "@dev",
         "fideloper/proxy": "^4.0",
@@ -20,8 +22,7 @@
         "laravel/helpers": "^1.1",
         "laravel/tinker": "^1.0",
         "leocavalcante/siler": "^1.6",
-        "phpseclib/phpseclib": "^2.0",
-        "ext-json": "*"
+        "phpseclib/phpseclib": "^2.0"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.4",
