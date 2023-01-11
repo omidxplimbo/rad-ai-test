@@ -699,5 +699,8 @@ return [
         'nameOperationValue' => 'عملگر جستجوی نام',
         'assignProvider' => 'ایجاد دسترسی خدمت دهنده',
         'assignSeller' => 'ایجاد دسترسی فروشنده',
+        'token' => 'توکن',
+        'tokenTypeHint' => 'نوع توکن',
+        'codeVerifier' => 'تایید‌کننده کد',
     ]
 ];
