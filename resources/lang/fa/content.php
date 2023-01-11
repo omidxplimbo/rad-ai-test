@@ -144,6 +144,7 @@ return [
     'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
 
     'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
+    'fieldCodeّFormatInvalid' => 'فرمت فیلد :fieldCode نامعتبر است',
     'contentIsNotPossible' => 'امکان :service وجود ندارد.',
     'contentIsGuestStore' => 'امکان ذخیره محتوای مهمان (isGuest: True) با استفاده از این سرویس وجود ندارد. برای ایجاد این نوع از محتوا، از سرویس مختص ایجاد محتوای مهمان استفاده نمایید.',
     'contentIsGuest' => 'امکان :text وجود ندارد.',

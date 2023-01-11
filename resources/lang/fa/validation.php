@@ -176,6 +176,7 @@ return [
         'endDate' => 'تاریخ پایان',
         'dealerBizId' => 'شناسه کسب و کار فروشنده',
         'productId' => 'شناسه محصول',
+        'productId.*' => 'شناسه محصول',
         'entityId' => 'شناسه',
         'year' => 'سال',
         'month' => 'ماه',
@@ -303,6 +304,7 @@ return [
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
         'entityIds' => 'شناسه موجودیت',
+        'entityIds.*' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
@@ -718,6 +720,10 @@ return [
         'excludeItems'=>'مقادیر حذفی از محصول',
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
-
+        'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
+        'entityIds.*'=>'مقادیر شناسه موجودیت',
+        'token' => 'توکن',
+        'tokenTypeHint' => 'نوع توکن',
+        'codeVerifier' => 'تایید‌کننده کد',
     ]
 ];
