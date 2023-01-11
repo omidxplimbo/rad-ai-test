@@ -145,7 +145,9 @@ class CloneBusinessServices extends command
         $data['metadata']->serviceUpdated = $data['metadata']->updated ?? [];
         $data['metadata']->servicePublished = $data['metadata']->published ?? [];
         $data['metadata']->serviceUnpublished = $data['metadata']->unpublished ?? [];
-        unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished);
+        $data['metadata']->serviceEnabled = $data['metadata']->enabled ?? [];
+        $data['metadata']->serviceDisabled = $data['metadata']->disabled ?? [];
+        unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished, $data['metadata']->enabled, $data['metadata']->disabled);
         if (!empty($data['metadata']->agentId)) {
             $agent = Fanapium::_()->listTimelineWithResult(['entityId' => $data['metadata']->agentId, '_token_' => $result->pivot_api_token]);
             $data['metadata']->agentName = '';
