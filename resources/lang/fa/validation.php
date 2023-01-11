@@ -721,7 +721,8 @@ return [
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
         'entityIds.*'=>'مقادیر شناسه موجودیت',
-
-
+        'token' => 'توکن',
+        'tokenTypeHint' => 'نوع توکن',
+        'codeVerifier' => 'تایید‌کننده کد',
     ]
 ];

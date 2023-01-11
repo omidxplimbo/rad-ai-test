@@ -114,5 +114,7 @@ return [
     'multiInvoicePercentNotAdded' => 'برای این محصول، ساختار درصد تسهیم وجود ندارد. ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
     'JsonTypeValueIsIncorrect' => ' محتوای فیلد از نوع json باید از نوع json باشد. ',
-    'tokenInvalid'=>'توکن معتبر نیست'
-    ];
+    'tokenInvalid'=>'توکن معتبر نیست',
+    'fieldCodeTimeInvalid' => 'مقدار  فیلد :fieldCode نامعتبر است',
+
+];
