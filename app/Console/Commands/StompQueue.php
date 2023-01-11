@@ -3,7 +3,12 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use Enqueue\Stomp\StompConnectionFactory;
+use Exception;
+
+use Stomp\Client;
+use Stomp\Network\Connection;
+use Stomp\Network\Observer\HeartbeatEmitter;
+use Stomp\StatefulStomp;
 
 class StompQueue extends Command
 {
@@ -39,19 +44,23 @@ class StompQueue extends Command
     public function handle()
     {
 
-        $factory = new StompConnectionFactory('stomp+activemq://example.com:1000?login=theLogin');
+        $connection = new Connection('tcp://192.168.112.23:61613');
 
-        $context = $factory->createContext();
+        $client = new Client($connection);
 
-        $cmsInCmsQueue = $context->createQueue('CMS-in-CMS');
+        $client->setLogin('root', 'j]Bm0RU8gLhbPUG');
 
-        $consumer = $context->createConsumer($cmsInCmsQueue);
+        try {
+            $client->connect();
+        } catch (Exception $e) {
+            dd($e->getMessage());
+        }
 
-        $message = $consumer->receive();
+        $stomp = new StatefulStomp($client);
 
-        $cmsOutCmsQueue = $context->createQueue('CMS-out-CMS');
+        $stomp->subscribe('cms-in-CMS');
 
-        dd($message);
+        dd( $stomp->read() );
 
     }
 }
