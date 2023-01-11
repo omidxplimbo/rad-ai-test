@@ -720,6 +720,7 @@ return [
         'excludeItems'=>'مقادیر حذفی از محصول',
         'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
+        'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
         'entityIds.*'=>'مقادیر شناسه موجودیت',
         'token' => 'توکن',
         'tokenTypeHint' => 'نوع توکن',
