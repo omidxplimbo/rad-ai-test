@@ -43,24 +43,18 @@ class StompQueue extends Command
      */
     public function handle()
     {
-
         $connection = new Connection('tcp://192.168.112.23:61613');
-
         $client = new Client($connection);
-
         $client->setLogin('root', 'j]Bm0RU8gLhbPUG');
-
         try {
             $client->connect();
         } catch (Exception $e) {
             dd($e->getMessage());
         }
-
         $stomp = new StatefulStomp($client);
-
         $stomp->subscribe('cms-in-CMS');
+        $stomp->begin();
 
         dd( $stomp->read() );
-
     }
 }
