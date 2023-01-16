@@ -225,11 +225,11 @@ return [
                 'value' => 'ساعت تحویل'
             ],
             [
-                'key' => ' panelDomain ',
+                'key' => 'panelDomain',
                 'value' => 'دامنه پنل کسب‌وکار سازمان'
             ] ,
             [
-                'key' => ' websiteDomain ',
+                'key' => 'websiteDomain',
                 'value' => 'دامنه وب‌سایت کسب‌وکار سازمان'
             ]
 
