@@ -198,4 +198,42 @@ return [
         ]
 
     ],
+    'subBusinessConfirmationForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار سازمان برای عملیات تحویل کسب‌وکار سازمان توسط والد',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => 'اعلان تحویل کسب‌وکار',
+        'defaultSmsMessage' => ' کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تحویل گردید. آدرس پنل مدیریتی: #panelDomain ',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>کسب‌وکار #businessName با شناسه #businessId در تاریخ #date ساعت #time تحویل گردید.</p>
+<p>آدرس پنل مدیریتی: #panelDomain</p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => ' panelDomain ',
+                'value' => 'دامنه پنل کسب‌وکار سازمان'
+            ] ,
+            [
+                'key' => ' websiteDomain ',
+                'value' => 'دامنه وب‌سایت کسب‌وکار سازمان'
+            ]
+
+        ]
+
+    ],
 ];

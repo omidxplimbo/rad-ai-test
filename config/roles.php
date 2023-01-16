@@ -1862,6 +1862,7 @@ return [
                 'notification_template_lists' => 'لیست قالب‌های ارسال نوتیفیکیشن',
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
+                'sub_business_confirm_notification'=>'ارسال اعلان تاییدیه تحویل کسب‌وکار',
 
             ]
         ]
