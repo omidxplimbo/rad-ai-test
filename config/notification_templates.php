@@ -227,7 +227,7 @@ return [
             [
                 'key' => 'panelDomain',
                 'value' => 'دامنه پنل کسب‌وکار سازمان'
-            ] ,
+            ],
             [
                 'key' => 'websiteDomain',
                 'value' => 'دامنه وب‌سایت کسب‌وکار سازمان'
@@ -235,5 +235,129 @@ return [
 
         ]
 
+    ],
+    'addUserAndBusinessForBusiness' => [
+        'name' => 'قالب ارسال اعلان به کسب‌وکار والد برای عملیات ایجاد کسب‌وکار موقت,',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
+    ],
+    'addUserAndBusinessForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کسب‌وکار موقت,',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
+    ],
+    'addClientForTemporaryBusinessForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کلاینت برای کسب‌وکار موقت,',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
+    ],
+    'addClientForTemporaryBusiness' => [
+        'name' => 'قالب ارسال اعلان به کسب‌وکاروالد برای عملیات ایجاد کلاینت برای کسب‌وکار موقت,',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
     ],
 ];
