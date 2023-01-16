@@ -10,5 +10,6 @@ return [
     'updateInvoiceMetadata' => '/nzh/biz/updateInvoiceMetadata',
     'getBusiness' => '/nzh/getBusiness',
     'updateProduct'=>'/nzh/biz/updateProducts',
+    'searchTimelineByMetadata'=>'/nzh/biz/searchTimelineByMetadata',
     'getPostContent'=>'/nzh/postContent/'
 ];
