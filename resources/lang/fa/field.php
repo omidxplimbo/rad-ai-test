@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'fieldNotOptional' => "فیلد :title را نمی توان اختیاری کرد.",
     'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
     'fieldNotFound' => 'فیلد یافت نشد',
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
