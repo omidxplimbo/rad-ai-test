@@ -1862,6 +1862,7 @@ return [
                 'notification_template_lists' => 'لیست قالب‌های ارسال نوتیفیکیشن',
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
+                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
                 'batch_publish' => 'انتشار دسته ای',
                 'batch_unpublish' => 'عدم انتشار دسته ای',
             ]
