@@ -157,4 +157,6 @@ return [
     'entityIdsMaxCount' => 'حداکثر تعداد شناسه موجودیت های ارسالی می بایست 50 تا باشد',
     'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
     'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+    'contentTypesFilterMustArray' => 'فیلتر نوع محتوا باید به صورت آرایه باشد.',
+    'contentTypesFilterIsEmpty' => 'فیلتر نوع محتوا نمی‌تواند خالی باشد.',
 ];
