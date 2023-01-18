@@ -464,6 +464,7 @@ return [
         'seats' => 'صندلی‌ها',
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
+        'priceUniqueId.*' => 'شناسه یکتای قیمت',
         'setting' => 'تنظیمات',
         'orderInSiblings' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
         'nationalId' => 'کد ملی',
