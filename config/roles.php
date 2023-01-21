@@ -1833,8 +1833,6 @@ return [
                 'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
                 'group_sales_cancel'=>'لغو کردن یک درخواست گروهی',
                 'group_sales_update'=>'ویرایش یک درخواست گروهی',
-                'batch_publish' => 'انتشار دسته ای',
-                'batch_unpublish' => 'عدم انتشار دسته ای',
             ]
         ]
     ]
