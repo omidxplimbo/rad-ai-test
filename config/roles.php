@@ -1296,6 +1296,10 @@ return [
                 'content_unpublish' => 'عدم انتشار محتوا',
                 'content_publish_lists' => 'لیست محتواهای منتشر شده',
                 'content_unpublish_lists' => 'لیست محتواهای منتشر نشده',
+                'batch_publish' => 'انتشار دسته ای محتوا با نوع محتوا',
+                'batch_unpublish' => 'عدم انتشار دسته ای محتوا با نوع محتوا',
+                'batch_publish_manage' => 'انتشار دسته ای محتوا',
+                'batch_unpublish_manage' => 'عدم انتشار دسته ای محتوا',
                 'content_batch_publish' => 'انتشار دسته ای محتوا با نوع محتوا',
                 'content_batch_unpublish' => 'عدم انتشار دسته ای محتوا با نوع محتوا',
                 'content_batch_publish_manage' => 'انتشار دسته ای محتوا',
@@ -1863,9 +1867,8 @@ return [
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification'=>'ارسال اعلان تاییدیه تحویل کسب‌وکار',
-
-                'batch_publish' => 'انتشار دسته ای',
-                'batch_unpublish' => 'عدم انتشار دسته ای',
+  //              'batch_publish' => 'انتشار دسته ای',
+//                'batch_unpublish' => 'عدم انتشار دسته ای',
             ]
         ]
     ]
