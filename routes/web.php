@@ -13,6 +13,7 @@
 
 // selfDeclaration
 
+use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 
 
@@ -240,4 +241,38 @@ Route::group(['prefix' => 'variables'], function () {
         'uses' => 'VariableController@update',
         'as' => 'variables_update'
     ]);
+});
+
+Route::get("refactor-swagger", function(){
+
+    $httpHelper = new Client();
+
+    $request = $httpHelper->get('http://api.qc.cms.test/docs/api-docs.json');
+
+    $response = json_decode($request->getBody(), true);
+    if(!empty($response["paths"])){
+
+        foreach($response["paths"] as $p => $methods) {
+
+            foreach($methods as  $m => $method) {
+
+                if(!empty($method["parameters"])){
+                    foreach($method["parameters"] as $pm => $parameter) {
+                        if(!isset($parameter["required"])){
+                            $parameter["required"] = false;
+                        }
+                        $method["parameters"][$pm] = $parameter;
+                    }
+                }
+
+                $methods[$m] = $method;
+            }
+
+            $response["paths"][$p] = $methods;
+        }
+
+    }
+
+    return response()->json($response);
+
 });
