@@ -110,18 +110,18 @@ return [
             ],
         ],
         [
-            'type' => 'NonCommaSeperator',
+            'type' => 'timestamp',
             'size' => [
                 'single' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 10, // bytes
+                    'fieldSize' => 70, // bytes
                 ],
                 'multiple' => [
-                    'userSize' => 50, // bytes
-                    'fieldSize' => 80, // bytes
+                    'userSize' => 100, // bytes
+                    'fieldSize' => 160, // bytes
                 ],
             ],
-        ],
+        ]
     ],
     'CONTROLLED_VALUE_TYPE' => [
         [
