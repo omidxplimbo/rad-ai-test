@@ -2,13 +2,16 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Console\Command;
 use Exception;
 use GuzzleHttp\Client as GuzzleHttpClient;
+use Illuminate\Routing\Route;
 use Stomp\Client;
 use Stomp\Network\Connection;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
+use Symfony\Component\HttpFoundation\Request;
 
 class StompQueue extends Command
 {
@@ -36,13 +39,10 @@ class StompQueue extends Command
         parent::__construct();
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
+
     public function handle()
     {
+
         $connection = new Connection('tcp://192.168.112.23:61613');
 
         $client = new Client($connection);
@@ -69,27 +69,35 @@ class StompQueue extends Command
 
             $content = json_decode($body->content, true);
 
-            $guzzleRequest = new GuzzleHttpClient(["base_uri" => "https://rad-sandbox.pod.ir"]);
+            $kernel = app()->make(Kernel::class);
 
-            $headers = [];
-            if (!empty($content["headers"])) {
-                foreach ($content["headers"] as $h => $header) {
-                    $headers[$h] = $header[0];
+            $request = request();
+
+            $request->setMethod($content["method"]);
+
+            $request->server->set('REQUEST_URI', $content["uri"]);
+
+            if (!empty($content["parameters"])) {
+                foreach ($content["parameters"] as $pr => $parameter) {
+                    $request->merge([$pr => $parameter[0]]);
                 }
             }
 
-            $request = $guzzleRequest->request($content["method"], $content["uri"], [
-                "headers" => $headers
-            ]);
+            if (!empty($content["headers"])) {
+                foreach ($content["headers"] as $h => $header) {
+                    $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                    $request->server->set($serverKey, $header[0]);
+                    $request->headers->set($h, $header[0]);
+                }
+            }
 
-            $response = json_decode($request->getBody());
+            $response = $kernel->handle($request);
 
-            $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => json_encode($response), "statusCode" => $request->getStatusCode()])]), "trackerId" => $body->trackerId, "type" => 3 ]);
+            $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => json_encode($response->getContent()), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
 
             $stomp->send("cms-out-CMS",  new Message($result));
 
             $stomp->commit();
-
         }
     }
 }
