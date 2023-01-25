@@ -58,7 +58,6 @@ class StompQueue extends Command
         $stomp = new StatefulStomp($client);
 
         $stomp->subscribe('cms-in-CMS');
-
         $stomp->begin();
 
         $response = $stomp->read();
@@ -75,11 +74,16 @@ class StompQueue extends Command
 
             $request->setMethod($content["method"]);
 
-            $request->server->set('REQUEST_URI', $content["uri"]);
+            $uri = $content["uri"] ;
 
             if (!empty($content["parameters"])) {
                 foreach ($content["parameters"] as $pr => $parameter) {
-                    $request->merge([$pr => $parameter[0]]);
+                    $word = "{".$pr."}";
+                    if(strpos($content["uri"], $word) !== false) {
+                        $uri = str_replace($word, $parameter[0], $uri);
+                    }else{
+                        $request->merge([$pr => $parameter[0]]);
+                    }
                 }
             }
 
@@ -91,13 +95,16 @@ class StompQueue extends Command
                 }
             }
 
+            $request->server->set('REQUEST_URI', $uri);
+
             $response = $kernel->handle($request);
 
-            $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => json_encode($response->getContent()), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
+            $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
 
             $stomp->send("cms-out-CMS",  new Message($result));
 
             $stomp->commit();
         }
+
     }
 }
