@@ -5,13 +5,10 @@ namespace App\Console\Commands;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Console\Command;
 use Exception;
-use GuzzleHttp\Client as GuzzleHttpClient;
-use Illuminate\Routing\Route;
 use Stomp\Client;
 use Stomp\Network\Connection;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
-use Symfony\Component\HttpFoundation\Request;
 
 class StompQueue extends Command
 {
@@ -42,7 +39,6 @@ class StompQueue extends Command
 
     public function handle()
     {
-
         $connection = new Connection('tcp://192.168.112.23:61613');
 
         $client = new Client($connection);
@@ -55,56 +51,65 @@ class StompQueue extends Command
             dd($e->getMessage());
         }
 
-        $stomp = new StatefulStomp($client);
 
-        $stomp->subscribe('cms-in-CMS');
-        $stomp->begin();
+        while (true) {
 
-        $response = $stomp->read();
+            $stomp = new StatefulStomp($client);
 
-        $body = json_decode($response->body);
+            $stomp->subscribe('cms-in-CMS', null, 'client');
 
-        if (!empty($body)) {
+            $response = $stomp->read();
 
-            $content = json_decode($body->content, true);
+            if (!empty($response->body)) {
 
-            $kernel = app()->make(Kernel::class);
+                $body = json_decode($response->body);
 
-            $request = request();
+                if (!empty($body)) {
 
-            $request->setMethod($content["method"]);
+                    $stomp->ack($response);
 
-            $uri = $content["uri"] ;
+                    $content = json_decode($body->content, true);
 
-            if (!empty($content["parameters"])) {
-                foreach ($content["parameters"] as $pr => $parameter) {
-                    $word = "{".$pr."}";
-                    if(strpos($content["uri"], $word) !== false) {
-                        $uri = str_replace($word, $parameter[0], $uri);
-                    }else{
-                        $request->merge([$pr => $parameter[0]]);
+                    $kernel = app()->make(Kernel::class);
+
+                    $request = request();
+
+                    $request->setMethod($content["method"]);
+
+                    $uri = $content["uri"];
+
+                    if (!empty($content["parameters"])) {
+                        foreach ($content["parameters"] as $pr => $parameter) {
+                            $word = "{" . $pr . "}";
+                            if (strpos($content["uri"], $word) !== false) {
+                                $uri = str_replace($word, $parameter[0], $uri);
+                            } else {
+                                $request->merge([$pr => $parameter[0]]);
+                            }
+                        }
                     }
+
+                    if (!empty($content["headers"])) {
+                        foreach ($content["headers"] as $h => $header) {
+                            $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                            $request->server->set($serverKey, $header[0]);
+                            $request->headers->set($h, $header[0]);
+                        }
+                    }
+
+                    $request->server->set('REQUEST_URI', $uri);
+
+                    $response = $kernel->handle($request);
+
+                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
+
+                    $stomp->begin();
+
+                    $stomp->send("cms-out-CMS",  new Message($result));
+
+                    $stomp->commit();
                 }
             }
-
-            if (!empty($content["headers"])) {
-                foreach ($content["headers"] as $h => $header) {
-                    $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
-                    $request->server->set($serverKey, $header[0]);
-                    $request->headers->set($h, $header[0]);
-                }
-            }
-
-            $request->server->set('REQUEST_URI', $uri);
-
-            $response = $kernel->handle($request);
-
-            $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
-
-            $stomp->send("cms-out-CMS",  new Message($result));
-
-            $stomp->commit();
         }
-
     }
 }
