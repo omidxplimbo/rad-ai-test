@@ -17,7 +17,7 @@ class StompQueue extends Command
      *
      * @var string
      */
-    protected $signature = 'stompQueue:start';
+    protected $signature = 'asyncQueue:start';
 
     /**
      * The console command description.
@@ -60,11 +60,15 @@ class StompQueue extends Command
 
             $response = $stomp->read();
 
+
             if (!empty($response->body)) {
+
 
                 $body = json_decode($response->body);
 
                 if (!empty($body)) {
+
+                    echo "acked" . $response . "\n";
 
                     $stomp->ack($response);
 
