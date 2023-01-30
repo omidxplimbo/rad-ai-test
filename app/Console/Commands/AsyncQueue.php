@@ -39,11 +39,11 @@ class AsyncQueue extends Command
 
     public function handle()
     {
-        $connection = new Connection('tcp://192.168.112.23:61613');
+        $connection = new Connection('tcp://10.56.12.25:61613');
 
         $client = new Client($connection);
 
-        $client->setLogin('root', 'j]Bm0RU8gLhbPUG');
+        $client->setLogin('root', 'royLhAvLRdG1lObqPcprODFwm');
 
         try {
 
@@ -53,7 +53,7 @@ class AsyncQueue extends Command
 
                 $stomp = new StatefulStomp($client);
 
-                $stomp->subscribe('cms-in-CMS', null, 'client');
+                $stomp->subscribe('rad-in-cms-sandbox', null, 'client');
 
                 try {
 
@@ -99,7 +99,7 @@ class AsyncQueue extends Command
                             $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
                             try {
                                 $stomp->begin();
-                                $stomp->send("cms-out-CMS",  new Message($result));
+                                $stomp->send("rad-out-cms-sandbox",  new Message($result));
                                 $stomp->commit();
                             } catch (Exception $sendEx) {
                                 // dd($sendEx->getMessage());
