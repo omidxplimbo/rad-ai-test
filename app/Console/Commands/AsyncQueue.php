@@ -102,16 +102,16 @@ class AsyncQueue extends Command
                                 $stomp->send("cms-out-CMS",  new Message($result));
                                 $stomp->commit();
                             } catch (Exception $sendEx) {
-                                dd($sendEx->getMessage());
+                                // dd($sendEx->getMessage());
                             }
                         }
                     }
                 } catch (Exception $readEx) {
-                    dd($readEx->getMessage());
+                    // dd($readEx->getMessage());
                 }
             }
         } catch (Exception $e) {
-            dd($e->getMessage());
+            // dd($e->getMessage());
         }
     }
 }
