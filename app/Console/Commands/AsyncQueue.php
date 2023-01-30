@@ -10,7 +10,7 @@ use Stomp\Network\Connection;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
 
-class asyncQueue extends Command
+class AsyncQueue extends Command
 {
     /**
      * The name and signature of the console command.
