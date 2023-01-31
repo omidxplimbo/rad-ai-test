@@ -45,13 +45,13 @@ class AsyncQueue extends Command
 
         $client->setLogin('root', 'j]Bm0RU8gLhbPUG');
 
+        $stomp = new StatefulStomp($client);
+
         try {
 
             $client->connect();
 
             while (true) {
-
-                $stomp = new StatefulStomp($client);
 
                 $stomp->subscribe('cms-in-CMS', null, 'client');
 
