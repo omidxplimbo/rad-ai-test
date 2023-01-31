@@ -521,7 +521,7 @@ return [
             ]
         ],
         [
-            'type' => 'codeEditor',
+            'type' => 'CodeEditor',
             'size' => [
                 'single' => [
                     'userSize' => 2056, // bytes
