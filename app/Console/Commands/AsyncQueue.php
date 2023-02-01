@@ -76,64 +76,60 @@ class AsyncQueue extends Command
 
         $client->connect();
 
+        $stomp->subscribe($queue["in"], null, 'client');
+
         while (true) {
 
-            $stomp->subscribe($queue["in"], null, 'client');
+            $response = $stomp->read();
 
-            try {
+            if (!empty($response->body)) {
 
-                $response = $stomp->read();
+                $body = json_decode($response->body);
 
-                if (!empty($response->body)) {
+                if (!empty($body)) {
 
-                    $body = json_decode($response->body);
+                    $stomp->ack($response);
 
-                    if (!empty($body)) {
+                    $content = json_decode($body->content, true);
 
-                        $stomp->ack($response);
+                    $kernel = app()->make(Kernel::class);
 
-                        $content = json_decode($body->content, true);
+                    $request = request();
 
-                        $kernel = app()->make(Kernel::class);
+                    $request->setMethod($content["method"]);
 
-                        $request = request();
+                    $uri = $content["uri"];
 
-                        $request->setMethod($content["method"]);
-
-                        $uri = $content["uri"];
-
-                        if (!empty($content["parameters"])) {
-                            foreach ($content["parameters"] as $pr => $parameter) {
-                                $word = "{" . $pr . "}";
-                                if (strpos($content["uri"], $word) !== false) {
-                                    $uri = str_replace($word, $parameter[0], $uri);
-                                } else {
-                                    $request->merge([$pr => $parameter[0]]);
-                                }
+                    if (!empty($content["parameters"])) {
+                        foreach ($content["parameters"] as $pr => $parameter) {
+                            $word = "{" . $pr . "}";
+                            if (strpos($content["uri"], $word) !== false) {
+                                $uri = str_replace($word, $parameter[0], $uri);
+                            } else {
+                                $request->merge([$pr => $parameter[0]]);
                             }
-                        }
-                        if (!empty($content["headers"])) {
-                            foreach ($content["headers"] as $h => $header) {
-                                $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
-                                $request->server->set($serverKey, $header[0]);
-                                $request->headers->set($h, $header[0]);
-                            }
-                        }
-                        $request->server->set('REQUEST_URI', $uri);
-                        $response = $kernel->handle($request);
-                        $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
-                        try {
-                            $stomp->begin();
-                            $stomp->send($queue["out"],  new Message($result));
-                            $stomp->commit();
-                        } catch (Exception $sendEx) {
-                            dd($sendEx->getMessage());
                         }
                     }
+                    if (!empty($content["headers"])) {
+                        foreach ($content["headers"] as $h => $header) {
+                            $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                            $request->server->set($serverKey, $header[0]);
+                            $request->headers->set($h, $header[0]);
+                        }
+                    }
+                    $request->server->set('REQUEST_URI', $uri);
+                    $response = $kernel->handle($request);
+                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
+                    try {
+                        $stomp->begin();
+                        $stomp->send($queue["out"],  new Message($result));
+                        $stomp->commit();
+                    } catch (Exception $sendEx) {
+                        dd($sendEx->getMessage());
+                    }
                 }
-            } catch (Exception $readEx) {
-                dd($readEx->getMessage());
             }
+
         }
     }
 }
