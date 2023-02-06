@@ -1866,9 +1866,15 @@ return [
                 'notification_template_lists' => 'لیست قالب‌های ارسال نوتیفیکیشن',
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
-                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
-  //              'batch_publish' => 'انتشار دسته ای',
+                'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
+                //              'batch_publish' => 'انتشار دسته ای',
 //                'batch_unpublish' => 'عدم انتشار دسته ای',
+                'drives_public' =>'پابلیک فایل',
+                'drives_remove_share_user' =>'حذف اشتراک گذاری فایل با کاربر',
+                'drives_share_user' =>'اشتراک گذاری فایل با کاربر',
+                'drives_share_detail' =>'پابلیک فایل',
+                'drives_public_remove' =>'دریافت وضعیت اشتراک گذاری فایل',
+
             ]
         ]
     ]
