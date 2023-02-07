@@ -57,5 +57,6 @@ return [
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
+    'fieldCustomIsDuplicate' => 'امکان افزودن کد سفارشی :fieldCode برای فیلد قالب :fieldTitle با کد قالب :fieldTemplateCode را ندارید. این کد سفارشی قبلا برای فیلد قالب :fieldOldTitle با کد قالب :fieldOldTemplateCode استفاده شده است.',
 
 ];
