@@ -726,5 +726,7 @@ return [
         'token' => 'توکن',
         'tokenTypeHint' => 'نوع توکن',
         'codeVerifier' => 'تایید‌کننده کد',
+        'expiration'=>'تاریخ اعتبار',
+
     ]
 ];
