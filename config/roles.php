@@ -1871,7 +1871,7 @@ return [
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
 //                'batch_unpublish' => 'عدم انتشار دسته ای',
-                'drives_public' =>'پابلیک فایل',
+                'drives_public' =>'اشتراک گذاری عمومی فایل',
                 'drives_remove_share_user' =>'حذف اشتراک گذاری فایل با کاربر',
                 'drives_share_user' =>'اشتراک گذاری فایل با کاربر',
                 'drives_share_detail' =>'دریافت وضعیت اشتراک گذاری فایل',
