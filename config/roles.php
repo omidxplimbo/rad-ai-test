@@ -801,7 +801,12 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
             'invoices_manage_cancel',
-            'temporary_business_manage_lists'
+            'temporary_business_manage_lists',
+            'l5-swagger.default.api',
+            'l5-swagger.default.docs',
+            'l5-swagger.default.asset',
+            'l5-swagger.default.oauth2_callback',
+            'ignition.updateConfig'
         ],
         'translate' => [
             'pages' => [
@@ -1871,11 +1876,11 @@ return [
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
 //                'batch_unpublish' => 'عدم انتشار دسته ای',
-                'drives_public' =>'پابلیک فایل',
+                'drives_public' =>'اشتراک گذاری عمومی فایل',
                 'drives_remove_share_user' =>'حذف اشتراک گذاری فایل با کاربر',
                 'drives_share_user' =>'اشتراک گذاری فایل با کاربر',
-                'drives_share_detail' =>'پابلیک فایل',
-                'drives_public_remove' =>'دریافت وضعیت اشتراک گذاری فایل',
+                'drives_share_detail' =>'دریافت وضعیت اشتراک گذاری فایل',
+                'drives_public_remove' =>'حذف اشتراک گذاری عمومی فایل',
 
             ]
         ]
