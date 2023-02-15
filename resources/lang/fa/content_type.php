@@ -44,5 +44,5 @@ return [
     'multiInvoicePercentSumMust100' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
     'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
-
+    'igVersion' => 'نسخه ig حتما باید بالاتر باشد',
 ];
