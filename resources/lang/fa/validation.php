@@ -729,6 +729,9 @@ return [
         'tokenTypeHint' => 'نوع توکن',
         'codeVerifier' => 'تایید‌کننده کد',
         'expiration'=>'تاریخ اعتبار',
-
+        'productMinCounts'=>'حداقل تعداد محصولات',
+        'productMinCounts.*'=>'حداقل تعداد محصول',
+        'showProduct' => 'نمایش محصول',
+        'showProductType' => 'نمایش نوع محصول',
     ]
 ];
