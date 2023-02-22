@@ -240,4 +240,12 @@ return [
 //    'content_type_add_multi_invoice_percent',
 //    'content_type_update_multi_invoice_percent',
 //    'content_type_delete_multi_invoice_percent',
+    'voucher_parent_list',
+    'voucher_parent_create',
+    'voucher_parent_delete',
+    'voucher_parent_get',
+    'voucher_parent_edit',
+    'voucher_parent_active',
+    'voucher_parent_deactive',
+
 ];
