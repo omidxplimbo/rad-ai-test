@@ -7,7 +7,8 @@
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{asset('/css/swagger-ui.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('/css/swagger-ui.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
     <link rel="icon" type="image/png" href="/favicon.ico" sizes="32x32"/>
     <style>
 
