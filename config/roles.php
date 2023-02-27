@@ -1155,6 +1155,7 @@ return [
                 'service_set_lists' => 'لیست ساعت سانس‌ها',
                 'v2_service_set_lists' => 'لیست ساعت سانس‌ها',
                 'service_set_store' => 'ذخیره ساعت سانس‌ها',
+                'service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
