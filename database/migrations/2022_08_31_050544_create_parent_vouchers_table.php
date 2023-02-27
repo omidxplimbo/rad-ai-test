@@ -19,7 +19,7 @@ class CreateParentVouchersTable extends Migration
             $table->string('voucher_hash');
             $table->string('name');
             $table->integer('amount')->nullable();
-            $table->bigInteger('business_id')->unsigned();
+            $table->bigInteger('business_id');
             $table->enum('voucher_type',["percent","amount"]);
             $table->enum('type',[4,8,16])->nullable();
             $table->boolean('used')->default(false);
