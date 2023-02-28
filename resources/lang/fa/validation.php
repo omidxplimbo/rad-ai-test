@@ -490,6 +490,7 @@ return [
         'prepaid_percent' => 'درصد علی‌الحساب',
         'nickName' => 'نام مستعار',
         'userName' => 'نام کاربری',
+        'ssoId' => 'شناسه sso کاربر',
         'phoneNumber' => 'شماره تلفن',
         'gender' => 'جنسیت',
         'birthDate' => 'تاریخ تولد',
