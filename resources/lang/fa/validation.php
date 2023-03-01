@@ -724,5 +724,6 @@ return [
         'codeVerifier' => 'تایید‌کننده کد',
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
+        'currencyCode'=>'کد ارز',
     ]
 ];
