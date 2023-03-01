@@ -730,5 +730,7 @@ return [
         'codeVerifier' => 'تایید‌کننده کد',
         'expiration'=>'تاریخ اعتبار',
 
+        'hasParentVoucher' => 'داشتن تخفیف والد',
+        'parentVoucherHash' => 'تخفیف والد',
     ]
 ];
