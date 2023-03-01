@@ -733,5 +733,8 @@ return [
         'productMinCounts.*'=>'حداقل تعداد محصول',
         'showProduct' => 'نمایش محصول',
         'showProductType' => 'نمایش نوع محصول',
+
+        'hasParentVoucher' => 'داشتن تخفیف والد',
+        'parentVoucherHash' => 'تخفیف والد',
     ]
 ];
