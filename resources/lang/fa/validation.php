@@ -722,5 +722,7 @@ return [
         'token' => 'توکن',
         'tokenTypeHint' => 'نوع توکن',
         'codeVerifier' => 'تایید‌کننده کد',
+        'hasParentVoucher' => 'داشتن تخفیف والد',
+        'parentVoucherHash' => 'تخفیف والد',
     ]
 ];
