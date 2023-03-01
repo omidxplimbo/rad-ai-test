@@ -218,6 +218,7 @@ return [
         'prices.*' => 'قیمت',
         'expireDate' => 'تاریخ انقضا',
         'count' => 'تعداد',
+        'count.*' => 'تعداد',
         'discountPercentage' => 'درصد تخفیف',
         'dislike' => 'دوست نداشتن',
         'paymentType' => 'نوع پرداخت',
@@ -712,6 +713,7 @@ return [
         'buyerNationalCodes.*.*' => 'کد ملی',
         'buyerNickNames.*.*' => 'نام مستعار',
         'totalSales' => 'فروش کل',
+        'totalSales.*' => 'فروش کل',
         'ruleUniqueId' => 'شناسه یکتای محدودیت فروش',
         'smsMessage' => 'پیامک',
         'emailMessage' => 'پیام ایمیل',
@@ -726,5 +728,10 @@ return [
         'token' => 'توکن',
         'tokenTypeHint' => 'نوع توکن',
         'codeVerifier' => 'تایید‌کننده کد',
+        'expiration'=>'تاریخ اعتبار',
+        'productMinCounts'=>'حداقل تعداد محصولات',
+        'productMinCounts.*'=>'حداقل تعداد محصول',
+        'showProduct' => 'نمایش محصول',
+        'showProductType' => 'نمایش نوع محصول',
     ]
 ];

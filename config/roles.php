@@ -8,7 +8,9 @@ return [
             [
                 'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
             ],
-        'denyOnRoles' => [],
+        'denyOnRoles' => [
+            'content_store_enable'
+        ],
         'apiVersions' => [
             'Core\Packages\voucher\src\controllers\VoucherPackageController@V2lists'
         ],
@@ -293,9 +295,7 @@ return [
             'Core\Packages\business\src\controllers\BusinessPackageController@edit',
             'Core\Packages\business\src\controllers\BusinessPackageController@update',
             'service_by_current_business',
-            'v2_service_by_current_business',
             'Core\Packages\service\src\controllers\ServicePackageController@by_current_business',
-            'Core\Packages\services\src\controllers\ServicePackageController@by_current_business',
             'service_content',
             'v2_service_content',
             'Core\Packages\service\src\controllers\ServicePackageController@content',
@@ -785,11 +785,13 @@ return [
             'service_enable_lists',
             'Core\Packages\service\src\controllers\ServicePackageController@enable_lists',
             'Core\Packages\services\src\controllers\ServicePackageController@enable_lists',
+            'Core\Packages\services\src\controllers\ServicePackageController@seller_lists',
             'Core\Packages\service\src\controllers\ServicePackageController@edit_enable',
             'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
             'service_edit_enable',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
+            'service_seller_lists',
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@clientList',
@@ -801,7 +803,12 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
             'invoices_manage_cancel',
-            'temporary_business_manage_lists'
+            'temporary_business_manage_lists',
+            'l5-swagger.default.api',
+            'l5-swagger.default.docs',
+            'l5-swagger.default.asset',
+            'l5-swagger.default.oauth2_callback',
+            'ignition.updateConfig'
         ],
         'translate' => [
             'pages' => [
@@ -1153,6 +1160,7 @@ return [
                 'service_set_lists' => 'لیست ساعت سانس‌ها',
                 'v2_service_set_lists' => 'لیست ساعت سانس‌ها',
                 'service_set_store' => 'ذخیره ساعت سانس‌ها',
+                'service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
@@ -1868,7 +1876,15 @@ return [
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification'=>'ارسال اعلان تاییدیه تحویل کسب‌وکار',
   //              'batch_publish' => 'انتشار دسته ای',
+                'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
+                //              'batch_publish' => 'انتشار دسته ای',
 //                'batch_unpublish' => 'عدم انتشار دسته ای',
+                'drives_public' =>'اشتراک گذاری عمومی فایل',
+                'drives_remove_share_user' =>'حذف اشتراک گذاری فایل با کاربر',
+                'drives_share_user' =>'اشتراک گذاری فایل با کاربر',
+                'drives_share_detail' =>'دریافت وضعیت اشتراک گذاری فایل',
+                'drives_public_remove' =>'حذف اشتراک گذاری عمومی فایل',
+
             ]
         ]
     ]
