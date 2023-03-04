@@ -736,5 +736,6 @@ return [
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
+        'currencyCode'=>'کد ارز',
     ]
 ];
