@@ -1859,7 +1859,7 @@ return [
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 'group_sales_cancel' => 'لغو کردن یک درخواست گروهی',
                 'group_sales_update' => 'ویرایش یک درخواست گروهی',
-                'product_manage_add_multi_invoice_percent' => 'افزودن درصد تسهیم برای محصول',
+                'product_manage_add_multi_invoice_percent' => 'افزودن درصد تسهیم محصول',
                 'product_manage_update_multi_invoice_percent' => 'ویرایش درصد تسهیم محصول',
                 'product_manage_delete_multi_invoice_percent' => 'حذف درصد تسهیم محصول',
                 'product_manage_batch_publish' => 'انتشار دسته‌ای مدیریتی محصولات',
