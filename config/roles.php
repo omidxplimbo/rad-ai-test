@@ -1884,6 +1884,8 @@ return [
                 'drives_share_user' =>'اشتراک گذاری فایل با کاربر',
                 'drives_share_detail' =>'دریافت وضعیت اشتراک گذاری فایل',
                 'drives_public_remove' =>'حذف اشتراک گذاری عمومی فایل',
+                'drives_batch_copy' =>'کپی دسته‌ای فایل یا پوشه',
+                'drives_batch_cut' =>'جابه‌جایی دسته‌ای فایل یا پوشه',
 
   //            'batch_publish' => 'انتشار دسته‌ای',
 //               'batch_unpublish' => 'عدم انتشار دسته‌ای',
