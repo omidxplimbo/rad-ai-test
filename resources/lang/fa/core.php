@@ -278,7 +278,7 @@ return [
 
     'formatInvalid' => 'فرمت درخواست صحیح نمی باشد',
 
-    'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+    'contentTypeFieldNoDelete' => 'امکانن حذف فیلد اجباری وجود ندارد.',
 
     'fieldNoDelete' => "امکان حذف فیلد :title با کد :code وجود ندارد.",
 

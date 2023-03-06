@@ -23,7 +23,7 @@ return [
     'homatRequired' => 'شناسه هومت را وارد نمایید',
     'homatArray' => 'شناسه هومت را به صورت آرایه وارد نمایید',
     'formatInvalid' => 'فرمت درخواست صحیح نمی باشد',
-    'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+    'contentTypeFieldNoDelete' => 'امکانن حذف فیلد اجباری وجود ندارد.',
     'fieldNoDelete' => "امکان حذف فیلد :title با کد :code وجود ندارد.",
     'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
     'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
