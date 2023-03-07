@@ -21,6 +21,8 @@ return [
     'notSetSeat' => 'برای :input صندلی ثبت نشده است.',
     'notValidRow' => 'ردیف :row وجود ندارد.',
     'notValidCell' => 'در ردیف :row صندلی :cell وجود ندارد.',
-    'notEqualWithInput' => 'تعداد پارامترهای :input و :input1 همخوانی ندارد.'
+    'notEqualWithInput' => 'تعداد پارامترهای :input و :input1 همخوانی ندارد.',
+    'countIsWrong' => 'تعداد :param مورد نیاز برای محصول :productName :quantity عدد است.',
+    'paramIsDuplicated' => ' :param :key برای محصول :productName :count بار تکرار شده است'
 
 ];
