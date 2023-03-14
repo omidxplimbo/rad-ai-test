@@ -9,6 +9,7 @@ use Stomp\Client;
 use Stomp\Network\Connection;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
+use Stomp\Network\Observer\HeartbeatEmitter;
 
 class AsyncQueue extends Command
 {
@@ -71,6 +72,16 @@ class AsyncQueue extends Command
         $client = new Client($connection);
 
         $client->setLogin($queue["user"], $queue["password"]);
+
+        $client->setHeartbeat(500);
+
+        // in order to simplify the process of sending such signals we use a heartbeat emitter
+        $emitter = new HeartbeatEmitter($client->getConnection());
+        // and add it to our connection observers
+        $client->getConnection()->getObservers()->addObserver($emitter);
+        // we must assure that no operation blocks longer than 500 ms
+        // in fact we must assure that we'll send data within less than 500ms so our read timeout must be lower as well
+        $connection->setReadTimeout(0, 250000); // 250ms
 
         $stomp = new StatefulStomp($client);
 
