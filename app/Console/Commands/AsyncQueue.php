@@ -7,9 +7,9 @@ use Illuminate\Console\Command;
 use Exception;
 use Stomp\Client;
 use Stomp\Network\Connection;
+use Stomp\Network\Observer\ServerAliveObserver;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
-use Stomp\Network\Observer\HeartbeatEmitter;
 
 class AsyncQueue extends Command
 {
@@ -42,7 +42,7 @@ class AsyncQueue extends Command
         $env = env("POD_ENV");
 
         $default = [
-            "uri" => "tcp://192.168.112.23:61613",
+            "uri" => "tcp://192.168.112.228:61613",
             "user" => "root",
             "password" => "j]Bm0RU8gLhbPUG",
             "in" => "cms-in-CMS",
@@ -50,13 +50,15 @@ class AsyncQueue extends Command
         ];
 
         if ($env == "sandbox") {
-            $default  = [
+
+            $default = [
                 "uri" => "tcp://10.56.12.25:61613",
                 "user" => "root",
                 "password" => "royLhAvLRdG1lObqPcprODFwm",
                 "in" => "rad-in-cms-sandbox",
                 "out" => "rad-out-cms-sandbox",
             ];
+
         }
 
         return $default;
@@ -64,22 +66,19 @@ class AsyncQueue extends Command
 
     public function handle()
     {
-
         $queue = $this->getQueueConfig();
 
         $connection = new Connection($queue["uri"]);
-
-        $connection->setReadTimeout(0, 250000); 
 
         $client = new Client($connection);
 
         $client->setLogin($queue["user"], $queue["password"]);
 
-        $client->setHeartbeat(500);
+        $client->setHeartbeat(0, 500);
 
-        $emitter = new HeartbeatEmitter($client->getConnection());
-        
-        $client->getConnection()->getObservers()->addObserver($emitter);
+        $observer = new ServerAliveObserver();
+
+        $client->getConnection()->getObservers()->addObserver($observer);
 
         $stomp = new StatefulStomp($client);
 
@@ -131,14 +130,13 @@ class AsyncQueue extends Command
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
                     try {
                         $stomp->begin();
-                        $stomp->send($queue["out"],  new Message($result));
+                        $stomp->send($queue["out"], new Message($result));
                         $stomp->commit();
                     } catch (Exception $sendEx) {
                         dd($sendEx->getMessage());
                     }
                 }
             }
-
         }
     }
 }
