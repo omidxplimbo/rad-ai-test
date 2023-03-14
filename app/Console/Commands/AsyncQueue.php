@@ -44,7 +44,7 @@ class AsyncQueue extends Command
         $default = [
             "uri" => "tcp://192.168.112.228:61613",
             "user" => "root",
-            "password" => "j]Bm0RU8gLhbPUG",
+            "password" => "onl9u9dezGuHxVhFRXQL5bSRT",
             "in" => "cms-in-CMS",
             "out" => "cms-out-CMS",
         ];
@@ -86,7 +86,7 @@ class AsyncQueue extends Command
 
         $stomp->subscribe($queue["in"], null, 'client');
 
-        while (true) {
+       while (true) {
 
             $response = $stomp->read();
 
