@@ -24,5 +24,7 @@ return [
     'notAllowedDuplicate' => 'قانون فروش تکراری است. ترکیب سرویس، جایگاه و زمان شروع نباید تکراری باشد.',
     'sectionNotFound' => ' شناسه جایگاه :sectionUId معتبر نیست ',
     'startTimeNotFound' => ' زمان شروع :startTime معتبر نیست ',
+    'uniqueSsoId' => ' کاربر با شناسه SSO :ssoId و نام مستعار :nickName قبلا به عنوان نماینده فروش اضافه شده است.',
     'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
+    'ssoIdNotFound' => 'نماینده فروش با شناسه SSO :ssoId یافت نشد ',
 ];

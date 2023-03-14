@@ -79,7 +79,7 @@ return [
     'notAllowedToUpdateForProduct' => ' امکان ویرایش شناسه یکتای جایگاه :sectionName وجود ندارد، زیرا برای جایگاه موردنظر محصول ثبت شده است. ',
     'notAllowedToUpdatePriceForProduct' => ' امکان ویرایش شناسه یکتای قیمت :priceName وجود ندارد، زیرا برای قیمت موردنظر محصول ثبت شده است. ',
     'sectionsNotFound' => ' جایگاهی برای سرویس :serviceId یافت نشد ',
-    'nameMustBeUnique' => ' فیلد نام :name ازقبل وجود دارد و باید منحصر به فرد باشد ',
+    'nameMustBeUnique' => 'نام جایگاه باید منحصر به فرد باشد. جایگاه بانام :name قبلا ایجاد شده است. ',
     'nameIsDuplicate' => ' فیلد نام :name نمیتواند تکراری باشد ',
     'uniqueIdIsDuplicate' => ' فیلد شناسه یکتا :uniqueId نمیتواند تکراری باشد ',
     'uniqueIdIsDuplicate-1' => ' فیلد شناسه یکتانمیتواند تکراری باشد ',
