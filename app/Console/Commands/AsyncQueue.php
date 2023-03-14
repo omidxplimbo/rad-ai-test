@@ -86,7 +86,7 @@ class AsyncQueue extends Command
 
         $stomp->subscribe($queue["in"], null, 'client');
 
-       while (true) {
+        while (true) {
 
             $response = $stomp->read();
 
