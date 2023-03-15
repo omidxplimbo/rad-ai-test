@@ -305,7 +305,6 @@ return [
         'postIds' => 'شناسه پست',
         'entity_ids' => 'شناسه موجودیت',
         'entityIds' => 'شناسه موجودیت',
-        'entityIds.*' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
@@ -720,11 +719,11 @@ return [
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
         'emailTitle'=>'عنوان ایمیل',
-        'excludeItems'=>'مقادیر حذفی از محصول',
-        'excludeItems.*'=>'مقادیر حذفی از محصول',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
-        'entityIds.*'=>'مقادیر شناسه موجودیت',
+        'excludeItems' => 'مقادیر حذفی از محصول',
+        'excludeItems.*' => 'مقادیر حذفی از محصول',
+        'entityIds.*' => 'مقادیر شناسه موجودیت',
         'token' => 'توکن',
         'tokenTypeHint' => 'نوع توکن',
         'codeVerifier' => 'تایید‌کننده کد',
@@ -736,6 +735,8 @@ return [
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
-        'currencyCode'=>'کد ارز',
+        'currencyCode' => 'کد ارز',
+        'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
+        'getBusiness' => 'دریافت جزئیات کسب‌وکار',
     ]
 ];
