@@ -237,7 +237,7 @@ return [
 
     ],
     'addUserAndBusinessForBusiness' => [
-        'name' => 'قالب ارسال اعلان به کسب‌وکار والد برای عملیات ایجاد کسب‌وکار موقت,',
+        'name' => 'قالب ارسال اعلان به کسب‌وکار والد برای عملیات ایجاد کسب‌وکار موقت',
         'ssoIdConfigurable' => true,
         'ssoIdRequired' => false,
         'type' => 'business',
@@ -268,7 +268,7 @@ return [
         ]
     ],
     'addUserAndBusinessForUser' => [
-        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کسب‌وکار موقت,',
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کسب‌وکار موقت',
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
         'type' => 'user',
@@ -299,7 +299,7 @@ return [
         ]
     ],
     'addClientForTemporaryBusinessForUser' => [
-        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کلاینت برای کسب‌وکار موقت,',
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد کلاینت برای کسب‌وکار موقت',
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
         'type' => 'user',
@@ -330,7 +330,7 @@ return [
         ]
     ],
     'addClientForTemporaryBusiness' => [
-        'name' => 'قالب ارسال اعلان به کسب‌وکاروالد برای عملیات ایجاد کلاینت برای کسب‌وکار موقت,',
+        'name' => 'قالب ارسال اعلان به کسب‌وکار والد برای عملیات ایجاد کلاینت برای کسب‌وکار موقت',
         'ssoIdConfigurable' => true,
         'ssoIdRequired' => false,
         'type' => 'business',
@@ -358,6 +358,60 @@ return [
                 'key' => 'username',
                 'value' => 'نام کاربری'
             ]
+        ]
+    ],
+    'saleGroupReceptionAggregateForBusiness' => [
+        'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات صدور بلیت فروش گروهی',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => 'ارسال اعلان برای عملیات صدور بلیت فروش گروهی',
+        'defaultSmsMessage' => 'برای کسب‌وکار #businessName با شناسه کسب‌وکار #businessId در تاریخ #date ساعت #time بلیت فروش گروهی صادرشد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>برای کسب‌وکار #businessName با شناسه کسب‌وکار #businessId در تاریخ #date ساعت #time بلیت فروش گروهی صادر شد.</p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ صدور'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت صدور'
+            ],
+        ]
+    ],
+    'saleGroupReceptionAggregateForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربر برای صدور بلیت فروش گروهی',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ صدور'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت صدور'
+            ],
         ]
     ],
 ];
