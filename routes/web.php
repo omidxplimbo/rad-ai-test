@@ -14,11 +14,7 @@
 // selfDeclaration
 
 use Illuminate\Support\Facades\Artisan;
-use Morilog\Jalali\Jalalian;
 
-Route::get("/time-checker", function(){
-    dd(time(), Jalalian::now()->getTimestamp(), Jalalian:now()->timezone("Asia/Tehran")->getTimestamp());
-});
 
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('expire_tickets', function () {
