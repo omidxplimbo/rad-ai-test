@@ -741,6 +741,7 @@ return [
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
         'currencyCode' => 'کد ارز',
+        'silent' => 'سایلنت',
         'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
     ]
