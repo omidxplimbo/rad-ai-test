@@ -17,7 +17,6 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 
 
-
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('expire_tickets', function () {
         Artisan::call('expireTickets:start');
