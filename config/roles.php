@@ -1851,7 +1851,6 @@ return [
                 'product_unarchive_manage' => 'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
                 'product_manage_update' => 'ویرایش مدیریتی محصول',
                 'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
-                'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 'group_sales_cancel' => 'لغو کردن یک درخواست گروهی',
                 'group_sales_update' => 'ویرایش یک درخواست گروهی',
                 'product_manage_add_multi_invoice_percent' => 'افزودن درصد تسهیم محصول',
@@ -1869,8 +1868,9 @@ return [
                 'notification_template_lists' => 'لیست قالب‌های ارسال نوتیفیکیشن',
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
-                'product_update_unpublish'=>'ویرایش و عدم انتشار محصول',
-  //            'batch_publish' => 'انتشار دسته‌ای',
+                'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
+                'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
+                //            'batch_publish' => 'انتشار دسته‌ای'
 //               'batch_unpublish' => 'عدم انتشار دسته‌ای',
             ]
         ]
