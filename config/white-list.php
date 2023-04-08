@@ -36,4 +36,5 @@ return [
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@updateParent',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageLists',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageEdit',
 ];
