@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Artisan;
 
 
 Route::group(['prefix' => '/jobs/'], function () {
+    Route::get('close-invoices', function () {
+        Artisan::call('closeInvoices:start');
+    });
     Route::get('expire_tickets', function () {
         Artisan::call('expireTickets:start');
     });
