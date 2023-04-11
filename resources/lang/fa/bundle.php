@@ -20,5 +20,6 @@ return [
     'notEnableService' => ' سرویس های زیر فعال نمی‌باشند :services',
     'bundleAbility' => 'تگ bundle در شناسه موجودیت مورد نظر وجود ندارد',
     'bundleTypeInvalid' => ' فیلد نوع معتبر نمی باشد',
-    'invalidPrice' => ' فیلد قیمت معتبر نمی باشد'
+    'invalidPrice' => ' فیلد قیمت معتبر نمی باشد',
+    'invalidGetProvider' => "مقدار getProvider فقط می تواند true یا false باشد",
 ];
