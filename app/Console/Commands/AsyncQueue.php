@@ -52,7 +52,7 @@ class AsyncQueue extends Command
         if ($env == "sandbox") {
 
             $default = [
-                "uri" => "tcp://10.56.12.25:61613",
+                "uri" => "tcp://10.56.12.55:61613",
                 "user" => "root",
                 "password" => "royLhAvLRdG1lObqPcprODFwm",
                 "in" => "rad-in-cms-sandbox",
@@ -118,6 +118,7 @@ class AsyncQueue extends Command
                             }
                         }
                     }
+                    
                     if (!empty($content["headers"])) {
                         foreach ($content["headers"] as $h => $header) {
                             $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
@@ -125,16 +126,29 @@ class AsyncQueue extends Command
                             $request->headers->set($h, $header[0]);
                         }
                     }
+
                     $request->server->set('REQUEST_URI', $uri);
+
                     $response = $kernel->handle($request);
+
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
+                   
+                    \Log::info("_response_async_". $result);
+
                     try {
+                        
                         $stomp->begin();
+                        
                         $stomp->send($queue["out"], new Message($result));
+                        
                         $stomp->commit();
+
                     } catch (Exception $sendEx) {
+
                         dd($sendEx->getMessage());
+
                     }
+
                 }
             }
         }
