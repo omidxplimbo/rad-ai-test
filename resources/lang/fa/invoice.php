@@ -7,7 +7,7 @@ return [
     'billNumberNotPayed' => 'فقط امکان بستن فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
     'billNumberNotStartSans' => 'سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و بعد از زمان جاری است، در نتیجه امکان بستن فاکتور وجود ندارد.',
     'billNumberNotFound' => 'فاکتور با شماره قبض :input یافت نشد.',
-    'canCancelAfterError' => 'زمان مجاز جهت بستن از فاکتور پس از :time است.',
+    'canCancelAfterError' => 'بستن فاکتور در تاریخ :date بعد از ساعت :time مجاز است.',
     'parentNotValidForCancel' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان استرداد وجود ندارد.',
     'notAllInvoiceForParent'=>'هیچ کدام از فاکتورهای وارد شده برای والد نمی‌باشد.',
     'billNumberNotPayedCancel' => 'فقط امکان استرداد فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
