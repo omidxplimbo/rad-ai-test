@@ -5,7 +5,7 @@ return [
     'billNumberNotFoundTicket' => 'برای فاکتور با شماره قبض :input هیچ بلیتی یافت نشد.',
     'billNumberNotForSub' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان بستن فاکتور وجود ندارد.',
     'billNumberNotPayed' => 'فقط امکان بستن فاکتورهای پرداخت‌ شده وجود دارد. فاکتور با شماره قبض :input پرداخت نشده است.',
-    'billNumberNotStartSans' => 'زمان شروع سانس نمی‌تواند بعد از زمان جاری باشد. سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و بعد از زمان جاری است، در نتیجه امکان بستن فاکتور وجود ندارد.',
+    'billNumberNotStartSans' => 'سانس :serviceName در تاریخ :serviceDate ساعت :serviceTime و بعد از زمان جاری است، در نتیجه امکان بستن فاکتور وجود ندارد.',
     'billNumberNotFound' => 'فاکتور با شماره قبض :input یافت نشد.',
     'canCancelAfterError' => 'زمان مجاز جهت بستن از فاکتور پس از :time است.',
     'parentNotValidForCancel' => 'کسب‌وکار درخواست‌دهنده والد نیست، در نتیجه امکان استرداد وجود ندارد.',
