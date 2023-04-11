@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\invoice\Invoices;
 use Fanap\Platform\Fanapium;
 use Illuminate\Bus\Queueable;
 use Illuminate\Console\Command;
@@ -72,6 +73,13 @@ class CloseInvoices extends Command
 
             if (!empty($invoices->result)) {
                 foreach ($invoices->result as $invoice) {
+
+                    try {
+                        Invoices::_()->checkCloseInvoiceConditions($invoice);
+                    } catch (\Exception $exception) {
+                        continue;
+                    }
+
                     Fanapium::_()->closeInvoice([
                         'invoice_id' => $invoice->id,
                         '_token_' => $apiToken->api_token
