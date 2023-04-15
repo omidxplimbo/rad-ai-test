@@ -414,4 +414,208 @@ return [
             ],
         ]
     ],
-];
+    'saleGroupConfirmationRequestForBusiness' => [
+        'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات ایجاد درخواست فروش گروهی',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => 'ارسال اعلان برای عملیات ایجاد درخواست فروش گروهی',
+        'defaultSmsMessage' => ' درخواست فروش گروهی با نام #groupSaleName و شماره درخواست #entityId در تاریخ #date ساعت #time صادر شد. ( تاریخ درخواست مراجعه: #groupSaleDate )',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p> درخواست فروش گروهی با نام #groupSaleName و شماره درخواست #entityId در تاریخ #date ساعت #time صادر شد. ( تاریخ درخواست مراجعه: #groupSaleDate )</p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleName',
+                'value' => 'نام فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleDate',
+                'value' => 'تاریخ مراجعه فروش گروهی'
+            ],
+            [
+                'key' => 'agentName',
+                'value' => 'نام نماینده'
+            ],
+            [
+                'key' => 'agentMobile',
+                'value' => 'موبایل نماینده'
+            ],
+            [
+                'key' => 'panelDomain',
+                'value' => 'دامنه پنل کسب‌وکار سازمان'
+            ],
+            [
+                'key' => 'entityId',
+                'value' => 'شناسه درخواست فروش گروهی'
+            ]
+        ]
+    ],
+    'saleGroupUpdateConfirmationRequestForBusiness' => [
+        'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات ویراش درخواست فروش گروهی',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => 'ارسال اعلان برای عملیات ویرایش درخواست فروش گروهی',
+        'defaultSmsMessage' => 'درخواست ویرایش فروش گروهی با نام #groupSaleName و شماره درخواست #entityId در تاریخ #date ساعت #time صادر شد. ( تاریخ درخواست مراجعه: #groupSaleDate )',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>درخواست ویرایش فروش گروهی با نام #groupSaleName و شماره درخواست #entityId در تاریخ #date ساعت #time صادر شد. ( تاریخ درخواست مراجعه: #groupSaleDate )</p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleName',
+                'value' => 'نام فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleDate',
+                'value' => 'تاریخ مراجعه فروش گروهی'
+            ],
+            [
+                'key' => 'agentName',
+                'value' => 'نام نماینده'
+            ],
+            [
+                'key' => 'agentMobile',
+                'value' => 'موبایل نماینده'
+            ],
+            [
+                'key' => 'panelDomain',
+                'value' => 'دامنه پنل کسب‌وکار سازمان'
+            ],
+            [
+                'key' => 'entityId',
+                'value' => 'شناسه درخواست فروش گروهی'
+            ]
+        ]
+    ],
+    'saleGroupConfirmationResponseForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربر برای عملیات تایید درخواست فروش گروهی',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => 'ارسال اعلان برای عملیات تایید درخواست فروش گروهی',
+        'defaultSmsMessage' => 'کاربر گرامی, درخواست فروش گروهی به شماره #entityId با نام #groupSaleName برای کسب‌وکار #businessName جهت مراجعه در تاریخ #groupSaleDate تایید شد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>کاربر گرامی, درخواست فروش گروهی به شماره #entityId با نام #groupSaleName  برای کسب‌وکار #businessName جهت مراجعه در تاریخ #groupSaleDate تایید شد.</p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleName',
+                'value' => 'نام فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleDate',
+                'value' => 'تاریخ مراجعه فروش گروهی'
+            ],
+            [
+                'key' => 'agentName',
+                'value' => 'نام نماینده'
+            ],
+            [
+                'key' => 'agentMobile',
+                'value' => 'موبایل نماینده'
+            ],
+            [
+                'key' => 'websiteDomain',
+                'value' => 'وب‌سایت'
+            ],
+            [
+                'key' => 'entityId',
+                'value' => 'شناسه درخواست فروش گروهی'
+            ]
+        ]
+    ],
+    'saleGroupRejectedResponseForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربر برای عملیات رد درخواست فروش گروهی',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => 'ارسال اعلان برای عملیات رد درخواست فروش گروهی',
+        'defaultSmsMessage' => 'کاربر گرامی, درخواست فروش گروهی  به شماره #entityId با نام #groupSaleName  برای کسب‌وکار #businessName جهت مراجعه در تاریخ #groupSaleDate رد شد. برای مشاهده علت رد درخواست به سایت مراجعه نمایید. ',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>کاربر گرامی, درخواست فروش گروهی  به شماره #entityId با نام #groupSaleName  برای کسب‌وکار #businessName جهت مراجعه در تاریخ #groupSaleDate رد شد. برای مشاهده علت رد درخواست به سایت مراجعه نمایید. </p></div>',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleName',
+                'value' => 'نام فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleDate',
+                'value' => 'تاریخ مراجعه فروش گروهی'
+            ],
+            [
+                'key' => 'agentName',
+                'value' => 'نام نماینده'
+            ],
+            [
+                'key' => 'agentMobile',
+                'value' => 'موبایل نماینده'
+            ],
+            [
+                'key' => 'websiteDomain',
+                'value' => 'دامنه وب‌سایت کسب‌وکار سازمان'
+            ],
+            [
+                'key' => 'entityId',
+                'value' => 'شناسه درخواست فروش گروهی'
+            ]
+    ],
+]
+    ];
