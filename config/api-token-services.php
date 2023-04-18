@@ -225,6 +225,8 @@ return [
     'bundle_store',
     'bundle_update',
     'bundle_publish',
+    'bundle_add_publish',
+    'bundle_edit_publish',
     'bundle_unpublish',
     'sub_product_update',
     'sub_product_store',

@@ -1777,6 +1777,8 @@ return [
                 'bundle_store' => 'ذخیره تخفیف گروهی',
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
+                'bundle_add_publish' => 'ایجاد و انتشار تخفیف گروهی',
+                'bundle_edit_publish' => 'ویرایش و انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
                 'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
                 'bundle_list_enable' => 'لیست مدیریتی تخفیف گروهی کاربر نهایی',
@@ -1894,8 +1896,8 @@ return [
 
   //            'batch_publish' => 'انتشار دسته‌ای',
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
-                //            'batch_publish' => 'انتشار دسته‌ای'
-//               'batch_unpublish' => 'عدم انتشار دسته‌ای',
+                'notification_send_system' => 'ارسال نوتیفیکیشن خدماتی',
+                'notification_send_ads' => 'ارسال نوتیفیکیشن تبلیغاتی',
             ]
         ]
     ]
