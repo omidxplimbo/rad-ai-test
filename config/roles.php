@@ -1771,6 +1771,8 @@ return [
                 'bundle_store' => 'ذخیره تخفیف گروهی',
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
+                'bundle_add_publish' => 'ایجاد و انتشار تخفیف گروهی',
+                'bundle_edit_publish' => 'ویرایش و انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
                 'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
                 'bundle_list_enable' => 'لیست مدیریتی تخفیف گروهی کاربر نهایی',
