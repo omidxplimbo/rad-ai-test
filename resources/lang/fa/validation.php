@@ -482,7 +482,7 @@ return [
         'scope' => 'اسکوپ',
         'callbackUrl' => 'آدرس کال‌بک',
         'dealerVerified' => 'تایید یا عدم تایید دسترسی محصول',
-        'billNumbers' => 'شماره فاکتور',
+        'billNumbers' => 'شماره قبض',
         'prepayPercent' => 'درصد پیش‌پرداخت',
         'willCancelAfterTimeout' => 'مدت زمان برای لغو فاکتور',
         'willCancelAfterTimeoutStatus' => 'وضعیت زمان لغو فاکتور',
@@ -743,6 +743,7 @@ return [
         'silent' => 'بی صدا',
         'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
+        'invoiceIds' => 'شناسه فاکتور',
         'addDealers' => 'اضافه ‌کردن واسط',
         'content' => 'محتوا',
         'serviceName'=>'نام سرویس'
