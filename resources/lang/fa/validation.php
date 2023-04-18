@@ -724,8 +724,6 @@ return [
         'emailTitle' => 'عنوان ایمیل',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
-        'emailTitle'=>'عنوان ایمیل',
-        'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
         'excludeItems' => 'مقادیر حذفی از محصول',
         'excludeItems.*' => 'مقادیر حذفی از محصول',
         'entityIds.*' => 'مقادیر شناسه موجودیت',
@@ -741,9 +739,13 @@ return [
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
         'currencyCode' => 'کد ارز',
-        'silent' => 'سایلنت',
+        'responseDescription' => 'توضیحات',
+        'silent' => 'بی صدا',
         'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
         'invoiceIds' => 'شناسه فاکتور',
+        'addDealers' => 'اضافه ‌کردن واسط',
+        'content' => 'محتوا',
+        'serviceName'=>'نام سرویس'
     ]
 ];

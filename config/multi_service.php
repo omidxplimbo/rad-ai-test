@@ -11,5 +11,6 @@ return [
     'getBusiness' => '/nzh/getBusiness',
     'updateProduct'=>'/nzh/biz/updateProducts',
     'searchTimelineByMetadata'=>'/nzh/biz/searchTimelineByMetadata',
-    'getPostContent'=>'/nzh/postContent/'
+    'getPostContent'=>'/nzh/postContent/',
+    'loudProduct'=>'/nzh/biz/loadProduct/'
 ];

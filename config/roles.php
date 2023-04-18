@@ -1777,6 +1777,8 @@ return [
                 'bundle_store' => 'ذخیره تخفیف گروهی',
                 'bundle_update' => 'ویرایش تخفیف گروهی',
                 'bundle_publish' => 'انتشار تخفیف گروهی',
+                'bundle_add_publish' => 'ایجاد و انتشار تخفیف گروهی',
+                'bundle_edit_publish' => 'ویرایش و انتشار تخفیف گروهی',
                 'bundle_unpublish' => 'عدم انتشار تخفیف گروهی',
                 'bundle_edit_enable' => 'نمایش تخفیف گروهی کاربر نهایی',
                 'bundle_list_enable' => 'لیست مدیریتی تخفیف گروهی کاربر نهایی',
@@ -1862,7 +1864,6 @@ return [
                 'product_unarchive_manage' => 'بازیابی مدیریتی محصولات آرشیو شده توسط سازمان',
                 'product_manage_update' => 'ویرایش مدیریتی محصول',
                 'businesses_all_lists' => 'لیست تجمیعی خدمت‌دهنده‌ها و فروشنده‌ها',
-                'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 'group_sales_cancel' => 'لغو کردن یک درخواست گروهی',
                 'group_sales_update' => 'ویرایش یک درخواست گروهی',
                 'product_manage_add_multi_invoice_percent' => 'افزودن درصد تسهیم محصول',
@@ -1894,7 +1895,9 @@ return [
                 'drives_batch_cut' =>'جابه‌جایی دسته‌ای فایل یا پوشه',
 
   //            'batch_publish' => 'انتشار دسته‌ای',
-//               'batch_unpublish' => 'عدم انتشار دسته‌ای',
+                'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
+                'notification_send_system' => 'ارسال نوتیفیکیشن خدماتی',
+                'notification_send_ads' => 'ارسال نوتیفیکیشن تبلیغاتی',
             ]
         ]
     ]
