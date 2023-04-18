@@ -1872,8 +1872,8 @@ return [
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
-                //            'batch_publish' => 'انتشار دسته‌ای'
-//               'batch_unpublish' => 'عدم انتشار دسته‌ای',
+                'notification_send_system' => 'ارسال نوتیفیکیشن خدماتی',
+                'notification_send_ads' => 'ارسال نوتیفیکیشن تبلیغاتی',
             ]
         ]
     ]
