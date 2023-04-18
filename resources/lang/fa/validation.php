@@ -738,6 +738,8 @@ return [
         'currencyCode' => 'کد ارز',
         'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
-        'addDealers'=>'اضافه ‌کردن واسط',
+        'addDealers' => 'اضافه ‌کردن واسط',
+        'content' => 'محتوا',
+        'serviceName'=>'نام سرویس'
     ]
 ];
