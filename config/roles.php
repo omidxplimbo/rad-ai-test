@@ -803,7 +803,8 @@ return [
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
             'invoices_manage_cancel',
-            'temporary_business_manage_lists'
+            'temporary_business_manage_lists',
+            'temporary_business_manage_edit'
         ],
         'translate' => [
             'pages' => [
@@ -1872,8 +1873,8 @@ return [
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
-                'notification_send_system' => 'ارسال نوتیفیکیشن خدماتی',
-                'notification_send_ads' => 'ارسال نوتیفیکیشن تبلیغاتی',
+                'notification_send_system' => 'ارسال نوتیفیکیشن سیستمی',
+                'notification_send_ads' => 'ارسال نوتیفیکیشن خدماتی-تبلیغاتی',
             ]
         ]
     ]
