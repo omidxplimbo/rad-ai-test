@@ -808,7 +808,8 @@ return [
             'l5-swagger.default.docs',
             'l5-swagger.default.asset',
             'l5-swagger.default.oauth2_callback',
-            'ignition.updateConfig'
+            'ignition.updateConfig',
+            'temporary_business_manage_edit'
         ],
         'translate' => [
             'pages' => [
@@ -1896,8 +1897,8 @@ return [
 
   //            'batch_publish' => 'انتشار دسته‌ای',
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
-                'notification_send_system' => 'ارسال نوتیفیکیشن خدماتی',
-                'notification_send_ads' => 'ارسال نوتیفیکیشن تبلیغاتی',
+                'notification_send_system' => 'ارسال نوتیفیکیشن سیستمی',
+                'notification_send_ads' => 'ارسال نوتیفیکیشن خدماتی-تبلیغاتی',
             ]
         ]
     ]
