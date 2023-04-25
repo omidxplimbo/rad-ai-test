@@ -747,5 +747,8 @@ return [
         'addDealers' => 'اضافه ‌کردن واسط',
         'content' => 'محتوا',
         'serviceName'=>'نام سرویس',
+        'productGroupId'=>'شناسه گروه محصول',
+        'dealingBusinessId'=>'شناسه کسب و کار واسط',
+        'enableProduct'=>'فعال/غیرفعال بودن محصول',
     ]
 ];
