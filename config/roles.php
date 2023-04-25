@@ -93,6 +93,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'comment_enable_list',
             'content_store_enable',
             'content_enable_user_show',
             'content_by_content_unique_id_enable',
