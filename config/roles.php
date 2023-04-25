@@ -956,7 +956,7 @@ return [
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب‌وکار اعتبار دهنده',
                 'dealer_product_permission' => 'ایجاد یا حذف مجوز فروش محصول',
-                'dealer_product_permission_lists' => 'لیست محصولات مجوز فروش صادر شده',
+                'dealer_product_granted_lists' => 'لیست محصولات مجوز فروش صادر شده',
                 'dealer_product_lists' => 'لیست محصولات دارای مجوز فروش',
                 'dealer_verify_product_permission' => 'تایید مجوز فروش محصول توسط کسب و کار واسط',
                 'user_import' => 'افزودن کابر از پاد به سیستم',
