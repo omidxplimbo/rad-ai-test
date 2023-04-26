@@ -12,6 +12,7 @@ return [
     'notFoundDate' => 'بازه زمانی مجاز ایجاد محصول (تعریف روز-سانس) روی سرویس :serviceName تنظیم نشده است',
     'notFoundSans' => 'برای سرویس :serviceName ساختار سانس وجود ندارد',
     'notFoundThisSans' => 'ساعت سانس ارسالی در سرویس :serviceName یافت نشد، یا فعال نمیباشد',
+    'notFoundThisInputSans' => 'ساعت سانس ارسالی در سرویس :serviceName یافت نشد',
     'notFoundThisInputPrice' => 'شناسه یکتای قیمت در سرویس :serviceName یافت نشد',
     'notFoundSection' => 'برای سرویس :serviceName ساختار جایگاه وجود ندارد',
     'sectionCreatedBefore' => 'جایگاه :section با نام :sectionName برای ساعت سانس :startTime قبلا ایجاد نشده است. ',
