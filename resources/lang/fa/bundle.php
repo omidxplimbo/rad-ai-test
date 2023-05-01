@@ -22,4 +22,5 @@ return [
     'bundleTypeInvalid' => ' فیلد نوع معتبر نمی باشد',
     'invalidPrice' => ' فیلد قیمت معتبر نمی باشد',
     'invalidGetProvider' => "مقدار getProvider فقط می تواند true یا false باشد",
+    'quantityValidJustProduct' => "فیلد تعداد برای محصول می باشد!",
 ];
