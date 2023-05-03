@@ -752,5 +752,7 @@ return [
         'productGroupId'=>'شناسه گروه محصول',
         'dealingBusinessId'=>'شناسه کسب و کار واسط',
         'enableProduct'=>'فعال/غیرفعال بودن محصول',
+        'quantity'=>'تعداد',
+        'quantity.*'=>'تعداد',
     ]
 ];
