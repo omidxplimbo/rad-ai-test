@@ -16,7 +16,7 @@ return [
     'notFoundThisInputSans' => 'ساعت سانس ارسالی در سرویس :serviceName یافت نشد',
     'notFoundThisInputPrice' => 'شناسه یکتای قیمت در سرویس :serviceName یافت نشد',
     'notFoundSection' => 'برای سرویس :serviceName ساختار جایگاه وجود ندارد',
-    'sectionCreatedBefore' => 'جایگاه :section با نام :sectionName برای ساعت سانس :startTime قبلا ایجاد نشده است. ',
+    'sectionCreatedBefore' => 'جایگاه :section با نام :sectionName برای ساعت سانس :startTime قبلا ایجاد شده است. ',
     'priceCreatedBefore' => 'قیمت :priceUniqueId بانام :priceName برای ساعت سانس :startTime و جایگاه :sectionName قبلا ایجاد شده است.',
     'sectionNotCreatedBefore' => 'جایگاه :section با نام :sectionName برای ساعت سانس :startTime قبلا ایجاد نشده است. ',
     'priceNotCreatedBefore' => 'قیمت :priceUniqueId بانام :priceName برای ساعت سانس :startTime و جایگاه :sectionName قبلا ایجاد نشده است.',
