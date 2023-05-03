@@ -746,6 +746,8 @@ return [
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
         'addDealers' => 'اضافه ‌کردن واسط',
         'content' => 'محتوا',
-        'serviceName'=>'نام سرویس'
+        'serviceName'=>'نام سرویس',
+        'quantity'=>'تعداد',
+        'quantity.*'=>'تعداد',
     ]
 ];
