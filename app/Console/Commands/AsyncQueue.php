@@ -102,7 +102,9 @@ class AsyncQueue extends Command
 
                     $kernel = app()->make(Kernel::class);
 
-                    $request = request();
+                   // $request = request();
+
+		    $request = \Illuminate\Http\Request::capture();
 
                     $request->setMethod($content["method"]);
 
@@ -125,9 +127,23 @@ class AsyncQueue extends Command
                             $request->headers->set($h, $header[0]);
                         }
                     }
-                    $request->server->set('REQUEST_URI', $uri);
-                    $response = $kernel->handle($request);
-                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
+
+		    \Log::info($uri);
+		
+		    $request->server->set('REQUEST_URI', $uri);
+		    
+                   $response = $kernel->handle($request);
+		   
+		   $response->send();
+
+
+//		   $response = $kernel->terminate($request, $response);
+
+		   //  $response->send();
+
+//	\Log::info($response);
+			
+		    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                     try {
                         $stomp->begin();
                         $stomp->send($queue["out"], new Message($result));
