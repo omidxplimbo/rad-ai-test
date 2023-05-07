@@ -102,7 +102,9 @@ class AsyncQueue extends Command
 
                     $kernel = app()->make(Kernel::class);
 
-                    $request = request();
+                    // $request = request();
+
+                    $request = \Illuminate\Http\Request::capture();
 
                     $request->setMethod($content["method"]);
 
@@ -118,7 +120,7 @@ class AsyncQueue extends Command
                             }
                         }
                     }
-                    
+
                     if (!empty($content["headers"])) {
                         foreach ($content["headers"] as $h => $header) {
                             $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
@@ -127,20 +129,28 @@ class AsyncQueue extends Command
                         }
                     }
 
+                    \Log::info($uri);
+
                     $request->server->set('REQUEST_URI', $uri);
 
                     $response = $kernel->handle($request);
 
-                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => $response->status()])]), "trackerId" => $body->trackerId, "type" => 3]);
-                   
-                    \Log::info("_response_async_". $result);
+                    $response->send();
 
+
+                    //		   $response = $kernel->terminate($request, $response);
+
+                    //  $response->send();
+
+                    //	\Log::info($response);
+
+                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                     try {
-                        
+
                         $stomp->begin();
-                        
+
                         $stomp->send($queue["out"], new Message($result));
-                        
+
                         $stomp->commit();
 
                     } catch (Exception $sendEx) {
