@@ -23,4 +23,6 @@ return [
     'invalidPrice' => ' فیلد قیمت معتبر نمی باشد',
     'invalidGetProvider' => "مقدار getProvider فقط می تواند true یا false باشد",
     'quantityValidJustProduct' => "فیلد تعداد برای محصول می باشد!",
+    'productTagInvalid' => "تگ شناسه موجودیت :product از نوع محصول نمی باشد",
+    'serviceTagInvalid' => "تگ شناسه موجودیت :product از نوع سرویس نمی باشد",
 ];

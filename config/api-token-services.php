@@ -253,5 +253,14 @@ return [
     'voucher_parent_edit',
     'voucher_parent_active',
     'voucher_parent_deactive',
-
+    'bundle_list_enable',
+    'bundle_edit_enable',
+    'bundle_list',
+    'bundle_store',
+    'bundle_add_publish',
+    'bundle_update',
+    'bundle_edit_publish',
+    'bundle_edit',
+    'bundle_publish',
+    'bundle_unpublish'
 ];
