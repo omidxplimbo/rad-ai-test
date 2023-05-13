@@ -260,5 +260,8 @@ return [
     'bundle_edit_publish',
     'bundle_edit',
     'bundle_publish',
-    'bundle_unpublish'
+    'bundle_unpublish',
+    'notification_send_system',
+    'notification_send_ads',
+    'notification_send'
 ];
