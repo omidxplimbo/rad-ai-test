@@ -22,6 +22,8 @@ return [
     'priceNotCreatedBefore' => 'قیمت :priceUniqueId بانام :priceName برای ساعت سانس :startTime و جایگاه :sectionName قبلا ایجاد نشده است.',
     'priceIsNotEnable' => 'قیمت :priceName با شناسه یکتای :priceUniqueId برای ساعت سانس :startTime و جایگاه :sectionName فعال نیست.',
     'notFoundThisSection' => 'شناسه یکتای جایگاه در سرویس :serviceName یافت نشد',
+    'notActiveThisSection' => 'شناسه یکتای جایگاه در سرویس :serviceName فعال نیست',
+    'notActiveThisSectionForThisSans' => 'شناسه یکتای جایگاه :sectionName برای ساعت سانس :startTime فعال نیست',
     'justOneSection' => 'برای ایجاد محصول (تعریف روز-سانس)، فقط یک جایگاه میتواند تنظیم شده باشد.',
     'notSectionSize' => 'برای جایگاه های صندلی دار نمی توان از این  سرویس استفاده کرد',
     'notAllowedDate' => 'تاریخ ارسالی در بازه زمانی مجاز نمیباشد',
