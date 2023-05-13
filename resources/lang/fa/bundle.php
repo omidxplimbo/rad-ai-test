@@ -25,4 +25,6 @@ return [
     'quantityValidJustProduct' => "فیلد تعداد برای محصول می باشد!",
     'productTagInvalid' => "تگ شناسه موجودیت :product از نوع محصول نمی باشد",
     'serviceTagInvalid' => "تگ شناسه موجودیت :product از نوع سرویس نمی باشد",
+    'businessIdNotMatch' => "شناسه خدمت دهنده کاربر جاری با محصول مورد نظر یکسان نمی باشد",
+    'productPostInfoIsInvalid' => 'مقدار فیلد وضعیت نمایش جزییات محصول نامعتبر است',
 ];
