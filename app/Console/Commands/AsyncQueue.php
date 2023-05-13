@@ -52,7 +52,7 @@ class AsyncQueue extends Command
         if ($env == "sandbox") {
 
             $default = [
-                "uri" => "tcp://10.56.12.25:61613",
+                "uri" => "tcp://10.56.12.55:61613",
                 "user" => "root",
                 "password" => "royLhAvLRdG1lObqPcprODFwm",
                 "in" => "rad-in-cms-sandbox",
@@ -102,9 +102,9 @@ class AsyncQueue extends Command
 
                     $kernel = app()->make(Kernel::class);
 
-                   // $request = request();
+                    // $request = request();
 
-		    $request = \Illuminate\Http\Request::capture();
+                    $request = \Illuminate\Http\Request::capture();
 
                     $request->setMethod($content["method"]);
 
@@ -120,6 +120,7 @@ class AsyncQueue extends Command
                             }
                         }
                     }
+
                     if (!empty($content["headers"])) {
                         foreach ($content["headers"] as $h => $header) {
                             $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
@@ -128,29 +129,28 @@ class AsyncQueue extends Command
                         }
                     }
 
-		    \Log::info($uri);
-		
-		    $request->server->set('REQUEST_URI', $uri);
-		    
-                   $response = $kernel->handle($request);
-		   
-		   $response->send();
+                    $request->server->set('REQUEST_URI', $uri);
 
+                    $response = $kernel->handle($request);
 
-//		   $response = $kernel->terminate($request, $response);
+                    $response->send();
 
-		   //  $response->send();
-
-//	\Log::info($response);
-			
-		    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+                    
                     try {
+
                         $stomp->begin();
+
                         $stomp->send($queue["out"], new Message($result));
+
                         $stomp->commit();
+
                     } catch (Exception $sendEx) {
+
                         dd($sendEx->getMessage());
+
                     }
+
                 }
             }
         }
