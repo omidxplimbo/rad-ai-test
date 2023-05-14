@@ -255,12 +255,17 @@ return [
     'voucher_parent_deactive',
     'bundle_list_enable',
     'bundle_edit_enable',
+    'bundle_edit_manage',
     'bundle_list',
+    'bundle_list_manage',
     'bundle_store',
     'bundle_add_publish',
     'bundle_update',
     'bundle_edit_publish',
     'bundle_edit',
     'bundle_publish',
-    'bundle_unpublish'
+    'bundle_unpublish',
+    'notification_send_system',
+    'notification_send_ads',
+    'notification_send'
 ];

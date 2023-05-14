@@ -158,6 +158,7 @@ return [
         'order.*' => 'ترتیب',
         'availableCount' => 'موجودی',
         'discount' => 'درصد تخفیف',
+        'discount.*' => 'درصد تخفیف',
         'price' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
