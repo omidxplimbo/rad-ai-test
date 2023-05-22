@@ -20,5 +20,13 @@ return [
     'notEnableService' => ' سرویس های زیر فعال نمی‌باشند :services',
     'bundleAbility' => 'تگ bundle در شناسه موجودیت مورد نظر وجود ندارد',
     'bundleTypeInvalid' => ' فیلد نوع معتبر نمی باشد',
-    'invalidPrice' => ' فیلد قیمت معتبر نمی باشد'
+    'invalidPrice' => ' فیلد قیمت معتبر نمی باشد',
+    'invalidGetProvider' => "مقدار getProvider فقط می تواند true یا false باشد",
+    'quantityValidJustProduct' => "فیلد تعداد برای محصول می باشد!",
+    'productTagInvalid' => "تگ شناسه موجودیت :product از نوع محصول نمی باشد",
+    'serviceTagInvalid' => "تگ شناسه موجودیت :product از نوع سرویس نمی باشد",
+    'businessIdNotMatch' => "شناسه خدمت دهنده کاربر جاری با محصول مورد نظر یکسان نمی باشد",
+    'productPostInfoIsInvalid' => 'مقدار فیلد وضعیت نمایش جزییات محصول نامعتبر است',
+    'productBusinessIdNotMatchUserBusinessId' => 'شناسه خدمت دهنده کاربر با خدمت دهنده محصول :product مطابقت ندارد',
+    'bundleIsNotProvider' => 'َشناسه موجودیت مورد نظر از نوع خدمت دهنده نمی باشد',
 ];

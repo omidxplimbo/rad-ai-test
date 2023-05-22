@@ -158,6 +158,7 @@ return [
         'order.*' => 'ترتیب',
         'availableCount' => 'موجودی',
         'discount' => 'درصد تخفیف',
+        'discount.*' => 'درصد تخفیف',
         'price' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
@@ -727,6 +728,10 @@ return [
         'currencyCode' => 'کد ارز',
         'getBusinessOwner' => 'دریافت اطلاعات صاحب کسب‌وکار',
         'getBusiness' => 'دریافت جزئیات کسب‌وکار',
-        'addDealers'=>'اضافه ‌کردن واسط',
+        'addDealers' => 'اضافه ‌کردن واسط',
+        'content' => 'محتوا',
+        'serviceName'=>'نام سرویس',
+        'quantity'=>'تعداد',
+        'quantity.*'=>'تعداد',
     ]
 ];
