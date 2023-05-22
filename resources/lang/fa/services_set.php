@@ -31,5 +31,6 @@ return [
     'pageNotEnableWithUniqueId' => 'صفحه با شناسه یکتا :input فعال نمی‌باشد.',
     'isOnOffDatesList' => 'امکان فروش در روزهای تعطیل وجود ندارد',
     'isOnOffDatesCreate' => 'امکان ایجاد محصول در روزهای تعطیل وجود ندارد',
+    'notFoundSectionName' => 'جایگاه بانام :sectionName یافت نشد',
 
 ];
