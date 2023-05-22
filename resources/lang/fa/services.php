@@ -64,7 +64,7 @@ return [
     'justEnable' => 'ذخیره ساعت سانس‌ فقط برای سرویس‌های فعال امکان‌پذیر است. ',
     'tagTreeIdArray' => 'شناسه تگ درختی باید آٰرایه باشد',
     'serviceNotFound-1' => ' سرویس با شناسه :serviceId یافت نشد ',
-    'serviceUsedInBundle' => ' سرویس :serviceName با شناسه پست :postId نمی‌تواند آرشیو شود، زیرا در پکیج ویژه فروش محصولات/خدمات  :bundleName استفاده شده است ',
+    'serviceUsedInBundle' => ' سرویس :serviceName با شناسه پست :postId نمی‌تواند آرشیو شود، زیرا در پکیج ویژه فروش  :bundleName استفاده شده است ',
     'ignorePaginationSize' => ' در صورتی که فیلد ignorePagination (نادیده گرفتن صفحه‌بندی) برابر با true ارسال شود، فیلد آفست و سایز نباید مقداردهی شود. ',
     'sectionNotFound' => ' جایگاه یافت نشد ',
     'maxCapacityMustBeInteger' => ' حداکثر ظرفیت باید عدد صحیح باشد ',
