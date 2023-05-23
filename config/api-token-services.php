@@ -275,6 +275,8 @@ return [
     'bundle_edit_publish_manage',
     'bundle_publish_manage',
     'bundle_unpublish_manage',
+    'bundle_publish_provider',
+    'bundle_unpublish_provider',
     'notification_send_system',
     'notification_send_ads',
     'notification_send'
