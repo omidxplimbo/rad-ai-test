@@ -22,6 +22,8 @@ return [
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
     'invalidClient' => 'شناسه مشتری در سیستم تنظیم نشده است.',
-    'userStatusTypeNotValid'=>'وضعیت کاربر انتخاب شده معتبر نمی‌باشد.',
-    'businessClientIdRequired'=>'شناسه کسب‌وکار مشتری را وارد نمایید',
+    'userStatusTypeNotValid' => 'وضعیت کاربر انتخاب شده معتبر نمی‌باشد.',
+    'businessClientIdRequired' => 'شناسه کسب‌وکار مشتری را وارد نمایید',
+    'invalidClientWithInput' => 'شناسه مشتری :clientId در سیستم تنظیم نشده است.',
+    'notFoundClientSecret'=>'رمز مشتری برای شناسه مشتری :clientId در سیستم ثبت نشده است.'
 ];
