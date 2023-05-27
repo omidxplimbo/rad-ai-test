@@ -27,6 +27,7 @@ return [
     'serviceTagInvalid' => "تگ شناسه موجودیت :product از نوع سرویس نمی باشد",
     'businessIdNotMatch' => "شناسه خدمت دهنده کاربر جاری با محصول مورد نظر یکسان نمی باشد",
     'postDetailIsInvalid' => 'مقدار فیلد وضعیت نمایش جزییات محصول نامعتبر است',
+    'postInfoIsInvalid' => 'مقدار فیلد وضعیت نمایش جزییات محصول نامعتبر است',
     'productBusinessIdNotMatchUserBusinessId' => 'شناسه خدمت دهنده کاربر با خدمت دهنده محصول :product مطابقت ندارد',
     'bundleIsNotProvider' => 'َشناسه موجودیت مورد نظر از نوع خدمت دهنده نمی باشد',
 ];
