@@ -16,6 +16,10 @@
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 
+Route::get("/", function(){
+    return response([ "result" => "CoreCms Api Services" ]);
+});
+
 
 Route::group(['prefix' => '/jobs/'], function () {
     Route::get('close-invoices', function () {
