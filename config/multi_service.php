@@ -12,5 +12,6 @@ return [
     'updateProduct'=>'/nzh/biz/updateProducts',
     'searchTimelineByMetadata'=>'/nzh/biz/searchTimelineByMetadata',
     'getPostContent'=>'/nzh/postContent/',
-    'loudProduct'=>'/nzh/biz/loadProduct/'
+    'loudProduct'=>'/nzh/biz/loadProduct/',
+    'customPostListEnabled'=>'/nzh/biz/customPostList/'
 ];
