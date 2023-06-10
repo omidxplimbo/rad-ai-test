@@ -119,5 +119,5 @@ return [
     'fieldNotCommonMustValue' => 'فیلد :title با کد :code به دلیل غیرمشترک بودن باید الزاما مقدار داشته باشد.',
     'fieldMandatory' => 'مشخصه با کد :code یک مشخصه اجباری می‌باشد ولی مقداری برای آن مشخص نشده است.',
     'fieldLongTextMustBoolean' => 'فیلد نمایش متن‌های طولانی فقط می‌تواند true یا false وارد شود.',
-
+    'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
 ];
