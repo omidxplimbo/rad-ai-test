@@ -32,4 +32,5 @@ return [
     'postInfoIsInvalid' => 'مقدار فیلد وضعیت نمایش جزییات محصول نامعتبر است',
     'productBusinessIdNotMatchUserBusinessId' => 'شناسه خدمت دهنده کاربر با خدمت دهنده محصول :product مطابقت ندارد',
     'bundleIsNotProvider' => 'َشناسه موجودیت مورد نظر از نوع خدمت دهنده نمی باشد',
+    'bundleIsNotManage' => 'َشناسه موجودیت مورد نظر از نوع سازمان نمی باشد',
 ];
