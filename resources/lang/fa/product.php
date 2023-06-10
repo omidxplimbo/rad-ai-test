@@ -116,5 +116,5 @@ return [
     'JsonTypeValueIsIncorrect' => ' محتوای فیلد از نوع json باید از نوع json باشد. ',
     'tokenInvalid'=>'توکن معتبر نیست',
     'fieldCodeّFormatInvalid' => 'مقدار  فیلد :fieldCode نامعتبر است',
-
+    'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
 ];
