@@ -519,9 +519,13 @@ return [
         'discountAmount' => 'مقدار تخفیف',
         'score' => 'امتیاز',
         'serviceSetOffDates' => 'تاریخ‌های تعطیل سرویس ست',
+        'serviceSetOnDates' => 'تاریخ‌های غیرتعطیل سرویس ست',
         'serviceSetOffDates.*' => 'تاریخ‌های تعطیل سرویس ست',
+        'serviceSetOnDates.*' => 'تاریخ‌های غیرتعطیل سرویس ست',
         'serviceSetOffDays' => 'روزهای تعطیل سرویس ست',
+        'serviceSetOnDays' => 'روزهای غیرتعطیل سرویس ست',
         'serviceSetOffDays.*' => 'روزهای تعطیل سرویس ست',
+        'serviceSetOnDays.*' => 'روزهای غیرتعطیل سرویس ست',
         'serviceSetFromDate' => 'زمان مجاز سرویس ست از تاریخ',
         'serviceSetToDate' => 'زمان مجاز سرویس ست تا تاریخ',
         'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
@@ -767,5 +771,7 @@ return [
         'closeGapTime' => 'زمان مجاز بستن فاکتورهای دارای خدمت',
         'closeGapType' => 'نوع محاسبه زمان مجاز بستن فاکتورهای دارای خدمت',
         'closeGapState' => 'نحوه محاسبه زمان مجاز بستن فاکتورهای دارای خدمت',
+        'userDuration' => 'زمان پایان نمایشی',
+        'userDuration.*' => 'زمان پایان نمایشی',
     ]
 ];
