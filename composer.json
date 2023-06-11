@@ -12,6 +12,7 @@
         "ext-json": "*",
         "anetwork/validation": "^2.2",
         "core/system": "@dev",
+        "zircote/swagger-php": "3.3.7",
         "darkaonline/l5-swagger": "8.0.9",
         "fanap/platform": "@dev",
         "laravel/framework": "^9.0",
