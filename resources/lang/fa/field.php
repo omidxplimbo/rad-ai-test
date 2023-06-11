@@ -23,7 +23,7 @@ return [
     'homatRequired' => 'شناسه هومت را وارد نمایید',
     'homatArray' => 'شناسه هومت را به صورت آرایه وارد نمایید',
     'formatInvalid' => 'فرمت درخواست صحیح نمی باشد',
-    'contentTypeFieldNoDelete' => 'فیلد الزامی نوع محتوا قابلیت حذف ندارد.',
+    'contentTypeFieldNoDelete' => 'امکانن حذف فیلد اجباری وجود ندارد.',
     'fieldNoDelete' => "امکان حذف فیلد :title با کد :code وجود ندارد.",
     'createCustomFieldNotAllow' => " افزودن فیلد سفارشی با کد :code مجاز نیست",
     'updateCustomFieldNotAllow' => " ویرایش فیلد سفارشی با کد :code مجاز نیست",
@@ -58,5 +58,5 @@ return [
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
     'fieldCustomIsDuplicate' => 'امکان افزودن کد سفارشی :fieldCode برای فیلد قالب :fieldTitle با کد قالب :fieldTemplateCode را ندارید. این کد سفارشی قبلا برای فیلد قالب :fieldOldTitle با کد قالب :fieldOldTemplateCode استفاده شده است.',
-
+    'fieldCustomNotDefineForPodField' => 'امکان تعریف کد سفارشی :fieldCode برای فیلد پادی :fieldPod وجود ندارد',
 ];

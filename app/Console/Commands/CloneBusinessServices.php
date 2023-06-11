@@ -44,7 +44,12 @@ class CloneBusinessServices extends command
             }
 
             if (empty($result)) {
-                $service->error = true;
+//                $service->error = true;
+                if (isset($service->errorCount)){
+                    $service->errorCount = $service->errorCount + 1;
+                }else{
+                    $service->errorCount = 1;
+                }
                 $services[$serviceKey] =  $service;
             }
             if (!empty($result)) {
@@ -106,7 +111,17 @@ class CloneBusinessServices extends command
 
             if (!empty($endResult)) {
                 if ($endResult->hasError) {
-                    $service->error = true;
+//                    $service->error = true;
+                    if (isset($service->errorCount)){
+                        $service->errorCount = $service->errorCount + 1;
+                    }else{
+                        $service->errorCount = 1;
+                    }
+                    $getConfig = config('error_count');
+
+                    if ($service->errorCount > $getConfig['errorCount']){
+                        $service->error = true;
+                    }
                     $services[$serviceKey] =  $service;
                 } else {
                     unset($services[$serviceKey]);
@@ -145,7 +160,9 @@ class CloneBusinessServices extends command
         $data['metadata']->serviceUpdated = $data['metadata']->updated ?? [];
         $data['metadata']->servicePublished = $data['metadata']->published ?? [];
         $data['metadata']->serviceUnpublished = $data['metadata']->unpublished ?? [];
-        unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished);
+        $data['metadata']->serviceEnabled = $data['metadata']->enabled ?? [];
+        $data['metadata']->serviceDisabled = $data['metadata']->disabled ?? [];
+        unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished, $data['metadata']->enabled, $data['metadata']->disabled);
         if (!empty($data['metadata']->agentId)) {
             $agent = Fanapium::_()->listTimelineWithResult(['entityId' => $data['metadata']->agentId, '_token_' => $result->pivot_api_token]);
             $data['metadata']->agentName = '';

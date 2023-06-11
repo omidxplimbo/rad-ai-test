@@ -13,4 +13,6 @@ class Controller extends BaseController
      * @OA\Info(title="RAD API", version="0.1")
      */
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+
+
 }
