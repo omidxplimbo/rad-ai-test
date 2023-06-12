@@ -771,8 +771,14 @@ return [
         'closeGapTime' => 'زمان مجاز بستن فاکتورهای دارای خدمت',
         'closeGapType' => 'نوع محاسبه زمان مجاز بستن فاکتورهای دارای خدمت',
         'closeGapState' => 'نحوه محاسبه زمان مجاز بستن فاکتورهای دارای خدمت',
+<<<<<<< Updated upstream
         'showEnabledRelated' => 'نمایش محصولات و محتواهای مرتبط فعال'
         'userDuration' => 'زمان پایان نمایشی',
         'userDuration.*' => 'زمان پایان نمایشی',
+=======
+        'showEnabledRelated' => 'نمایش محصولات و محتواهای مرتبط فعال',
+        'ownerName' => 'نام صاحب کسب‌وکار',
+        'ownerUsername' => 'نام کاربری صاحب کسب‌وکار',
+>>>>>>> Stashed changes
     ]
 ];
