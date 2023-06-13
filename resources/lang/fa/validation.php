@@ -747,8 +747,11 @@ return [
         'invoiceIds' => 'شناسه فاکتور',
         'addDealers' => 'اضافه ‌کردن واسط',
         'content' => 'محتوا',
-        'serviceName'=>'نام سرویس',
-        'quantity'=>'تعداد',
-        'quantity.*'=>'تعداد',
+        'serviceName' => 'نام سرویس',
+        'quantity' => 'تعداد',
+        'quantity.*' => 'تعداد',
+        'groupBy' => 'گروه‌بندی بر اساس فیلدها',
+        'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
+        'dealerIds' => 'شناسه واسط‌ها',
     ]
 ];
