@@ -4,6 +4,7 @@ return [
     'tokenInvalid' => 'توکن معتبر نمیباشد ',
     'sellerNotSet' => 'کسب‌وکار ایجاد کننده روز-سانس سرویس به عنوان نماینده فروش (clientMappers) در سیستم تنظیم نشده است. ',
     'serviceNotFound-1' => ' سرویس با شناسه :serviceId یافت نشد ',
+    'notFoundSectionName' => ' جایگاه با نام :sectionName یافت نشد ',
     'justEnable' => 'ذخیره ساعت سانس‌ فقط برای سرویس‌های فعال امکان‌پذیر است. ',
     'notFoundPrices' => ' برای سرویس  :serviceName ساختار قیمت وجود ندارد',
     'notFoundPricesForSans' => ' برای ساعت سانس  :startTime قیمت فعال وجود ندارد',
@@ -33,5 +34,6 @@ return [
     'pageNotEnableWithUniqueId' => 'صفحه با شناسه یکتا :input فعال نمی‌باشد.',
     'isOnOffDatesList' => 'امکان فروش در روزهای تعطیل وجود ندارد',
     'isOnOffDatesCreate' => 'امکان ایجاد محصول در روزهای تعطیل وجود ندارد',
+    'notFoundSectionName' => 'جایگاه بانام :sectionName یافت نشد',
 
 ];

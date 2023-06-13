@@ -129,22 +129,14 @@ class AsyncQueue extends Command
                         }
                     }
 
-                    \Log::info($uri);
-
                     $request->server->set('REQUEST_URI', $uri);
 
                     $response = $kernel->handle($request);
 
                     $response->send();
 
-
-                    //		   $response = $kernel->terminate($request, $response);
-
-                    //  $response->send();
-
-                    //	\Log::info($response);
-
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+
                     try {
 
                         $stomp->begin();
