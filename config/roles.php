@@ -1778,7 +1778,7 @@ return [
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
-                'ai-service' => 'هوش‌مصنوعی',
+                'ai-service' => 'هوش مصنوعی',
                 'temporary_business_lists' => 'لیست کسب‌وکارهای موقت',
                 'temporary_business_store' => 'ذخیره کسب‌وکار موقت',
                 'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
@@ -1930,6 +1930,10 @@ return [
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
                 'notification_send_system' => 'ارسال نوتیفیکیشن سیستمی',
                 'notification_send_ads' => 'ارسال نوتیفیکیشن خدماتی-تبلیغاتی',
+                'ai_timeline_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای محصول و محتوا',
+                'ai_timeline_group_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای محصول و محتوا با گروه‌بندی',
+                'ai_timeline_group_custom_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای سفارشی محصول و محتوا با گروه‌بندی',
+                'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
             ]
         ]
     ]
