@@ -1867,6 +1867,8 @@ return [
                 'businesses_agent_edit' => 'دریافت نماینده فروشنده',
                 'businesses_agent_delete' => 'حذف نماینده فروشنده',
                 'businesses_agent_update' => 'ویرایش نماینده فروشنده',
+                'businesses_agent_enable' => 'فعال کردن نماینده فروشنده',
+                'businesses_agent_disable' => 'غیرفعال کردن نماینده فروشنده',
                 'businesses_agent_seller_lists' => 'لیست نمایندگی فروش برای کاربر نماینده فروش',
                 'clients' => 'پذیرنده‌ها',
                 'client_store' => 'ذخیره پذیرنده',
