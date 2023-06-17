@@ -51,13 +51,6 @@ class PodAuthProvider
                 $config = unserialize($redis->get('db_pivot_' . $clientId));
             }
 
-            if(!empty($clientId)){
-                if(file_exists("config/templates/".$clientId.".php")){
-                    include base_path("config/templates/".$clientId.".php");
-                }
-            }
-
-
             if (!empty($config)) {
 
                 config(['oauth' => $config]);
