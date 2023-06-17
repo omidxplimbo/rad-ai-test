@@ -1,5 +1,5 @@
 <?php
-return [];
+
 // $clientId = 'default';
 
 // ini_set('error_reporting', ~E_NOTICE);
