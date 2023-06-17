@@ -17,6 +17,6 @@ class Controller extends BaseController
 
     public function __construct()
     {
-        PodAuthProvider::__()->auth();
+        // PodAuthProvider::__()->auth();
     }
 }

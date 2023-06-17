@@ -23,6 +23,7 @@ class PodAuthProvider
     {
 
         $server = request()->server();
+
         $query = request()->all();
 
         $clientId = 'default';
@@ -34,7 +35,6 @@ class PodAuthProvider
         if (!empty($query['client'])) {
             $clientId = $query['client'];
         }
-
 
         if (isset($clientId)) {
 
@@ -50,6 +50,7 @@ class PodAuthProvider
             if ($redis->exists('db_pivot_' . $clientId)) {
                 $config = unserialize($redis->get('db_pivot_' . $clientId));
             }
+
 
             if (!empty($config)) {
 
