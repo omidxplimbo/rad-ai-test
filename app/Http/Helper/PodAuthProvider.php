@@ -52,7 +52,9 @@ class PodAuthProvider
             }
 
             if(!empty($clientId)){
-                include base_path("config/templates/".$clientId.".php");
+                if(file_exists("config/templates/".$clientId.".php")){
+                    include base_path("config/templates/".$clientId.".php");
+                }
             }
 
 
