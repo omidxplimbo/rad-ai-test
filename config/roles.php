@@ -1766,7 +1766,7 @@ return [
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
-                'ai-service' => 'هوش‌مصنوعی',
+                'ai-service' => 'هوش مصنوعی',
                 'temporary_business_lists' => 'لیست کسب‌وکارهای موقت',
                 'temporary_business_store' => 'ذخیره کسب‌وکار موقت',
                 'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
@@ -1785,12 +1785,6 @@ return [
                 'bundle_update' => 'ویرایش پکیج ویژه فروش',
                 'bundle_update_manage' => 'ویرایش تکی پکیج ویژه فروش سازمان',
                 'bundle_update_provider' => 'ویرایش تکی پکیج ویژه فروش خدمت‌دهنده',
-//                'bundle_edit_enable' => 'نمایش پکیج ویژه فروش کاربر نهایی',
-//                'bundle_list_enable' => 'لیست مدیریتی پکیج ویژه فروش کاربر نهایی',
-//                'bundle_list_manage_enable' => 'لیست مدیریتی پکیج ویژه فروش منتشر شده سازمان',
-//                'bundle_edit_enable_manage' => 'دریافت تکی پکیج ویژه فروش منتشر شده سازمان',
-//                'bundle_list_provider_enable' => 'لیست پکیج ویژه فروش منتشر شده خدمت‌دهنده',
-//                'bundle_edit_provider_enable' => 'دریافت تکی پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'bundle_edit_provider' => 'دریافت تکی پکیج ویژه فروش خدمت‌دهنده',
                 'bundle_list_manage_provider' => 'لیست مدیریتی پکیج ویژه فروش خدمت‌دهنده',
                 'bundle_edit_manage_provider' => 'دریافت تکی مدیریتی پکیج ویژه فروش خدمت‌دهنده',
@@ -1918,6 +1912,10 @@ return [
                 'temporary_business_manage_edit' => 'نمایش مدیریتی فرم ویرایش کسب‌وکار موقت',
                 'notification_send_system' => 'ارسال نوتیفیکیشن سیستمی',
                 'notification_send_ads' => 'ارسال نوتیفیکیشن خدماتی-تبلیغاتی',
+                'ai_timeline_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای محصول و محتوا',
+                'ai_timeline_group_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای محصول و محتوا با گروه‌بندی',
+                'ai_timeline_group_custom_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای سفارشی محصول و محتوا با گروه‌بندی',
+                'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
             ]
         ]
     ]
