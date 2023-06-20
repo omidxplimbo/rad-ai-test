@@ -465,6 +465,7 @@ return [
         'height' => 'عرض صندلی‌های جایگاه',
         'rtl' => 'جهت چینش صندلی‌ها',
         'seats' => 'صندلی‌ها',
+        'sectionUniqueId' => 'شناسه یکتای جایگاه',
         'priceUniqueIds' => 'شناسه یکتای قیمت',
         'priceUniqueId' => 'شناسه یکتای قیمت',
         'priceUniqueId.*' => 'شناسه یکتای قیمت',
@@ -657,6 +658,7 @@ return [
         'product_id.*' => 'شناسه محصول',
         'start_time' => 'زمان شروع',
         'start_time.*' => 'زمان شروع',
+        'max_capacity' => 'حداکثر ظرفیت',
         'min_capacity' => 'حداقل ظرفیت',
         'min_capacity.*' => 'حداقل ظرفیت',
         'min_age' => 'حداقل سن',
@@ -753,5 +755,8 @@ return [
         'groupBy' => 'گروه‌بندی بر اساس فیلدها',
         'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
         'dealerIds' => 'شناسه واسط‌ها',
+        'productGroupId'=>'شناسه گروه محصول',
+        'dealingBusinessId'=>'شناسه کسب و کار واسط',
+        'enableProduct'=>'فعال/غیرفعال بودن محصول',
     ]
 ];

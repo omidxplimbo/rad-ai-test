@@ -136,7 +136,7 @@ class AsyncQueue extends Command
                     $response->send();
 
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
-                    
+
                     try {
 
                         $stomp->begin();
