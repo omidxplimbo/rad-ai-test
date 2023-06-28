@@ -120,6 +120,6 @@ return [
     'fieldMandatory' => 'مشخصه با کد :code یک مشخصه اجباری می‌باشد ولی مقداری برای آن مشخص نشده است.',
     'fieldLongTextMustBoolean' => 'فیلد نمایش متن‌های طولانی فقط می‌تواند true یا false وارد شود.',
     'timestampValidate' => 'فیلد :input باید عددی و حداکثر 13 رقم باشد',
-
     'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
+    'valueMustNotEmpty' => 'در صورت ارسال کد فیلد، مقدار آن نیز باید وارد شود و نمی‌تواند خالی ارسال گردد.',
 ];
