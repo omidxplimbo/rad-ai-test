@@ -59,4 +59,6 @@ return [
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
     'fieldCustomIsDuplicate' => 'امکان افزودن کد سفارشی :fieldCode برای فیلد قالب :fieldTitle با کد قالب :fieldTemplateCode را ندارید. این کد سفارشی قبلا برای فیلد قالب :fieldOldTitle با کد قالب :fieldOldTemplateCode استفاده شده است.',
     'fieldCustomNotDefineForPodField' => 'امکان تعریف کد سفارشی :fieldCode برای فیلد پادی :fieldPod وجود ندارد',
+    'iconTypeInvalid' => 'مقدار فیلد نوع آیکون فقط میتواند image یا className باشد',
+
 ];
