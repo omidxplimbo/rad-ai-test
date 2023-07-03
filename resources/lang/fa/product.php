@@ -122,4 +122,5 @@ return [
     'timestampValidate' => 'فیلد :input باید عددی و حداکثر 13 رقم باشد',
     'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
     'valueMustNotEmpty' => 'در صورت ارسال کد فیلد، مقدار آن نیز باید وارد شود و نمی‌تواند خالی ارسال گردد.',
+    'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
 ];
