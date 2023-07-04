@@ -3,6 +3,8 @@
 return [
     'tagTreesFieldMostBeArray' => "نام تگ های درختی باید به صورت آرایه باشد",
     'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
+    'isNotBundle' => 'شناسه موجودیت :entityId از نوع پکیج نمی‌باشد.',
+    'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
     'filterNotValidate' => 'فیلتر :input معتبر نمی‌باشد.',
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
