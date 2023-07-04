@@ -778,5 +778,9 @@ return [
         'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
         'dealerIds' => 'شناسه واسط‌ها',
         'includeDisabledRelated' => 'نمایش محصولات و محتواهای غیرفعال ',
+        'allowedStatuses' => 'وضعیت های مجاز',
+        'allowedStatuses.*' => 'وضعیت های مجاز',
+        'notAllowedStatuses' => 'وضعیت های غیرمجاز',
+        'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
     ]
 ];
