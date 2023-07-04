@@ -754,5 +754,7 @@ return [
         'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
         'dealerIds' => 'شناسه واسط‌ها',
         'sectionUniqueId' => 'شناسه یکتای جایگاه',
+        'paymentType.*' => 'نوع پرداخت',
+        'includeProductTypeInfo' => 'شامل اطلاعات نوع محصول',
     ]
 ];
