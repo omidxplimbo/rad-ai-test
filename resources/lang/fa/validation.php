@@ -778,5 +778,7 @@ return [
         'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
         'dealerIds' => 'شناسه واسط‌ها',
         'includeDisabledRelated' => 'نمایش محصولات و محتواهای غیرفعال ',
+        'paymentType.*' => 'نوع پرداخت',
+        'includeProductTypeInfo' => 'شامل اطلاعات نوع محصول',
     ]
 ];
