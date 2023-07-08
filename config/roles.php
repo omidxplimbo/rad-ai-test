@@ -1558,6 +1558,7 @@ return [
 
                 'order_status_lists' => 'لیست وضعیت‌های فاکتور ',
                 'order_status_store' => 'ذخیره وضعیت‌های فاکتور ',
+                'order_status_update' => 'ویرایش وضعیت‌های فاکتور ',
                 'sub_business_cms_installation' => 'تنظیم کسب وکار سازمان توسط والد همراه با ایجاد نقش و دسترسی کاربر',
                 'sub_business_upload_file_lists' => 'لیست لوگو و عکس پس‌زمینه برای تنظیمات پنل کسب‌وکار',
                 'sub_business_upload_file' => 'آپلود لوگو و عکس پس‌زمینه برای تنظیمات پنل کسب‌وکار',
@@ -1867,6 +1868,8 @@ return [
                 'businesses_agent_edit' => 'دریافت نماینده فروشنده',
                 'businesses_agent_delete' => 'حذف نماینده فروشنده',
                 'businesses_agent_update' => 'ویرایش نماینده فروشنده',
+                'businesses_agent_enable' => 'فعال کردن نماینده فروشنده',
+                'businesses_agent_disable' => 'غیرفعال کردن نماینده فروشنده',
                 'businesses_agent_seller_lists' => 'لیست نمایندگی فروش برای کاربر نماینده فروش',
                 'clients' => 'پذیرنده‌ها',
                 'client_store' => 'ذخیره پذیرنده',
