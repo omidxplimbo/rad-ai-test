@@ -758,5 +758,7 @@ return [
         'productGroupId'=>'شناسه گروه محصول',
         'dealingBusinessId'=>'شناسه کسب و کار واسط',
         'enableProduct'=>'فعال/غیرفعال بودن محصول',
+        'paymentType.*' => 'نوع پرداخت',
+        'includeProductTypeInfo' => 'شامل اطلاعات نوع محصول',
     ]
 ];
