@@ -3,6 +3,8 @@
 return [
     'tagTreesFieldMostBeArray' => "نام تگ های درختی باید به صورت آرایه باشد",
     'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
+    'isNotBundle' => 'شناسه موجودیت :entityId از نوع پکیج نمی‌باشد.',
+    'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
     'filterNotValidate' => 'فیلتر :input معتبر نمی‌باشد.',
     'operationHasIs' => 'عبارت شرطی مجاز(is, has, startWith, endWith,lt,lte,gt,gte,exist,notExist)',
     'operationHasIs2' => 'عبارت شرطی مجاز(is, has, startWith, endWith,exist,notExist)',
@@ -31,4 +33,8 @@ return [
     'productBusinessIdNotMatchUserBusinessId' => 'شناسه خدمت دهنده کاربر با خدمت دهنده محصول :product مطابقت ندارد',
     'bundleIsNotProvider' => 'َشناسه موجودیت مورد نظر از نوع خدمت دهنده نمی باشد',
     'bundleIsNotManage' => 'َشناسه موجودیت مورد نظر از نوع سازمان نمی باشد',
+    'entityIdNotEnable' => 'َشناسه موجودیت :entityId فعال(منتشر شده) نمی باشد',
+    'serviceIdsMustArray' => 'فیلتر شناسه سرویس باید به صورت آرایه باشد',
+    'productIdsMustArray' => 'فیلتر شناسه محصول باید به صورت آرایه باشد',
+    'entityIdsMustArray' => 'فیلتر شناسه موجودیت باید به صورت آرایه باشد',
 ];

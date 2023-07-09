@@ -779,5 +779,12 @@ return [
         'groupBy' => 'گروه‌بندی بر اساس فیلدها',
         'sortBy' => 'مرتب‌سازی بر اساس فیلدها',
         'dealerIds' => 'شناسه واسط‌ها',
+        'includeDisabledRelated' => 'نمایش محصولات و محتواهای غیرفعال ',
+        'paymentType.*' => 'نوع پرداخت',
+        'includeProductTypeInfo' => 'شامل اطلاعات نوع محصول',
+        'allowedStatuses' => 'وضعیت های مجاز',
+        'allowedStatuses.*' => 'وضعیت های مجاز',
+        'notAllowedStatuses' => 'وضعیت های غیرمجاز',
+        'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
     ]
 ];

@@ -88,6 +88,9 @@ return [
     'uniqueIdIsDuplicate' => ' فیلد شناسه یکتا :uniqueId نمیتواند تکراری باشد ',
     'uniqueIdIsDuplicate-1' => ' فیلد شناسه یکتانمیتواند تکراری باشد ',
     'uniqueIdMustBeUnique' => ' فیلد شناسه یکتا :uniqueId ازقبل وجود دارد و باید منحصر به فرد باشد ',
+    'usedServicesInBundle' => 'سرویس با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
+    'notAllowedDoublicatedDateParams' => 'تاریخ :date نمی‌تواند هم‌زمان به عنوان تاریخ تعطیل و غیرتعطیل تعریف شود.',
+    'notAllowedDoublicatedDayParams' => 'روز :day نمی‌تواند هم‌زمان به عنوان روز تعطیل و غیرتعطیل تعریف شود',
 
 
 
