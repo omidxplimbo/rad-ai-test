@@ -79,7 +79,7 @@ class UpdateConfirmationRequest extends Command
 
                 // create response
                 foreach ($response as $key => $value) {
-                    if ($value->hasError != true && !empty($value->result)) {
+                    if (!$value->hasError && !empty($value->result)) {
                         $podResponse[$key] = [
                             'confirmation_request_id' => $value->result[0]->id,
                             'confirmation_request' => $status[$value->result[0]->status],
@@ -93,27 +93,41 @@ class UpdateConfirmationRequest extends Command
 
                 // update database
                 foreach ($podResponse as $key => $value) {
-                    $data = TemporaryBusinesses::where('id', $key)
-                        ->where('confirmation_request_id', $value['confirmation_request_id'])
-                        ->where('confirmation_request', '!=', $value['confirmation_request'])
-                        ->first();
+                    $updateFlag = false;
+                    $notifFlag = false;
+                    $data = TemporaryBusinesses::find($key);
+
+                    if ($data->confirmation_request_id != $value['confirmation_request_id']) {
+                        $data->confirmation_request_id = $value['confirmation_request_id'];
+                        $updateFlag = true;
+                    }
+                    if ($data->confirmation_request != $value['confirmation_request']) {
+                        $data->confirmation_request = $value['confirmation_request'];
+                        $updateFlag = true;
+                        if ($value['confirmation_request'] == 'confirmed' || $value['confirmation_request'] == 'rejected') {
+                            $notifFlag = true;
+                        }
+
+                    }
 
                     if (!empty($data)) {
-                        $promisesBusinessData[$data->id] = Fanapium::_()->getBusinessData($data->creator_business_id, true);
-                        $data->confirmation_request_id = $value['confirmation_request_id'];
-                        $data->confirmation_request = $value['confirmation_request'];
-                        $notificationArray[$data->id] = [
-                            'tempId' => $data->id,
-                            'type' => $value['confirmation_request'],
-                            'parentApiToken' => $data->api_token,
-                            'tempBusinessId' => $data->business_id,
-                            'creator_business_sso_id' => $data->creator_business_sso_id,
-                            'creator_user_sso_id' => $data->creator_user_sso_id,
-                            'businessName' => $data->name,
-                            'confirmerDescription' => $value['confirmerDescription'] ?? "",
-                        ];
+                        if ($notifFlag) {
+                            $promisesBusinessData[$data->id] = Fanapium::_()->getBusinessData($data->creator_business_id, true);
+                            $notificationArray[$data->id] = [
+                                'tempId' => $data->id,
+                                'type' => $value['confirmation_request'],
+                                'parentApiToken' => $data->api_token,
+                                'tempBusinessId' => $data->business_id,
+                                'creator_business_sso_id' => $data->creator_business_sso_id,
+                                'creator_user_sso_id' => $data->creator_user_sso_id,
+                                'businessName' => $data->name,
+                                'confirmerDescription' => $value['confirmerDescription'] ?? "",
+                            ];
+                        }
+                        if ($updateFlag) {
+                            $data->save();
+                        }
 
-                        $data->save();
 
                     }
                 }
@@ -124,7 +138,7 @@ class UpdateConfirmationRequest extends Command
                 if (!empty($promisesBusinessData)) {
                     $getBusinessesData = Fanapium::_()->guzzleRequestsAsync($promisesBusinessData);
                     foreach ($getBusinessesData as $key => $value) {
-                        if ($value->hasError != true && !empty($value->result)) {
+                        if (!$value->hasError && !empty($value->result)) {
                             if (!empty($notificationArray[$key])) {
                                 if (!empty($value->result->owner->ssoId)) {
                                     $notificationArray[$key]['businessOwner'] = $value->result->owner->ssoId;
@@ -218,8 +232,6 @@ class UpdateConfirmationRequest extends Command
     private function getTemporaryTable()
     {
         return TemporaryBusinesses::where('registered', 0)
-            ->where('confirmation_request_id', '!=', null)
-            ->where('confirmation_request', '=', 'pending')
             ->get(['id', 'api_token', 'confirmation_request', 'confirmation_request_id'])->toarray();
     }
 
