@@ -45,4 +45,7 @@ return [
     'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
     'igVersion' => 'نسخه ig حتما باید بالاتر باشد',
+    'uniqueIdTagInvalid' => 'شناسه یکتا :uniqueId باید از نوع محتوا یا محصول باشد',
+    'uniqueIdNotFound' => 'شناسه یکتا :uniqueId یافت نشد',
+    'downloadError' => 'مشکلی در دانلود فایل پیش آمده است!',
 ];

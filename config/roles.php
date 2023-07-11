@@ -1348,7 +1348,7 @@ return [
                 'contenttypes_edit' => 'دریافت یک نوع محتوا',
                 'contenttypes_edit_enable' => 'دریافت تکی نوع محتوای کاربر نهایی',
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
-
+                'contenttypes_export_excel' => 'دریافت خروجی اکسل از نوع محتوا',
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
                 'fields_custom_delete' => 'حذف فیلد سفارشی',
                 'fields_custom_update' => 'ویرایش گروهی فیلد‌های سفارشی',

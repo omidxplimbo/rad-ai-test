@@ -12,18 +12,19 @@
         "ext-json": "*",
         "anetwork/validation": "^2.2",
         "core/system": "@dev",
-        "zircote/swagger-php": "3.3.7",
         "darkaonline/l5-swagger": "8.0.9",
+        "enqueue/stomp": "^0.10.16",
         "fanap/platform": "@dev",
         "laravel/framework": "^9.0",
         "laravel/helpers": "^1.5",
         "laravel/legacy-factories": "^1.3.0",
         "laravel/tinker": "^2.0",
         "leocavalcante/siler": "^1.6",
+        "maatwebsite/excel": "^3.1",
         "phpseclib/phpseclib": "^2.0",
         "spatie/laravel-ignition": "^1.6.1",
         "stomp-php/stomp-php": "^5.0",
-        "enqueue/stomp": "^0.10.16"
+        "zircote/swagger-php": "3.3.7"
     },
     "require-dev": {
         "fzaninotto/faker": "^1.9.1",
@@ -80,7 +81,7 @@
         },
         {
             "type": "path",
-            "url": "./spod_fanapium",
+            "url": "../spod_fanapium",
             "options": {
                 "symlink": true
             }

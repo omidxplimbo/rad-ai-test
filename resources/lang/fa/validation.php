@@ -786,5 +786,6 @@ return [
         'allowedStatuses.*' => 'وضعیت های مجاز',
         'notAllowedStatuses' => 'وضعیت های غیرمجاز',
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
+        'uniqueIds' => 'شناسه یکتا',
     ]
 ];
