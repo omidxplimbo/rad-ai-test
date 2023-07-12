@@ -124,6 +124,7 @@ return [
     'contenttypes_edit_enable',
     'contenttypes_related',
     'contenttypes_fields',
+    'contenttypes_export_excel',
     'fields_get_attribute_template_info',
     'fields_custom_delete',
     'fields_custom_update',
