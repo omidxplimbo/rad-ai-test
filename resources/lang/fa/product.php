@@ -118,4 +118,7 @@ return [
     'fieldCodeّFormatInvalid' => 'مقدار  فیلد :fieldCode نامعتبر است',
     'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
+    'inputMustArray' => 'فیلد :input باید به شکل آرایه وارد شود.',
+    'inputMustInteger' => ':input باید به شکل عددی وارد شود.',
+    'oneFieldRequired' => 'وارد کردن حداقل یک مقدار برای فیلد شناسه محصول الزامی است.',
 ];
