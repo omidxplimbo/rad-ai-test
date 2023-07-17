@@ -77,9 +77,11 @@ return [
     'countNotSame-5' => ' تعداد پارامترهای نام و تصویر همخوانی ندارد. ',
     'countNotSame-6' => ' تعداد پارامترهای نام و شناسه یکتا همخوانی ندارد. ',
     'countNotSame-7' => ' تعداد پارامترهای وضعیت انتشار و نام جایگاه همخوانی ندارد. ',
+    'countNotSame-8' => ' تعداد پارامتر های زمان شروع و زمان پایان نمایشی همخوانی ندارد. ',
     'notAllowedToUpdate' => ' امکان ویرایش شناسه یکتای جایگاه :sectionName وجود ندارد، زیرا جایگاه از نوع صندلی‌دار است ',
     'notAllowedToUpdateForProduct' => ' امکان ویرایش شناسه یکتای جایگاه :sectionName وجود ندارد، زیرا برای جایگاه موردنظر محصول ثبت شده است. ',
     'notAllowedToUpdatePriceForProduct' => ' امکان ویرایش شناسه یکتای قیمت :priceName وجود ندارد، زیرا برای قیمت موردنظر محصول ثبت شده است. ',
+    'notAllowedToDeletePriceForProduct' => ' امکان حذف قیمت :priceName وجود ندارد، زیرا برای قیمت موردنظر محصول ثبت شده است. ',
     'sectionsNotFound' => ' جایگاهی برای سرویس :serviceId یافت نشد ',
     'nameMustBeUnique' => 'نام جایگاه باید منحصر به فرد باشد. جایگاه بانام :name قبلا ایجاد شده است. ',
     'nameIsDuplicate' => ' فیلد نام :name نمیتواند تکراری باشد ',
@@ -87,6 +89,8 @@ return [
     'uniqueIdIsDuplicate-1' => ' فیلد شناسه یکتانمیتواند تکراری باشد ',
     'uniqueIdMustBeUnique' => ' فیلد شناسه یکتا :uniqueId ازقبل وجود دارد و باید منحصر به فرد باشد ',
     'usedServicesInBundle' => 'سرویس با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
+    'notAllowedDoublicatedDateParams' => 'تاریخ :date نمی‌تواند هم‌زمان به عنوان تاریخ تعطیل و غیرتعطیل تعریف شود.',
+    'notAllowedDoublicatedDayParams' => 'روز :day نمی‌تواند هم‌زمان به عنوان روز تعطیل و غیرتعطیل تعریف شود',
 
 
 
