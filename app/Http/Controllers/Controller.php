@@ -7,8 +7,6 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 
-use App\Http\Helper\PodAuthProvider;
-
 class Controller extends BaseController
 {
     /**
@@ -17,9 +15,4 @@ class Controller extends BaseController
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
 
-
-    public function __construct()
-    {
-        PodAuthProvider::__()->auth();
-    }
 }
