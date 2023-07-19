@@ -325,6 +325,7 @@ return [
         'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
         'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید',
         'invoiceTypeUniqueId' => 'شناسه یکتای نوع فاکتور',
+        'providerInvoiceTypeUniqueId' => 'نوع فاکتور فروش حضوری خدمت دهنده',
         'startHour' => 'زمان شروع شیفت کاری',
         'durationEndWork' => 'مدت شیفت کاری (دقیقه)',
         'limitTicketsIssued' => 'حداکثر تعداد صدور بلیت',
