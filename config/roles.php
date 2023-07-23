@@ -1335,7 +1335,7 @@ return [
 //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
-
+                'content_upload_excel' => 'آپلود اکسل محتوا',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',

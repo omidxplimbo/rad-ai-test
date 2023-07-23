@@ -108,6 +108,7 @@ return [
     'content_draft_edit',
     'content_comments',
     'content_undraft',
+    'content_upload_excel',
     'by_content_unique_id',
     'by_draft_unique_id',
     'contenttypes_dataTypes',
