@@ -109,6 +109,8 @@ return [
     'content_comments',
     'content_undraft',
     'content_upload_excel',
+    'content_report_excel_file',
+    'content_report_excel_file_items',
     'by_content_unique_id',
     'by_draft_unique_id',
     'contenttypes_dataTypes',

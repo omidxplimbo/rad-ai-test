@@ -162,4 +162,5 @@ return [
     'longText' => 'مقدار فیلد لانگ تکست می بایست true یا false باشد. ',
     'UploadError' =>  'آپلود فایل با خطا مواجه شد.',
     'userIdNotFound' =>  'شناسه کاربر یافت نشد',
+    'cellEmpty' =>  'مقدار سطر :row ستون :title الزامی می باشد!',
 ];

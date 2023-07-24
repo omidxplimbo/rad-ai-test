@@ -18,6 +18,7 @@ class CreateTableContentFiles extends Migration
             $table->text('business_id');
             $table->text('user_id');
             $table->string('hash_file');
+            $table->string('type');
             $table->string('status')->default('imported');
             $table->text('description')->nullable();
             $table->timestamps();

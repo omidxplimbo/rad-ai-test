@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use Core\System\Exceptions\CoreException;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Relations\Pivot;
-use Core\Packages\content\Contents;
+use Core\Packages\product\Products;
 use DB;
 use Carbon\Carbon;
 
@@ -35,7 +35,7 @@ class PodImportContents extends Command
     public function errorPodRequestLog($response, $row)
     {
         $lastCount = $row->tryCount + 1;
-        DB::connection('content')->table('contents_file_items')
+        DB::connection('content')->table('content_file_items')
             ->whereId($row->id)
             ->update([
                 'description' => $this->descriptionLog($response, $row),
@@ -46,7 +46,7 @@ class PodImportContents extends Command
 
     public function handle()
     {
-        $rows = DB::connection('content')->table('contents_file_items')
+        $rows = DB::connection('content')->table('content_file_items')
             ->where('status', 'waiting')
             ->where('tryCount', '<', '3')
             ->get();
@@ -58,41 +58,56 @@ class PodImportContents extends Command
                 $data['fieldValue'][] = $fv;
             }
 
-            $data['keyword'] = $row->keyword;
+            $data['keyword'] = !empty($row->keyword) ? explode(',', $row->keyword) : [];
             $data['metaDescription'] = $row->meta_description;
-            $data['contentDescription'] = $row->content_description;
+
+            $data[$row->type == 'content' ? 'contentDescription' : 'productDescription'] = $row->content_description;
             $data['name'] = $row->name;
             $data['tags'] = !empty($row->tags) ? explode(',', $row->tags) : [];
             $data['tagTrees'] = !empty($row->tag_trees) ? explode(',', $row->tag_trees) : [];
+            $data['tagTreeCategoryName'] = $row->tag_tree_category_name;
             $data['canComment'] = $row->can_comment;
             $data['canLike'] = $row->can_like;
             $data['canRate'] = $row->can_rate;
             $data['enable'] = $row->enable;
             $data['version'] = $row->version;
             $data['isSearchable'] = $row->is_searchable;
+            $data['unique_id'] = $row->content_unique_id;
+
+            if ($row->type == 'product') {
+                $data['providerBusinessId'] = $row->provider_business_id;
+            }
 
             DB::connection('content')->beginTransaction();
 
             try {
-                $response = Contents::_()->store($data, $row->unique_id, false, false, true, false, true);
-                if ($response->hasError == true || empty($response->result)) {
-                    $this->errorPodRequestLog($response, $row);
+
+                if ($row->type == 'content') {
+                    if (!empty($row->entityId)) {
+                        $response = Contents::_()->update($data, $row->unique_id, $row->entityId, '', false, false, false, true);
+                    } else {
+                        $response = Contents::_()->store($data, $row->unique_id, false, false, true, false, true);
+                    }
+                } else {
+                    if (!empty($row->entityId)) {
+                        $response = Products::_()->update($data, $row->unique_id, $row->entityId, false, false, true);
+                    } else {
+                        $response = Products::_()->store($data, $row->unique_id);
+                    }
                 }
 
-                DB::connection('content')->table('contents_file_items')
+                if ($response->hasError == true || empty($response->result)) {
+                    $this->errorPodRequestLog($response->result, $row);
+                }
+
+                DB::connection('content')->table('content_file_items')
                     ->whereId($row->id)
                     ->update([
                         'status' => 'done',
                         'tryCount' => $row->tryCount + 1,
-                        'response' => json_encode($response),
+                        'response' => json_encode($response->result),
                         'response_date' => Carbon::now()
                     ]);
-
-//                DB::connection('content')->table('content_files')
-//                    ->whereId($row->content_file_id)
-//                    ->update([
-//                        'status' => 'completed'
-//                    ]);//todo
 
                 DB::connection('content')->commit();
 

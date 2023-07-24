@@ -13,9 +13,10 @@ class CreateTableContentFileItems extends Migration
      */
     public function up()
     {
-        Schema::connection('content')->create('contents_file_items', function (Blueprint $table) {
+        Schema::connection('content')->create('content_file_items', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('content_file_id')->unsigned();
+            $table->string('type');
             $table->string('content_unique_id')->nullable();
             $table->integer('entity_id')->nullable();
             $table->tinyText('name');
@@ -56,6 +57,6 @@ class CreateTableContentFileItems extends Migration
      */
     public function down()
     {
-        Schema::connection('content')->dropIfExists('contents_file_items');
+        Schema::connection('content')->dropIfExists('content_file_items');
     }
 }
