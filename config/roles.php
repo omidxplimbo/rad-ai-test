@@ -1609,6 +1609,7 @@ return [
                 'file_manager_download' => 'دانلود فایل',
                 'contenttypes_related' => 'نوع محتوای مرتبط',
                 'comment_comment_list' => ' لیست نظرات روی نظر',
+                'comment_comment' => 'ثبت نظر برای نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
                 'sub_product_manage_all' => 'لیست مدیریتی همه زیرمحصولات',
                 'sub_product_manage' => 'لیست مدیریتی همه زیرمحصولات',
