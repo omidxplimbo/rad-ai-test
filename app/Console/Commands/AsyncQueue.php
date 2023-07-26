@@ -84,6 +84,7 @@ class AsyncQueue extends Command
 
         $client->connect();
 
+
         while (true) {
 
             $stomp->subscribe($queue["in"], null, 'client');
@@ -102,7 +103,7 @@ class AsyncQueue extends Command
 
                     $kernel = app()->make(Kernel::class);
 
-                    $request = \Illuminate\Http\Request::capture();
+                    $request = new \Illuminate\Http\Request();
 
                     $request->setMethod($content["method"]);
 
@@ -132,6 +133,8 @@ class AsyncQueue extends Command
                     $response = $kernel->handle($request);
 
                     $response->send();
+
+                    $kernel->terminate($request, $response);
 
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
 
