@@ -1286,6 +1286,7 @@ return [
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
+                'comment_dislike_list' => 'لیست دیسلایک نظرات',
 
                 'conditions_lists' => 'دریافت شرط‌های نوع محتوا',
                 'conditions_guide_lists' => 'راهنمای شرط‌های لیست اکشن',
