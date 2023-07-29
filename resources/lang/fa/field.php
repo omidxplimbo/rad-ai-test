@@ -61,5 +61,6 @@ return [
     'fieldCustomNotDefineForPodField' => 'امکان تعریف کد سفارشی :fieldCode برای فیلد پادی :fieldPod وجود ندارد',
     'iconTypeInvalid' => 'مقدار فیلد نوع آیکون فقط میتواند image یا className باشد',
     'entityHaveNotFieldsObject' => 'ساختار شناسه یکتا مورد نظر صحیح نیست',
+    'homatUserSize' => 'سایز فیلد ::fieldCode از حداکثر محدودیت متادیتا بیشتر است.',
 
 ];
