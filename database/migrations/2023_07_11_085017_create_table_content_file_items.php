@@ -32,7 +32,7 @@ class CreateTableContentFileItems extends Migration
             $table->boolean('can_rate');
             $table->string('lat')->nullable();
             $table->string('lng')->nullable();
-            $table->string('unique_id')->nullable();
+            $table->string('content_type_unique_id')->nullable();
             $table->boolean('enable')->nullable();
             $table->binary('lg_content')->nullable();
             $table->boolean('is_searchable')->nullable();

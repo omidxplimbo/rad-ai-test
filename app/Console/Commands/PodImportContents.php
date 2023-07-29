@@ -84,15 +84,15 @@ class PodImportContents extends Command
 
                 if ($row->type == 'content') {
                     if (!empty($row->entityId)) {
-                        $response = Contents::_()->update($data, $row->unique_id, $row->entityId, '', false, false, false, true);
+                        $response = Contents::_()->update($data, $row->content_type_unique_id, $row->entityId, '', false, false, false, true);
                     } else {
-                        $response = Contents::_()->store($data, $row->unique_id, false, false, true, false, true);
+                        $response = Contents::_()->store($data, $row->content_type_unique_id, false, false, true, false, true);
                     }
                 } else {
                     if (!empty($row->entityId)) {
-                        $response = Products::_()->update($data, $row->unique_id, $row->entityId, false, false, true);
+                        $response = Products::_()->update($data, $row->content_type_unique_id, $row->entityId, false, false, true);
                     } else {
-                        $response = Products::_()->store($data, $row->unique_id);
+                        $response = Products::_()->store($data, $row->content_type_unique_id);
                     }
                 }
 
