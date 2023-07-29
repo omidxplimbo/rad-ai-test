@@ -123,4 +123,9 @@ return [
     'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
     'valueMustNotEmpty' => 'در صورت ارسال کد فیلد، مقدار آن نیز باید وارد شود و نمی‌تواند خالی ارسال گردد.',
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
+    'inputMustArray' => 'فیلد :input باید به شکل آرایه وارد شود.',
+    'inputMustInteger' => ':input باید به شکل عددی وارد شود.',
+    'oneFieldRequired' => 'وارد کردن حداقل یک مقدار برای فیلد شناسه محصول الزامی است.',
+    'fieldValueMustNumericArray' => 'مقادیر فیلد :title با کد :field باید عددی باشند.',
+    'fieldValueMustNumeric' => 'فیلد :title با کد :field باید مقدار عددی  داشته باشد.',
 ];

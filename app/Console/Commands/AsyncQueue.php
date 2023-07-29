@@ -42,9 +42,9 @@ class AsyncQueue extends Command
         $env = env("POD_ENV");
 
         $default = [
-            "uri" => "tcp://192.168.112.228:61613",
+            "uri" => "tcp://192.168.112.23:61613",
             "user" => "root",
-            "password" => "onl9u9dezGuHxVhFRXQL5bSRT",
+            "password" => "j]Bm0RU8gLhbPUG",
             "in" => "cms-in-CMS",
             "out" => "cms-out-CMS",
         ];
@@ -84,9 +84,10 @@ class AsyncQueue extends Command
 
         $client->connect();
 
-        $stomp->subscribe($queue["in"], null, 'client');
 
         while (true) {
+
+            $stomp->subscribe($queue["in"], null, 'client');
 
             $response = $stomp->read();
 
@@ -102,9 +103,7 @@ class AsyncQueue extends Command
 
                     $kernel = app()->make(Kernel::class);
 
-                    // $request = request();
-
-                    $request = \Illuminate\Http\Request::capture();
+                    $request = new \Illuminate\Http\Request();
 
                     $request->setMethod($content["method"]);
 
@@ -135,6 +134,8 @@ class AsyncQueue extends Command
 
                     $response->send();
 
+                    $kernel->terminate($request, $response);
+
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
 
                     try {
@@ -153,6 +154,9 @@ class AsyncQueue extends Command
 
                 }
             }
+
+
         }
+
     }
 }
