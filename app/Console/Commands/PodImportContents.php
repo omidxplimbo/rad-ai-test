@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Core\System\Exceptions\CoreException;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Core\Packages\content\Contents;
 use Core\Packages\product\Products;
 use DB;
 use Carbon\Carbon;
