@@ -38,7 +38,7 @@ class CreateTableContentFileItems extends Migration
             $table->boolean('is_searchable')->nullable();
             $table->integer('provider_business_id')->nullable();
             $table->binary('fields');
-            $table->string('tryCount')->default(1);
+            $table->string('tryCount')->default(0);
             $table->string('status')->default('waiting');
             $table->binary('response')->nullable();
             $table->timestamp('response_date')->nullable();

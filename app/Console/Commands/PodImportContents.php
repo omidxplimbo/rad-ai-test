@@ -8,10 +8,11 @@ use Core\Packages\content\Contents;
 use Core\Packages\product\Products;
 use DB;
 use Carbon\Carbon;
+use Core\System\Helper\ApiRepository;
 
 class PodImportContents extends Command
 {
-    protected $signature = 'podImportContents:start';
+    protected $signature = 'PodImportContents:start';
     protected $description = 'Command description';
 
     public function descriptionLog($response, $row)
@@ -51,11 +52,44 @@ class PodImportContents extends Command
             ->where('tryCount', '<', '3')
             ->get();
 
+        $contentTypeUniqueIds = [];
+        foreach ($rows as $row) {
+            $contentTypeUniqueIds[] = $row->content_type_unique_id;
+        }
+
+        $multiValues = [];
+        if (count($contentTypeUniqueIds)) {
+
+            $rowUniqueIds = ApiRepository::_()->post(ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
+            if ($rowUniqueIds->hasError) {
+                return $rowUniqueIds;
+            }
+
+            if (!empty($rowUniqueIds->result)) {
+                foreach ($rowUniqueIds->result as $uId) {
+                    if ($uId->metadata->fields) {
+                        foreach ($uId->metadata->fields as $field) {
+                            if (isset($field->multiValue)) {
+                                $multiValues[$uId->uniqueId][$field->code] = $field->multiValue;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         foreach ($rows as $row) {
             $data = [];
             foreach (json_decode($row->fields) as $fc => $fv) {
                 $data['fieldCode'][] = $fc;
-                $data['fieldValue'][] = $fv;
+                if (count($multiValues) && isset($multiValues[$row->content_type_unique_id]) && isset($multiValues[$row->content_type_unique_id][$fc])
+                    && $multiValues[$row->content_type_unique_id][$fc]
+                )
+                {
+                    $data['fieldValue'][] = explode(',', $fv);
+                }else{
+                    $data['fieldValue'][] = $fv;
+                }
             }
 
             $data['keyword'] = !empty($row->keyword) ? explode(',', $row->keyword) : [];
@@ -81,33 +115,33 @@ class PodImportContents extends Command
             DB::connection('content')->beginTransaction();
 
             try {
-
                 if ($row->type == 'content') {
-                    if (!empty($row->entityId)) {
-                        $response = Contents::_()->update($data, $row->content_type_unique_id, $row->entityId, '', false, false, false, true);
+                    if (!empty($row->entity_id)) {
+                        $response = Contents::_()->update($data, $row->content_type_unique_id, $row->entity_id, '', false, false, false, true);
                     } else {
                         $response = Contents::_()->store($data, $row->content_type_unique_id, false, false, true, false, true);
                     }
                 } else {
-                    if (!empty($row->entityId)) {
-                        $response = Products::_()->update($data, $row->content_type_unique_id, $row->entityId, false, false, true);
+                    if (!empty($row->entity_id)) {
+                        $response = Products::_()->update($data, $row->content_type_unique_id, $row->entity_id, false, false, true);
                     } else {
                         $response = Products::_()->store($data, $row->content_type_unique_id);
                     }
                 }
 
-                if ($response->hasError == true || empty($response->result)) {
-                    $this->errorPodRequestLog($response->result, $row);
+                if ($response->hasError == true  || empty($response->result)) {
+                    $this->errorPodRequestLog(isset($response->result) ?$response->result:$response, $row);
+                }else{
+                    DB::connection('content')->table('content_file_items')
+                        ->whereId($row->id)
+                        ->update([
+                            'status' => 'done' ,
+                            'tryCount' => $row->tryCount + 1,
+                            'response' => isset($response->result) ?json_encode($response->result):json_encode($response),
+                            'response_date' => Carbon::now()
+                        ]);
                 }
 
-                DB::connection('content')->table('content_file_items')
-                    ->whereId($row->id)
-                    ->update([
-                        'status' => 'done',
-                        'tryCount' => $row->tryCount + 1,
-                        'response' => json_encode($response->result),
-                        'response_date' => Carbon::now()
-                    ]);
 
                 DB::connection('content')->commit();
 
