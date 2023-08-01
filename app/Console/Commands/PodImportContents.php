@@ -82,11 +82,12 @@ class PodImportContents extends Command
             $data = [];
             foreach (json_decode($row->fields) as $fc => $fv) {
                 $data['fieldCode'][] = $fc;
-                if (count($multiValues) && isset($multiValues[$row->content_type_unique_id]) && isset($multiValues[$row->content_type_unique_id][$fc])
+                if (count($multiValues) && isset($multiValues[$row->content_type_unique_id])
+                    && isset($multiValues[$row->content_type_unique_id][$fc])
                     && $multiValues[$row->content_type_unique_id][$fc]
                 )
                 {
-                    $data['fieldValue'][] = explode(',', $fv);
+                    $data['fieldValue'][] = explode(',,', $fv);
                 }else{
                     $data['fieldValue'][] = $fv;
                 }
