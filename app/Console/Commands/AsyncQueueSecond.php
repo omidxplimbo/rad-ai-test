@@ -30,6 +30,8 @@ class AsyncQueueSecond extends Command
     {
         $asyncHelper = new AsyncQeueHelper();
 
+        $asyncHelper->openConnection();
+
         while (true) {
 
             $asyncHelper->runner();

@@ -11,6 +11,10 @@ use App\Http\Helper\Kernel ;
 
 class AsyncQeueHelper {
 
+    protected $queue ;
+
+
+
     public function getQueueConfig()
     {
         $env = env("POD_ENV");
@@ -39,15 +43,17 @@ class AsyncQeueHelper {
     }
 
 
-    public function runner()
-    {
-        $queue = $this->getQueueConfig();
+    public function __construct(){
+        $this->queue = $this->getQueueConfig();
+    }
 
-        $connection = new Connection($queue["uri"]);
+    public function openConnection(){
+
+        $connection = new Connection($this->queue["uri"]);
 
         $client = new Client($connection);
 
-        $client->setLogin($queue["user"], $queue["password"]);
+        $client->setLogin($this->queue["user"], $this->queue["password"]);
 
         $client->setHeartbeat(0, 500);
 
@@ -61,8 +67,14 @@ class AsyncQeueHelper {
 
         $client->connect();
 
-        $stomp->subscribe($queue["in"], null, 'client');
+        $stomp->subscribe($this->queue["in"], null, 'client');
 
+        return $stomp;
+    }
+
+
+    public function runner($stomp)
+    {
         $response = $stomp->read();
 
         if (!empty($response->body)) {
@@ -116,7 +128,7 @@ class AsyncQeueHelper {
 
                     $stomp->begin();
 
-                    $stomp->send($queue["out"], new Message($result));
+                    $stomp->send($this->queue["out"], new Message($result));
 
                     $stomp->commit();
 

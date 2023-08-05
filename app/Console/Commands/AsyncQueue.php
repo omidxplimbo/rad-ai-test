@@ -12,7 +12,7 @@ class AsyncQueue extends Command
      *
      * @var string
      */
-    protected $signature = 'asyncQueue:start';
+    protected $signature = 'asyncQueueSecond:start';
 
     /**
      * The console command description.
@@ -22,18 +22,15 @@ class AsyncQueue extends Command
     protected $description = 'Command description';
 
     /**
-     * Create a new command instance.
+     * Execute the console command.
      *
-     * @return void
+     * @return int
      */
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function handle()
     {
         $asyncHelper = new AsyncQeueHelper();
+
+        $asyncHelper->openConnection();
 
         while (true) {
 
