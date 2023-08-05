@@ -14,7 +14,6 @@ class AsyncQeueHelper {
     protected $queue ;
 
 
-
     public function getQueueConfig()
     {
         $env = env("POD_ENV");
