@@ -7,6 +7,7 @@ use Stomp\Network\Connection;
 use Stomp\Network\Observer\HeartbeatEmitter;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
+use App\Http\Helper\Kernel ;
 
 class AsyncQeueHelper {
 
