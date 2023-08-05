@@ -30,11 +30,11 @@ class AsyncQueue extends Command
     {
         $asyncHelper = new AsyncQeueHelper();
 
-        $asyncHelper->openConnection();
+        $stomp = $asyncHelper->openConnection();
 
         while (true) {
 
-            $asyncHelper->runner();
+            $asyncHelper->runner($stomp);
 
         }
 
