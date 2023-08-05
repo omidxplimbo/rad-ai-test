@@ -74,7 +74,7 @@ class AsyncQueue extends Command
 
         $client->setLogin($queue["user"], $queue["password"]);
 
-        $client->setHeartbeat(500, 0);
+        $client->setHeartbeat(0, 500);
 
         $emitter = new HeartbeatEmitter($client->getConnection());
 
