@@ -12,35 +12,34 @@ use Core\System\Helper\ApiRepository;
 
 class PodImportContents extends Command
 {
-    protected $signature = 'PodImportContents:start';
+    protected $signature = 'podImportContents:start';
     protected $description = 'Command description';
 
     public function descriptionLog($response, $row)
     {
-        $field = ['try' . $row->tryCount + 1 => [
+        $item = ['try' . $row->try_count + 1 => [
             'time' => Carbon::now()->format("Y/m/d H:i:s"),
             'error' => json_encode($response, JSON_UNESCAPED_UNICODE)
         ]];
 
-        $description = $field;
+        $responseError = $item;
 
-        if (!empty($row->description)) {
-            $description = (array)json_decode($row->description);
-            $description = $description + $field;
+        if (!empty($row->response_error)) {
+            $responseError = (array)json_decode($row->response_error);
+            $responseError = $responseError + $item;
 
         }
-
-        return $description;
+        return $responseError;
     }
 
     public function errorPodRequestLog($response, $row)
     {
-        $lastCount = $row->tryCount + 1;
+        $lastCount = $row->try_count + 1;
         DB::connection('content')->table('content_file_items')
             ->whereId($row->id)
             ->update([
-                'description' => $this->descriptionLog($response, $row),
-                'tryCount' => $lastCount,
+                'response_error' => $this->descriptionLog($response, $row),
+                'try_count' => $lastCount,
                 'status' => $lastCount == 3 ? 'failed' : 'waiting'
             ]);
     }
@@ -49,7 +48,7 @@ class PodImportContents extends Command
     {
         $rows = DB::connection('content')->table('content_file_items')
             ->where('status', 'waiting')
-            ->where('tryCount', '<', '3')
+            ->where('try_count', '<', '3')
             ->get();
 
         $contentTypeUniqueIds = [];
@@ -77,78 +76,82 @@ class PodImportContents extends Command
                 }
             }
         }
+        if (!empty($rows)) {
+            foreach ($rows as $row) {
+                $data = [];
 
-        foreach ($rows as $row) {
-            $data = [];
-            foreach (json_decode($row->fields) as $fc => $fv) {
-                $data['fieldCode'][] = $fc;
-                if (count($multiValues) && isset($multiValues[$row->content_type_unique_id])
-                    && isset($multiValues[$row->content_type_unique_id][$fc])
-                    && $multiValues[$row->content_type_unique_id][$fc]
-                )
-                {
-                    $data['fieldValue'][] = explode(',,', $fv);
-                }else{
-                    $data['fieldValue'][] = $fv;
-                }
-            }
-
-            $data['keyword'] = !empty($row->keyword) ? explode(',', $row->keyword) : [];
-            $data['metaDescription'] = $row->meta_description;
-
-            $data[$row->type == 'content' ? 'contentDescription' : 'productDescription'] = $row->content_description;
-            $data['name'] = $row->name;
-            $data['tags'] = !empty($row->tags) ? explode(',', $row->tags) : [];
-            $data['tagTrees'] = !empty($row->tag_trees) ? explode(',', $row->tag_trees) : [];
-            $data['tagTreeCategoryName'] = $row->tag_tree_category_name;
-            $data['canComment'] = $row->can_comment;
-            $data['canLike'] = $row->can_like;
-            $data['canRate'] = $row->can_rate;
-            $data['enable'] = $row->enable;
-            $data['version'] = $row->version;
-            $data['isSearchable'] = $row->is_searchable;
-            $data['unique_id'] = $row->content_unique_id;
-
-            if ($row->type == 'product') {
-                $data['providerBusinessId'] = $row->provider_business_id;
-            }
-
-            DB::connection('content')->beginTransaction();
-
-            try {
-                if ($row->type == 'content') {
-                    if (!empty($row->entity_id)) {
-                        $response = Contents::_()->update($data, $row->content_type_unique_id, $row->entity_id, '', false, false, false, true);
-                    } else {
-                        $response = Contents::_()->store($data, $row->content_type_unique_id, false, false, true, false, true);
-                    }
-                } else {
-                    if (!empty($row->entity_id)) {
-                        $response = Products::_()->update($data, $row->content_type_unique_id, $row->entity_id, false, false, true);
-                    } else {
-                        $response = Products::_()->store($data, $row->content_type_unique_id);
+                foreach (json_decode($row->fields) as $fc => $fv) {
+                    if (isset($fv)) {
+                        $data['fieldCode'][] = $fc;
+                        if (count($multiValues) && isset($multiValues[$row->content_type_unique_id])
+                            && isset($multiValues[$row->content_type_unique_id][$fc])
+                            && $multiValues[$row->content_type_unique_id][$fc]
+                        ) {
+                            $data['fieldValue'][] = explode(',,', $fv);
+                        } else {
+                            $data['fieldValue'][] = $fv;
+                        }
                     }
                 }
 
-                if ($response->hasError == true  || empty($response->result)) {
-                    $this->errorPodRequestLog(isset($response->result) ?$response->result:$response, $row);
-                }else{
-                    DB::connection('content')->table('content_file_items')
-                        ->whereId($row->id)
-                        ->update([
-                            'status' => 'done' ,
-                            'tryCount' => $row->tryCount + 1,
-                            'response' => isset($response->result) ?json_encode($response->result):json_encode($response),
-                            'response_date' => Carbon::now()
-                        ]);
+                $data['keyword'] = !empty($row->keyword) ? explode(',', $row->keyword) : [];
+                $data['metaDescription'] = $row->meta_description;
+                $data[$row->type == 'content' ? 'contentDescription' : 'productDescription'] = $row->description;
+                $data['name'] = $row->name;
+                $data['tags'] = !empty($row->tags) ? explode(',', $row->tags) : [];
+                $data['tagTrees'] = !empty($row->tag_trees) ? explode(',', $row->tag_trees) : [];
+                $data['tagTreeCategoryName'] = $row->tag_tree_category_name;
+
+                $data['canComment'] = $row->can_comment;
+                $data['canLike'] = $row->can_like;
+                $data['canRate'] = $row->can_rate;
+
+                $data['enable'] = $row->enable;
+                $data['version'] = $row->version;
+
+                if ($row->type == 'product') {
+                    $data['isSearchable'] = $row->is_searchable;
+                    $data['providerBusinessId'] = $row->provider_business_id;
+                    $data['canComment'] = $row->can_comment ? "true" : "false";
+                    $data['canLike'] = $row->can_like ? "true" : "false";
+                    $data['canRate'] = $row->can_rate ? "true" : "false";
                 }
 
+                DB::connection('content')->beginTransaction();
 
-                DB::connection('content')->commit();
+                try {
+                    if ($row->type == 'content') {
+                        if (!empty($row->entity_id)) {
+                            $response = Contents::_()->update($data, $row->content_type_unique_id, $row->entity_id, '', false, false, false, true);
+                        } else {
+                            $response = Contents::_()->store($data, $row->content_type_unique_id, false, false, true, false, true);
+                        }
+                    } else {
+                        if (!empty($row->entity_id)) {
+                            $response = Products::_()->update($data, $row->content_type_unique_id, $row->entity_id, false, false, true);
+                        } else {
+                            $response = Products::_()->store($data, $row->content_type_unique_id);
+                        }
+                    }
+                    if ($response->hasError == true || empty($response->result)) {
+                        $this->errorPodRequestLog(isset($response->result) ? $response->result : $response, $row);
+                    } else {
+                        DB::connection('content')->table('content_file_items')
+                            ->whereId($row->id)
+                            ->update([
+                                'status' => 'done',
+                                'try_count' => $row->try_count + 1,
+                                'response_success' => isset($response->result) ? json_encode($response->result) : json_encode($response),
+                                'response_date' => Carbon::now()
+                            ]);
+                    }
 
-            } catch (CoreException $exception) {
-                DB::connection('content')->rollback();
-                $this->errorPodRequestLog($exception->getMessage(), $row);
+                    DB::connection('content')->commit();
+
+                } catch (CoreException $exception) {
+                    DB::connection('content')->rollback();
+                    $this->errorPodRequestLog($exception->getMessage(), $row);
+                }
             }
         }
     }

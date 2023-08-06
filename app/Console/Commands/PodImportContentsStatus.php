@@ -11,7 +11,7 @@ use Carbon\Carbon;
 
 class PodImportContentsStatus extends Command
 {
-    protected $signature = 'podImportContentsStatus:start';
+    protected $signature = 'podImportContents:status';
     protected $description = 'Command description';
 
     public function handle()
@@ -21,25 +21,28 @@ class PodImportContentsStatus extends Command
             ->where('status', 'imported')
             ->get();
 
-        foreach ($contentFiles as $contentFile) {
-            $contentFileItems = DB::connection('content')
-                ->table('content_file_items')
-                ->where('content_file_id', $contentFile->id)
-                ->where('status', 'waiting')
-                ->first();
+        if(!empty($contentFiles)){
+            foreach ($contentFiles as $contentFile) {
+                $contentFileItems = DB::connection('content')
+                    ->table('content_file_items')
+                    ->where('content_file_id', $contentFile->id)
+                    ->where('status', 'waiting')
+                    ->first();
 
-            $completed = true;
-            if ($contentFileItems) {
-                $completed = false;
+                $completed = true;
+                if ($contentFileItems) {
+                    $completed = false;
+                }
+
+                if ($completed) {
+                    DB::connection('content')
+                        ->table('content_files')
+                        ->whereId($contentFile->id)
+                        ->update(['status' => 'completed']);
+                }
+
             }
-
-            if ($completed) {
-                DB::connection('content')
-                    ->table('content_files')
-                    ->whereId($contentFile->id)
-                    ->update(['status' => 'completed']);
-            }
-
         }
+
     }
 }

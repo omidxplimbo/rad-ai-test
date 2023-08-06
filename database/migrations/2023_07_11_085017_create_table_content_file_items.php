@@ -17,10 +17,10 @@ class CreateTableContentFileItems extends Migration
             $table->bigIncrements('id');
             $table->integer('content_file_id')->unsigned();
             $table->string('type');
-            $table->string('content_unique_id')->nullable();
+            $table->string('unique_id')->nullable();
             $table->integer('entity_id')->nullable();
             $table->tinyText('name');
-            $table->text('content_description')->nullable();
+            $table->text('description')->nullable();
             $table->text('tags')->nullable();
             $table->text('tag_trees')->nullable();
             $table->tinyText('tag_tree_category_name')->nullable();
@@ -30,19 +30,16 @@ class CreateTableContentFileItems extends Migration
             $table->boolean('can_comment');
             $table->boolean('can_like');
             $table->boolean('can_rate');
-            $table->string('lat')->nullable();
-            $table->string('lng')->nullable();
             $table->string('content_type_unique_id')->nullable();
             $table->boolean('enable')->nullable();
-            $table->binary('lg_content')->nullable();
             $table->boolean('is_searchable')->nullable();
             $table->integer('provider_business_id')->nullable();
             $table->binary('fields');
             $table->string('tryCount')->default(0);
             $table->string('status')->default('waiting');
-            $table->binary('response')->nullable();
+            $table->binary('response_success')->nullable();
             $table->timestamp('response_date')->nullable();
-            $table->text('description')->nullable();
+            $table->text('response_error')->nullable();
             $table->timestamps();
 
             $table->foreign('content_file_id')->references('id')->on('content_files');
