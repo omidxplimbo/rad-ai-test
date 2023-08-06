@@ -787,5 +787,6 @@ return [
         'notAllowedStatuses' => 'وضعیت های غیرمجاز',
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
         'uniqueIds' => 'شناسه یکتا',
+        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد'
     ]
 ];
