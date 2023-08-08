@@ -836,6 +836,7 @@ return [
                 'unpublish_lists' => 'لیست منتشرنشده‌ها',
 
                 'suggestion_lists' => 'لیست پیشنهادات',
+                'invoices_parent_reports' => 'گزارش لیست فاکتورهای والد ',
                 'suggestion_store' => 'ذخیره پیشنهادات',
                 'suggestion_status' => 'تعیین وضعیت پیشنهادات',
                 'suggestion_edit' => 'نمایش فرم ویرایش پیشنهادات',
