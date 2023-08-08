@@ -93,6 +93,10 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'add_comment_post',
+            'social_like_post',
+            'social_dislike_post',
+            'social_rate_post',
             'comment_enable_list',
             'content_store_enable',
             'content_enable_user_show',
@@ -1286,6 +1290,7 @@ return [
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
+                'comment_dislike_list' => 'لیست دیسلایک نظرات',
 
                 'conditions_lists' => 'دریافت شرط‌های نوع محتوا',
                 'conditions_guide_lists' => 'راهنمای شرط‌های لیست اکشن',
@@ -1612,6 +1617,7 @@ return [
                 'file_manager_download' => 'دانلود فایل',
                 'contenttypes_related' => 'نوع محتوای مرتبط',
                 'comment_comment_list' => ' لیست نظرات روی نظر',
+                'comment_comment' => 'ثبت نظر برای نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
                 'sub_product_manage_all' => 'لیست مدیریتی همه زیرمحصولات',
                 'sub_product_manage' => 'لیست مدیریتی همه زیرمحصولات',
