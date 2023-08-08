@@ -791,5 +791,6 @@ return [
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
         'uniqueIds' => 'شناسه یکتا',
         'relatedToIssuerClient' => 'فیلتر نظرات ثبت شده در کسب و کار صادرکننده توکن',
+        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد'
     ]
 ];
