@@ -249,6 +249,17 @@ Route::group(['prefix' => 'variables'], function () {
     ]);
 });
 
+Route::group(['prefix' => 'dumps'], function () {
+    Route::get('/import/contents', function () {
+        Artisan::call('podImportContents:start');
+    });
+
+    Route::get('/import/contents/status', function () {
+        Artisan::call('podImportContents:status');
+    });
+
+});
+
 Route::get("refactor-swagger", function(){
 
     $httpHelper = new Client();

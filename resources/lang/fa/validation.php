@@ -325,6 +325,7 @@ return [
         'buyTimeLimitType' => 'نوع محدودیدت زمان خرید',
         'buyTimeLimit' => '(دقیقه)محدودیدت زمان خرید',
         'invoiceTypeUniqueId' => 'شناسه یکتای نوع فاکتور',
+        'providerInvoiceTypeUniqueId' => 'نوع فاکتور فروش حضوری خدمت دهنده',
         'startHour' => 'زمان شروع شیفت کاری',
         'durationEndWork' => 'مدت شیفت کاری (دقیقه)',
         'limitTicketsIssued' => 'حداکثر تعداد صدور بلیت',
@@ -758,7 +759,9 @@ return [
         'dealingBusinessId' => 'شناسه کسب و کار واسط',
         'enableProduct' => 'فعال/غیرفعال بودن محصول',
         'quantity' => 'تعداد',
+        'quantities' => 'تعداد',
         'quantity.*' => 'تعداد',
+        'quantities.*' => 'تعداد',
         'productCancelGapType' => 'نوع محاسبه زمان مجاز استرداد فاکتورهای دارای محصول',
         'productCloseGapType' => 'نوع محاسبه زمان مجاز بستن فاکتورهای دارای محصول',
         'productCancelGapTime' => 'زمان مجاز استرداد فاکتورهای دارای محصول',
@@ -787,5 +790,7 @@ return [
         'notAllowedStatuses' => 'وضعیت های غیرمجاز',
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
         'uniqueIds' => 'شناسه یکتا',
+        'relatedToIssuerClient' => 'فیلتر نظرات ثبت شده در کسب و کار صادرکننده توکن',
+        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد'
     ]
 ];
