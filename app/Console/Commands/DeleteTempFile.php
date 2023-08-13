@@ -21,7 +21,7 @@ class DeleteTempFile extends Command
      */
     protected $description = 'Command description';
 
-    protected $deleteMinutes  =30;
+    protected $deleteMinutes  = 30;
     protected $tempFolder  = 'temp';
 
     /**

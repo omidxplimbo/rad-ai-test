@@ -27,6 +27,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
         $schedule->command("businessNameUpdate:start")->daily();
         $schedule->command("closeInvoices:start")->everyTenMinutes();
+        $schedule->command("deleteTempFile:start")->everyMinute();
         $schedule->command('UpdateTemporaryBusinessData:start')->cron('0 3 * * *');
         $schedule->command("tempBusinessUpdate:start")->hourly();
     }
