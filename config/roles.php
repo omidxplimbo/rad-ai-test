@@ -1277,6 +1277,7 @@ return [
                 'cart_lists' => 'دریافت سبد خرید',
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
+                'cart_manage_lists' => 'لیست سبدهای خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',

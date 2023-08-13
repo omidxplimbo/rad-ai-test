@@ -268,5 +268,6 @@ return [
     'bundle_unpublish_provider',
     'notification_send_system',
     'notification_send_ads',
-    'notification_send'
+    'notification_send',
+    'cart_manage_lists',
 ];
