@@ -31,9 +31,12 @@ class PodImportContentsStatus extends Command
         if (count($contentFileIds)) {
             $contentFileItems = DB::connection('content')
                 ->table('content_file_items')
-                ->select('content_file_id', 'status')
+                ->select('content_file_id', 'content_file_items.status')
+                ->join('content_files', 'content_files.id', 'content_file_items.content_file_id')
+                ->where('content_files.status', 'imported')
                 ->whereIn('content_file_id', $contentFileIds)
                 ->get();
+
             if ($contentFileItems->isNotEmpty()) {
                 $data = [];
                 $completeIds = [];
