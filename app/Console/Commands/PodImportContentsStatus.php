@@ -21,28 +21,30 @@ class PodImportContentsStatus extends Command
             ->where('status', 'imported')
             ->get();
 
-        if(!empty($contentFiles)){
+        $contentFileIds = [];
+        if (!empty($contentFiles)) {
             foreach ($contentFiles as $contentFile) {
-                $contentFileItems = DB::connection('content')
-                    ->table('content_file_items')
-                    ->where('content_file_id', $contentFile->id)
-                    ->where('status', 'waiting')
-                    ->first();
-
-                $completed = true;
-                if ($contentFileItems) {
-                    $completed = false;
-                }
-
-                if ($completed) {
-                    DB::connection('content')
-                        ->table('content_files')
-                        ->whereId($contentFile->id)
-                        ->update(['status' => 'completed']);
-                }
-
+                $contentFileIds[] = $contentFile->id;
             }
         }
 
+        if (count($contentFileIds)) {
+            $contentFileItems = DB::connection('content')
+                ->table('content_file_items')
+                ->whereIn('content_file_id', $contentFileIds)
+                ->where('status', 'waiting')
+                ->pluck('content_file_id');
+
+            if ($contentFileItems->isNotEmpty()) {
+                $contentFileItemIds = array_unique($contentFileItems->toArray());
+                $completeIds=array_diff(array_unique($contentFileIds), $contentFileItemIds);
+                if(count($completeIds)){
+                    DB::connection('content')
+                        ->table('content_files')
+                        ->whereIn('id', $completeIds)
+                        ->update(['status' => 'completed']);
+                }
+            }
+        }
     }
 }
