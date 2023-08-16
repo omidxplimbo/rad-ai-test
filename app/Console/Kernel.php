@@ -26,7 +26,8 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
         $schedule->command("podImportContents:start")->everyMinute();
-        $schedule->command("podImportContents:status")->everyMinute();
+        $schedule->command("podImportContents:start")->everyMinute();
+        $schedule->command("deleteTempFile:start")->everyMinute();
         $schedule->command("businessNameUpdate:start")->daily();
         $schedule->command("closeInvoices:start")->everyTenMinutes();
         $schedule->command('UpdateTemporaryBusinessData:start')->cron('0 3 * * *');
