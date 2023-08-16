@@ -15,10 +15,11 @@ class PodImportContents extends Command
     protected $signature = 'podImportContents:start';
     protected $description = 'Command description';
 
-    public function descriptionLog($response, $row)
+    public function descriptionLog($response, $row,$data)
     {
         $item = ['try' . $row->try_count + 1 => [
             'time' => Carbon::now()->format("Y/m/d H:i:s"),
+            'data' => json_encode($data),
             'error' => json_encode($response, JSON_UNESCAPED_UNICODE)
         ]];
 
@@ -32,13 +33,13 @@ class PodImportContents extends Command
         return $responseError;
     }
 
-    public function errorPodRequestLog($response, $row)
+    public function errorPodRequestLog($response, $row,$data)
     {
         $lastCount = $row->try_count + 1;
         DB::connection('content')->table('content_file_items')
             ->whereId($row->id)
             ->update([
-                'response_error' => $this->descriptionLog($response, $row),
+                'response_error' => $this->descriptionLog($response, $row,$data),
                 'try_count' => $lastCount,
                 'status' => $lastCount == 3 ? 'failed' : 'waiting'
             ]);
@@ -134,7 +135,7 @@ class PodImportContents extends Command
                         }
                     }
                     if ($response->hasError == true || empty($response->result)) {
-                        $this->errorPodRequestLog(isset($response->result) ? $response->result : $response, $row);
+                        $this->errorPodRequestLog(isset($response->result) ? $response->result : $response, $row,$data);
                     } else {
                         DB::connection('content')->table('content_file_items')
                             ->whereId($row->id)
@@ -150,7 +151,7 @@ class PodImportContents extends Command
 
                 } catch (CoreException $exception) {
                     DB::connection('content')->rollback();
-                    $this->errorPodRequestLog($exception->getMessage(), $row);
+                    $this->errorPodRequestLog($exception->getMessage(), $row,$data);
                 }
             }
         }
