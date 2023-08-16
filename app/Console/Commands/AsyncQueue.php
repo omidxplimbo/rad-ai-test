@@ -7,7 +7,7 @@ use Illuminate\Console\Command;
 use Exception;
 use Stomp\Client;
 use Stomp\Network\Connection;
-use Stomp\Network\Observer\ServerAliveObserver;
+use Stomp\Network\Observer\HeartbeatEmitter;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
 
@@ -76,14 +76,15 @@ class AsyncQueue extends Command
 
         $client->setHeartbeat(0, 500);
 
-        $observer = new ServerAliveObserver();
+        $emitter = new HeartbeatEmitter($client->getConnection());
 
-        $client->getConnection()->getObservers()->addObserver($observer);
+        $client->getConnection()->getObservers()->addObserver($emitter);
+
+        $connection->setReadTimeout(36000);
 
         $stomp = new StatefulStomp($client);
 
         $client->connect();
-
 
         while (true) {
 
