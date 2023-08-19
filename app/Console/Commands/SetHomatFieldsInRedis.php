@@ -41,16 +41,14 @@ class SetHomatFieldsInRedis extends Command
 
             $igsInfo = [];
             foreach ($igsApi as $igCode) {
-//                if (!in_array($igCode,['1282:IG-0000561:3','261:IG-0000281:0'])) {
-                    $rows = Fanapium::_()->homatList([$igCode]);
-                    if ($rows->hasError == false && !empty($rows->result)) {
-                        $igsInfo[$igCode] = $rows->result[0];
-                    }
-//                }
+                $rows = Fanapium::_()->homatList([$igCode], null, true);
+                if ($rows->hasError == false && !empty($rows->result)) {
+                    $igsInfo[$igCode] = $rows->result[0];
+                }
             }
 
             if (count($igsInfo)) {
-                Redis::set("igs", json_encode($igsInfo));
+                Redis::set("igFields", json_encode($igsInfo));
             }
         }
     }

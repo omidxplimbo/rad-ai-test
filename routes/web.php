@@ -263,7 +263,7 @@ Route::group(['prefix' => 'dumps'], function () {
 
 Route::get('/redis/igs', function () {
 
-    $igs=json_decode(Redis::get('igs'));
+    $igs=json_decode(Redis::get('igFields'));
 
     return (object)[
         'hasError' => false,
@@ -289,12 +289,12 @@ Route::get('/redis/igs/set', function () {
 
 Route::get('/redis/igs/delete', function () {
 
-     Redis::del('igs');
+     Redis::del('igFields');
 
     return (object)[
         'hasError' => false,
         'count' => 0,
-        'result' =>Redis::get('igs')
+        'result' =>  'Delete homat fields in redis'
 
     ];
 
