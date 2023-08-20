@@ -2,6 +2,7 @@
 
 return [
     'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
+    'guestTokenIsNotValid' => 'توکن مهمان معتبر نمی‌باشد.',
     'tokenRequired' => 'ورودی توکن کاربر اجباری است.',
     'productNotFound' => 'محصول ارسال شده یافت نشد.',
     'productNotFound-1' => 'محصول با شناسه :entityId یافت نشد.',
