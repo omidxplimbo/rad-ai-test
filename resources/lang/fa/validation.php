@@ -743,6 +743,9 @@ return [
         'productMinCounts.*' => 'حداقل تعداد محصول',
         'showProduct' => 'نمایش محصول',
         'showProductType' => 'نمایش نوع محصول',
+        'excludeContent' => 'حذف محتوا',
+        'serviceBase' => 'برپایه سرویس',
+        'owner' => 'مالک',
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
         'parentVoucherHash' => 'تخفیف والد',
