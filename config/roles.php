@@ -442,7 +442,8 @@ return [
             'sub_business_installation',
             'sub_business_cms_installation',
             'sub_business_attres_installation',
-            'sub_business_status',
+            //'sub_business_status',
+            'sub_business_update_status',
             'sub_business_update',
             'sub_business_edit',
             'sub_business_delete',
@@ -816,7 +817,8 @@ return [
             'l5-swagger.default.asset',
             'l5-swagger.default.oauth2_callback',
             'ignition.updateConfig',
-            'temporary_business_manage_edit'
+            'temporary_business_manage_edit',
+            'sub_business_update_active_status'
         ],
         'translate' => [
             'pages' => [
@@ -1518,7 +1520,8 @@ return [
                 'sub_business_parent_subs' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
                 'sub_business_store' => 'ذخیره کسب‌وکار فرزند',
                 'sub_business_installation' => 'ایجاد و تنظیم کانفیگ یک کسب‌وکار فرزند',
-                'sub_business_status' => 'فعال یا غیرفعال کردن یک کسب‌وکار فرزند',
+                //'sub_business_status' => 'فعال یا غیرفعال کردن یک کسب‌وکار فرزند',
+                'sub_business_update_status' => 'فعال یا غیرفعال کردن یک کسب‌وکار فرزند',
                 'sub_business_update' => 'ویرایش کسب‌وکار فرزند',
                 'sub_business_edit' => 'فرم نمایش ویرایش کسب‌وکار فرزند',
                 'sub_business_delete' => 'حذف کسب‌وکار فرزند',
@@ -1940,6 +1943,8 @@ return [
                 'ai_timeline_group_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای محصول و محتوا با گروه‌بندی',
                 'ai_timeline_group_custom_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای سفارشی محصول و محتوا با گروه‌بندی',
                 'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
+                'sub_business_update_active_status' => 'ویرایش مدیریتی وضعیت تایید پادی کسب‌وکار',
+                'sub_business_update_active_status_business' => 'ویرایش وضعیت تایید پادی کسب‌وکار',
             ]
         ]
     ]

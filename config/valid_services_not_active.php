@@ -647,5 +647,6 @@ return [
     "Core\Packages\client\src\controllers\ClientPackageController@edit",
     "Core\Packages\client\src\controllers\ClientPackageController@update",
     "Core\Packages\client\src\controllers\ClientPackageController@delete",
+    "Core\Packages\sub_business\src\controllers\SubBusinessPackageController@UpdateActiveStatusBusiness"
 
 ];
