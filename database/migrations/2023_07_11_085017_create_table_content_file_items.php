@@ -27,12 +27,12 @@ class CreateTableContentFileItems extends Migration
             $table->integer('version')->nullable();
             $table->tinyText('keyword')->nullable();
             $table->text('meta_description')->nullable();
-            $table->boolean('can_comment');
-            $table->boolean('can_like');
-            $table->boolean('can_rate');
+            $table->string('can_comment');
+            $table->string('can_like');
+            $table->string('can_rate');
             $table->string('content_type_unique_id')->nullable();
-            $table->boolean('enable')->nullable();
-            $table->boolean('is_searchable')->nullable();
+            $table->string('enable')->nullable();
+            $table->string('is_searchable')->nullable();
             $table->integer('provider_business_id')->nullable();
             $table->binary('fields');
             $table->string('tryCount')->default(0);
