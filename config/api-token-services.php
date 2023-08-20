@@ -270,4 +270,8 @@ return [
     'notification_send_ads',
     'notification_send',
     'cart_manage_lists',
+    'ai_timeline_search',
+    'ai_timeline_group_search',
+    'ai_timeline_group_custom_fields_search',
+    'ai_timeline_group_generic_fields_search'
 ];
