@@ -3,19 +3,21 @@
 namespace App\Console\Commands;
 
 use Core\System\Exceptions\CoreException;
+use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Core\Packages\content\Contents;
 use Core\Packages\product\Products;
 use DB;
 use Carbon\Carbon;
 use Core\System\Helper\ApiRepository;
+use const Siler\Config\config;
 
 class PodImportContents extends Command
 {
     protected $signature = 'podImportContents:start';
     protected $description = 'Command description';
 
-    public function descriptionLog($response, $row,$data)
+    public function descriptionLog($response, $row, $data)
     {
         $item = ['try' . $row->try_count + 1 => [
             'time' => Carbon::now()->format("Y/m/d H:i:s"),
@@ -33,24 +35,84 @@ class PodImportContents extends Command
         return $responseError;
     }
 
-    public function errorPodRequestLog($response, $row,$data)
+    public function errorPodRequestLog($response, $row, $data)
     {
+        $descriptionLog = $this->descriptionLog($response, $row, $data);
         $lastCount = $row->try_count + 1;
+
         DB::connection('content')->table('content_file_items')
             ->whereId($row->id)
             ->update([
-                'response_error' => $this->descriptionLog($response, $row,$data),
+                'response_error' => $descriptionLog,
                 'try_count' => $lastCount,
                 'status' => $lastCount == 3 ? 'failed' : 'waiting'
             ]);
     }
 
+    public function createTreeResult($config)
+    {
+        $config['tree'] = [
+            'root' => $config['root'],
+            'rootName' => $config['rootName'],
+            'business' => $config['business'],
+            'product' => $config['product'],
+            'service' => $config['serviceTag'],
+            'entertainment' => $config['entertainment'],
+            'movie' => $config['movie'],
+            'activities' => $config['activities'],
+        ];
+        unset($config['root']);
+        unset($config['rootName']);
+        unset($config['business']);
+        unset($config['product']);
+        unset($config['serviceTag']);
+        unset($config['entertainment']);
+        unset($config['movie']);
+        unset($config['activities']);
+
+        return $config;
+    }
+
+    public function setAddress($payload)
+    {
+        $getAddress = Fanapium::_()->setEnvironment($payload['environment']);
+        $payload = $payload + $getAddress;
+        return $payload;
+    }
+
+    public function setOauth($clientInfo)
+    {
+        $clientInfo = (array)$clientInfo;
+
+        if ($clientInfo['is_active'] == 0) {
+            throw new CoreException('خطایی برای این کسب وکار رخ داده است. لطفا با مدیر سیستم تماس بگیرید');
+        }
+
+        $clientInfo = $this->createTreeResult($clientInfo);
+
+        $finalResult = $this->setAddress($clientInfo);
+
+        config(['oauth' => $finalResult]);
+    }
+
     public function handle()
     {
+
         $rows = DB::connection('content')->table('content_file_items')
-            ->where('status', 'waiting')
+            ->select(['content_files.client_id', 'content_file_items.*'])
+            ->where('content_file_items.status', 'waiting')
+            ->join('content_files', 'content_files.id', 'content_file_items.content_file_id')
             ->where('try_count', '<', '3')
             ->get();
+
+        $pivotBusinesses = DB::table('pivot_businesses')
+            ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
+            ->get();
+
+        $clientIds = [];
+        foreach ($pivotBusinesses as $pivotBusiness) {
+            $clientIds[$pivotBusiness->client_id] = $pivotBusiness;
+        }
 
         $contentTypeUniqueIds = [];
         foreach ($rows as $row) {
@@ -80,6 +142,8 @@ class PodImportContents extends Command
         if (!empty($rows)) {
             foreach ($rows as $row) {
                 $data = [];
+
+                $this->setOauth($clientIds[$row->client_id]);
 
                 foreach (json_decode($row->fields) as $fc => $fv) {
                     if (isset($fv)) {
@@ -119,7 +183,6 @@ class PodImportContents extends Command
                 }
 
                 DB::connection('content')->beginTransaction();
-
                 try {
                     if ($row->type == 'content') {
                         if (!empty($row->entity_id)) {
@@ -135,7 +198,7 @@ class PodImportContents extends Command
                         }
                     }
                     if ($response->hasError == true || empty($response->result)) {
-                        $this->errorPodRequestLog(isset($response->result) ? $response->result : $response, $row,$data);
+                        $this->errorPodRequestLog(isset($response->result) ? $response->result : $response, $row, $data);
                     } else {
                         DB::connection('content')->table('content_file_items')
                             ->whereId($row->id)
@@ -151,7 +214,7 @@ class PodImportContents extends Command
 
                 } catch (CoreException $exception) {
                     DB::connection('content')->rollback();
-                    $this->errorPodRequestLog($exception->getMessage(), $row,$data);
+                    $this->errorPodRequestLog($exception->getMessage(), $row, $data);
                 }
             }
         }

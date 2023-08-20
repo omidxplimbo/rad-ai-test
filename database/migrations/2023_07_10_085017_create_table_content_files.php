@@ -15,8 +15,9 @@ class CreateTableContentFiles extends Migration
     {
         Schema::connection('content')->create('content_files', function (Blueprint $table) {
             $table->increments('id');
-            $table->text('business_id');
-            $table->text('user_id');
+            $table->string('client_id');
+            $table->string('business_id');
+            $table->string('user_id');
             $table->string('hash_file');
             $table->string('type');
             $table->string('status')->default('imported');
