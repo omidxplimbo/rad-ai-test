@@ -167,19 +167,20 @@ class PodImportContents extends Command
                 $data['tagTrees'] = !empty($row->tag_trees) ? explode(',', $row->tag_trees) : [];
                 $data['tagTreeCategoryName'] = $row->tag_tree_category_name;
 
-                $data['canComment'] = $row->can_comment;
-                $data['canLike'] = $row->can_like;
-                $data['canRate'] = $row->can_rate;
+                $data['isSearchable'] = $row->is_searchable == "true" ? true : false;
+                $data['enable'] = $row->enable=="true" ? '1' : '0';
 
-                $data['enable'] = $row->enable;
                 $data['version'] = $row->version;
 
                 if ($row->type == 'product') {
-                    $data['isSearchable'] = $row->is_searchable;
                     $data['providerBusinessId'] = $row->provider_business_id;
-                    $data['canComment'] = $row->can_comment ? "true" : "false";
-                    $data['canLike'] = $row->can_like ? "true" : "false";
-                    $data['canRate'] = $row->can_rate ? "true" : "false";
+                    $data['canComment'] = $row->can_comment;
+                    $data['canLike'] = $row->can_like;
+                    $data['canRate'] = $row->can_rate;
+                } else {
+                    $data['canComment'] = $row->can_comment == "true" ? '1' : '0';
+                    $data['canLike'] = $row->can_like == "true" ? '1' : '0';
+                    $data['canRate'] = $row->can_rate == "true" ? '1' : '0';
                 }
 
                 DB::connection('content')->beginTransaction();
