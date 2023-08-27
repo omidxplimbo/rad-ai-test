@@ -803,6 +803,8 @@ return [
         'activityInfo' => 'اضافه شدن اطلاعات فعالیت',
         'tagTreesCategory' => 'دسته بندی برچسب درختی',
         'tagTreesCategory.*' => 'دسته بندی برچسب درختی',
+        'extraServicesDescription' => 'توضیحات خدمات اضافی',
+        'extraServicesPrice' => 'قیمت خدمات اضافی',
         'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد'
     ]
 ];
