@@ -206,7 +206,7 @@ class PodImportContents extends Command
                             ->update([
                                 'status' => 'done',
                                 'try_count' => $row->try_count + 1,
-                                'response_success' => isset($response->result) ? json_encode($response->result) : json_encode($response),
+                                'response_success' => json_encode(['referenceNumber' => $response->referenceNumber]),
                                 'response_date' => Carbon::now()
                             ]);
                     }
