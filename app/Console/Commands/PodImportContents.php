@@ -45,7 +45,8 @@ class PodImportContents extends Command
             ->update([
                 'response_error' => $descriptionLog,
                 'try_count' => $lastCount,
-                'status' => $lastCount == 3 ? 'failed' : 'waiting'
+                'status' => $lastCount == 3 ? 'failed' : 'waiting',
+                'updated_at' =>Carbon::now()
             ]);
     }
 
@@ -195,7 +196,7 @@ class PodImportContents extends Command
                         if (!empty($row->entity_id)) {
                             $response = Products::_()->update($data, $row->content_type_unique_id, $row->entity_id, false, false, true);
                         } else {
-                            $response = Products::_()->store($data, $row->content_type_unique_id);
+                            $response = Products::_()->store($data, $row->content_type_unique_id,null,true);
                         }
                     }
                     if ($response->hasError == true || empty($response->result)) {
@@ -207,7 +208,8 @@ class PodImportContents extends Command
                                 'status' => 'done',
                                 'try_count' => $row->try_count + 1,
                                 'response_success' => json_encode(['referenceNumber' => $response->referenceNumber]),
-                                'response_date' => Carbon::now()
+                                'response_date' => Carbon::now(),
+                                'updated_at' =>Carbon::now()
                             ]);
                     }
 
