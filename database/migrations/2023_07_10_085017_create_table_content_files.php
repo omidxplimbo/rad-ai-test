@@ -18,6 +18,8 @@ class CreateTableContentFiles extends Migration
             $table->string('client_id');
             $table->string('business_id');
             $table->string('user_id');
+            $table->string('sso_id');
+            $table->string('username');
             $table->string('hash_file');
             $table->string('type');
             $table->string('status')->default('imported');
