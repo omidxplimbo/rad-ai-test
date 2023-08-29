@@ -1765,6 +1765,7 @@ return [
                 'invoices_parent_lists' => 'لیست فاکتورهای والد',
                 'invoices_prepaid_settelment_lists' => 'لیست مدیریتی فاکتورهای تسویه پیش‌پرداخت',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'universal_search_timeline_metadata' => 'جستجو در متادیتای پست',
                 'businesses_lists' => 'لیست کسب‌وکارهای پادی',
                 'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
