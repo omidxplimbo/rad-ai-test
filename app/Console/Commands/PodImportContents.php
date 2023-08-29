@@ -20,7 +20,7 @@ class PodImportContents extends Command
     public function descriptionLog($response, $row, $data)
     {
         $item = ['try' . $row->try_count + 1 => [
-            'time' => Carbon::now()->format("Y/m/d H:i:s"),
+            'time' => Carbon::now()->timestamp,
             'data' => json_encode($data),
             'error' => json_encode($response, JSON_UNESCAPED_UNICODE)
         ]];
