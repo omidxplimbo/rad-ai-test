@@ -794,7 +794,8 @@ return [
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
         'uniqueIds' => 'شناسه یکتا',
         'relatedToIssuerClient' => 'فیلتر نظرات ثبت شده در کسب و کار صادرکننده توکن',
-        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد',
+        'checkPodActive' => 'دریافت وضعیت کسب‌وکار در پاد',
+        'getInvoice' => 'دریافت فاکتور فروش گروهی',
         'productType' => 'نوع محصول موجود در فاکتور',
         'productType.*' => 'نوع محصول موجود در فاکتور',
     ]
