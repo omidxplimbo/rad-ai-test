@@ -347,6 +347,7 @@ return [
             'cart_store',
             'Core\Packages\cart\src\controllers\CartPackageController@store',
             'cart_lists',
+            'cart_extraServices',
             'Core\Packages\cart\src\controllers\CartPackageController@lists',
             'cart_destroy_cart',
             'Core\Packages\cart\src\controllers\CartPackageController@destroyCart',
@@ -1289,6 +1290,7 @@ return [
 
                 'cart_store' => 'افزودن محصول به سبد خرید یا حذف محصول از سبد خرید',
                 'cart_lists' => 'دریافت سبد خرید',
+                'cart_extraServices' => ' ایجاد و حذف  خدمات اضافی',
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
                 'cart_manage_lists' => 'لیست سبدهای خرید',
@@ -1765,6 +1767,7 @@ return [
                 'invoices_parent_lists' => 'لیست فاکتورهای والد',
                 'invoices_prepaid_settelment_lists' => 'لیست مدیریتی فاکتورهای تسویه پیش‌پرداخت',
                 'universal_configuration_store' => 'ذخیره و نمایش تنظیمات پوز',
+                'universal_search_timeline_metadata' => 'جستجو در متادیتای پست',
                 'businesses_lists' => 'لیست کسب‌وکارهای پادی',
                 'product_manage_edit' => 'نمایش محصول مدیریتی سازمان',
                 'invoices_parent_close' => 'بستن فاکتور توسط کسب‌وکار والد',
