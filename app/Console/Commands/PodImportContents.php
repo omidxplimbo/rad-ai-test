@@ -104,6 +104,7 @@ class PodImportContents extends Command
             ->where('content_file_items.status', 'waiting')
             ->join('content_files', 'content_files.id', 'content_file_items.content_file_id')
             ->where('try_count', '<', '3')
+            ->limit(50)
             ->get();
 
         $pivotBusinesses = DB::table('pivot_businesses')
