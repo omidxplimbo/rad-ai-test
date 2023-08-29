@@ -8,4 +8,5 @@ return [
     'contentTypeVersionNotMatch' =>  'ورژن نوع محتوا در سطر :row با ورژن فعلی نوع محتوای contentTypeUniqueId: همخوانی ندارد',
     'errorInsertDB' =>  'پردازش فایل با خطا مواجه شد!',
     'parentNotFound' =>  'والد در سیستم یافت نشد.',
+    'maxRowExcel' =>  'حداکثر تعداد رکورد های اکسل نباید از :count رکورد بیشتر باشد',
 ];

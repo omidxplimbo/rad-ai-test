@@ -61,7 +61,10 @@ class PodImportContentsStatus extends Command
                     DB::connection('content')
                         ->table('content_files')
                         ->whereIn('id', $completeIds)
-                        ->update(['status' => 'completed']);
+                        ->update([
+                            'status' => 'completed',
+                            'updated_at' =>Carbon::now()
+                        ]);
                 }
             }
         }
