@@ -15,6 +15,7 @@
 
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Redis;
 
 Route::get("/", function(){
     return response([ "result" => "CoreCms Api Services" ]);
@@ -260,22 +261,61 @@ Route::group(['prefix' => 'dumps'], function () {
 
 });
 
-Route::get("refactor-swagger", function(){
+Route::get('/redis/igs', function () {
+
+    $igs=json_decode(Redis::get('igFields'));
+
+    return (object)[
+        'hasError' => false,
+        'count' => count((array)$igs),
+        'result' =>  $igs
+    ];
+
+});
+
+
+Route::get('/redis/igs/set', function () {
+
+    set_time_limit(0);
+    Artisan::call('setHomatFieldsInRedis:start');
+
+    return (object)[
+        'hasError' => false,
+        'count' => 0,
+        'result' =>  'Set homat fields in redis'
+    ];
+
+});
+
+Route::get('/redis/igs/delete', function () {
+
+     Redis::del('igFields');
+
+    return (object)[
+        'hasError' => false,
+        'count' => 0,
+        'result' =>  'Delete homat fields in redis'
+
+    ];
+
+});
+
+Route::get("refactor-swagger", function () {
 
     $httpHelper = new Client();
 
     $request = $httpHelper->get('http://api.qc.cms.test/docs/api-docs.json');
 
     $response = json_decode($request->getBody(), true);
-    if(!empty($response["paths"])){
+    if (!empty($response["paths"])) {
 
-        foreach($response["paths"] as $p => $methods) {
+        foreach ($response["paths"] as $p => $methods) {
 
-            foreach($methods as  $m => $method) {
+            foreach ($methods as $m => $method) {
 
-                if(!empty($method["parameters"])){
-                    foreach($method["parameters"] as $pm => $parameter) {
-                        if(!isset($parameter["required"])){
+                if (!empty($method["parameters"])) {
+                    foreach ($method["parameters"] as $pm => $parameter) {
+                        if (!isset($parameter["required"])) {
                             $parameter["required"] = false;
                         }
                         $method["parameters"][$pm] = $parameter;
