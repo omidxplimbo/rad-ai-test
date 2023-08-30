@@ -29,6 +29,7 @@ return [
     'paramIsDuplicated' => ' :param :key برای محصول :productName :count بار تکرار شده است',
     'isServiceBundle' => 'پکیج ویژه فروش با شناسه :entityId از نوع سرویس اترزی می‌باشد و امکان فروش پکیج ویژه وجود ندارد',
     'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
+    'entityIdIsNotValid' => 'سبد خرید با شناسه :entityId وجود ندارد.',
 
 
 ];
