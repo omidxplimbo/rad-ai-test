@@ -743,6 +743,7 @@ return [
         'showProduct' => 'نمایش محصول',
         'showProductType' => 'نمایش نوع محصول',
         'excludeContent' => 'حذف محتوا',
+        'excludeEmpty' => 'عدم نمایش سبد خرید حذف شده',
         'serviceBase' => 'برپایه سرویس',
         'owner' => 'مالک',
 
