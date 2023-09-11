@@ -728,8 +728,8 @@ return [
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
-        'emailTitle' => 'عنوان ایمیل',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
+        'emailTitle' => 'عنوان ایمیل',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
         'excludeItems' => 'مقادیر حذفی از محصول',
         'excludeItems.*' => 'مقادیر حذفی از محصول',
@@ -790,5 +790,6 @@ return [
         'allowedStatuses.*' => 'وضعیت های مجاز',
         'notAllowedStatuses' => 'وضعیت های غیرمجاز',
         'notAllowedStatuses.*' => 'وضعیت های غیرمجاز',
+        'typeName' => 'نام نوتیفیکیشن',
     ]
 ];
