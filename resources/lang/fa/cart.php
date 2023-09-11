@@ -30,6 +30,7 @@ return [
     'isServiceBundle' => 'پکیج ویژه فروش با شناسه :entityId از نوع سرویس اترزی می‌باشد و امکان فروش پکیج ویژه وجود ندارد',
     'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
     'entityIdIsNotValid' => 'سبد خرید با شناسه :entityId وجود ندارد.',
+    'justOneIsAllowed' => 'تنها مجاز به ارسال یکی از فیلترهای شماره تلفن، کد ملی یا شناسه sso کاربر هستید',
 
 
 ];
