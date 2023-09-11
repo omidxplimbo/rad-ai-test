@@ -731,8 +731,8 @@ return [
         'emailMessage' => 'پیام ایمیل',
         'ssoIds' => 'شناسه sso',
         'ssoIdNickNames' => 'نام شناسه sso',
-        'emailTitle' => 'عنوان ایمیل',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
+        'emailTitle' => 'عنوان ایمیل',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
         'excludeItems' => 'مقادیر حذفی از محصول',
         'excludeItems.*' => 'مقادیر حذفی از محصول',
@@ -746,6 +746,7 @@ return [
         'showProduct' => 'نمایش محصول',
         'showProductType' => 'نمایش نوع محصول',
         'excludeContent' => 'حذف محتوا',
+        'excludeEmpty' => 'عدم نمایش سبد خرید حذف شده',
         'serviceBase' => 'برپایه سرویس',
         'owner' => 'مالک',
 
@@ -805,6 +806,7 @@ return [
         'tagTreesCategory.*' => 'دسته بندی برچسب درختی',
         'extraServicesDescription' => 'توضیحات خدمات اضافی',
         'extraServicesPrice' => 'قیمت خدمات اضافی',
-        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد'
+        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد',
+        'typeName' => 'نام نوتیفیکیشن',
     ]
 ];
