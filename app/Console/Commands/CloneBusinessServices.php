@@ -41,10 +41,23 @@ class CloneBusinessServices extends command
                     ->select(['pivot.api_token as pivot_api_token', 'pivot.rootName', 'parent.api_token as parent_api_token', 'sub.name as sub_business_name'])
                     ->get()->toArray()[0];
             } catch (\Exception $e) {
+                $errorLog = (object)[
+                    'hasError' => true,
+                    'dbResult' => $e,
+                    'service' => $service
+                ];
+                logException($errorLog, 'CloneBusinessServices');
             }
 
-            if (empty($result)) {
-//                $service->error = true;
+            if (empty($result))
+            {
+                $errorLog = (object)[
+                    'hasError' => true,
+                    'dbResult' => null,
+                    'service' => $service
+                ];
+                logException($errorLog, 'CloneBusinessServices');
+
                 if (isset($service->errorCount)){
                     $service->errorCount = $service->errorCount + 1;
                 }else{
@@ -111,7 +124,9 @@ class CloneBusinessServices extends command
 
             if (!empty($endResult)) {
                 if ($endResult->hasError) {
-//                    $service->error = true;
+                    $endResult->service = $service;
+                    logException($endResult, 'CloneBusinessServices');
+
                     if (isset($service->errorCount)){
                         $service->errorCount = $service->errorCount + 1;
                     }else{

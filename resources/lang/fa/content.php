@@ -159,4 +159,5 @@ return [
     'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
     'contentTypesFilterMustArray' => 'فیلتر نوع محتوا باید به صورت آرایه باشد.',
     'contentTypesFilterIsEmpty' => 'فیلتر نوع محتوا نمی‌تواند خالی باشد.',
+    'longText' => 'مقدار فیلد لانگ تکست می بایست true یا false باشد. ',
 ];
