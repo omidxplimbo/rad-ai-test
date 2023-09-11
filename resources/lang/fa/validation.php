@@ -725,7 +725,7 @@ return [
         'emailTitle' => 'عنوان ایمیل',
         'ignorePagination' => 'نادیده گرفتن صفحه‌بندی',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
-        'emailTitle'=>'عنوان ایمیل',
+        'emailTitle' => 'عنوان ایمیل',
         'ignoreRelatedContent' => 'نادیده گرفتن محتوای مرتبط',
         'excludeItems' => 'مقادیر حذفی از محصول',
         'excludeItems.*' => 'مقادیر حذفی از محصول',
@@ -756,5 +756,6 @@ return [
         'sectionUniqueId' => 'شناسه یکتای جایگاه',
         'paymentType.*' => 'نوع پرداخت',
         'includeProductTypeInfo' => 'شامل اطلاعات نوع محصول',
+        'typeName' => 'نام نوتیفیکیشن',
     ]
 ];
