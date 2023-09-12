@@ -758,4 +758,8 @@ return [
     'notEnableEntityId' => 'شناسه موجودیت  :entityId فعال نمی باشد ',
     'expireDate' => ' شناسه موجودیت  :entityId در بازه زمانی مجاز نمیباشد',
 
+    'oneOfPostIdOrEntityId' => "ارسال یکی از پارامتر های شناسه پست یا شناسه موجودیت مجاز است.",
+    'postNotFound' => "پست مورد نظر یافت نشد.",
+    'postAlreadyFavorite' => "این پست قبلا به علاقه مندی های شما اضافه شده است.",
+
 ];
