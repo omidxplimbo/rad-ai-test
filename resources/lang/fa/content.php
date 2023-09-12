@@ -163,4 +163,6 @@ return [
     'UploadError' =>  'آپلود فایل با خطا مواجه شد.',
     'userIdNotFound' =>  'شناسه کاربر یافت نشد',
     'cellEmpty' =>  'مقدار سطر :row ستون :title الزامی می باشد!',
+    'minFileSize' =>  'سایز فایل با فیلد کد :fieldCode با :fieldTitle حداقل می بایست :fileSize کیلوبایت باشد',
+    'maxFileSize' =>  'سایز فایل با فیلد کد :fieldCode با :fieldTitle حداکثر می بایست :fileSize کیلوبایت باشد',
 ];
