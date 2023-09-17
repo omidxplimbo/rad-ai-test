@@ -1959,6 +1959,9 @@ return [
                 'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
                 'sub_business_update_active_status' => 'ویرایش مدیریتی وضعیت تایید پادی کسب‌وکار',
                 'sub_business_update_active_status_business' => 'ویرایش وضعیت تایید پادی کسب‌وکار',
+                'favorites_store' => 'افزودن به علاقه مندی ها',
+                'favorites_lists' => 'لیست علاقه مندی ها',
+                'favorites_delete' => 'حذف از لیست علاقه مندی ها',
             ]
         ]
     ]
