@@ -1294,6 +1294,9 @@ return [
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
                 'cart_manage_lists' => 'لیست سبدهای خرید',
+                'cart_manage_Update' => 'ویرایش سبد خرید کاربر',
+                'cart_manage_edit' => 'دریافت سبد خرید',
+                'cart_manage_destroy' => 'پاک کردن اقلام از سبد خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
