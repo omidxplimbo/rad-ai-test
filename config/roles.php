@@ -1294,6 +1294,9 @@ return [
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
                 'cart_manage_lists' => 'لیست سبدهای خرید',
+                'cart_manage_Update' => 'ویرایش سبد خرید کاربر',
+                'cart_manage_edit' => 'دریافت سبد خرید',
+                'cart_manage_destroy' => 'پاک کردن اقلام از سبد خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
@@ -1956,6 +1959,9 @@ return [
                 'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
                 'sub_business_update_active_status' => 'ویرایش مدیریتی وضعیت تایید پادی کسب‌وکار',
                 'sub_business_update_active_status_business' => 'ویرایش وضعیت تایید پادی کسب‌وکار',
+                'favorites_store' => 'افزودن به علاقه مندی ها',
+                'favorites_lists' => 'لیست علاقه مندی ها',
+                'favorites_delete' => 'حذف از لیست علاقه مندی ها',
             ]
         ]
     ]
