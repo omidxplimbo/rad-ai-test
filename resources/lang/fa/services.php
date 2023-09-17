@@ -92,6 +92,7 @@ return [
     'notAllowedDoublicatedDateParams' => 'تاریخ :date نمی‌تواند هم‌زمان به عنوان تاریخ تعطیل و غیرتعطیل تعریف شود.',
     'notAllowedDoublicatedDayParams' => 'روز :day نمی‌تواند هم‌زمان به عنوان روز تعطیل و غیرتعطیل تعریف شود',
     'subBusinessNotValid' => 'اطلاعات کسب‌وکار سرویس با شناسه والد هم‌خوانی ندارد.',
+    'dataNotFound' => 'اطلاعات یافت نشد',
 
 
 

@@ -87,6 +87,7 @@ return [
     'productFieldMultiValueMinError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند کمتر از :fieldMultiValueMin باشد.",
     'productFieldMultiValueMaxError' => "تعداد مقادیر فیلدِ :fieldTitle با کد :fieldCode نمی تواند بیشتر از :fieldMultiValueMax باشد.",
     'productFieldSizeLimitError' => "مقدار فیلدِ :fieldTitle با کد :fieldCode باید کمتر از :limit بایت باشد.",
+    'productFieldSizeMinLimitError' => "مقدار فیلدِ :fieldTitle با کد :fieldCode باید بیشتر از :limit بایت باشد.",
     'productDiscountFieldRangeError' => "فیلدِ تخفیف باید بین ۰ تا ۱۰۰ باشد.",
     'productTagTreeIsNotValid' => "تگ تری نوع محصول صحیح نمی باشد.",
     'productHomatIgsInvalid' => "شناسه طبقه بندی اشتباه است.",
