@@ -94,6 +94,7 @@ return [
         'merged' => [],
         'denyAccessChecker' => [
             'add_comment_post',
+            'comment_comment_enable',
             'social_like_post',
             'social_dislike_post',
             'social_rate_post',
