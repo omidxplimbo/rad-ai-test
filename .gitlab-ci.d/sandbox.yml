@@ -1,1 +1,76 @@
+stages:
+  - prerequisites
+  - build
+  - push
+  - deploy
+  - prune
 
+########### prerequisites ###########
+Download env file:
+  stage: prerequisites
+  tags:
+    - ${SAND_RUNNER_TAG}
+  script:
+    - curl -f  -L -vvv -u ${SAND_NEXUS_USER}:${SAND_NEXUS_PASS} ${SAND_RAW_REPO}/${SAND_ENV_PATH} -o ./.env
+  variables:
+    GIT_STRATEGY: none
+  rules:
+    - if: $ENV_PATH
+      when: always
+    - when: never
+  artifacts:
+    paths:
+      - ./.env
+
+############ Build stage ############
+Build sandbox image:
+  stage: build
+  tags:
+    - ${SAND_RUNNER_TAG}
+  script:
+    - docker image build -t ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}  . --no-cache
+  variables:
+    GIT_STRATEGY: none
+  needs: ['Download env file']
+
+############ Push stage #############
+Push image to registry:
+  stage: push
+  tags:
+    - ${SAND_RUNNER_TAG}
+  before_script:
+    - docker login -u $NEXUS_USER -p $NEXUS_PASSWORD SAND_DOCKER_REPO
+  script:
+    - docker image push ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}
+  variables:
+    GIT_STRATEGY: none
+  needs: ['Build sandbox image']
+
+############ Deploy stage ###########
+Deploy project:
+  stage: deploy
+  tags: 
+    - ${SAND_RUNNER_TAG}
+  only:
+    - sandbox
+  script:
+    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/ && TMPDIR=/var/tmp/ docker-compose pull"' 
+    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/ && TMPDIR=/var/tmp/ docker-compose up -d"'    
+
+  variables:
+    GIT_STRATEGY: none
+  needs: ["Build sandbox image", "Download env file"] 
+
+
+############ Prune stage ############
+Remove docker image :
+  stage: prune
+  tags: 
+    - ${SAND_RUNNER_TAG}
+  only:
+    - sandbox
+  script:
+    - docker image rm ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}
+  variables:
+    GIT_STRATEGY: none
+  needs: ['Deploy project']
