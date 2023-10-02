@@ -277,5 +277,7 @@ return [
     'ai_timeline_search',
     'ai_timeline_group_search',
     'ai_timeline_group_custom_fields_search',
-    'ai_timeline_group_generic_fields_search'
+    'ai_timeline_group_generic_fields_search',
+    'multiFactorInvoiceType',
+    'factor_preview'
 ];
