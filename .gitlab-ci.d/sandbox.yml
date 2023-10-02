@@ -29,7 +29,9 @@ Build sandbox image:
     - ${SAND_RUNNER_TAG}
   before_script:
     - git clone -b sandbox $RAD_CORE
+    - mv rad-core rad-api/rad-core
     - git clone -b sandbox $SPOD_FANAPIUM
+    - mv spod_fanapium rad-api/spod_fanapium
   script:
     - docker image build -t ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}  . --no-cache
   variables:
