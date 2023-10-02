@@ -27,6 +27,9 @@ Build sandbox image:
   stage: build
   tags:
     - ${SAND_RUNNER_TAG}
+  before_script:
+    - git clone -b sandbox $RAD_CORE
+    - git clone -b sandbox $SPOD_FANAPIUM
   script:
     - docker image build -t ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}  . --no-cache
   variables:
