@@ -14,10 +14,6 @@ Download env file:
     - curl -f  -L -vvv -u ${SAND_NEXUS_USER}:${SAND_NEXUS_PASS} ${SAND_RAW_REPO}/${SAND_ENV_PATH} -o ./.env
   variables:
     GIT_STRATEGY: none
-  rules:
-    - if: $ENV_PATH
-      when: always
-    - when: never
   artifacts:
     paths:
       - ./.env
