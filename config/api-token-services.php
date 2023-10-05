@@ -275,6 +275,8 @@ return [
     'bundle_unpublish_manage',
     'bundle_publish_provider',
     'bundle_unpublish_provider',
+    'tiny_link_list',
+    'tiny_link_store',
     'notification_send_system',
     'notification_send_ads',
     'notification_send',
@@ -282,5 +284,7 @@ return [
     'ai_timeline_search',
     'ai_timeline_group_search',
     'ai_timeline_group_custom_fields_search',
-    'ai_timeline_group_generic_fields_search'
+    'ai_timeline_group_generic_fields_search',
+    'multiFactorInvoiceType',
+    'factor_preview'
 ];

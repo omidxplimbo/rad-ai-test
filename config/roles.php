@@ -1833,6 +1833,8 @@ return [
                 'bundle_unpublish_manage' => 'عدم انتشار پکیج ویژه فروش منتشر شده سازمان',
                 'bundle_publish_provider' => 'انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'bundle_unpublish_provider' => 'عدم انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
+                'tiny_link_list' => 'لیست محتواهای (لینک های) کوتاه شده',
+                'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه شده (لینک کوتاه)',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
