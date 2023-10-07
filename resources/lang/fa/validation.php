@@ -807,6 +807,12 @@ return [
         'extraServicesDescription' => 'توضیحات خدمات اضافی',
         'extraServicesPrice' => 'قیمت خدمات اضافی',
         'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد',
+        'displayName'=>'نام نمایشی',
+        'englishName'=>'نام انگلیسی',
+        'marketTags' => 'برچسب های سرویس مارکت',
+        'marketTags.*' => 'برچسب های سرویس مارکت',
+        'operationMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
+        'operationValueMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
         'typeName' => 'نام نوتیفیکیشن',
     ]
 ];
