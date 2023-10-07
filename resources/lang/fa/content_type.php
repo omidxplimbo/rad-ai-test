@@ -38,7 +38,7 @@ return [
     'productTypeUsed2' => 'برای نوع محصول :postId چندین محصول ثبت شده است',
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
     'postIdNotContentType' => 'پست :postId مربوط به نوع محتوا نمی باشد',
-    'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
+    'postIdNotArchived' => 'پست :postId آرشیو نشده است',
     'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
     'onlyProduct' => 'شناسه :uniqueId از نوع محصول نمی باشد',
     'multiInvoicePercentSumMust100' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
