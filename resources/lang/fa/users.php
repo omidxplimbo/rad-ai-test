@@ -8,6 +8,7 @@ return [
     'notPermissionToUser' => 'امکان تخصیص نقش به کاربر وجود ندارد.',
     'userCantReduceRoles' => 'کاربر اجازه کاهش نقش‌های خود را ندارد.',
     'userCantRemoveHisPermission' => 'کاربر امکان حذف دسترسی‌های خود را ندارد.',
+    'userCantDeactiveHerSelf' => 'کاربر امکان غیرفعال کردن خود را ندارد.',
     'userPhoneNotValid' => 'تلفن همراه کاربر تایید نشده است.',
     'userHaveNotRole' => 'کاربر هیچ نقشی ندارد.',
     'userHaveNotPermissionContentType' => 'کاربر یه هیچ نوع محتوا/محصول دسترسی ندارد.',
