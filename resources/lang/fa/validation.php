@@ -246,6 +246,7 @@ return [
         'gateway_serial' => 'سریال دروازه',
         'sso_id' => 'شناسه sso',
         'cellphoneNumber' => 'شماره همراه',
+        'buyerPhoneNumber' => 'شماره همراه',
         'camera_serial' => 'سریال دوربین',
         'delegation' => 'اعتبار',
         'tag_serial' => 'سریال تگ',
