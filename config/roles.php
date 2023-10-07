@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -842,7 +842,7 @@ return [
                 'publish_lists' => 'لیست منتشرشده‌ها',
                 'unpublish' => 'عدم انتشار',
                 'unpublish_lists' => 'لیست منتشرنشده‌ها',
-
+                'invoices_pay_invoice_pos' => 'پرداخت با پوز',
                 'suggestion_lists' => 'لیست پیشنهادات',
                 'invoices_parent_reports' => 'گزارش لیست فاکتورهای والد',
                 'suggestion_store' => 'ذخیره پیشنهادات',
@@ -1182,7 +1182,7 @@ return [
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
-//                'v2_service_lists' => 'لیست سرویس‌ها',
+                //                'v2_service_lists' => 'لیست سرویس‌ها',
                 'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'v2_service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت‌دهنده',
@@ -1345,7 +1345,7 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
-//                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
+                //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
                 'dump_excel_upload' => 'آپلود فایل برای import داده',
@@ -1941,7 +1941,8 @@ return [
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
-//                'batch_unpublish' => 'عدم انتشار دسته ای',
+                //                'batch_unpublish' => 'عدم انتشار دسته ای',
+                //                'batch_unpublish' => 'عدم انتشار دسته ای',
                 'drives_public' => 'اشتراک گذاری عمومی فایل',
                 'drives_remove_share_user' => 'حذف اشتراک گذاری فایل با کاربر',
                 'drives_share_user' => 'اشتراک گذاری فایل با کاربر',
