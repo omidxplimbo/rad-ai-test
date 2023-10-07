@@ -4,6 +4,7 @@ return [
     'fieldNotOptional' => "فیلد :title را نمی توان اختیاری کرد.",
     'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
     'fieldNotFound' => 'فیلد یافت نشد',
+    'fieldsNotFound' => 'فیلد :fields یافت نشد',
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'requireFieldNotOptional' => 'فیلد اجباری پیش‌فرض را نمی توان اختیاری کرد.',
     'singleValueNotMultiValue' => "امکان تغییر مشخصه تک مقداری به چندمقداری، برای فیلد :title با کد :code وجود ندارد.",
