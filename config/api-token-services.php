@@ -239,9 +239,9 @@ return [
     'product_archive_manage',
     'product_unarchive_manage',
     'product_manage_update',
-//    'content_type_add_multi_invoice_percent',
-//    'content_type_update_multi_invoice_percent',
-//    'content_type_delete_multi_invoice_percent',
+    //    'content_type_add_multi_invoice_percent',
+    //    'content_type_update_multi_invoice_percent',
+    //    'content_type_delete_multi_invoice_percent',
     'voucher_parent_list',
     'voucher_parent_create',
     'voucher_parent_delete',
@@ -281,5 +281,6 @@ return [
     'ai_timeline_group_custom_fields_search',
     'ai_timeline_group_generic_fields_search',
     'multiFactorInvoiceType',
+    'invoices_pay_invoice_pos',
     'factor_preview'
 ];
