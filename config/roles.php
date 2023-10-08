@@ -842,7 +842,6 @@ return [
                 'publish_lists' => 'لیست منتشرشده‌ها',
                 'unpublish' => 'عدم انتشار',
                 'unpublish_lists' => 'لیست منتشرنشده‌ها',
-                'invoices_pay_invoice_pos' => 'پرداخت با پوز',
                 'suggestion_lists' => 'لیست پیشنهادات',
                 'invoices_parent_reports' => 'گزارش لیست فاکتورهای والد',
                 'suggestion_store' => 'ذخیره پیشنهادات',
@@ -1110,6 +1109,7 @@ return [
                 'universal_current_date' => 'تاریخ امروز',
 
 
+                'favorite' => 'علاقه‌مندی‌ها',
                 'user_favorite_store' => 'ذخیره علاقه‌مندی‌ها',
                 'user_favorite_list' => 'لیست علاقه‌مندی‌ها',
                 'user_favorite_remove' => 'حذف علاقه‌مندی‌ها',
@@ -1862,6 +1862,7 @@ return [
                 'drives_delete' => 'حذف فایل یا پوشه ',
                 'drives_breadcrumbs' => 'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
+                'invoices_pay_invoice_pos' => 'پرداخت فاکتور با پوز',
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
                 'drives_cut' => 'جابه جایی فایل یا پوشه',
