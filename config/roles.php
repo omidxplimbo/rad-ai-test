@@ -1104,6 +1104,7 @@ return [
                 'universal_current_date' => 'تاریخ امروز',
 
 
+                'favorite' => 'علاقه‌مندی‌ها',
                 'user_favorite_store' => 'ذخیره علاقه‌مندی‌ها',
                 'user_favorite_list' => 'لیست علاقه‌مندی‌ها',
                 'user_favorite_remove' => 'حذف علاقه‌مندی‌ها',
