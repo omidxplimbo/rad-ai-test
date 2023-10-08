@@ -1846,7 +1846,6 @@ return [
                 'drives' => 'مدیریت فایل ها',
                 'drives_root' => 'مسیر اصلی فایل منیجر',
                 'drives_upload' => 'آپلود فایل',
-                'invoices_pay_invoice_pos' => 'پرداخت با پوز',
                 'drives_folder_create' => 'ایجاد پوشه',
                 'drives_archive_list' => 'لیست فایل های آرشیو شده',
                 'drives_archive_restore' => 'بازگردانی فایل یا پوشه ها از آرشیو',
