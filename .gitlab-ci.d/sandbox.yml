@@ -30,8 +30,6 @@ Build sandbox image:
     - mv spod_fanapium rad-api/spod_fanapium
   script:
     - docker image build -t ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}  . --no-cache
-  variables:
-    GIT_STRATEGY: none
   needs: ['Download env file']
 
 ############ Push stage #############
