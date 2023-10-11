@@ -11,7 +11,7 @@ sandbox:
     include: .gitlab-ci.d/sandbox.yml
     strategy: depend
   rules:
-    - if: $CI_COMMIT_BRANCH == "sandbox"
+    - if: $CI_COMMIT_BRANCH == "devops"
       when: always
 ###########################################
 ######## Production Environment ###########
