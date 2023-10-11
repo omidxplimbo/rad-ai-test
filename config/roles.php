@@ -820,7 +820,14 @@ return [
             'l5-swagger.default.oauth2_callback',
             'ignition.updateConfig',
             'temporary_business_manage_edit',
-            'sub_business_update_active_status'
+            'sub_business_update_active_status',
+            'temporary_business_manage_edit',
+            'support_store',
+            'support_delete',
+            'support_lists',
+            'support_action_store',
+            'support_action_lists',
+            'support_action_delete',
         ],
         'translate' => [
             'pages' => [
@@ -1963,6 +1970,12 @@ return [
                 'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
                 'sub_business_update_active_status' => 'ویرایش مدیریتی وضعیت تایید پادی کسب‌وکار',
                 'sub_business_update_active_status_business' => 'ویرایش وضعیت تایید پادی کسب‌وکار',
+                'support_store' => 'ذخیره کاربر پشتیبان',
+                'support_delete' => 'حذف کاربر پشتیبان',
+                'support_lists' => 'لیست کاربران پشتیبان',
+                'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
+                'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
+                'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
             ]
         ]
     ]
