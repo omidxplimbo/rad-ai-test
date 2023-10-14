@@ -41,6 +41,7 @@ class AsyncQueue extends Command
     {
         $env = env("POD_ENV");
 
+
         $default = [
             "uri" => "tcp://192.168.112.23:61613",
             "user" => "root",
@@ -58,7 +59,6 @@ class AsyncQueue extends Command
                 "in" => "rad-in-cms-sandbox",
                 "out" => "rad-out-cms-sandbox",
             ];
-
         }
 
         return $default;
@@ -67,7 +67,6 @@ class AsyncQueue extends Command
     public function handle()
     {
         $queue = $this->getQueueConfig();
-
         $connection = new Connection($queue["uri"]);
 
         $client = new Client($connection);
@@ -86,78 +85,80 @@ class AsyncQueue extends Command
 
         $client->connect();
 
-        while (true) {
+        //while (true) {
 
-            $stomp->subscribe($queue["in"], null, 'client');
+        $stomp->subscribe($queue["in"], null, 'client');
 
-            $response = $stomp->read();
+        $response = $stomp->read();
 
-            if (!empty($response->body)) {
+        if (!empty($response->body)) {
 
-                $body = json_decode($response->body);
+            $body = json_decode($response->body);
 
-                if (!empty($body)) {
+            if (!empty($body)) {
 
-                    $stomp->ack($response);
+                $stomp->ack($response);
 
-                    $content = json_decode($body->content, true);
+                $content = json_decode($body->content, true);
 
-                    $kernel = app()->make(Kernel::class);
+                $kernel = app()->make(Kernel::class);
 
-                    $request = new \Illuminate\Http\Request();
+                $request = new \Illuminate\Http\Request();
 
-                    $request->setMethod($content["method"]);
+                $request->setMethod($content["method"]);
 
-                    $uri = $content["uri"];
+                $uri = $content["uri"];
 
-                    if (!empty($content["parameters"])) {
-                        foreach ($content["parameters"] as $pr => $parameter) {
-                            $word = "{" . $pr . "}";
-                            if (strpos($content["uri"], $word) !== false) {
-                                $uri = str_replace($word, $parameter[0], $uri);
-                            } else {
-                                $request->merge([$pr => $parameter[0]]);
-                            }
+                if (!empty($content["parameters"])) {
+                    foreach ($content["parameters"] as $pr => $parameter) {
+                        $word = "{" . $pr . "}";
+                        if (strpos($content["uri"], $word) !== false) {
+                            $uri = str_replace($word, $parameter[0], $uri);
+                        } else {
+                            $request->merge([$pr => $parameter[0]]);
                         }
                     }
+                }
 
-                    if (!empty($content["headers"])) {
-                        foreach ($content["headers"] as $h => $header) {
-                            $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
-                            $request->server->set($serverKey, $header[0]);
-                            $request->headers->set($h, $header[0]);
-                        }
+                if (!empty($content["body"])) {
+                    $items = json_decode($content["body"]);
+                    foreach ($items as $b =>  $item) {
+                        $request->merge([$b => $item]);
                     }
+                }
 
-                    $request->server->set('REQUEST_URI', $uri);
-
-                    $response = $kernel->handle($request);
-
-                    $response->send();
-
-                    $kernel->terminate($request, $response);
-
-                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
-
-                    try {
-
-                        $stomp->begin();
-
-                        $stomp->send($queue["out"], new Message($result));
-
-                        $stomp->commit();
-
-                    } catch (Exception $sendEx) {
-
-                        dd($sendEx->getMessage());
-
+                if (!empty($content["headers"])) {
+                    foreach ($content["headers"] as $h => $header) {
+                        $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                        $request->server->set($serverKey, $header[0]);
+                        $request->headers->set($h, $header[0]);
                     }
+                }
 
+                $request->server->set('REQUEST_URI', $uri);
+
+                $response = $kernel->handle($request);
+
+                $response->send();
+
+                $kernel->terminate($request, $response);
+
+                $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+
+                try {
+
+                    $stomp->begin();
+
+                    $stomp->send($queue["out"], new Message($result));
+
+                    $stomp->commit();
+                } catch (Exception $sendEx) {
+
+                    dd($sendEx->getMessage());
                 }
             }
-
-
         }
-
     }
+
+    // }
 }
