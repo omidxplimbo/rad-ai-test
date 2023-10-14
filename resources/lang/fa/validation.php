@@ -814,5 +814,6 @@ return [
         'extraServicesPrice' => 'قیمت خدمات اضافی',
         'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد',
         'typeName' => 'نام نوتیفیکیشن',
+        'action'=>'اکشن',
     ]
 ];
