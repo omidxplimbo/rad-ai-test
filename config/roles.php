@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -820,7 +820,14 @@ return [
             'l5-swagger.default.oauth2_callback',
             'ignition.updateConfig',
             'temporary_business_manage_edit',
-            'sub_business_update_active_status'
+            'sub_business_update_active_status',
+            'temporary_business_manage_edit',
+            'support_store',
+            'support_delete',
+            'support_lists',
+            'support_action_store',
+            'support_action_lists',
+            'support_action_delete',
         ],
         'translate' => [
             'pages' => [
@@ -842,7 +849,6 @@ return [
                 'publish_lists' => 'لیست منتشرشده‌ها',
                 'unpublish' => 'عدم انتشار',
                 'unpublish_lists' => 'لیست منتشرنشده‌ها',
-
                 'suggestion_lists' => 'لیست پیشنهادات',
                 'invoices_parent_reports' => 'گزارش لیست فاکتورهای والد',
                 'suggestion_store' => 'ذخیره پیشنهادات',
@@ -1110,6 +1116,7 @@ return [
                 'universal_current_date' => 'تاریخ امروز',
 
 
+                'favorite' => 'علاقه‌مندی‌ها',
                 'user_favorite_store' => 'ذخیره علاقه‌مندی‌ها',
                 'user_favorite_list' => 'لیست علاقه‌مندی‌ها',
                 'user_favorite_remove' => 'حذف علاقه‌مندی‌ها',
@@ -1182,7 +1189,7 @@ return [
                 'v2_service_set_store' => 'ذخیره ساعت سانس‌ها',
                 'v2_service_set_manage_store' => 'ذخیره مدیریتی ساعت سانس‌ها',
                 'service_lists' => 'لیست سرویس‌ها',
-//                'v2_service_lists' => 'لیست سرویس‌ها',
+                //                'v2_service_lists' => 'لیست سرویس‌ها',
                 'service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'v2_service_lists_provider' => 'لیست سرویس‌های خدمت‌دهنده',
                 'service_edit_provider' => 'دریافت اطلاعات سرویس خدمت‌دهنده',
@@ -1348,7 +1355,7 @@ return [
                 'content_edit' => 'نمایش یک محتوا',
                 'content_store' => 'ذخیره محتوا',
                 'content_update' => 'ویرایش محتوا',
-//                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
+                //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
                 'dump_excel_upload' => 'آپلود فایل برای import داده',
@@ -1399,6 +1406,7 @@ return [
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
+                'invoices_update' => 'ویرایش فاکتور',
 
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
@@ -1862,6 +1870,7 @@ return [
                 'drives_delete' => 'حذف فایل یا پوشه ',
                 'drives_breadcrumbs' => 'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
+                'invoices_pay_invoice_pos' => 'پرداخت فاکتور با پوز',
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
                 'drives_cut' => 'جابه جایی فایل یا پوشه',
@@ -1944,7 +1953,8 @@ return [
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
-//                'batch_unpublish' => 'عدم انتشار دسته ای',
+                //                'batch_unpublish' => 'عدم انتشار دسته ای',
+                //                'batch_unpublish' => 'عدم انتشار دسته ای',
                 'drives_public' => 'اشتراک گذاری عمومی فایل',
                 'drives_remove_share_user' => 'حذف اشتراک گذاری فایل با کاربر',
                 'drives_share_user' => 'اشتراک گذاری فایل با کاربر',
@@ -1966,6 +1976,12 @@ return [
                 'favorites_store' => 'افزودن به علاقه مندی ها',
                 'favorites_lists' => 'لیست علاقه مندی ها',
                 'favorites_delete' => 'حذف از لیست علاقه مندی ها',
+                'support_store' => 'ذخیره کاربر پشتیبان',
+                'support_delete' => 'حذف کاربر پشتیبان',
+                'support_lists' => 'لیست کاربران پشتیبان',
+                'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
+                'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
+                'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
             ]
         ]
     ]

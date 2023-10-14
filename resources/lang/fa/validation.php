@@ -691,6 +691,12 @@ return [
         'operationTagsValues' => 'عبارت شرطی برچسب‌ها',
         'distance' => 'فاصله',
         'videos' => 'فیلم‌ها',
+        'invoiceId' => 'شماره فاکتور',
+        'terminalNumber' => 'شماره ترمینال',
+        'merchantCode' => 'کد پذیرنده',
+        'referenceNumber' => 'شماره مرجع',
+        'trackingNumber' => 'شماره پیگیری',
+        'transactionDate' => 'تاریخ تراکنش',
         'podNameOperator' => 'عملگر جستجوی نام پاد',
         'nameOperator' => 'عملگر جستجوی نام',
         'usernameOperator' => 'عملگر جستجوی نام کاربری',
@@ -815,5 +821,6 @@ return [
         'operationMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
         'operationValueMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
         'typeName' => 'نام نوتیفیکیشن',
+        'action'=>'اکشن',
     ]
 ];
