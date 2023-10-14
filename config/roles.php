@@ -820,7 +820,14 @@ return [
             'l5-swagger.default.oauth2_callback',
             'ignition.updateConfig',
             'temporary_business_manage_edit',
-            'sub_business_update_active_status'
+            'sub_business_update_active_status',
+            'temporary_business_manage_edit',
+            'support_store',
+            'support_delete',
+            'support_lists',
+            'support_action_store',
+            'support_action_lists',
+            'support_action_delete',
         ],
         'translate' => [
             'pages' => [
@@ -1969,6 +1976,12 @@ return [
                 'favorites_store' => 'افزودن به علاقه مندی ها',
                 'favorites_lists' => 'لیست علاقه مندی ها',
                 'favorites_delete' => 'حذف از لیست علاقه مندی ها',
+                'support_store' => 'ذخیره کاربر پشتیبان',
+                'support_delete' => 'حذف کاربر پشتیبان',
+                'support_lists' => 'لیست کاربران پشتیبان',
+                'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
+                'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
+                'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
             ]
         ]
     ]
