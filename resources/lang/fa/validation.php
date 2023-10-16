@@ -812,8 +812,10 @@ return [
         'tagTreesCategory.*' => 'دسته بندی برچسب درختی',
         'extraServicesDescription' => 'توضیحات خدمات اضافی',
         'extraServicesPrice' => 'قیمت خدمات اضافی',
-        'checkPodActive'=>'دریافت وضعیت کسب‌وکار در پاد',
+        'checkPodActive' => 'دریافت وضعیت کسب‌وکار در پاد',
         'typeName' => 'نام نوتیفیکیشن',
-        'action'=>'اکشن',
+        'action' => 'اکشن',
+        'verify' => 'اجازه تایید',
+        'referrerType' => 'نوع معرف',
     ]
 ];
