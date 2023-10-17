@@ -1300,6 +1300,9 @@ return [
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
                 'cart_manage_lists' => 'لیست سبدهای خرید',
+                'cart_manage_Update' => 'ویرایش سبد خرید کاربر',
+                'cart_manage_edit' => 'دریافت سبد خرید',
+                'cart_manage_destroy' => 'پاک کردن اقلام از سبد خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
@@ -1598,7 +1601,6 @@ return [
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
-
                 'gallery_lists' => 'لیست گالری محصول',
                 'gallery_store' => 'افزودن عکس به گالری محصول',
                 'gallery_delete' => 'حذف عکس از گالری محصول',
@@ -1974,6 +1976,9 @@ return [
                 'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
+                'favorites_store' => 'افزودن به علاقه مندی ها',
+                'favorites_lists' => 'لیست علاقه مندی ها',
+                'favorites_delete' => 'حذف از لیست علاقه مندی ها',
             ]
         ]
     ]
