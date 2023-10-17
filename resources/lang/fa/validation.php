@@ -821,6 +821,8 @@ return [
         'operationMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
         'operationValueMarketTags' => 'عبارت شرطی برچسب های سرویس مارکت',
         'typeName' => 'نام نوتیفیکیشن',
-        'action'=>'اکشن',
+        'action' => 'اکشن',
+        'verify' => 'اجازه تایید',
+        'referrerType' => 'نوع معرف',
     ]
 ];
