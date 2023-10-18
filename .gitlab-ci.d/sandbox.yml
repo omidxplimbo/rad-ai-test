@@ -36,7 +36,7 @@ Push image to registry:
   tags:
     - ${SAND_RUNNER_TAG}
   before_script:
-    - docker login -u $SAND_NEXUS_USER -p $SAND_NEXUS_PASS SAND_DOCKER_REPO
+    - docker login -u $SAND_NEXUS_USER -p $SAND_NEXUS_PASS $SAND_DOCKER_REPO
   script:
     - docker image push ${SAND_DOCKER_REPO}/${NEXUS_PROJECT_GROUP}/${PROJECT_NAME}:${IMAGE_TAG}
   variables:
