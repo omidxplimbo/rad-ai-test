@@ -98,6 +98,7 @@ class CloneBusinessServices extends command
                                     $parentServiceData['metadata']->banner = $metadata->banner ?? '';
                                     $parentServiceData['metadata']->activities = $metadata->activities ?? [];
                                     $parentServiceData['metadata']->services = $metadata->services ?? [];
+                                    $parentServiceData['metadata']->marketTags = $metadata->marketTags ?? [];
                                     $parentServiceData['metadata']->created = $metadata->created ?? '';
                                 }
                                 $tagTrees = [];
