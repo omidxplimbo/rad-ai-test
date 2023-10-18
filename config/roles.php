@@ -689,8 +689,6 @@ return [
             'ticket_secure_factor',
             'Core\Packages\user\src\controllers\UserPackageController@business',
             'Core\Packages\user\src\controllers\UserPackageController@import',
-            'Core\Packages\user\src\controllers\UserPackageController@store',
-            'user_store',
             'user_business',
             'user_import',
             'voucher_lists_items',
