@@ -49,8 +49,8 @@ Deploy project:
   tags: 
     - ${SAND_RUNNER_TAG}
   script:
-    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/rad-api && TMPDIR=/var/tmp/ docker-compose pull"' 
-    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/rad-api && TMPDIR=/var/tmp/ docker-compose up -d"'    
+    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/rad-api && TMPDIR=/var/tmp/ docker compose pull"' 
+    - ssh ${SAND_DEPLOY_USER}@${SAND_DEPLOY_SERVER} '/bin/bash -c "cd /data/app/rad-api && TMPDIR=/var/tmp/ docker compose up -d"'    
 
   variables:
     GIT_STRATEGY: none
