@@ -18,8 +18,6 @@ yarn-error.log
 .idea/modules.xml
 libclntsh.so
 libocci.so
-/config/elastic.php
-/config/acl.php
 composer.lock
 public/vendor/
 .vscode/
