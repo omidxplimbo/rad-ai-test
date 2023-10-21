@@ -213,6 +213,7 @@ return [
         'ids' => 'شناسه ها',
         'invoiceId' => 'شناسه فاکتور',
         'type' => 'نوع',
+        'activityType' => 'نوع فعالیت',
         'type.*' => 'نوع',
         'header' => 'شعار',
         'footer' => 'پانوشت',
