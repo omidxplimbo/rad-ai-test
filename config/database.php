@@ -80,7 +80,7 @@ return [
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
-            'schema' => env('DB_SCHEMA', 'public'),
+            'schema' => env('DB_SCHEMA', ''),
             'sslmode' => 'prefer',
         ],
 
