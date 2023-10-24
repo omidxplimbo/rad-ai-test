@@ -172,8 +172,8 @@ return [
         'comment' => 'متن نظر',
         'postId' => 'شناسه پست',
         'businessId' => 'شناسه کسب وکار',
-        'sellerBusinessId' => 'شناسه کسب وکار فروشنده',
-        'providerBusinessId' => 'شناسه کسب وکار خدمت دهنده',
+        'sellerBusinessId' => 'شناسه کسب‌وکار فروشنده',
+        'providerBusinessId' => 'شناسه کسب‌وکار خدمت دهنده',
         'commentId' => 'شناسه نظر',
         'startDate' => 'تاریخ شروع',
         'endDate' => 'تاریخ پایان',
@@ -824,5 +824,7 @@ return [
         'action' => 'اکشن',
         'verify' => 'اجازه تایید',
         'referrerType' => 'نوع معرف',
+        'roleId' => 'شناسه نقش کاربری',
+        'ip'=>'آی‌پی',
     ]
 ];

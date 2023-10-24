@@ -121,7 +121,7 @@ class AsyncQueue extends Command
                 }
 
                 if (!empty($content["body"])) {
-                    $items = json_decode($content["body"]);
+                    $items = json_decode($content["body"], true);
                     foreach ($items as $b =>  $item) {
                         $request->merge([$b => $item]);
                     }
