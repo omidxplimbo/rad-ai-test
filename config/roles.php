@@ -98,6 +98,7 @@ return [
             'social_like_post',
             'social_dislike_post',
             'social_rate_post',
+            'businesses_seller_enable_lists',
             'comment_enable_list',
             'content_store_enable',
             'content_enable_user_show',
