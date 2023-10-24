@@ -1923,6 +1923,7 @@ return [
                 'group_sales_list' => 'لیست درخواست‌های فروش گروهی کاربر',
                 'group_sales_get' => 'دریافت تکی درخواست فروش گروهی',
                 'user_info' => 'دریافت اطلاعات کاربر',
+                'user_activity' => 'لیست تغییرات توسط کاربر',
                 'group-sales' => 'درخواست گروهی',
                 'gallery_manage_lists' => 'لیست مدیریتی گالری محصول',
                 'gallery_manage_store' => 'ذخیره مدیریتی گالری محصول',
