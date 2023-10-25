@@ -832,5 +832,6 @@ return [
         'agentCellphoneNumber' => 'شماره تلفن نماینده کسب‌وکار',
         'agentNationalCode' => 'شناسه ملی نماینده کسب‌وکار',
         'orderType' => 'نحوه مرتب‌سازی',
+        'customerInvoice' => 'فاکتور مشتری',
     ]
 ];
