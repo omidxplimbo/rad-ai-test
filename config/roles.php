@@ -1602,7 +1602,6 @@ return [
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
-
                 'gallery_lists' => 'لیست گالری محصول',
                 'gallery_store' => 'افزودن عکس به گالری محصول',
                 'gallery_delete' => 'حذف عکس از گالری محصول',
@@ -1982,6 +1981,7 @@ return [
                 'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
+                'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
             ]
         ]
     ]
