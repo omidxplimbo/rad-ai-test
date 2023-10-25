@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -1602,6 +1602,7 @@ return [
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
+
                 'gallery_lists' => 'لیست گالری محصول',
                 'gallery_store' => 'افزودن عکس به گالری محصول',
                 'gallery_delete' => 'حذف عکس از گالری محصول',
@@ -1980,6 +1981,7 @@ return [
                 'favorites_store' => 'افزودن به علاقه مندی ها',
                 'favorites_lists' => 'لیست علاقه مندی ها',
                 'favorites_delete' => 'حذف از لیست علاقه مندی ها',
+                'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
             ]
         ]
     ]
