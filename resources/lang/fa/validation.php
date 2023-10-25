@@ -818,10 +818,11 @@ return [
         'verify' => 'اجازه تایید',
         'referrerType' => 'نوع معرف',
         'roleId' => 'شناسه نقش کاربری',
-        'ip'=>'آی‌پی',
-        'agentFirstName'=>'نام نماینده کسب‌وکار',
-        'agentLastName'=>'نام خانوادگی نماینده کسب‌وکار',
-        'agentCellphoneNumber'=>'شماره تلفن نماینده کسب‌وکار',
-        'agentNationalCode'=>'شناسه ملی نماینده کسب‌وکار',
+        'ip' => 'آی‌پی',
+        'agentFirstName' => 'نام نماینده کسب‌وکار',
+        'agentLastName' => 'نام خانوادگی نماینده کسب‌وکار',
+        'agentCellphoneNumber' => 'شماره تلفن نماینده کسب‌وکار',
+        'agentNationalCode' => 'شناسه ملی نماینده کسب‌وکار',
+        'orderType' => 'نحوه مرتب‌سازی',
     ]
 ];
