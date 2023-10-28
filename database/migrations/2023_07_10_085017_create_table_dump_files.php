@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTableContentFiles extends Migration
+class createTableDumpFiles extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateTableContentFiles extends Migration
      */
     public function up()
     {
-        Schema::connection('content')->create('content_files', function (Blueprint $table) {
+        Schema::connection('content')->create('dump_files', function (Blueprint $table) {
             $table->increments('id');
             $table->string('client_id');
             $table->string('business_id');
@@ -35,6 +35,6 @@ class CreateTableContentFiles extends Migration
      */
     public function down()
     {
-        Schema::connection('content')->dropIfExists('content_files');
+        Schema::connection('content')->dropIfExists('dump_files');
     }
 }
