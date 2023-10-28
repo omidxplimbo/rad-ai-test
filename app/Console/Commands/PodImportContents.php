@@ -224,7 +224,7 @@ class PodImportContents extends Command
                         $this->errorPodRequestLog($response, $row, $data);
                     } else {
 //                        $elastic=Fanapium::_()->elasticIndexLog('my_index', 'my_type', $response);//todo
-                        $elastic['_id'] = 455;
+                        $elastic['_id'] = 123;
                         DB::connection('content')->table('dump_file_items')
                             ->whereId($row->id)
                             ->update([
