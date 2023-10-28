@@ -1978,10 +1978,10 @@ return [
                 'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
-                'favorites' => 'علاقه مندی ها',
-                'favorites_store' => 'افزودن به علاقه مندی ها',
-                'favorites_lists' => 'لیست علاقه مندی ها',
-                'favorites_delete' => 'حذف از لیست علاقه مندی ها',
+                'favorites' => 'علاقه‌مندی‌ها',
+                'favorites_store' => 'افزودن به علاقه‌مندی‌ها',
+                'favorites_lists' => 'لیست علاقه‌مندی‌ها',
+                'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
             ]
         ]
