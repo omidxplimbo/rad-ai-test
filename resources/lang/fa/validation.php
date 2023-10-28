@@ -833,5 +833,6 @@ return [
         'agentNationalCode' => 'شناسه ملی نماینده کسب‌وکار',
         'orderType' => 'نحوه مرتب‌سازی',
         'customerInvoice' => 'فاکتور مشتری',
+        'metadata' => 'متادیتا'
     ]
 ];
