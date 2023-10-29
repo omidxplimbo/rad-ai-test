@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -1357,14 +1357,14 @@ return [
                 //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
-
-                'dump_upload_file' => 'آپلود فایل برای import داده',
-                'dump_list_file'=> 'لیست فایل‌های import شده',
-                'dump_report_file'=> 'گزارش خروجی اکسل فایل import شده',
-                'dump_template_file'=> 'دریافت فایل قالب اکسل برای import داده',
-                'dump_list_file_items'=> 'لیست رکورد‌های فایل import شده',
-                'dump_edit_file_items'=> 'دریافت جزییات فایل import شده',
-
+                'dump_excel_upload' => 'آپلود فایل برای import داده',
+                'dump_excel_file_list' => 'لیست فایل‌های import شده',
+                'dump_excel_file_items_list' => 'لیست رکورد‌های فایل import شده',
+                'dump_excel_file_items_edit' => 'دریافت جزییات فایل import شده',
+                'dump_content-product_upload_excel' => 'آپلود فایل برای import  محتوا و محصول',
+                'dump_content-product_list_excel_file' => 'لیست فایل های import برای محتوا و محصول',
+                'dump_content-product_list_excel_file_items' => 'لیست رکورد های فایل import شده برای محتوا و محصول',
+                'dump_content-product_edit_excel_file_items' => 'دریافت جزییات فایل import شده برای محتوا و محصول',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -1378,6 +1378,7 @@ return [
                 'contenttypes_edit_enable' => 'دریافت تکی نوع محتوای کاربر نهایی',
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
                 'contenttypes_excel_export' => 'دریافت خروجی اکسل از نوع محتوا',
+                'contenttypes_export_excel' => 'دریافت خروجی اکسل از نوع محتوا',
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
                 'fields_custom_delete' => 'حذف فیلد سفارشی',
                 'fields_custom_update' => 'ویرایش گروهی فیلد‌های سفارشی',
@@ -1601,6 +1602,7 @@ return [
                 'client_mapper_update' => 'ویرایش دسترسی فروشندگی',
                 'client_mapper_delete' => 'حذف دسترسی فروشندگی',
                 'client_mapper_edit' => 'فرم نمایش ویرایش دسترسی فروشندگی',
+
                 'gallery_lists' => 'لیست گالری محصول',
                 'gallery_store' => 'افزودن عکس به گالری محصول',
                 'gallery_delete' => 'حذف عکس از گالری محصول',
@@ -1971,15 +1973,16 @@ return [
                 'ai_timeline_group_generic_fields_search' => 'جستجوی هوشمند پیشرفته بر روی فیلدهای عمومی محصول و محتوا با گروه‌بندی',
                 'sub_business_update_active_status' => 'ویرایش مدیریتی وضعیت تایید پادی کسب‌وکار',
                 'sub_business_update_active_status_business' => 'ویرایش وضعیت تایید پادی کسب‌وکار',
-                'favorites_store' => 'افزودن به علاقه مندی ها',
-                'favorites_lists' => 'لیست علاقه مندی ها',
-                'favorites_delete' => 'حذف از لیست علاقه مندی ها',
                 'support_store' => 'ذخیره کاربر پشتیبان',
                 'support_delete' => 'حذف کاربر پشتیبان',
                 'support_lists' => 'لیست کاربران پشتیبان',
                 'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
+                'favorites' => 'علاقه‌مندی‌ها',
+                'favorites_store' => 'افزودن به علاقه‌مندی‌ها',
+                'favorites_lists' => 'لیست علاقه‌مندی‌ها',
+                'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
             ]
         ]
