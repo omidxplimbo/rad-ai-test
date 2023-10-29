@@ -120,7 +120,7 @@ return [
 
     'productEnableNotFound' => 'محصول با شناسه :fieldValue در محصولات منتشر شده از نوع :fieldTitle وجود ندارد',
 
-    'archivedNotPossibleForContentType' => 'امکان ارشیو وجود ندارد زیرا نوع محتوای :uniqueId آرشیو شده است',
+    'unarchivedNotPossibleForContentType' => 'امکان بازیابی وجود ندارد زیرا نوع محتوای :uniqueId آرشیو شده است',
 
     'queryNotEmpty' => 'عبارت جستجو را وارد نمایید',
 
