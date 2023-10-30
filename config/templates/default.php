@@ -35,7 +35,8 @@ $config = [
 
     "service" => "https://sandbox.pod.ir/srv/basic-platform/",
 
-
+    'acl' => 'http://sandbox.pod.ir/srv/acl2/',
+    'encryption' => 'http://sandbox.pod.ir/srv/encryption/',
 
     "homat" => "http://85.133.232.226:12540/homat-api-test/",
     "podspace" => "http://sandbox.podspace.ir:8080/api/",
