@@ -111,7 +111,6 @@ class PodImportContents extends Command
             'Accept' => 'application/json',
         ])->post(url($url), $data);
         $response = (object)$response->json();
-        dd($url,json_encode($data));
         return $response;
     }
 
