@@ -1976,6 +1976,9 @@ return [
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
+                'tms_services_list' => 'سرویس لیست ریسورس ها',
+                'tms_services_edit' => 'سرویس ویرایش ریسورس',
+                'tms_services_store' => 'سرویس ذخیره یک ریسورس'
             ]
         ]
     ]
