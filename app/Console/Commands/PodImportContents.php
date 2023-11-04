@@ -216,6 +216,8 @@ class PodImportContents extends Command
                     $data['canRate'] = $inputs->canRate == "true" ? '1' : '0';
                 }
 
+                $data['cron']=true;
+
                 DB::connection('content')->beginTransaction();
                 try {
                     $response = $this->sendRequest($row, $data);
