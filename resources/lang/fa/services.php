@@ -96,6 +96,7 @@ return [
     'relatedProductFormatIsNotValid' => 'ساختار محصول مرتبط :id معتبر نمی باشد.',
     'relatedProductIdIsNotValid' => 'شناسه محصول مرتبط :id معتبر نمی باشد.',
     'tagTreeIdIsNotValid' => 'شناسه تگ درختی :id صحیح نمی باشد',
+    'tagTreeIdIsNotPossibleToSet' => 'دسته‌بندی پیش‌فرض برای کسب‌وکار تنظیم نشده است، در نتیجه امکان تنظیم برچسب محصول مرتبط وجود ندارد.',
 
 
 
