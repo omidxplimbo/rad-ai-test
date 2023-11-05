@@ -16,4 +16,5 @@ return [
     'urlInvalid' => 'مقدار :url این برای ستون url نامعتبر است',
     'contentTypeUniqueIdNotFound' => 'نوع محتوای :uniqueId یافت نشد',
     'justOneContentTypeUniqueId' => 'در هر فایل اکسل فقط از یک نوع محتوا/محصول باید استفاده شود',
+    'invalidContentTypeUniqueId' => 'مقدار :uniqueId برای ستون contentTypeUniqueId نامعتبر می باشد ',
 ];
