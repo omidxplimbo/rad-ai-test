@@ -18,6 +18,8 @@ return [
     'haveManyProductNoChangeCommonField2' => "از روی نوع محصول :uniqueId محصول ایجاد شده است. امکان حذف فیلدِ غیرمشترک :title با کد :code از نوع محصول وجود ندارد.",
     'productFieldNoNotCommon' => "فیلد سفارشی نوع محصول نمی تواند غیر مشترک باشد.",
     'sizeMinMax' => " مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
+    'multiValueSizeMinMax' => " مقدار حداقل برای کد :code نباید از مقدار حداکثر بزرگتر باشد",
+    'fileSizeMinMax' => "حداقل سایز فایل برای کد :code نباید از حداکثر سایز فایل بزرگتر باشد",
     'checkSize' => " مقدار برای کد :code نباید از :count بزرگتر باشد",
     'homatError' => 'خطا در دریافت اطلاعات از هومت',
     'homatRequired' => 'شناسه هومت را وارد نمایید',
@@ -54,9 +56,14 @@ return [
     'fieldCodeNotDuplicate' => 'کد فیلد تکراری جایز نمی باشد',
     'fieldRequiredLeastOne' => ' حداقل یکی از فیلد های الزامی زیر باید وارد شود : :fields  ',
     'fieldRequiredAll' => ' مقدار همه فیلد های الزامی زیر باید وارد شود : :fields  ',
+    'fieldsNotFound' => 'فیلد :fields یافت نشد',
     'fieldRelatedRequiredAll' => ' مقدار همه فیلد های محتوای مرتبط الزامی زیر باید وارد شود : :fields  ',
     'fieldCharLimit' => 'تعداد کاراکترهای ورودی فیلد :fieldTitle با کد :fieldCode باید کمتر از :limit باشد.',
     'fieldValueMustBoolean' => 'مقدار :fieldCode می بایست true یا false باشد.',
     'fieldCustomIsDuplicate' => 'امکان افزودن کد سفارشی :fieldCode برای فیلد قالب :fieldTitle با کد قالب :fieldTemplateCode را ندارید. این کد سفارشی قبلا برای فیلد قالب :fieldOldTitle با کد قالب :fieldOldTemplateCode استفاده شده است.',
     'fieldCustomNotDefineForPodField' => 'امکان تعریف کد سفارشی :fieldCode برای فیلد پادی :fieldPod وجود ندارد',
+    'iconTypeInvalid' => 'مقدار فیلد نوع آیکون فقط میتواند image یا className باشد',
+    'entityHaveNotFieldsObject' => 'ساختار شناسه یکتا مورد نظر صحیح نیست',
+    'homatUserSize' => 'سایز فیلد ::fieldCode از حداکثر محدودیت متادیتا بیشتر است.',
+
 ];

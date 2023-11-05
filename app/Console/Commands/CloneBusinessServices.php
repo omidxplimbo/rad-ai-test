@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\services\Services;
 use Fanap\Platform\Fanapium;
 use Illuminate\Bus\Queueable;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -89,7 +90,7 @@ class CloneBusinessServices extends command
                                 unset($services[$serviceKey]);
                                 continue;
                             }
-                            $parentServiceData = $this->prepareData($row->result[0], $service, $result);
+                            $parentServiceData = Services::_()->prepareDataMarket($row->result[0], $service, $result);
                             if ($service->update and !empty($parentService->result)) {
                                 if (!empty($parentService->result[0]->metadata)) {
                                     $metadata = json_decode($parentService->result[0]->metadata);
@@ -97,6 +98,7 @@ class CloneBusinessServices extends command
                                     $parentServiceData['metadata']->banner = $metadata->banner ?? '';
                                     $parentServiceData['metadata']->activities = $metadata->activities ?? [];
                                     $parentServiceData['metadata']->services = $metadata->services ?? [];
+                                    $parentServiceData['metadata']->marketTags = $metadata->marketTags ?? [];
                                     $parentServiceData['metadata']->created = $metadata->created ?? '';
                                 }
                                 $tagTrees = [];
@@ -146,47 +148,4 @@ class CloneBusinessServices extends command
         Redis::set("serviceMarkers", json_encode($services));
     }
 
-    public function prepareData($row, $service, $result)
-    {
-
-        $data['name'] = $row->name;
-        $data['uniqueId'] = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
-        $data['content'] = $row->data;
-        $data['tagTrees'] = [];
-
-        $search = array_search('tourismServices', $row->tags);
-        if (is_int($search)) {
-            unset($row->tags[$search]);
-        }
-        $data['lat'] = $row->latitude;
-        $data['lng'] = $row->longitude;
-        $data['tags'] = $row->tags;
-        $data['tags'][] = 'marketServices';
-        $data['metadata'] = json_decode($row->metadata);
-        $data['metadata']->serviceId = $row->id;
-        $data['metadata']->serviceEntityId = $service->serviceEntityId;
-        $data['metadata']->serviceOwnerBusinessId = $service->subBusinessId;
-        $data['metadata']->serviceOwnerBusinessName = $result->sub_business_name;
-        $data['metadata']->servicesTagTree = $row->tagTrees;
-        $data['metadata']->priority = '';
-        $data['metadata']->marketEnable = false;
-        $data['metadata']->postEnable = $row->enable;
-        $data['metadata']->serviceCreated = $data['metadata']->created ?? [];
-        $data['metadata']->serviceUpdated = $data['metadata']->updated ?? [];
-        $data['metadata']->servicePublished = $data['metadata']->published ?? [];
-        $data['metadata']->serviceUnpublished = $data['metadata']->unpublished ?? [];
-        $data['metadata']->serviceEnabled = $data['metadata']->enabled ?? [];
-        $data['metadata']->serviceDisabled = $data['metadata']->disabled ?? [];
-        unset($data['metadata']->updated, $data['metadata']->published, $data['metadata']->unpublished, $data['metadata']->enabled, $data['metadata']->disabled);
-        if (!empty($data['metadata']->agentId)) {
-            $agent = Fanapium::_()->listTimelineWithResult(['entityId' => $data['metadata']->agentId, '_token_' => $result->pivot_api_token]);
-            $data['metadata']->agentName = '';
-            if ($agent->hasError == false and !empty($agent->result[0]) and !empty($agent->result[0]->metadata)) {
-                $metadata = json_decode($agent->result[0]->metadata);
-                $data['metadata']->agentName = $metadata->publicName ?? '';
-            }
-        }
-        $data['_token_'] = $result->parent_api_token;
-        return $data;
-    }
 }

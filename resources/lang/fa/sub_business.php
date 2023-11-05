@@ -67,6 +67,9 @@ return [
     'subUpdateError' => 'ویرایش کسب‌وکار با خطا مواجه شد.',
     'sendNotifBefore' => 'برای کسب‌وکار با شناسه :input قبلا اعلان تاییدیه تحویل کسب‌وکار ارسال شده است.',
     'notFoundNotifConfig' => 'برای سرویس مورد نظر تنظیمات ارسال اعلان ذخیره نشده است.',
-    'notFoundOwnerForNotif'=>'برای کسب‌وکار با شناسه :input مالک یا نماینده‌ای یافت نشد.',
-
+    'notFoundOwnerForNotif' => 'برای کسب‌وکار با شناسه :input مالک یا نماینده‌ای یافت نشد.',
+    'notValidUserBusiness' => 'لطفا با حساب کاربری کسب‌وکاری خود وارد شوید.',
+    'unValidScope' => 'اسکوپ‌های client , client:write الزامیست',
+    'unValidUserToken' => 'توکن کاربر منقضی شده است',
+    'businessUniqueError' => 'کسب‌وکار مورد نظر قبلا ثبت‌نام کرده است',
 ];

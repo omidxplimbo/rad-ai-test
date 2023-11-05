@@ -17,6 +17,7 @@ return [
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@installation',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@status',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@store',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@UpdateActiveStatus',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@attresInstallation',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@cmsInstallation',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateApiToken',
@@ -37,4 +38,10 @@ return [
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageLists',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageEdit',
+    'Core\Packages\support\src\controllers\SupportPackageController@store',
+    'Core\Packages\support\src\controllers\SupportPackageController@lists',
+    'Core\Packages\support\src\controllers\SupportPackageController@delete',
+    'Core\Packages\support\src\controllers\SupportActionPackageController@store',
+    'Core\Packages\support\src\controllers\SupportActionPackageController@lists',
+    'Core\Packages\support\src\controllers\SupportActionPackageController@delete',
 ];

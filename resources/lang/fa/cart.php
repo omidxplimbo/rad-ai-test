@@ -2,9 +2,12 @@
 
 return [
     'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
+    'guestTokenIsNotValid' => 'توکن مهمان معتبر نمی‌باشد.',
     'tokenRequired' => 'ورودی توکن کاربر اجباری است.',
     'productNotFound' => 'محصول ارسال شده یافت نشد.',
     'productNotFound-1' => 'محصول با شناسه :entityId یافت نشد، یا فعال نمیباشد',
+    'bundleProductNotFound' => 'محصول با شناسه :productId در پکیج ویژه فروشِ :bundleName با شناسه :bundleId یافت نشد.',
+    'notEnoughSupplyBundleProduct' => 'موجودی محصول با شناسه :productId در پکیج ویژه فروش :bundleName با شناسه :bundleId کافی نیست.',
     'productValidate' => ':input نمی‌تواند شامل سرویس، جایگاه، قیمت و صندلی باشد.',
     'notEnoughSupply' => 'موجودی :input کافی نیست.',
     'notFoundServiceInfo' => 'اطلاعات سرویس :input یافت نشد.',
@@ -23,6 +26,11 @@ return [
     'notValidCell' => 'در ردیف :row صندلی :cell وجود ندارد.',
     'notEqualWithInput' => 'تعداد پارامترهای :input و :input1 همخوانی ندارد.',
     'countIsWrong' => 'تعداد :param مورد نیاز برای محصول :productName :quantity عدد است.',
-    'paramIsDuplicated' => ' :param :key برای محصول :productName :count بار تکرار شده است'
+    'paramIsDuplicated' => ' :param :key برای محصول :productName :count بار تکرار شده است',
+    'isServiceBundle' => 'پکیج ویژه فروش با شناسه :entityId از نوع سرویس اترزی می‌باشد و امکان فروش پکیج ویژه وجود ندارد',
+    'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
+    'entityIdIsNotValid' => 'سبد خرید با شناسه :entityId وجود ندارد.',
+    'justOneIsAllowed' => 'تنها مجاز به ارسال یکی از فیلترهای شماره تلفن، کد ملی یا شناسه sso کاربر هستید',
+
 
 ];

@@ -120,7 +120,7 @@ return [
 
     'productEnableNotFound' => 'محصول با شناسه :fieldValue در محصولات منتشر شده از نوع :fieldTitle وجود ندارد',
 
-    'archivedNotPossibleForContentType' => 'امکان ارشیو وجود ندارد زیرا نوع محتوای :uniqueId آرشیو شده است',
+    'unarchivedNotPossibleForContentType' => 'امکان بازیابی وجود ندارد زیرا نوع محتوای :uniqueId آرشیو شده است',
 
     'queryNotEmpty' => 'عبارت جستجو را وارد نمایید',
 
@@ -160,4 +160,9 @@ return [
     'contentTypesFilterMustArray' => 'فیلتر نوع محتوا باید به صورت آرایه باشد.',
     'contentTypesFilterIsEmpty' => 'فیلتر نوع محتوا نمی‌تواند خالی باشد.',
     'longText' => 'مقدار فیلد لانگ تکست می بایست true یا false باشد. ',
+    'UploadError' =>  'آپلود فایل با خطا مواجه شد.',
+    'userIdNotFound' =>  'شناسه کاربر یافت نشد',
+    'cellEmpty' =>  'مقدار سطر :row ستون :title الزامی می باشد!',
+    'minFileSize' =>  'سایز فایل با کد فیلد :fieldCode با عنوان :fieldTitle حداقل می بایست :fileSize بایت باشد',
+    'maxFileSize' =>  'سایز فایل با کد فیلد :fieldCode با عنوان :fieldTitle حداکثر می بایست :fileSize بایت باشد',
 ];
