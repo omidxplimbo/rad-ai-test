@@ -290,5 +290,6 @@ return [
     'factor_preview',
     'tms_services_edit',
     'tms_services_list',
-    'tms_services_store'
+    'tms_services_store',
+    'tms_services_delete'
 ];
