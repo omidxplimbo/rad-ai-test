@@ -287,5 +287,9 @@ return [
     'ai_timeline_group_generic_fields_search',
     'multiFactorInvoiceType',
     'invoices_pay_invoice_pos',
-    'factor_preview'
+    'factor_preview',
+    'tms_services_edit',
+    'tms_services_list',
+    'tms_services_store',
+    'tms_services_delete'
 ];
