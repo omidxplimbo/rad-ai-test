@@ -292,5 +292,6 @@ return [
     'tms_services_list',
     'tms_services_store',
     'tms_services_update',
+    'tms_services_secret',
     'tms_services_delete'
 ];
