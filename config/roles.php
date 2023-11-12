@@ -1987,9 +1987,12 @@ return [
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'tms_services_list' => 'سرویس لیست ریسورس ها',
-                'tms_services_edit' => 'سرویس ویرایش ریسورس',
-                'tms_services_store' => 'سرویس ذخیره یک ریسورس'
+                'tms_services' => 'مدیریت  ترمینال',
+                'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
+                'tms_services_edit' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
+                'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال'
             ]
         ]
     ]
