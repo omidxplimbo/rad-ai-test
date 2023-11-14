@@ -165,4 +165,5 @@ return [
     'cellEmpty' =>  'مقدار سطر :row ستون :title الزامی می باشد!',
     'minFileSize' =>  'سایز فایل با کد فیلد :fieldCode با عنوان :fieldTitle حداقل می بایست :fileSize بایت باشد',
     'maxFileSize' =>  'سایز فایل با کد فیلد :fieldCode با عنوان :fieldTitle حداکثر می بایست :fileSize بایت باشد',
+    'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
 ];
