@@ -828,7 +828,8 @@ return [
             'support_action_lists',
             'support_action_delete',
             'sub_business_parent_percent',
-            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent'
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+            'tms_services_secret'
         ],
         'translate' => [
             'pages' => [
