@@ -1,0 +1,27 @@
+<?php
+return [
+    'BUSINESS_LICENSE' => 'پروانه کسب',
+    'NATIONAL_CARD_IMAGE' => 'تصویر روی کارت ملی',
+    'COMMERCIAL_LICENSE' => 'کارت بازرگانی',
+    'BUSINESS_ADDRESS_DOC' => 'مستندات مربوط به محل سکونت یا فعالیت',
+    'FOUNDED_AD' => 'آگهی تاسیس',
+    'NATIONAL_CARD_IMAGE_BACK' => 'تصویر پشت کارت ملی',
+    'OFFICIAL_NEWSPAPER' => 'روزنامه رسمی آخرین تغییرات',
+    'STATUTE' => 'اساسنامه',
+    'OTHER' => 'مدارک دیگر',
+    'NATIONAL_CARD_IMAGE_BOD_1' => 'تصویر روی کارت ملی عضو هیئت مدیره 1',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_1' => 'تصویر پشت کارت ملی عضو هیئت مدیره 1',
+    'NATIONAL_CARD_IMAGE_BOD_2' => 'تصویر روی کارت ملی عضو هیئت مدیره 2',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_2' => 'تصویر پشت کارت ملی عضو هیئت مدیره 2',
+    'NATIONAL_CARD_IMAGE_BOD_3' => 'تصویر روی کارت ملی عضو هیئت مدیره 3',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_3' => 'تصویر پشت کارت ملی عضو هیئت مدیره 3',
+    'NATIONAL_CARD_IMAGE_BOD_4' => 'تصویر روی کارت ملی عضو هیئت مدیره 4',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_4' => 'تصویر پشت کارت ملی عضو هیئت مدیره 4',
+    'NATIONAL_CARD_IMAGE_BOD_5' => 'تصویر روی کارت ملی عضو هیئت مدیره 5',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_5' => 'تصویر پشت کارت ملی عضو هیئت مدیره 5',
+    'NATIONAL_CARD_IMAGE_BOD_6' => 'تصویر روی کارت ملی عضو هیئت مدیره 6',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_6' => 'تصویر پشت کارت ملی عضو هیئت مدیره 6',
+    'NATIONAL_CARD_IMAGE_BOD_7' => 'تصویر روی کارت ملی عضو هیئت مدیره 7',
+    'NATIONAL_CARD_IMAGE_BACK_BOD_7' => 'تصویر پشت کارت ملی عضو هیئت مدیره 7',
+
+];
