@@ -72,4 +72,8 @@ return [
     'unValidScope' => 'اسکوپ‌های client , client:write الزامیست',
     'unValidUserToken' => 'توکن کاربر منقضی شده است',
     'businessUniqueError' => 'کسب‌وکار مورد نظر قبلا ثبت‌نام کرده است',
+    'scProductIdMustBeUnique' => ' فیلد شناسه سرویس :scProductId ازقبل وجود دارد و باید منحصر به فرد باشد ',
+    'scNotExist' => 'اطلاعات سرویس‌کال یافت نشد.',
+    'scProductIdNotExist' => 'شناسه سرویس یافت نشد.',
+
 ];
