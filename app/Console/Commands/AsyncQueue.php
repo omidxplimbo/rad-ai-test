@@ -58,7 +58,6 @@ class AsyncQueue extends Command
                 "in" => "rad-in-cms-sandbox",
                 "out" => "rad-out-cms-sandbox",
             ];
-
         }
 
         return $default;
@@ -67,7 +66,6 @@ class AsyncQueue extends Command
     public function handle()
     {
         $queue = $this->getQueueConfig();
-
         $connection = new Connection($queue["uri"]);
 
         $client = new Client($connection);
@@ -121,6 +119,13 @@ class AsyncQueue extends Command
                         }
                     }
 
+                    if (!empty($content["body"])) {
+                        $items = json_decode($content["body"], true);
+                        foreach ($items as $b =>  $item) {
+                            $request->merge([$b => $item]);
+                        }
+                    }
+
                     if (!empty($content["headers"])) {
                         foreach ($content["headers"] as $h => $header) {
                             $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
@@ -146,18 +151,12 @@ class AsyncQueue extends Command
                         $stomp->send($queue["out"], new Message($result));
 
                         $stomp->commit();
-
                     } catch (Exception $sendEx) {
 
                         dd($sendEx->getMessage());
-
                     }
-
                 }
             }
-
-
         }
-
     }
 }

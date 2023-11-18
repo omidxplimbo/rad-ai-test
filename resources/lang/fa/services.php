@@ -92,7 +92,10 @@ return [
     'notAllowedDoublicatedDateParams' => 'تاریخ :date نمی‌تواند هم‌زمان به عنوان تاریخ تعطیل و غیرتعطیل تعریف شود.',
     'notAllowedDoublicatedDayParams' => 'روز :day نمی‌تواند هم‌زمان به عنوان روز تعطیل و غیرتعطیل تعریف شود',
     'subBusinessNotValid' => 'اطلاعات کسب‌وکار سرویس با شناسه والد هم‌خوانی ندارد.',
-
-
+    'dataNotFound' => 'اطلاعات یافت نشد',
+    'relatedProductFormatIsNotValid' => 'ساختار محصول مرتبط :id معتبر نمی باشد.',
+    'relatedProductIdIsNotValid' => 'شناسه محصول مرتبط :id معتبر نمی باشد.',
+    'tagTreeIdIsNotValid' => 'شناسه تگ درختی :id صحیح نمی باشد',
+    'tagTreeIdIsNotPossibleToSet' => 'دسته‌بندی پیش‌فرض برای کسب‌وکار تنظیم نشده است، در نتیجه امکان تنظیم برچسب محصول مرتبط وجود ندارد.',
 
 ];

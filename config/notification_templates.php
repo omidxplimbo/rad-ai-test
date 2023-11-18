@@ -617,5 +617,56 @@ return [
                 'value' => 'شناسه درخواست فروش گروهی'
             ]
     ],
-]
+],
+    'test' => [
+        'name' => 'قالب ارسال تست',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => true,
+        'type' => 'business',
+        'defaultEmailTitle' => 'ارسال اعلان تستی',
+        'defaultSmsMessage' => 'پیام ارسال اعلان تستی ',
+        'defaultEmailMessage' => 'پیام ارسال اعلان تستی',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleName',
+                'value' => 'نام فروش گروهی'
+            ],
+            [
+                'key' => 'groupSaleDate',
+                'value' => 'تاریخ مراجعه فروش گروهی'
+            ],
+            [
+                'key' => 'agentName',
+                'value' => 'نام نماینده'
+            ],
+            [
+                'key' => 'agentMobile',
+                'value' => 'موبایل نماینده'
+            ],
+            [
+                'key' => 'websiteDomain',
+                'value' => 'دامنه وب‌سایت کسب‌وکار سازمان'
+            ],
+            [
+                'key' => 'entityId',
+                'value' => 'شناسه درخواست فروش گروهی'
+            ]
+        ],
+    ]
     ];
