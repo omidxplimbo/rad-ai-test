@@ -110,11 +110,13 @@ class AsyncQueue extends Command
 
                     if (!empty($content["parameters"])) {
                         foreach ($content["parameters"] as $pr => $parameter) {
+                            $pr = str_replace('[]', '', $pr);
+
                             $word = "{" . $pr . "}";
                             if (strpos($content["uri"], $word) !== false) {
                                 $uri = str_replace($word, $parameter[0], $uri);
                             } else {
-                                $request->merge([$pr => $parameter[0]]);
+                                $request->merge([$pr => $parameter]);
                             }
                         }
                     }
