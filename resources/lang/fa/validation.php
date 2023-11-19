@@ -178,6 +178,8 @@ return [
         'startDate' => 'تاریخ شروع',
         'endDate' => 'تاریخ پایان',
         'dealerBizId' => 'شناسه کسب و کار فروشنده',
+        'productTagtrees' => 'شناسه برچسب درختی محصول مرتبط',
+        'productTagtrees.*' => 'شناسه برچسب درختی محصول مرتبط',
         'productId' => 'شناسه محصول',
         'productId.*' => 'شناسه محصول',
         'entityId' => 'شناسه',

@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -827,6 +827,9 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
+            'sub_business_parent_percent',
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+            'tms_services_secret'
         ],
         'translate' => [
             'pages' => [
@@ -1844,9 +1847,9 @@ return [
                 'tiny-links' => 'لینک کوتاه',
                 'tiny_link_list' => 'لیست محتواهای (لینک های) کوتاه شده',
                 'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه شده (لینک کوتاه)',
-                'tiny_link_edit'=> 'جزئیات یک محتوای (لینک) کوتاه شده',
+                'tiny_link_edit' => 'جزئیات یک محتوای (لینک) کوتاه شده',
                 'tiny_link_enable' => 'فعال کردن محتوای (لینک) کوتاه شده',
-                'tiny_link_disable'=> 'غیر فعال کردن محتوای (لینک) کوتاه شده',
+                'tiny_link_disable' => 'غیر فعال کردن محتوای (لینک) کوتاه شده',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
@@ -1951,6 +1954,10 @@ return [
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification' => 'ارسال اعلان تاییدیه تحویل کسب‌وکار',
+                'sub_business_store_service_call' => 'ذخیره اطلاعات سرویس‌کال',
+                'sub_business_update_service_call' => 'ویرایش اطلاعات سرویس‌کال',
+                'sub_business_delete_service_call' => 'حذف اطلاعات سرویس‌کال',
+                'sub_business_list_service_call' => 'لیست اطلاعات سرویس‌کال',
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
@@ -1985,9 +1992,13 @@ return [
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'tms_services_list' => 'سرویس لیست ریسورس ها',
-                'tms_services_edit' => 'سرویس ویرایش ریسورس',
-                'tms_services_store' => 'سرویس ذخیره یک ریسورس'
+                'tms-services' => 'مدیریت ترمینال',
+                'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
+                'tms_services_edit' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
+                'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال'
+
             ]
         ]
     ]
