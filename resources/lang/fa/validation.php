@@ -252,7 +252,7 @@ return [
         'accuracy_back_license' => 'دقت دوربین عقب',
         'accuracy_front_license' => 'دقت دوربین جلو',
         'accuracy_vehicle_class' => 'دقت کلاس خودرو',
-        'registrationNumber' => 'شناسه ملی کسب و کار',
+        'registrationNumber' => 'شناسه ملی کسب‌وکار',
         'nationalCode' => 'کد ملی',
         'result' => 'نتیجه',
         'reason' => 'دلیل',
@@ -832,6 +832,18 @@ return [
         'agentNationalCode' => 'شناسه ملی نماینده کسب‌وکار',
         'orderType' => 'نحوه مرتب‌سازی',
         'customerInvoice' => 'فاکتور مشتری',
-        'metadata' => 'متادیتا'
+        'metadata' => 'متادیتا',
+        'companyName' => 'نام شرکت',
+        'shopName' => 'نام فروشگاه',
+        'shopNameEn' => 'نام انگلیسی فروشگاه',
+        'dateEstablishing' => 'تاریخ تاسیس',
+        'fax' => 'فکس',
+        'logoImage' => 'تصویر لوگو',
+        'coverImage' => 'تصویر کاور',
+        'changeAgent' => 'تغییر نماینده',
+        'changeCover' => 'تغییر کاور',
+        'changeLogo' => 'تغییر لوگو',
+        'ownerId' => 'شناسه مالک',
+
     ]
 ];
