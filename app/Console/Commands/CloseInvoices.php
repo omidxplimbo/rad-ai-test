@@ -63,8 +63,8 @@ class CloseInvoices extends Command
                     'and' => [
                         [
                             'field' => 'autoClose',
-                            'exist' => 'false',
-                            'or' => [
+                            'exist' => 'true',
+                            'and' => [
                                 [
                                     'field' => 'autoClose',
                                     'is' => 'true',
@@ -74,7 +74,6 @@ class CloseInvoices extends Command
                     ]
                 ]),
                 'isClosed' => 'false',
-                'isCusomerInvoice' => 'true',
                 'isCanceled' => 'false',
                 'isPayed' => 'true',
                 'size' => 50,
