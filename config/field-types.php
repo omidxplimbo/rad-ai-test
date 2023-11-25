@@ -72,7 +72,7 @@ return [
             'type' => 'timestamp',
             'size' => [
                 'single' => [
-                    'userSize' => 10, // bytes
+                    'userSize' => 13, // bytes
                     'fieldSize' => 70, // bytes
                 ],
                 'multiple' => [
@@ -113,7 +113,7 @@ return [
             'type' => 'timestamp',
             'size' => [
                 'single' => [
-                    'userSize' => 10, // bytes
+                    'userSize' => 13, // bytes
                     'fieldSize' => 70, // bytes
                 ],
                 'multiple' => [
@@ -539,8 +539,8 @@ return [
             'type' => 'TextBox',
             'size' => [
                 'single' => [
-                    'userSize' => 15, // bytes
-                    'fieldSize' => 45, // bytes
+                    'userSize' => 13, // bytes
+                    'fieldSize' => 43, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
@@ -552,8 +552,8 @@ return [
             'type' => 'Datepicker',
             'size' => [
                 'single' => [
-                    'userSize' => 15, // bytes
-                    'fieldSize' => 45, // bytes
+                    'userSize' => 13, // bytes
+                    'fieldSize' => 43, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
