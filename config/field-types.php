@@ -539,8 +539,8 @@ return [
             'type' => 'TextBox',
             'size' => [
                 'single' => [
-                    'userSize' => 13, // bytes
-                    'fieldSize' => 43, // bytes
+                    'userSize' => 15, // bytes
+                    'fieldSize' => 45, // bytes
                 ],
                 'multiple' => [
                     'userSize' => 512, // bytes
