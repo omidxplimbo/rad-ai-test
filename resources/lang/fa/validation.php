@@ -160,6 +160,7 @@ return [
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
         'price' => 'قیمت',
+        'price.*' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
         'economicCode' => 'کد اقتصادی',
