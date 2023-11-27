@@ -837,6 +837,9 @@ return [
         'changeCover' => 'تغییر کاور',
         'changeLogo' => 'تغییر لوگو',
         'ownerId' => 'شناسه مالک',
+        'inquiryType' => 'نوع استعلام',
+        'expireTime' => 'تاریخ انقضا',
+        'now' => 'اکنون',
 
     ]
 ];
