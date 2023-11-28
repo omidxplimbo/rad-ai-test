@@ -160,6 +160,7 @@ return [
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
         'price' => 'قیمت',
+        'price.*' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
         'economicCode' => 'کد اقتصادی',
@@ -837,6 +838,9 @@ return [
         'changeCover' => 'تغییر کاور',
         'changeLogo' => 'تغییر لوگو',
         'ownerId' => 'شناسه مالک',
+        'inquiryType' => 'نوع استعلام',
+        'expireTime' => 'تاریخ انقضا',
+        'now' => 'اکنون',
 
     ]
 ];
