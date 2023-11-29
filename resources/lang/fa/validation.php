@@ -840,7 +840,7 @@ return [
         'ownerId' => 'شناسه مالک',
         'inquiryType' => 'نوع استعلام',
         'validDuration' => 'مدت اعتبار',
-        'InvoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
+        'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
 
     ]
 ];
