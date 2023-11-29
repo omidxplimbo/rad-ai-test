@@ -849,8 +849,8 @@ return [
         'changeLogo' => 'تغییر لوگو',
         'ownerId' => 'شناسه مالک',
         'inquiryType' => 'نوع استعلام',
-        'expireTime' => 'تاریخ انقضا',
-        'now' => 'اکنون',
+        'validDuration' => 'مدت اعتبار',
+        'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
 
     ]
 ];
