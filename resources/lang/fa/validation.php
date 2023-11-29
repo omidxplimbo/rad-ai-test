@@ -160,6 +160,7 @@ return [
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
         'price' => 'قیمت',
+        'price.*' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
         'cellphone' => 'تلفن',
         'economicCode' => 'کد اقتصادی',
@@ -782,6 +783,9 @@ return [
         'productCloseGapType' => 'نوع محاسبه زمان مجاز بستن فاکتورهای دارای محصول',
         'productCancelGapTime' => 'زمان مجاز استرداد فاکتورهای دارای محصول',
         'productCloseGapTime' => 'زمان مجاز بستن فاکتورهای دارای محصول',
+        'productAutoClose' => 'بستن خودکار فاکتور های دارای محصول',
+        'serviceAutoClose' => 'بستن خودکار فاکتور های دارای سرویس',
+
         'cancelInvoiceInvalidOrderStatus' => 'وضعیت‌های سفارشی که امکان استرداد فاکتور وجود ندارد',
         'serviceBase' => 'دریافت جزئیات خدمت از سرویس در صدور فاکتور',
         'cancelGapTime' => 'زمان مجاز استرداد فاکتورهای دارای خدمت',
@@ -847,5 +851,9 @@ return [
         'changeCover' => 'تغییر کاور',
         'changeLogo' => 'تغییر لوگو',
         'ownerId' => 'شناسه مالک',
+        'inquiryType' => 'نوع استعلام',
+        'validDuration' => 'مدت اعتبار',
+        'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
+
     ]
 ];
