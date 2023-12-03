@@ -1416,6 +1416,7 @@ return [
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
 
+                'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
