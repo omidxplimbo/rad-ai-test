@@ -10,4 +10,6 @@ return [
     'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
     'productTypeNotExist' => 'نوع محصول وارد شده وجود ندارد.',
     'contentTypeNotProduct' => ":code  :نوع محتوای ارسال شده از نوع محصول نمی باشد",
+    'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محتوا ثبت شده است ',
+    'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محصول ثبت شده است ',
 ];

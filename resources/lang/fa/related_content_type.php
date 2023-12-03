@@ -8,4 +8,6 @@ return [
     'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد",
     'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
     'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
+    'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محتوا ثبت شده است ',
+    'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محصول ثبت شده است ',
 ];
