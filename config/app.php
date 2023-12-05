@@ -240,5 +240,5 @@ return [
 
     'metadata_max_allowed_size' => 30266, // bytes
     'homat_user_size' => 1000000, // bytes
-
+    'default_long_text' => 1000000, // bytes
 ];

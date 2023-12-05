@@ -827,6 +827,9 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
+            'sub_business_parent_percent',
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+            'tms_services_secret'
         ],
         'translate' => [
             'pages' => [
@@ -1416,6 +1419,9 @@ return [
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
 
+                'inquiry-types' => 'نوع استعلام',
+                'inquiry_type_store' => 'ذخیره نوع استعلام',
+
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
                 'otp_manage_list' => 'لیست مدیریتی تنظیمات رمزعبور یکبار مصرف',
@@ -1983,11 +1989,15 @@ return [
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'tms_services_list' => 'سرویس لیست تنظیمات ترمینال',
+                'tms-services' => 'مدیریت ترمینال',
+                'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
                 'tms_services_edit' => 'سرویس ویرایش تنظیمات ترمینال',
                 'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
                 'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
-                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال'
+                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
+                'businesses_update' => 'ویرایش کسب‌وکار پادی',
+                'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+
             ]
         ]
     ]
