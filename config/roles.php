@@ -1397,6 +1397,8 @@ return [
                 'file_manager_rename' => 'تغییر نام فایل یا فولدر',
 
                 'invoices_multi_invoice' => 'صدور فاکتور تسهیمی',
+                'invoices_inquiry_invoice' => 'صدور فاکتور برای استعلام کاربر',
+                'invoices_inquiry_invoice_preview' => 'صدور پیش فاکتور برای استعلام کاربر',
                 'invoices_prepaid_settlement' => 'تسویه‌ی فاکتور پیش‌پرداخت',
                 'invoices_preview' => 'دریافت پیش نمایش فاکتور',
                 'invoices_cancel' => 'استرداد فاکتور',
