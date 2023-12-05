@@ -1418,6 +1418,7 @@ return [
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
 
+                'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
@@ -1877,6 +1878,7 @@ return [
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
                 'drives_cut' => 'جابه جایی فایل یا پوشه',
+                'drives_offline_stream_state' => 'وضعیت آماده‌سازی استریم آفلاینِ فایل',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
@@ -1985,7 +1987,7 @@ return [
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
                 'tms-services' => 'مدیریت ترمینال',
                 'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
-                'tms_services_edit' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_edit' => 'سرویس نمایش تنظیمات ترمینال',
                 'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
                 'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
