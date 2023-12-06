@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -827,6 +827,9 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
+            'sub_business_parent_percent',
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+            'tms_services_secret'
         ],
         'translate' => [
             'pages' => [
@@ -1357,14 +1360,12 @@ return [
                 //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
-                'dump_excel_upload' => 'آپلود فایل برای import داده',
-                'dump_excel_file_list' => 'لیست فایل‌های import شده',
-                'dump_excel_file_items_list' => 'لیست رکورد‌های فایل import شده',
-                'dump_excel_file_items_edit' => 'دریافت جزییات فایل import شده',
-                'dump_content-product_upload_excel' => 'آپلود فایل برای import  محتوا و محصول',
-                'dump_content-product_list_excel_file' => 'لیست فایل های import برای محتوا و محصول',
-                'dump_content-product_list_excel_file_items' => 'لیست رکورد های فایل import شده برای محتوا و محصول',
-                'dump_content-product_edit_excel_file_items' => 'دریافت جزییات فایل import شده برای محتوا و محصول',
+                'dump_upload_file' => 'آپلود فایل برای import داده',
+                'dump_list_file'=> 'لیست فایل‌های import شده',
+                'dump_report_file'=> 'گزارش خروجی اکسل فایل import شده',
+                'dump_template_file'=> 'دریافت فایل قالب اکسل برای import داده',
+                'dump_list_file_items'=> 'لیست رکورد‌های فایل import شده',
+                'dump_edit_file_items'=> 'دریافت جزییات فایل import شده',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -1415,6 +1416,9 @@ return [
                 'invoice_type_store' => 'ذخیره نوع فاکتور',
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
+
+                'inquiry-types' => 'نوع استعلام',
+                'inquiry_type_store' => 'ذخیره نوع استعلام',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
@@ -1844,8 +1848,11 @@ return [
                 'bundle_publish_provider' => 'انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'bundle_unpublish_provider' => 'عدم انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'tiny-links' => 'لینک کوتاه',
-                'tiny_link_list' => 'لیست محتواها یا لینک‌های کوتاه شده',
-                'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه',
+                'tiny_link_list' => 'لیست محتواهای (لینک های) کوتاه شده',
+                'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه شده (لینک کوتاه)',
+                'tiny_link_edit' => 'جزئیات یک محتوای (لینک) کوتاه شده',
+                'tiny_link_enable' => 'فعال کردن محتوای (لینک) کوتاه شده',
+                'tiny_link_disable' => 'غیر فعال کردن محتوای (لینک) کوتاه شده',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
@@ -1873,6 +1880,7 @@ return [
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
                 'drives_cut' => 'جابه جایی فایل یا پوشه',
+                'drives_offline_stream_state' => 'وضعیت آماده‌سازی استریم آفلاینِ فایل',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
@@ -1923,6 +1931,7 @@ return [
                 'group_sales_list' => 'لیست درخواست‌های فروش گروهی کاربر',
                 'group_sales_get' => 'دریافت تکی درخواست فروش گروهی',
                 'user_info' => 'دریافت اطلاعات کاربر',
+                'user_activity' => 'لیست تغییرات توسط کاربر',
                 'group-sales' => 'درخواست گروهی',
                 'gallery_manage_lists' => 'لیست مدیریتی گالری محصول',
                 'gallery_manage_store' => 'ذخیره مدیریتی گالری محصول',
@@ -1949,6 +1958,10 @@ return [
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification' => 'ارسال اعلان تاییدیه تحویل کسب‌وکار',
+                'sub_business_store_service_call' => 'ذخیره اطلاعات سرویس‌کال',
+                'sub_business_update_service_call' => 'ویرایش اطلاعات سرویس‌کال',
+                'sub_business_delete_service_call' => 'حذف اطلاعات سرویس‌کال',
+                'sub_business_list_service_call' => 'لیست اطلاعات سرویس‌کال',
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
@@ -1983,9 +1996,15 @@ return [
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'tms_services_list' => 'سرویس لیست ریسورس ها',
-                'tms_services_edit' => 'سرویس ویرایش ریسورس',
-                'tms_services_store' => 'سرویس ذخیره یک ریسورس'
+                'tms-services' => 'مدیریت ترمینال',
+                'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
+                'tms_services_edit' => 'سرویس نمایش تنظیمات ترمینال',
+                'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
+                'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
+                'businesses_update' => 'ویرایش کسب‌وکار پادی',
+                'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+
             ]
         ]
     ]
