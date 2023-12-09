@@ -59,4 +59,7 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeClient',
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@updateRequest',
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
+    'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@issueInvoice',
+    'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@previewInvoice',
+
 ];
