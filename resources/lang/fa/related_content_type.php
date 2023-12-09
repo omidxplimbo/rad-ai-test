@@ -8,6 +8,7 @@ return [
     'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد",
     'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
     'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
-    'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محتوا ثبت شده است ',
-    'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code و جود ندارد چون چندیدن محصول ثبت شده است ',
+    'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code و جود ندارد زیرا این فیلد در محتوا، با id نوع محتوای مرتبط مقداردهی شده است. ',
+    'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code و جود ندارد زیرا این فیلد در محتوا، با id نوع محتوای مرتبط مقداردهی شده است. ',
+    'queryIsJson' => 'فیلد query باید یک رشته از نوع JSON باشد',
 ];
