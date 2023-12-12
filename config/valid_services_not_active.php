@@ -231,6 +231,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@children',
     'Core\Packages\drives\src\controllers\DrivesController@rename',
     'Core\Packages\drives\src\controllers\DrivesController@destroy',
+    'Core\Packages\drives\src\controllers\DrivesController@batchDelete',
     'Core\Packages\drives\src\controllers\DrivesController@breadcrumbs',
     'Core\Packages\drives\src\controllers\DrivesController@copy',
     'Core\Packages\drives\src\controllers\DrivesController@cut',
