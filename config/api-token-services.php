@@ -364,6 +364,10 @@ return [
     'product_update',
     'sub_product_update',
     'sub_product_store',
-    'sub_product_lists'
-
+    'sub_product_lists',
+    'inquiry_samat',
+    'inquiry_cheque',
+    'inquiry_macna',
+    'inquiry_pod',
+    'inquiry_status',
 ];
