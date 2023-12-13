@@ -132,4 +132,5 @@ return [
     'fieldValueMustNumeric' => 'فیلد :title با کد :field باید مقدار عددی  داشته باشد.',
     'validateRelatedContentSchema' => 'پارامتر تغییر نحوه نمایش محتوای مرتبط فقط می‌تواند true یا false وارد شود.',
     'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
+
 ];
