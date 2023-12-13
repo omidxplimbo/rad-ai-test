@@ -34,6 +34,7 @@ $config = [
     'core' => 'https://sandbox.pod.ir/srv/basic-platform/',
 
     "service" => "https://sandbox.pod.ir/srv/basic-platform/",
+    "serviceCall" => "https://sandbox.pod.ir/srv/sc/",
 
     'acl' => 'http://sandbox.pod.ir/srv/acl2/',
     'encryption' => 'http://sandbox.pod.ir/srv/encryption/',
