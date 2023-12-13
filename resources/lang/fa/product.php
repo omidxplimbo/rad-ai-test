@@ -106,7 +106,7 @@ return [
     'listSubProductAccessError' => "شما به نمایش لیست زیرمحصولات از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
     'editSubProductAccessError' => "شما به ویرایش زیرمحصول از نوع :productTypeMetadataName با شناسه :productTypeUniqueId دسترسی ندارید.",
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
-    'postIdNotArchived' => 'پست :postId قبلا آرشیو شده است',
+    'postIdNotArchived' => 'پست :postId آرشیو نشده است',
     'queryNotEmpty' => 'عبارت جستجو را وارد نمایید',
     'dateFrom' => 'فیلد تاریخ از معتبر نمی باشد',
     'dateTo' => 'فیلد تاریخ تا معتبر نمی باشد',

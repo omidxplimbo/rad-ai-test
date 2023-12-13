@@ -17,7 +17,7 @@ class PodImportContentsStatus extends Command
     public function handle()
     {
         $contentFiles = DB::connection('content')
-            ->table('content_files')
+            ->table('dump_files')
             ->where('status', 'imported')
             ->get();
 
@@ -30,11 +30,11 @@ class PodImportContentsStatus extends Command
 
         if (count($contentFileIds)) {
             $contentFileItems = DB::connection('content')
-                ->table('content_file_items')
-                ->select('content_file_id', 'content_file_items.status')
-                ->join('content_files', 'content_files.id', 'content_file_items.content_file_id')
-                ->where('content_files.status', 'imported')
-                ->whereIn('content_file_id', $contentFileIds)
+                ->table('dump_file_items')
+                ->select('dump_file_id', 'dump_file_items.status')
+                ->join('dump_files', 'dump_files.id', 'dump_file_items.dump_file_id')
+                ->where('dump_files.status', 'imported')
+                ->whereIn('dump_file_id', $contentFileIds)
                 ->get();
 
             if ($contentFileItems->isNotEmpty()) {
@@ -42,7 +42,7 @@ class PodImportContentsStatus extends Command
                 $completeIds = [];
 
                 foreach ($contentFileItems->toArray() as $row) {
-                    $data[$row->content_file_id][] = $row->status;
+                    $data[$row->dump_file_id][] = $row->status;
                 }
 
                 foreach ($data as $contentId => $status) {
@@ -59,7 +59,7 @@ class PodImportContentsStatus extends Command
 
                 if (count($completeIds)) {
                     DB::connection('content')
-                        ->table('content_files')
+                        ->table('dump_files')
                         ->whereIn('id', $completeIds)
                         ->update([
                             'status' => 'completed',

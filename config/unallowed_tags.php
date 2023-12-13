@@ -26,6 +26,21 @@ $array = [
     'business_agent',
     '',
     'content_type',
+    'marketServices',
+    'manageBundle',
+    'providerBundle',
+    'seller_business',
+    'sub_business',
+    'businessType',
+    'carts',
+    'guest',
+    'user_favorite',
+    'notifTemplate',
+    'service_set',
+    'ticketTemplate',
+    'forceLog',
+    'ticket',
+    'section_wrapper',
     'group_sales'
 ];
 
