@@ -25,8 +25,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
-        $schedule->command("podImportContents:start")->everyMinute();
-        $schedule->command("podImportContents:start")->everyMinute();
+        $schedule->command("podImportContents:start")->everyFiveMinutes();
+        $schedule->command("PodImportContentsStatus:start")->everyFiveMinutes();
         $schedule->command("deleteTempFile:start")->everyMinute();
         $schedule->command("businessNameUpdate:start")->daily();
         $schedule->command("closeInvoices:start")->everyTenMinutes();
