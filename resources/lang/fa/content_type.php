@@ -46,4 +46,6 @@ return [
     'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
     'igVersion' => 'نسخه ig حتما باید بالاتر باشد',
     'uniqueIdNotFound' => 'شناسه یکتا :uniqueId یافت نشد',
+    'tagTreeNotFound' => 'برچسب درختی یافت نشد.',
+    'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
 ];

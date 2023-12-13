@@ -647,6 +647,12 @@ return [
     "Core\Packages\client\src\controllers\ClientPackageController@edit",
     "Core\Packages\client\src\controllers\ClientPackageController@update",
     "Core\Packages\client\src\controllers\ClientPackageController@delete",
-    "Core\Packages\sub_business\src\controllers\SubBusinessPackageController@UpdateActiveStatusBusiness"
-
+    "Core\Packages\sub_business\src\controllers\SubBusinessPackageController@UpdateActiveStatusBusiness",
+    "Core\Packages\businesses\src\controllers\BusinessPackageController@businessUpdate",
+    "Core\Packages\businesses\src\controllers\BusinessPackageController@businessEdit",
+    "Core\Packages\\tms\src\controllers\TmsPackageController@edit",
+    "Core\Packages\\tms\src\controllers\TmsPackageController@list",
+    "Core\Packages\\tms\src\controllers\TmsPackageController@store",
+    "Core\Packages\\tms\src\controllers\TmsPackageController@update",
+    "Core\Packages\\tms\src\controllers\TmsPackageController@delete",
 ];

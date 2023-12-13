@@ -827,6 +827,9 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
+            'sub_business_parent_percent',
+            'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
+            'tms_services_secret'
         ],
         'translate' => [
             'pages' => [
@@ -1358,11 +1361,11 @@ return [
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
                 'dump_upload_file' => 'آپلود فایل برای import داده',
-                'dump_list_file' => 'لیست فایل‌های import شده',
-                'dump_report_file' => 'گزارش خروجی اکسل فایل import شده',
-                'dump_template_file' => 'دریافت فایل قالب اکسل برای import داده',
-                'dump_list_file_items' => 'لیست رکورد‌های فایل import شده',
-                'dump_edit_file_items' => 'دریافت جزییات فایل import شده',
+                'dump_list_file'=> 'لیست فایل‌های import شده',
+                'dump_report_file'=> 'گزارش خروجی اکسل فایل import شده',
+                'dump_template_file'=> 'دریافت فایل قالب اکسل برای import داده',
+                'dump_list_file_items'=> 'لیست رکورد‌های فایل import شده',
+                'dump_edit_file_items'=> 'دریافت جزییات فایل import شده',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -1395,6 +1398,8 @@ return [
                 'file_manager_rename' => 'تغییر نام فایل یا فولدر',
 
                 'invoices_multi_invoice' => 'صدور فاکتور تسهیمی',
+                'invoices_inquiry_issue_invoice' => 'صدور فاکتور برای استعلام کاربر',
+                'invoices_inquiry_preview_invoice' => 'صدور پیش‌فاکتور برای استعلام کاربر',
                 'invoices_prepaid_settlement' => 'تسویه‌ی فاکتور پیش‌پرداخت',
                 'invoices_preview' => 'دریافت پیش نمایش فاکتور',
                 'invoices_cancel' => 'استرداد فاکتور',
@@ -1413,6 +1418,9 @@ return [
                 'invoice_type_store' => 'ذخیره نوع فاکتور',
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
+
+                'inquiry-types' => 'نوع استعلام',
+                'inquiry_type_store' => 'ذخیره نوع استعلام',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
@@ -1569,7 +1577,7 @@ return [
                 'user_refresh_token' => 'رفرش توکن',
                 'user-id' => 'تبدیل شماره موبایل،کد ملی و شناسه سامانه یکپارچه ورود به شناسه کاربری',
                 'user_status' => 'فعال و غیرفعال کردن دسترسی کاربر بدون تغییر در نقش‌های آن',
-                'users_signature' => 'ورود به درگاه پرداخت با توکن قبلی',
+                'users_signature' => 'دریافت امضا از طرف کاربر',
                 'user_delete' => 'حذف کاربر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
@@ -1874,6 +1882,7 @@ return [
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
                 'drives_cut' => 'جابه جایی فایل یا پوشه',
+                'drives_offline_stream_state' => 'وضعیت آماده‌سازی استریم آفلاینِ فایل',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
@@ -1951,6 +1960,10 @@ return [
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification' => 'ارسال اعلان تاییدیه تحویل کسب‌وکار',
+                'sub_business_store_service_call' => 'ذخیره اطلاعات سرویس‌کال',
+                'sub_business_update_service_call' => 'ویرایش اطلاعات سرویس‌کال',
+                'sub_business_delete_service_call' => 'حذف اطلاعات سرویس‌کال',
+                'sub_business_list_service_call' => 'لیست اطلاعات سرویس‌کال',
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
@@ -1985,11 +1998,15 @@ return [
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'tms_services_list' => 'سرویس لیست تنظیمات ترمینال',
-                'tms_services_edit' => 'سرویس ویرایش تنظیمات ترمینال',
+                'tms-services' => 'مدیریت ترمینال',
+                'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
+                'tms_services_edit' => 'سرویس نمایش تنظیمات ترمینال',
                 'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
                 'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
-                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال'
+                'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
+                'businesses_update' => 'ویرایش کسب‌وکار پادی',
+                'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+
             ]
         ]
     ]

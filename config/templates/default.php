@@ -34,6 +34,7 @@ $config = [
     'core' => 'https://sandbox.pod.ir/srv/basic-platform/',
 
     "service" => "https://sandbox.pod.ir/srv/basic-platform/",
+    'social' => 'https://sandbox.pod.ir/srv/social/',
 
     'acl' => 'http://sandbox.pod.ir/srv/acl2/',
     'encryption' => 'http://sandbox.pod.ir/srv/encryption/',
@@ -48,5 +49,6 @@ $config = [
     "sso_service" => "https://sso-sandbox.pod.ir/",
     "client_id" => $client_id,
     "client_secret" => "fd3b3025fe5748bd",
-    "api_token" => "d9f7bf3f6ea54bf5902e024b1eba9709.XzIwMjM5"
+    "api_token" => "d9f7bf3f6ea54bf5902e024b1eba9709.XzIwMjM5",
+    "offline_stream" => "https://sandbox-offline-stream.sandpod.ir/",
 ];

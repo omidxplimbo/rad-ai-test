@@ -5,7 +5,7 @@ return [
     'Core\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Core\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
 
-    'Core\Packages\invoice\src\controllers\InvoicePackageController@index',
+//    'Core\Packages\invoice\src\controllers\InvoicePackageController@index',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@multiFactorInvoiceType',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@factor_preview',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@cancel',
@@ -59,4 +59,7 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@storeClient',
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@updateRequest',
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
+    'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@issueInvoice',
+    'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@previewInvoice',
+
 ];
