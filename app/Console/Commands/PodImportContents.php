@@ -82,18 +82,19 @@ class PodImportContents extends Command
         return $payload;
     }
 
-    public function sendRequest($row, $data,$apiTokens)
+    public function sendRequest($row, $data, $apiTokens)
     {
+        $baseUrl = env('RAD_ENV');
         $url = $row->url;
-        $inputs=json_decode($row->inputs);
+        $inputs = json_decode($row->inputs);
         foreach ((array)$inputs->pathParams as $param => $value) {
-            $url = str_replace('{'.$param.'}', $value, $url);
+            $url = str_replace('{' . $param . '}', $value, $url);
         }
         $response = Http::withHeaders([
             'Access-Token' => $apiTokens[$row->client_id],
-            'Client-Id' => $row->client_id ,
+            'Client-Id' => $row->client_id,
             'Accept' => 'application/json',
-        ])->post(url($url), $data);
+        ])->post($baseUrl . $url, $data);
         $response = (object)$response->json();
         return $response;
     }
@@ -113,13 +114,13 @@ class PodImportContents extends Command
         $contentTypeUniqueIds = [];
         $clientIds = [];
         foreach ($rows as $row) {
-            $clientIds[]=$row->client_id;
+            $clientIds[] = $row->client_id;
             $inputs = json_decode($row->inputs);
             $contentTypeUniqueIds[$row->client_id] = $inputs->pathParams->contentTypeUniqueId;
         }
         $pivotBusinesses = DB::table('pivot_businesses')
             ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
-            ->whereIn('client_id',$clientIds )
+            ->whereIn('client_id', $clientIds)
             ->get();
 
         $apiTokens = [];
@@ -129,12 +130,12 @@ class PodImportContents extends Command
 
         $multiValues = [];
         if (count($contentTypeUniqueIds)) {
-            foreach ($clientIds as $clientId){
+            foreach ($clientIds as $clientId) {
                 $response = Http::withHeaders([
                     'Access-Token' => $apiTokens[$clientId],
-                    'Client-Id' => $clientId ,
+                    'Client-Id' => $clientId,
                     'Accept' => 'application/json',
-                ])->post( env("LUMEN_API_URL").ApiRepository::_()->_postsApi . '/' . 'by-uniqueId'  , ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
+                ])->post(env("LUMEN_API_URL") . ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
                 $rowUniqueIds = (object)$response->json();
                 if ($rowUniqueIds->hasError) {
                     return $rowUniqueIds;
@@ -205,11 +206,11 @@ class PodImportContents extends Command
                     $data['canRate'] = $inputs->canRate == "true" ? '1' : '0';
                 }
 
-                $data['cron']=true;
+                $data['cron'] = true;
 
                 DB::connection('content')->beginTransaction();
                 try {
-                    $response = $this->sendRequest($row, $data,$apiTokens);
+                    $response = $this->sendRequest($row, $data, $apiTokens);
                     if ($response->hasError == true || empty($response->result)) {
                         $this->errorPodRequestLog($response, $row, $data);
                     } else {
