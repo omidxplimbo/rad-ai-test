@@ -855,6 +855,7 @@ return [
         'ownerId' => 'شناسه مالک',
         'inquiryType' => 'نوع استعلام',
         'validDuration' => 'مدت اعتبار',
+        'customerType' => 'نوع مشتری',
         'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
 
     ]
