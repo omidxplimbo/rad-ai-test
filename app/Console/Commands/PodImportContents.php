@@ -130,8 +130,6 @@ class PodImportContents extends Command
         $multiValues = [];
         if (count($contentTypeUniqueIds)) {
             foreach ($clientIds as $clientId){
-                $rowUniqueIds = ApiRepository::_()->post(ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
-
                 $response = Http::withHeaders([
                     'Access-Token' => $apiTokens[$clientId],
                     'Client-Id' => $clientId ,
