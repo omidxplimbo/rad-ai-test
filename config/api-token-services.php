@@ -314,6 +314,7 @@ return [
     'drives_folder_children',
     'drives_rename',
     'drives_delete',
+    'drives_batch_delete',
     'drives_breadcrumbs',
     'drives_copy',
     'drives_cut',

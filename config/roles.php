@@ -1876,6 +1876,7 @@ return [
                 'drives_folder_children' => 'محتوای پوشه',
                 'drives_rename' => 'تغییر نام فایل یا پوشه',
                 'drives_delete' => 'حذف فایل یا پوشه ',
+                'drives_batch_delete' => 'حذف دسته‌ای فایل یا پوشه ',
                 'drives_breadcrumbs' => 'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
                 'invoices_pay_invoice_pos' => 'پرداخت فاکتور با پوز',
