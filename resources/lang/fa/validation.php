@@ -459,6 +459,7 @@ return [
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
         'editable' => 'وضعیت ویرایش',
         'serviceIds' => 'شناسه خدمت',
+        'serviceIds.*' => 'شناسه خدمت',
         'userSalePermittedCount' => 'تعداد مجاز فروش برای هر کاربر',
         'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
         'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
