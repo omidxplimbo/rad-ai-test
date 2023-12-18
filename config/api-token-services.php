@@ -376,4 +376,6 @@ return [
     'inquiry_macna',
     'inquiry_pod',
     'inquiry_status',
+    'sub_business_parent_percent',
+
 ];
