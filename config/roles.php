@@ -827,7 +827,7 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
-            'sub_business_parent_percent',
+            'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret'
         ],
@@ -2000,6 +2000,7 @@ return [
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
 
             ]
         ]
