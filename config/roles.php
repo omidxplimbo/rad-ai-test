@@ -1878,6 +1878,7 @@ return [
                 'drives_delete' => 'حذف فایل یا پوشه ',
                 'drives_breadcrumbs' => 'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
+                'drives_zip_download' => 'دانلود فایل ها و پوشه ها به صورت زیپ',
                 'invoices_pay_invoice_pos' => 'پرداخت فاکتور با پوز',
                 'drives_thumbnail' => 'دانلود تصویر کوچک فایل',
                 'drives_copy' => 'کپی کردن فایل یا پوشه',
