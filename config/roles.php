@@ -1881,6 +1881,7 @@ return [
                 'drives_search' => 'جست وجو در فایل ها و پوشه ها',
                 'drives_details' => 'جزییات فایل یا فولدر',
                 'drives_folder_children' => 'محتوای پوشه',
+                'drives_folder_children_enable' => 'محتوای عمومی پوشه',
                 'drives_rename' => 'تغییر نام فایل یا پوشه',
                 'drives_delete' => 'حذف فایل یا پوشه ',
                 'drives_batch_delete' => 'حذف دسته‌ای فایل یا پوشه ',
