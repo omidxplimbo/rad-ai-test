@@ -314,6 +314,7 @@ return [
     'drives_folder_children',
     'drives_rename',
     'drives_delete',
+    'drives_batch_delete',
     'drives_breadcrumbs',
     'drives_copy',
     'drives_cut',
@@ -370,6 +371,12 @@ return [
     'product_update',
     'sub_product_update',
     'sub_product_store',
-    'sub_product_lists'
+    'sub_product_lists',
+    'inquiry_samat',
+    'inquiry_cheque',
+    'inquiry_macna',
+    'inquiry_pod',
+    'inquiry_status',
+    'sub_business_parent_percent',
 
 ];
