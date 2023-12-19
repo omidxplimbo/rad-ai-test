@@ -326,6 +326,7 @@ return [
     'drives_share_user',
     'drives_remove_share_user',
     'drives_offline_stream_state',
+    'drives_zip_download',
     'product_store',
     'product_manage_lists',
     'product_manage_all',

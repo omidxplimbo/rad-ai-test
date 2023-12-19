@@ -242,6 +242,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@getSharesDetail',
     'Core\Packages\drives\src\controllers\DrivesController@addUserToShare',
     'Core\Packages\drives\src\controllers\DrivesController@removeUserFromShare',
+    'Core\Packages\drives\src\controllers\DrivesController@zipDownload',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@lists',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@store',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@options',
