@@ -463,6 +463,7 @@ return [
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
         'editable' => 'وضعیت ویرایش',
         'serviceIds' => 'شناسه خدمت',
+        'serviceIds.*' => 'شناسه خدمت',
         'userSalePermittedCount' => 'تعداد مجاز فروش برای هر کاربر',
         'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
         'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
@@ -571,7 +572,9 @@ return [
         'parentBusinessPercent' => 'درصد والد',
         'prepaid' => 'علی‌الحساب',
         'fromDate' => 'از تاریخ',
+        'fromDate.*' => 'از تاریخ',
         'toDate' => 'تا تاریخ',
+        'toDate.*' => 'تا تاریخ',
         'loginAsUserId' => 'لاگین به عنوان شناسه کاربر',
         'offDays' => 'روزهای تعطیل',
         'offDates' => 'تاریخ‌های تعطیل',
@@ -853,6 +856,7 @@ return [
         'ownerId' => 'شناسه مالک',
         'inquiryType' => 'نوع استعلام',
         'validDuration' => 'مدت اعتبار',
+        'customerType' => 'نوع مشتری',
         'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
 
     ]

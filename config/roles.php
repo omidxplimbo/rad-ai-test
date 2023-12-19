@@ -827,7 +827,7 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
-            'sub_business_parent_percent',
+            'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret'
         ],
@@ -1422,6 +1422,13 @@ return [
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
 
+                'inquiry' => 'استعلام',
+                'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
+                'inquiry_cheque' => 'استعلام چک برگشتی - صیاد',
+                'inquiry_macna' => 'استعلام کارت اعتباری - مکنا',
+                'inquiry_pod' => 'استعلام بدهی پادی',
+                'inquiry_status' => 'دریافت استعلام تجمیعیِ وضعیتِ استعلام‌ها',
+
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
                 'otp_manage_list' => 'لیست مدیریتی تنظیمات رمزعبور یکبار مصرف',
@@ -1577,7 +1584,7 @@ return [
                 'user_refresh_token' => 'رفرش توکن',
                 'user-id' => 'تبدیل شماره موبایل،کد ملی و شناسه سامانه یکپارچه ورود به شناسه کاربری',
                 'user_status' => 'فعال و غیرفعال کردن دسترسی کاربر بدون تغییر در نقش‌های آن',
-                'users_signature' => 'ورود به درگاه پرداخت با توکن قبلی',
+                'users_signature' => 'دریافت امضا از طرف کاربر',
                 'user_delete' => 'حذف کاربر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
@@ -1874,8 +1881,10 @@ return [
                 'drives_search' => 'جست وجو در فایل ها و پوشه ها',
                 'drives_details' => 'جزییات فایل یا فولدر',
                 'drives_folder_children' => 'محتوای پوشه',
+                'drives_folder_children_enable' => 'محتوای عمومی پوشه',
                 'drives_rename' => 'تغییر نام فایل یا پوشه',
                 'drives_delete' => 'حذف فایل یا پوشه ',
+                'drives_batch_delete' => 'حذف دسته‌ای فایل یا پوشه ',
                 'drives_breadcrumbs' => 'مسیر قرارگیری فایل یا پوشه',
                 'drives_download' => 'دانلود فایل',
                 'invoices_pay_invoice_pos' => 'پرداخت فاکتور با پوز',
@@ -2025,6 +2034,7 @@ return [
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
 
             ]
         ]
