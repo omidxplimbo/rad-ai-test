@@ -841,6 +841,10 @@ return [
         'inquiryType' => 'نوع استعلام',
         'validDuration' => 'مدت اعتبار',
         'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
+        'createDateFrom' => 'شروع بازه تاریخ ایجاد قرارداد',
+        'createDateTo' => 'پایان بازه تاریخ ایجاد قرارداد',
+        'endDateFrom' => 'شروع بازه تاریخ پایان قرارداد',
+        'endDateTo' => 'پایان بازه تاریخ پایان قرارداد',
 
     ]
 ];

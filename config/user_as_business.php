@@ -61,5 +61,7 @@ return [
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
     'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@issueInvoice',
     'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@previewInvoice',
+    'Core\Packages\loan\src\controllers\LoanContractController@list',
+    'Core\Packages\loan\src\controllers\LoanContractController@edit',
 
 ];
