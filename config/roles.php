@@ -827,7 +827,7 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
-            'sub_business_parent_percent',
+            'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret'
         ],
@@ -1422,6 +1422,13 @@ return [
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
 
+                'inquiry' => 'استعلام',
+                'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
+                'inquiry_cheque' => 'استعلام چک برگشتی - صیاد',
+                'inquiry_macna' => 'استعلام کارت اعتباری - مکنا',
+                'inquiry_pod' => 'استعلام بدهی پادی',
+                'inquiry_status' => 'دریافت استعلام تجمیعیِ وضعیتِ استعلام‌ها',
+
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
                 'otp_manage_list' => 'لیست مدیریتی تنظیمات رمزعبور یکبار مصرف',
@@ -2006,6 +2013,12 @@ return [
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+                'loan_contract_manage_lists' => 'نمایش لیست مدیریتی قراردادهای تسهیلات',
+                'loan_contract_manage_edit' => 'سرویس مدیریتی نمایش قرارداد تسهیلات',
+                'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
+                'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
+                'tms_services_pos_sync' => 'POS Sync',
+                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
 
             ]
         ]

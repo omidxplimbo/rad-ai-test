@@ -463,6 +463,7 @@ return [
         'root' => 'شناسه دسته‌بندی پیش‌فرض',
         'editable' => 'وضعیت ویرایش',
         'serviceIds' => 'شناسه خدمت',
+        'serviceIds.*' => 'شناسه خدمت',
         'userSalePermittedCount' => 'تعداد مجاز فروش برای هر کاربر',
         'userSalePermittedInterval' => 'بازه مجاز فروش برای هر کاربر',
         'checkGender' => 'وضعیت بررسی جنسیت در فاکتور',
@@ -855,7 +856,12 @@ return [
         'ownerId' => 'شناسه مالک',
         'inquiryType' => 'نوع استعلام',
         'validDuration' => 'مدت اعتبار',
+        'customerType' => 'نوع مشتری',
         'invoiceVerificationNeeded' => 'صدور فاکتور با تاییدیه',
+        'createDateFrom' => 'شروع بازه تاریخ ایجاد قرارداد',
+        'createDateTo' => 'پایان بازه تاریخ ایجاد قرارداد',
+        'endDateFrom' => 'شروع بازه تاریخ پایان قرارداد',
+        'endDateTo' => 'پایان بازه تاریخ پایان قرارداد',
 
     ]
 ];
