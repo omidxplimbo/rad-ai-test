@@ -34,7 +34,7 @@ class TempBusinessUpdateNameAndDescription extends Command
         $nameAndDec = [];
         $promise = [];
         try {
-            $getAllTemps = TemporaryBusinesses::all(['id', 'api_token', 'name', 'description'])->toArray();
+            $getAllTemps = TemporaryBusinesses::all(['id', 'api_token', 'pod_name', 'pod_description'])->toArray();
             if (!empty($getAllTemps)) {
                 // create promise for async request
                 foreach ($getAllTemps as $item) {
@@ -53,7 +53,7 @@ class TempBusinessUpdateNameAndDescription extends Command
                     if ($value->hasError || empty($value->result) || !isset($value->result->id)) {
                         continue;
                     }
-                    $nameAndDec[$key] = ['name' => $value->result->name, 'description' => $value->result->description];
+                    $nameAndDec[$key] = ['pod_name' => $value->result->name, 'pod_description' => $value->result->description];
                 }
 
             }
@@ -61,7 +61,7 @@ class TempBusinessUpdateNameAndDescription extends Command
                 try {
                     DB::beginTransaction();
                     foreach ($nameAndDec as $key => $item) {
-                        if ($item['name'] != $allTempData[$key]['name'] || $item['description'] != $allTempData[$key]['description']) {
+                        if ($item['pod_name'] != $allTempData[$key]['pod_name'] || $item['pod_description'] != $allTempData[$key]['pod_description']) {
                             DB::table('temporary_businesses')->where('id', $key)->update($item);
                         }
                     }
