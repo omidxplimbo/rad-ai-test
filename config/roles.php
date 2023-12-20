@@ -2013,6 +2013,11 @@ return [
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+                'loan_contract_manage_lists' => 'نمایش لیست مدیریتی قراردادهای تسهیلات',
+                'loan_contract_manage_edit' => 'سرویس مدیریتی نمایش قرارداد تسهیلات',
+                'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
+                'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
+                'tms_services_pos_sync' => 'POS Sync',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
 
             ]
