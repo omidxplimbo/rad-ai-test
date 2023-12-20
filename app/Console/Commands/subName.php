@@ -72,10 +72,7 @@ class subName extends Command
 
                     // create payload for update database
                     foreach ($response as $key => $value) {
-                        if ($value->hasError == true || empty($value->result) || !isset($value->result->id)) {
-                            continue;
-                        }
-                        if ($value->result->active == false) {
+                        if ($value->hasError || empty($value->result) || !isset($value->result->id)) {
                             continue;
                         }
                         $nameAndDec[] = ['businessId' => $value->result->id, 'name' => $value->result->name, 'description' => $value->result->description];
