@@ -49,4 +49,5 @@ return [
     'tagTreeNotFound' => 'برچسب درختی :tagTreeId یافت نشد.',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTreeId متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'tagTreeCategoryIdAndTagTreeIdSame' => 'تعداد شناسه برچسب درختی و  شناسه دسته‌بندی باید یکسان باشد',
+    'simultaneousTagTreeCategoryId' => 'امکان ارسال پارامتر tagTreeCategoryId  و tagTreeCategoryIds  وجود ندارد.',
 ];
