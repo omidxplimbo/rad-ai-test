@@ -4,5 +4,5 @@ return [
     'no_response_received_error' => 'خطا در دیافت اطلاعات! لطفا مجددا تلاش کنید',
     'duplicate_unique_id_error' => 'تنظیمات ترمینال با این شناسه یکتا قبلا ایجاد شده است.',
     'not_existed_unique_id_error' => 'تنظیمات ترمینال با این شناسه یکتا یافت نشد.',
-    'invalidGuildCode' => 'صنف وارد شده معتبر نیست'
+    'invalidGuildCode' => 'صنف وارد شده معتبر نیست',
 ];
