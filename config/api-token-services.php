@@ -378,5 +378,8 @@ return [
     'inquiry_pod',
     'inquiry_status',
     'sub_business_parent_percent',
-
+    'content_batch_publish_manage',
+    'content_batch_unpublish_manage',
+    'content_batch_publish',
+    'content_batch_unpublish',
 ];
