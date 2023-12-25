@@ -375,4 +375,12 @@ return [
     'content_batch_unpublish_manage',
     'content_batch_publish',
     'content_batch_unpublish',
+    'comment_confirm',
+    'comment_unconfirm',
+    'comment_comment_list',
+    'comment_like_list',
+    'comment_dislike_list',
+    'comment_comment',
+    'comment_post_lists',
+    'social_rate_post',
 ];
