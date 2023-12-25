@@ -108,6 +108,8 @@ return [
     'content_draft_edit',
     'content_comments',
     'content_undraft',
+    'content_manage_editable_status',
+    'content_editable_status',
     'dump_excel_upload',
     'dump_excel_file_list',
     'dump_excel_file_items_list',
