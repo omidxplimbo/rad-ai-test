@@ -758,6 +758,11 @@ return [
     /** ---------------------------------------------BUNDLE---------------------------------------------*/
     'notEnableEntityId' => 'شناسه موجودیت  :entityId فعال نمی باشد ',
     'expireDate' => ' شناسه موجودیت  :entityId در بازه زمانی مجاز نمیباشد',
-    'validateInputBoolean' => 'فیلد :input فقط می‌تواند true یا false وارد شود.'
+    'tagTreesCategory' => 'دسته‌بندی تگ درختی باید آرایه باشد',
+
+    'oneOfPostIdOrEntityId' => "ارسال یکی از پارامتر های شناسه پست یا شناسه موجودیت مجاز است.",
+    'postNotFound' => "پست مورد نظر یافت نشد.",
+    'postAlreadyFavorite' => "این پست قبلا به علاقه مندی های شما اضافه شده است.",
+    'validateInputBoolean' => 'فیلد :input فقط می‌تواند true یا false وارد شود.',
 
 ];

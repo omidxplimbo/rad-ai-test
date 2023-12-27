@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-            [
-                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-            ],
+        [
+            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+        ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -827,7 +827,7 @@ return [
             'support_action_store',
             'support_action_lists',
             'support_action_delete',
-            'sub_business_parent_percent',
+            'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret'
         ],
@@ -1304,6 +1304,9 @@ return [
                 'cart_destroy' => 'حذف سبد خرید',
                 'cart_destroy_cart' => 'حذف سبد خرید',
                 'cart_manage_lists' => 'لیست سبدهای خرید',
+                'cart_manage_Update' => 'ویرایش سبد خرید کاربر',
+                'cart_manage_edit' => 'دریافت سبد خرید',
+                'cart_manage_destroy' => 'پاک کردن اقلام از سبد خرید',
 
                 'comment_delete' => 'حذف نظر',
                 'comment_like_list' => 'لیست لایک نظرات',
@@ -1357,14 +1360,12 @@ return [
                 //                'content_store_enable' => 'ذخیره محتوای کاربر مهمان',
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
-                'dump_excel_upload' => 'آپلود فایل برای import داده',
-                'dump_excel_file_list' => 'لیست فایل‌های import شده',
-                'dump_excel_file_items_list' => 'لیست رکورد‌های فایل import شده',
-                'dump_excel_file_items_edit' => 'دریافت جزییات فایل import شده',
-                'dump_content-product_upload_excel' => 'آپلود فایل برای import  محتوا و محصول',
-                'dump_content-product_list_excel_file' => 'لیست فایل های import برای محتوا و محصول',
-                'dump_content-product_list_excel_file_items' => 'لیست رکورد های فایل import شده برای محتوا و محصول',
-                'dump_content-product_edit_excel_file_items' => 'دریافت جزییات فایل import شده برای محتوا و محصول',
+                'dump_upload_file' => 'آپلود فایل برای import داده',
+                'dump_list_file'=> 'لیست فایل‌های import شده',
+                'dump_report_file'=> 'گزارش خروجی اکسل فایل import شده',
+                'dump_template_file'=> 'دریافت فایل قالب اکسل برای import داده',
+                'dump_list_file_items'=> 'لیست رکورد‌های فایل import شده',
+                'dump_edit_file_items'=> 'دریافت جزییات فایل import شده',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -1420,6 +1421,13 @@ return [
 
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
+
+                'inquiry' => 'استعلام',
+                'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
+                'inquiry_cheque' => 'استعلام چک برگشتی - صیاد',
+                'inquiry_macna' => 'استعلام کارت اعتباری - مکنا',
+                'inquiry_pod' => 'استعلام بدهی پادی',
+                'inquiry_status' => 'دریافت استعلام تجمیعیِ وضعیتِ استعلام‌ها',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
@@ -1576,7 +1584,7 @@ return [
                 'user_refresh_token' => 'رفرش توکن',
                 'user-id' => 'تبدیل شماره موبایل،کد ملی و شناسه سامانه یکپارچه ورود به شناسه کاربری',
                 'user_status' => 'فعال و غیرفعال کردن دسترسی کاربر بدون تغییر در نقش‌های آن',
-                'users_signature' => 'ورود به درگاه پرداخت با توکن قبلی',
+                'users_signature' => 'دریافت امضا از طرف کاربر',
                 'user_delete' => 'حذف کاربر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
@@ -1849,8 +1857,11 @@ return [
                 'bundle_publish_provider' => 'انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'bundle_unpublish_provider' => 'عدم انتشار پکیج ویژه فروش منتشر شده خدمت‌دهنده',
                 'tiny-links' => 'لینک کوتاه',
-                'tiny_link_list' => 'لیست محتواها یا لینک‌های کوتاه شده',
-                'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه',
+                'tiny_link_list' => 'لیست محتواهای (لینک های) کوتاه شده',
+                'tiny_link_store' => 'افزودن محتوا یا لینک کوتاه شده (لینک کوتاه)',
+                'tiny_link_edit' => 'جزئیات یک محتوای (لینک) کوتاه شده',
+                'tiny_link_enable' => 'فعال کردن محتوای (لینک) کوتاه شده',
+                'tiny_link_disable' => 'غیر فعال کردن محتوای (لینک) کوتاه شده',
                 'temporary_sub_business_store' => 'تبدیل کسب‌وکار موقت به سازمان',
                 'businesses_owner_lists' => 'لیست کسب‌وکارهایی که مالک آن هستیم',
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
@@ -1929,6 +1940,7 @@ return [
                 'group_sales_list' => 'لیست درخواست‌های فروش گروهی کاربر',
                 'group_sales_get' => 'دریافت تکی درخواست فروش گروهی',
                 'user_info' => 'دریافت اطلاعات کاربر',
+                'user_activity' => 'لیست تغییرات توسط کاربر',
                 'group-sales' => 'درخواست گروهی',
                 'gallery_manage_lists' => 'لیست مدیریتی گالری محصول',
                 'gallery_manage_store' => 'ذخیره مدیریتی گالری محصول',
@@ -1955,6 +1967,10 @@ return [
                 'notification_template_edit' => 'نمایش فرم ویرایش قالب ارسال نوتیفیکیشن',
                 'notification_type_lists' => 'لیست تنظیمات نوتیفیکیشن‌ها',
                 'sub_business_confirm_notification' => 'ارسال اعلان تاییدیه تحویل کسب‌وکار',
+                'sub_business_store_service_call' => 'ذخیره اطلاعات سرویس‌کال',
+                'sub_business_update_service_call' => 'ویرایش اطلاعات سرویس‌کال',
+                'sub_business_delete_service_call' => 'حذف اطلاعات سرویس‌کال',
+                'sub_business_list_service_call' => 'لیست اطلاعات سرویس‌کال',
                 //              'batch_publish' => 'انتشار دسته ای',
                 'product_update_unpublish' => 'ویرایش و عدم انتشار محصول',
                 //              'batch_publish' => 'انتشار دسته ای',
@@ -1984,6 +2000,10 @@ return [
                 'support_action_store' => 'ذخیره دسترسی غیرمجاز کاربران پشتیبان',
                 'support_action_lists' => 'لیست دسترسی‌های غیرمجاز کاربران پشتیبان',
                 'support_action_delete' => 'حذف دسترسی غیرمجاز کاربران پشتیبان',
+                'favorites' => 'علاقه‌مندی‌ها',
+                'favorites_store' => 'افزودن به علاقه‌مندی‌ها',
+                'favorites_lists' => 'لیست علاقه‌مندی‌ها',
+                'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
                 'tms-services' => 'مدیریت ترمینال',
                 'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
@@ -1998,6 +2018,8 @@ return [
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'tms_services_pos_sync' => 'POS Sync',
+                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
+
             ]
         ]
     ]

@@ -59,10 +59,21 @@ class CloseInvoices extends Command
             $data = [
                 'metaQuery' => json_encode([
                     'field' => 'canCloseAfter',
-                    'lte' => strtotime(now())
+                    'lte' => strtotime(now()),
+                    'and' => [
+                        [
+                            'field' => 'autoClose',
+                            'exist' => 'true',
+                            'and' => [
+                                [
+                                    'field' => 'autoClose',
+                                    'is' => 'true',
+                                ]
+                            ]
+                        ]
+                    ]
                 ]),
                 'isClosed' => 'false',
-                'isCusomerInvoice' => 'true',
                 'isCanceled' => 'false',
                 'isPayed' => 'true',
                 'size' => 50,
