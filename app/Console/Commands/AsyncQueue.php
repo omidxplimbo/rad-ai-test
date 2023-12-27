@@ -107,7 +107,7 @@ class AsyncQueue extends Command
                     $request->setMethod($content["method"]);
 
                     $uri = $content["uri"];
-
+                    
                     if (!empty($content["parameters"])) {
                         foreach ($content["parameters"] as $pr => $parameter) {
                             $isArray = str_contains($pr, '[]');
@@ -151,11 +151,17 @@ class AsyncQueue extends Command
 
                     try {
 
-                        $stomp->begin();
+                        if( $uri != "/api/core/tms-services/pos/sync"){
 
-                        $stomp->send($queue["out"], new Message($result));
+                            $stomp->begin();
 
-                        $stomp->commit();
+                            $stomp->send($queue["out"], new Message($result));
+    
+                            $stomp->commit();
+
+                        }
+                      
+                        
                     } catch (Exception $sendEx) {
 
                         dd($sendEx->getMessage());
