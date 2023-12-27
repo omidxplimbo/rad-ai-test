@@ -56,7 +56,7 @@ return [
             'engine' => null,
         ],
         'content' => [
-            'driver' => 'mysql',
+            'driver' => 'pgsql',
             'host' => env('DB_CONTENT_HOST', '127.0.0.1'),
             'port' => env('DB_CONTENT_PORT', '3306'),
             'database' => env('DB_CONTENT_DATABASE', 'forge'),
