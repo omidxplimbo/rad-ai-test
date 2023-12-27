@@ -16,15 +16,18 @@ return new class extends Migration
         Schema::create('pos_sync_log', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('requested_at');
+            $table->bigInteger('last_retry')->nullable();
+            $table->integer('retry_count')->default(0);
             $table->string('client_id');
-            $table->bigInteger('terminal_id');
-            $table->bigInteger('merchant_code');
+            $table->bigInteger('tmsRequester');
+            $table->bigInteger('terminalId');
+            $table->bigInteger('merchantCode');
             $table->string('rrn');
-            $table->bigInteger('reference_number');
-            $table->bigInteger('tracking_number');
-            $table->string('transaction_date');
-            $table->string('card_hash');
-            $table->string('card_mask_number');
+            $table->bigInteger('referenceNumber');
+            $table->bigInteger('trackingNumber');
+            $table->string('transactionDate');
+            $table->string('cardHash');
+            $table->string('cardMaskNumber');
             $table->bigInteger('price');
             $table->string('failed_step');
             $table->longText('step_error_log')->nullable();
