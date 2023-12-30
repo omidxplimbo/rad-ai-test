@@ -396,4 +396,7 @@ return [
     'comment_comment',
     'comment_post_lists',
     'social_rate_post',
+    'temporary_business_lists',
+    'temporary_business_edit',
+
 ];
