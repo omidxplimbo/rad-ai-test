@@ -18,7 +18,9 @@ return [
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به علت فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به علت فروش خدمات از این سانس وجود ندارد ',
     'serviceHasSaledProduct' => ' امکان آرشیو کردن سرویس :service به علت فروش خدمات از این سرویس وجود ندارد. ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'businessLevelRequired' => ' فیلد طبقه‌بندی فروشنده الزامی است ',
+    'multiInvoicePercentAdded' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentAddedWithThisLevel' => ' درصد تسهیم با این طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
     'entityIdNotNullOrZero' => 'مقدار شناسه موجودیت نمی تواند خالی یا صفر باشد',
@@ -97,5 +99,8 @@ return [
     'relatedProductIdIsNotValid' => 'شناسه محصول مرتبط :id معتبر نمی باشد.',
     'tagTreeIdIsNotValid' => 'شناسه تگ درختی :id صحیح نمی باشد',
     'tagTreeIdIsNotPossibleToSet' => 'دسته‌بندی پیش‌فرض برای کسب‌وکار تنظیم نشده است، در نتیجه امکان تنظیم برچسب محصول مرتبط وجود ندارد.',
+    'uniqueIdNotFound' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد',
+    'multiInvoicePercentNotFound' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده یافت نشد',
+    'businessLevelIsDuplicate' => ' فیلد طبقه‌بندی فروشنده نمیتواند تکراری باشد ',
 
 ];
