@@ -242,6 +242,7 @@ return [
         'vehicle_class' => 'کلاس خودرو',
         'serial' => 'سریال',
         'businessType' => 'نوع فروشنده',
+        'businessType.*' => 'نوع فروشنده',
         'latitude' => 'عرض جغرافیایی',
         'lat' => 'عرض جغرافیایی',
         'longitude' => 'طول جغرافیایی',
