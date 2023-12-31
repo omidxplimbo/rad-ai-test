@@ -29,6 +29,7 @@ return new class extends Migration
             $table->string('cardHash');
             $table->string('cardMaskNumber');
             $table->bigInteger('price');
+            $table->bigInteger('invoice_id')->nullable();
             $table->string('failed_step');
             $table->longText('step_error_log')->nullable();
             $table->timestamps();
