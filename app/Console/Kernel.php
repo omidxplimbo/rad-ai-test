@@ -32,6 +32,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("closeInvoices:start")->everyTenMinutes();
         $schedule->command('UpdateTemporaryBusinessData:start')->cron('0 3 * * *');
         $schedule->command("tempBusinessUpdate:start")->hourly();
+        $schedule->command("PosSyncRetry:start")->everyMinute();
     }
 
     /**
