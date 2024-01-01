@@ -863,6 +863,13 @@ return [
         'createDateTo' => 'پایان بازه تاریخ ایجاد قرارداد',
         'endDateFrom' => 'شروع بازه تاریخ پایان قرارداد',
         'endDateTo' => 'پایان بازه تاریخ پایان قرارداد',
-
+        'webhookServices' => 'سرویس های وب هوک',
+        'webhookServices.*' => 'سرویس های وب هوک',
+        'webhookUrls' => 'آدرس ها وب هوک',
+        'webhookUrls.*' => 'آدرس ها وب هوک',
+        'webhookDurations' => 'مدت زمان های وب هوک',
+        'webhookDurations.*' => 'مدت زمان های وب هوک',
+        'webhookEnables' => 'وضعیت های وب هوک',
+        'webhookEnables.*' => 'وضعیت های وب هوک',
     ]
 ];
