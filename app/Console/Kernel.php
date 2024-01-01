@@ -34,6 +34,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("tempBusinessUpdate:start")->hourly();
         $schedule->command("tempBusinesses:updateName")->cron('0 4 * * *');
         $schedule->command("sub:name")->cron('0 4 * * *');
+        $schedule->command("PosSyncRetry:start")->everyMinute();
     }
 
     /**
