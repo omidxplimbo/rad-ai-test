@@ -52,4 +52,5 @@ return [
     'simultaneousTagTreeCategoryId' => 'امکان ارسال پارامتر tagTreeCategoryId  و tagTreeCategoryIds  وجود ندارد.',
     'webhookFieldsSame' => 'تعداد فیلدِها و مقادیر وب هوک باید یکسان باشد',
     'webhookServiceNotValid' => 'سرویس :service معتبر نمی باشد',
+    'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
 ];
