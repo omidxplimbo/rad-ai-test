@@ -871,5 +871,6 @@ return [
         'webhookDurations.*' => 'مدت زمان های وب هوک',
         'webhookEnables' => 'وضعیت های وب هوک',
         'webhookEnables.*' => 'وضعیت های وب هوک',
+        'scopes' => 'اسکوپ',
     ]
 ];

@@ -65,7 +65,7 @@ class AsyncQueue extends Command
             $default = [
                 "uri" => "apamqfpsbpp0201:61613",
                 "user" => "root",
-                "password" => "j]BmORU8gLhbPUG",
+                "password" => "j]Bm0RU8gLhbPUG",
                 "in" => "rad-in-cms-server",
                 "out" => "rad-out-cms-server",
             ];  

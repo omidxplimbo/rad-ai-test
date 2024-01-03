@@ -53,15 +53,20 @@ class PosSyncRetry extends Command
             ->get();
 
         foreach ($records as $record) {
-            $apiToken = DB::table('pivot_businesses')
-                ->where('client_id', $record->client_id)
-                ->first('api_token')
-                ->api_token;
+            try {
+                $apiToken = DB::table('pivot_businesses')
+                    ->where('client_id', $record->client_id)
+                    ->first('api_token')
+                    ->api_token;
 
-            config(['oauth.api_token' => $apiToken]);
-            config(['oauth.client_id' => $record->client_id]);
+                config(['oauth.api_token' => $apiToken]);
+                config(['oauth.client_id' => $record->client_id]);
 
-            PosSync::_()->store($record->toArray(), $record);
+                PosSync::_()->store($record->toArray(), $record);
+            } catch (\Exception $exception) {
+
+            }
+
         }
     }
 }
