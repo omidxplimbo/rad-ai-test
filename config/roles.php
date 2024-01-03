@@ -2035,6 +2035,7 @@ return [
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
+                'loans' => 'قراردادهای تسهیلات',
                 'loan_contract_manage_lists' => 'نمایش لیست مدیریتی قراردادهای تسهیلات',
                 'loan_contract_manage_edit' => 'سرویس مدیریتی نمایش قرارداد تسهیلات',
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
