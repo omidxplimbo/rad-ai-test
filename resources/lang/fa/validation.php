@@ -865,6 +865,6 @@ return [
         'endDateTo' => 'پایان بازه تاریخ پایان قرارداد',
         'creditExpireDate' => 'تاریخ انقضاء اعتبار',
         'suggestedDueDate' => 'تاریخ سررسید پیشنهادی',
-
+        'scopes' => 'اسکوپ',
     ]
 ];
