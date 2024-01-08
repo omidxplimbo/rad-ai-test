@@ -863,6 +863,8 @@ return [
         'createDateTo' => 'پایان بازه تاریخ ایجاد قرارداد',
         'endDateFrom' => 'شروع بازه تاریخ پایان قرارداد',
         'endDateTo' => 'پایان بازه تاریخ پایان قرارداد',
+        'creditExpireDate' => 'تاریخ انقضاء اعتبار',
+        'suggestedDueDate' => 'تاریخ سررسید پیشنهادی',
         'webhookServices' => 'سرویس‌های مجاز وب‌هوک',
         'webhookServices.*' => 'سرویس‌های مجاز وب‌هوک',
         'webhookUrls' => 'آدرس‌های وب‌هوک',
