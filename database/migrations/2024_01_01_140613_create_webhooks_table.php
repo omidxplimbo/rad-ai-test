@@ -20,13 +20,14 @@ return new class extends Migration
             $table->string('subjectTypeUniqueId')->nullable();
             $table->string('url')->nullable();
             $table->boolean('enable')->nullable()->index();
+            $table->unsignedInteger('duration')->default(0);
             $table->json('params')->nullable();
             $table->boolean('queue_status')->nullable()->default(WebhookQueueStatusEnum::UNPREPARED->value);
             $table->boolean('response_status')->nullable()->index();
             $table->text('response_result')->nullable();
             $table->timestamp('execution_time')->nullable()->index();
             $table->timestamps();
-            $table->index(['enable', 'execution_time']);
+            $table->index(['enable', 'execution_time', 'queue_status']);
         });
     }
 
