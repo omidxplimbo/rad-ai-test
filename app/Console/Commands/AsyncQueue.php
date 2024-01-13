@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Carbon\Carbon;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Console\Command;
 use Exception;
@@ -60,16 +61,15 @@ class AsyncQueue extends Command
             ];
         }
 
-        if( $env == "production" ){
+        if ($env == "production") {
 
             $default = [
-                "uri" => "apamqfpsbpp0201:61613",
+                "uri" => "tcp://apamqfpsbpp0201:61613",
                 "user" => "root",
                 "password" => "j]Bm0RU8gLhbPUG",
                 "in" => "rad-in-cms-server",
                 "out" => "rad-out-cms-server",
-            ];  
-
+            ];
         }
 
         return $default;
@@ -77,108 +77,147 @@ class AsyncQueue extends Command
 
     public function handle()
     {
-        $queue = $this->getQueueConfig();
-        $connection = new Connection($queue["uri"]);
 
-        $client = new Client($connection);
+        $requestLogFile = storage_path('logs/requestLogger_queue.log');
 
-        $client->setLogin($queue["user"], $queue["password"]);
+        try {
 
-        $client->setHeartbeat(0, 500);
+            $queue = $this->getQueueConfig();
 
-        $emitter = new HeartbeatEmitter($client->getConnection());
+            $connection = new Connection($queue["uri"]);
 
-        $client->getConnection()->getObservers()->addObserver($emitter);
+            $client = new Client($connection);
 
-        $connection->setReadTimeout(36000);
+            $client->setLogin($queue["user"], $queue["password"]);
 
-        $stomp = new StatefulStomp($client);
+            $client->setHeartbeat(0, 500);
 
-        $client->connect();
+            $emitter = new HeartbeatEmitter($client->getConnection());
+
+            $client->getConnection()->getObservers()->addObserver($emitter);
+
+            $connection->setReadTimeout(36000);
+
+            $stomp = new StatefulStomp($client);
+
+            $client->connect();
+        } catch (Exception $e) {
+
+            $log = [
+                'uniqeId' => uniqid(),
+                'date' => Carbon::now()->format('Y/m/d H:i:s.u'),
+                'message' => $e->getMessage()
+            ];
+
+            $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+            file_put_contents($requestLogFile, $jsonSerialized . "\n", FILE_APPEND);
+        }
 
         while (true) {
 
-            $stomp->subscribe($queue["in"], null, 'client');
+            try {
 
-            $response = $stomp->read();
+                $stomp->subscribe($queue["in"], null, 'client');
 
-            if (!empty($response->body)) {
+                $response = $stomp->read();
 
-                $body = json_decode($response->body);
+                if (!empty($response->body)) {
 
-                if (!empty($body)) {
+                    $body = json_decode($response->body);
 
-                    $stomp->ack($response);
+                    if (!empty($body)) {
 
-                    $content = json_decode($body->content, true);
+                        $stomp->ack($response);
 
-                    $kernel = app()->make(Kernel::class);
+                        $content = json_decode($body->content, true);
 
-                    $request = new \Illuminate\Http\Request();
+                        $kernel = app()->make(Kernel::class);
 
-                    $request->setMethod($content["method"]);
+                        $request = new \Illuminate\Http\Request();
 
-                    $uri = $content["uri"];
-                    
-                    if (!empty($content["parameters"])) {
-                        foreach ($content["parameters"] as $pr => $parameter) {
-                            $isArray = str_contains($pr, '[]');
-                            $pr = str_replace('[]', '', $pr);
-                            $word = "{" . $pr . "}";
+                        $request->setMethod($content["method"]);
 
-                            if (str_contains($content["uri"], $word)) {
-                                $uri = str_replace($word, $parameter[0], $uri);
-                            } else if ($isArray) {
-                                $request->merge([$pr => $parameter]);
-                            } else {
-                                $request->merge([$pr => $parameter[0]]);
+                        $uri = $content["uri"];
+
+                        if (!empty($content["parameters"])) {
+                            foreach ($content["parameters"] as $pr => $parameter) {
+                                $isArray = str_contains($pr, '[]');
+                                $pr = str_replace('[]', '', $pr);
+                                $word = "{" . $pr . "}";
+
+                                if (str_contains($content["uri"], $word)) {
+                                    $uri = str_replace($word, $parameter[0], $uri);
+                                } else if ($isArray) {
+                                    $request->merge([$pr => $parameter]);
+                                } else {
+                                    $request->merge([$pr => $parameter[0]]);
+                                }
                             }
                         }
-                    }
 
-                    if (!empty($content["body"])) {
-                        $items = json_decode($content["body"], true);
-                        foreach ($items as $b =>  $item) {
-                            $request->merge([$b => $item]);
+                        if (!empty($content["body"])) {
+                            $items = json_decode($content["body"], true);
+                            foreach ($items as $b =>  $item) {
+                                $request->merge([$b => $item]);
+                            }
                         }
-                    }
 
-                    if (!empty($content["headers"])) {
-                        foreach ($content["headers"] as $h => $header) {
-                            $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
-                            $request->server->set($serverKey, $header[0]);
-                            $request->headers->set($h, $header[0]);
+                        if (!empty($content["headers"])) {
+                            foreach ($content["headers"] as $h => $header) {
+                                $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                                $request->server->set($serverKey, $header[0]);
+                                $request->headers->set($h, $header[0]);
+                            }
                         }
-                    }
 
-                    $request->server->set('REQUEST_URI', $uri);
+                        $request->server->set('REQUEST_URI', $uri);
 
-                    $response = $kernel->handle($request);
+                        $response = $kernel->handle($request);
 
-                    $response->send();
+                        $response->send();
 
-                    $kernel->terminate($request, $response);
+                        $kernel->terminate($request, $response);
 
-                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+                        $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
 
-                    try {
+                        try {
 
-                        if( $uri != "/api/core/tms-services/pos/sync"){
+                            if ($uri != "/api/core/tms-services/pos/sync") {
 
-                            $stomp->begin();
+                                $stomp->begin();
 
-                            $stomp->send($queue["out"], new Message($result));
-    
-                            $stomp->commit();
+                                $stomp->send($queue["out"], new Message($result));
+
+                                $stomp->commit();
+                            }
+                        } catch (Exception $sendEx) {
+
+                            $log = [
+                                'uniqeId' => uniqid(),
+                                'date' => Carbon::now()->format('Y/m/d H:i:s.u'),
+                                'message' => $sendEx->getMessage()
+                            ];
+
+                            $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+                            file_put_contents($requestLogFile, $jsonSerialized . "\n", FILE_APPEND);
 
                         }
-                      
-                        
-                    } catch (Exception $sendEx) {
-
-                        dd($sendEx->getMessage());
                     }
                 }
+            } catch (Exception $e) {
+
+                $log = [
+                    'uniqeId' => uniqid(),
+                    'date' => Carbon::now()->format('Y/m/d H:i:s.u'),
+                    'message' => $e->getMessage()
+                ];
+
+                $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+                file_put_contents($requestLogFile, $jsonSerialized . "\n", FILE_APPEND);
+
             }
         }
     }

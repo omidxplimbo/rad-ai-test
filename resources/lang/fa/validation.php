@@ -874,5 +874,8 @@ return [
         'webhookEnables' => 'وضعیت های وب هوک',
         'webhookEnables.*' => 'وضعیت فعال وب‌هوک',
         'scopes' => 'اسکوپ',
+        'autoServiceSet' => 'تنظیم خودکار روز سانس',
+        'invoicePrintType' => 'نحوه چاپ فاکتور',
+        'invoiceUserId' => 'ثبت شناسه کاربر در صدور فاکتور',
     ]
 ];
