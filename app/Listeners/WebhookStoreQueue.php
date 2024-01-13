@@ -3,10 +3,15 @@
 namespace App\Listeners;
 
 use App\Events\WebhookApiCalled;
+use App\Http\Helper\WebhookHelper;
 use App\Webhook;
+use Illuminate\Support\Carbon;
 
 class WebhookStoreQueue
 {
+    private $webhookConfig;
+    private $allWebhookConfig;
+    private $webhookConfigUrls;
     private array $paramsAndValues = [];
     private array $params = [];
     private array $podParams = [];
@@ -21,18 +26,30 @@ class WebhookStoreQueue
     public function handle(WebhookApiCalled $event)
     {
         try {
+            $this->allWebhookConfig = config('webhook.validServices');
+            $this->webhookConfigUrls = array_column($this->allWebhookConfig, 'url');
             $serviceAction = request()->route()->getAction()['uses'];
+            $this->webhookConfig = $this->getWebhookConfig($serviceAction);
+
             $responseObject = $event->responseObject;
-            $config = $this->getConfig($serviceAction);
-            $this->params = $config['params'];
+            $this->params = $this->webhookConfig['params'];
             $this->podParams = array_keys($this->params);
             $responseResult = $responseObject['result'][0];
             $this->pullOutParamsValue($responseResult);
-            $subjectTypeUniqueId = $this->paramsAndValues[$config['uniqueId']];
+            $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']];
+
+            $customConfig = $this->getCustomConfig($event->service);
+            $generalConfig = $this->getGeneralConfig($event->service);
+
+            $selectedConfig = $customConfig ?? $generalConfig;
             Webhook::create([
                 'subjectTypeUniqueId' => $subjectTypeUniqueId,
                 'service' => $event->service,
-                'params' => json_encode($this->paramsAndValues)
+                'params' => json_encode($this->paramsAndValues),
+                'url' => $selectedConfig->url,
+                'enable' => $selectedConfig->enable,
+                'duration' => $selectedConfig->duration,
+                'execution_time' => Carbon::now()->addSeconds($selectedConfig->duration),
             ]);
         } catch (\Exception $e) {
             dd($e->getMessage());
@@ -44,11 +61,12 @@ class WebhookStoreQueue
      * @param $service
      * @return mixed
      */
-    private function getConfig($service)
+    private function getWebhookConfig($service)
     {
-        $generalServices = config('webhook.validServices');
-        $key = array_search($service, array_column($generalServices, 'url'));
-        return $generalServices[$key];
+        $service = WebhookHelper::sanitizeActionUrl($service);
+        $webhookConfigsUrls = WebhookHelper::sanitizeActionUrl($this->webhookConfigUrls);
+        $key = array_search($service, array_column($webhookConfigsUrls, 'url'));
+        return $this->allWebhookConfig[$key];
     }
 
     /**
@@ -77,6 +95,32 @@ class WebhookStoreQueue
                     $this->paramsAndValues[$this->params[$key]] = $value;
                 }
             }
+        }
+    }
+
+    private function getGeneralConfig($service)
+    {
+        $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
+        if (!$result['result'] || empty($result['config'])) {
+            throw new \Exception('Failed to get webhook general config');
+        }
+        $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
+        return $result['config'][array_search($service, $services)];
+    }
+
+    private function getCustomConfig($service)
+    {
+        $service = WebhookHelper::sanitizeActionUrl($service);
+        $webhookConfig = $this->allWebhookConfig[array_search($service, $this->allWebhookConfig)];
+        $result = \Core\Packages\webhook\Webhook::_()->{$webhookConfig['customConfigMethod']}(12);
+        if (!$result['result']) {
+            throw new \Exception('Failed to get webhook custom config');
+        }
+        if ($result['config']) {
+            $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
+            return $result['config'][array_search($service, $services)];
+        } else {
+            return [];
         }
     }
 
