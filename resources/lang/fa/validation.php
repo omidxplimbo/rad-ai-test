@@ -866,5 +866,8 @@ return [
         'creditExpireDate' => 'تاریخ انقضاء اعتبار',
         'suggestedDueDate' => 'تاریخ سررسید پیشنهادی',
         'scopes' => 'اسکوپ',
+        'autoServiceSet' => 'تنظیم خودکار روز سانس',
+        'invoicePrintType' => 'نحوه چاپ فاکتور',
+        'invoiceUserId' => 'ثبت شناسه کاربر در صدور فاکتور',
     ]
 ];
