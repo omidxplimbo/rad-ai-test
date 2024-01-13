@@ -60,6 +60,18 @@ class AsyncQueue extends Command
             ];
         }
 
+        if( $env == "production" ){
+
+            $default = [
+                "uri" => "apamqfpsbpp0201:61613",
+                "user" => "root",
+                "password" => "j]Bm0RU8gLhbPUG",
+                "in" => "rad-in-cms-server",
+                "out" => "rad-out-cms-server",
+            ];  
+
+        }
+
         return $default;
     }
 
