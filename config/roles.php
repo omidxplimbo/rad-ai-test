@@ -2040,8 +2040,11 @@ return [
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'tms_services_pos_sync' => 'POS Sync',
-                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان'
-
+                'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
+                'webhook_config_services' => 'نمایش سرویس های مجاز برای تنظیمات کلی وب هوک',
+                'webhook_config_edit' => 'نمایش تنظیمات کلی وب هوک',
+                'webhook_config_store' => 'ذخیره تنظیمات کلی وب هوک',
+                'webhook_config_update' => 'ویرایش تنظیمات کلی وب هوک',
             ]
         ]
     ]
