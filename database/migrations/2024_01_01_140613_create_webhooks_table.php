@@ -23,6 +23,7 @@ return new class extends Migration
             $table->unsignedInteger('duration')->default(0);
             $table->json('params')->nullable();
             $table->boolean('queue_status')->nullable()->default(WebhookQueueStatusEnum::UNPREPARED->value);
+            $table->unsignedTinyInteger('queue_retry')->default(0);
             $table->boolean('response_status')->nullable()->index();
             $table->text('response_result')->nullable();
             $table->timestamp('execution_time')->nullable()->index();
