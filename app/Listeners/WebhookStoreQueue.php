@@ -38,19 +38,23 @@ class WebhookStoreQueue
             $this->pullOutParamsValue($responseResult);
             $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']];
 
-            $customConfig = $this->getCustomConfig($event->service);
-            $generalConfig = $this->getGeneralConfig($event->service);
-
+            $customConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
+            if (!$customConfig) {
+                $generalConfig = $this->getGeneralConfig($event->service);
+            }
             $selectedConfig = $customConfig ?? $generalConfig;
-            Webhook::create([
-                'subjectTypeUniqueId' => $subjectTypeUniqueId,
-                'service' => $event->service,
-                'params' => json_encode($this->paramsAndValues),
-                'url' => $selectedConfig->url,
-                'enable' => $selectedConfig->enable,
-                'duration' => $selectedConfig->duration,
-                'execution_time' => Carbon::now()->addSeconds($selectedConfig->duration),
-            ]);
+            if ($selectedConfig)
+            {
+                Webhook::create([
+                    'subjectTypeUniqueId' => $subjectTypeUniqueId,
+                    'service' => $event->service,
+                    'params' => json_encode($this->paramsAndValues),
+                    'url' => $selectedConfig->url,
+                    'enable' => $selectedConfig->enable,
+                    'duration' => $selectedConfig->duration,
+                    'execution_time' => Carbon::now()->addSeconds($selectedConfig->duration),
+                ]);
+            }
         } catch (\Exception $e) {
             dd($e->getMessage());
         }
@@ -100,6 +104,7 @@ class WebhookStoreQueue
 
     private function getGeneralConfig($service)
     {
+        $service = WebhookHelper::sanitizeActionUrl($service);
         $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
         if (!$result['result'] || empty($result['config'])) {
             throw new \Exception('Failed to get webhook general config');
@@ -108,11 +113,11 @@ class WebhookStoreQueue
         return $result['config'][array_search($service, $services)];
     }
 
-    private function getCustomConfig($service)
+    private function getCustomConfig($service, $subjectTypeUniqueId)
     {
         $service = WebhookHelper::sanitizeActionUrl($service);
         $webhookConfig = $this->allWebhookConfig[array_search($service, $this->allWebhookConfig)];
-        $result = \Core\Packages\webhook\Webhook::_()->{$webhookConfig['customConfigMethod']}(12);
+        $result = \Core\Packages\webhook\Webhook::_()->{$webhookConfig['customConfigMethod']}($subjectTypeUniqueId);
         if (!$result['result']) {
             throw new \Exception('Failed to get webhook custom config');
         }
@@ -120,7 +125,7 @@ class WebhookStoreQueue
             $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
             return $result['config'][array_search($service, $services)];
         } else {
-            return [];
+            return null;
         }
     }
 
