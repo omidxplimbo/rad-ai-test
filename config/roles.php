@@ -1421,6 +1421,9 @@ return [
 
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
+                'inquiry_type_update' => 'ویرایش نوع استعلام',
+                'inquiry_type_edit' => 'دریافت نوع استعلام',
+                'inquiry_type_list' => 'لیست نوع استعلام',
 
                 'inquiry' => 'استعلام',
                 'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
