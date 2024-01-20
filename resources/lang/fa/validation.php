@@ -311,6 +311,7 @@ return [
         'fields.*.ui_type' => 'نوع نمایش',
         'ig' => 'کد قالب',
         'uniqueId' => 'شناسه یکتا',
+        'inquiryTypeUniqueId' => 'شناسه یکتانوع استعلام',
         'postIds' => 'شناسه پست',
         'notPostIds' => 'شناسه پست حذفی',
         'notPostIds.*' => 'شناسه پست حذفی',
