@@ -398,5 +398,6 @@ return [
     'social_rate_post',
     'temporary_business_lists',
     'temporary_business_edit',
+    'financial_credit_lists',
 
 ];
