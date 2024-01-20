@@ -870,5 +870,7 @@ return [
         'autoServiceSet' => 'تنظیم خودکار روز سانس',
         'invoicePrintType' => 'نحوه چاپ فاکتور',
         'invoiceUserId' => 'ثبت شناسه کاربر در صدور فاکتور',
+        'referenceUrl' => 'لینک مرجع',
+
     ]
 ];
