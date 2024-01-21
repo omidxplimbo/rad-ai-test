@@ -657,4 +657,5 @@ return [
     "Core\Packages\\tms\src\controllers\TmsPackageController@store",
     "Core\Packages\\tms\src\controllers\TmsPackageController@update",
     "Core\Packages\\tms\src\controllers\TmsPackageController@delete",
+    'Core\Packages\financial\src\controllers\FinancialPackageController@businessCreditLists',
 ];
