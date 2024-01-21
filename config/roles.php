@@ -2046,9 +2046,13 @@ return [
                 'tms_services_pos_sync' => 'POS Sync',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
+                'webhooks' => 'وب هوک',
+                'webhook_config_services' => 'نمایش سرویس های مجاز برای تنظیمات کلی وب هوک',
+                'webhook_config_edit' => 'نمایش تنظیمات کلی وب هوک',
+                'webhook_config_store' => 'ذخیره تنظیمات کلی وب هوک',
+                'webhook_config_update' => 'ویرایش تنظیمات کلی وب هوک',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
-
             ]
         ]
     ]

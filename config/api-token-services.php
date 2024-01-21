@@ -398,6 +398,10 @@ return [
     'social_rate_post',
     'temporary_business_lists',
     'temporary_business_edit',
+    'webhook_queues',
+    'webhook_config_services',
+    'webhook_config_edit',
+    'webhook_config_store',
+    'webhook_config_update'
     'financial_credit_lists',
-
 ];
