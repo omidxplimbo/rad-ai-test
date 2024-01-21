@@ -11,6 +11,7 @@ use Stomp\Network\Connection;
 use Stomp\Network\Observer\HeartbeatEmitter;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
+use const Siler\Route\post;
 
 class AsyncQueue extends Command
 {
@@ -42,6 +43,17 @@ class AsyncQueue extends Command
     {
         $env = env("POD_ENV");
 
+        $uris = [
+            "tcp://apamqfpsbpp0201:61613",
+            "tcp://apamqfpsbpp0203:61613",
+            "tcp://apamqfpsbpp0205:61613",
+            "tcp://apamqfpsbpp0207:61613",
+            "tcp://apamqfpsbpp0209:61613",
+            "tcp://apamqfpsbpp0211:61613",
+        ];
+
+        $uri = $uris[array_rand($uris)];
+
         $default = [
             "uri" => "tcp://192.168.112.23:61613",
             "user" => "root",
@@ -64,7 +76,7 @@ class AsyncQueue extends Command
         if ($env == "production") {
 
             $default = [
-                "uri" => "tcp://apamqfpsbpp0201:61613",
+                "uri" => $uri,
                 "user" => "root",
                 "password" => "j]Bm0RU8gLhbPUG",
                 "in" => "rad-in-cms-server",
