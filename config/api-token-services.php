@@ -402,6 +402,6 @@ return [
     'webhook_config_services',
     'webhook_config_edit',
     'webhook_config_store',
-    'webhook_config_update'
+    'webhook_config_update',
     'financial_credit_lists',
 ];
