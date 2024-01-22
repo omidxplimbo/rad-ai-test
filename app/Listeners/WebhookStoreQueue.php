@@ -7,6 +7,7 @@ use App\Http\Helper\WebhookHelper;
 use App\Webhook;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class WebhookStoreQueue
 {
@@ -57,7 +58,7 @@ class WebhookStoreQueue
                 ]);
             }
         } catch (\Exception $e) {
-            dd($e->getMessage());
+            Log::error($e->getMessage());
         }
     }
 
@@ -124,7 +125,8 @@ class WebhookStoreQueue
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
         $cacheKey = 'webhook_custom_config_' . request()->header('client-id');
-        if (Cache::has($cacheKey)) {
+        $cacheConfig = Cache::get($cacheKey);;
+        if (Cache::has($cacheKey) && $cacheConfig) {
             $config = Cache::get($cacheKey);
         } else {
             $service = WebhookHelper::sanitizeActionUrl($service);
