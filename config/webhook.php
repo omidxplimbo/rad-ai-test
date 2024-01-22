@@ -5,10 +5,14 @@ $contentParams = [
     'entityId' => 'entityId',
     'content_type_id' => 'contentTypeUniqueId'
 ];
-$contentCustomConfig = 'getContentCustomConfig';
+$contentUniqueId = 'contentTypeUniqueId';
 
-
-$productsParams = [];
+$productsParams = [
+    'entityId' => 'entityId',
+    'product_type_id' => 'contentTypeUniqueId',
+    'price' => 'price'
+];
+$productUniqueId = 'contentTypeUniqueId';
 
 
 
@@ -20,8 +24,7 @@ return [
             "name" => "content_store",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "ایجاد و تعیین وضعیت انتشار محتوا",
@@ -29,8 +32,7 @@ return [
             "name" => "content_add_publish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "ویرایش محتوا",
@@ -38,8 +40,7 @@ return [
             "name" => "content_update",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "ویرایش و تعیین وضعیت انتشار محتوا",
@@ -47,8 +48,7 @@ return [
             "name" => "content_edit_publish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "ویرایش محتوای من",
@@ -56,8 +56,7 @@ return [
             "name" => "content_update_my_content",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "ویرایش محتوا در وضعیت عدم انتشار",
@@ -65,8 +64,7 @@ return [
             "name" => "content_update_unpublish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "انتشار محتوا",
@@ -74,8 +72,7 @@ return [
             "name" => "content_publish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "انتشار دسته‌ای محتوا",
@@ -83,8 +80,7 @@ return [
             "name" => "content_batch_publish_manage",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "انتشار دسته‌ای محتوا با نوع محتوا",
@@ -92,8 +88,7 @@ return [
             "name" => "content_batch_publish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "عدم انتشار دسته‌ای محتوا",
@@ -101,8 +96,7 @@ return [
             "name" => "content_batch_unpublish_manage",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "عدم انتشار دسته‌ای محتوا با نوع محتوا",
@@ -110,8 +104,7 @@ return [
             "name" => "content_batch_unpublish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
         [
             "title" => "عدم انتشار محتوا",
@@ -119,99 +112,111 @@ return [
             "name" => "content_unpublish",
             "category" => "محتواها",
             'params' => $contentParams,
-            'uniqueId' => 'contentTypeUniqueId',
-            'customConfigMethod' => $contentCustomConfig
+            'uniqueId' => $contentUniqueId,
         ],
-//        [
-//            "title" => "ذخیره محصولات",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@store",
-//            "name" => "product_store",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "ایجاد و تعیین وضعیت انتشار محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@addAndPublish",
-//            "name" => "product_add_publish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "ویرایش محصولات",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@update",
-//            "name" => "product_update",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "ویرایش مدیریتی محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@manageUpdate",
-//            "name" => "product_manage_update",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "ویرایش و تعیین وضعیت انتشار محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@addAndPublishUpdate",
-//            "name" => "product_edit_publish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "انتشار محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@publish",
-//            "name" => "product_publish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "انتشار دسته‌ای محصولات",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublishProductType",
-//            "name" => "product_batch_publish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublish",
-//            "name" => "product_provider_batch_publish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "ویرایش و عدم انتشار محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@updateAndUnpublish",
-//            "name" => "product_update_unpublish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "عدم انتشار محصول",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@unpublish",
-//            "name" => "product_unpublish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "عدم انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublish",
-//            "name" => "product_provider_batch_unpublish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "عدم انتشار دسته‌ای محصولات",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublishProductType",
-//            "name" => "product_batch_unpublish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ],
-//        [
-//            "title" => "عدم انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
-//            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublish",
-//            "name" => "product_provider_batch_unpublish",
-//            "category" => "محصولات",
-//            'params' => $productsParams
-//        ]
+        [
+            "title" => "ذخیره محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@store",
+            "name" => "product_store",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "ایجاد و تعیین وضعیت انتشار محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@addAndPublish",
+            "name" => "product_add_publish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "ویرایش محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@update",
+            "name" => "product_update",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "ویرایش مدیریتی محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@manageUpdate",
+            "name" => "product_manage_update",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "ویرایش و تعیین وضعیت انتشار محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@addAndPublishUpdate",
+            "name" => "product_edit_publish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "انتشار محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@publish",
+            "name" => "product_publish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "انتشار دسته‌ای محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublishProductType",
+            "name" => "product_batch_publish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublish",
+            "name" => "product_provider_batch_publish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "ویرایش و عدم انتشار محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@updateAndUnpublish",
+            "name" => "product_update_unpublish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "عدم انتشار محصول",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@unpublish",
+            "name" => "product_unpublish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "عدم انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublish",
+            "name" => "product_provider_batch_unpublish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "عدم انتشار دسته‌ای محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublishProductType",
+            "name" => "product_batch_unpublish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "عدم انتشار دسته‌ای محصولات توسط خدمت‌دهنده",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublish",
+            "name" => "product_provider_batch_unpublish",
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
+        ]
     ]
 ];
