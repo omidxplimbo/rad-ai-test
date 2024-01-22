@@ -5,4 +5,5 @@ return [
     'duplicate_unique_id_error' => 'تنظیمات ترمینال با این شناسه یکتا قبلا ایجاد شده است.',
     'not_existed_unique_id_error' => 'تنظیمات ترمینال با این شناسه یکتا یافت نشد.',
     'invalidGuildCode' => 'صنف وارد شده معتبر نیست',
+    'terminalIdAndMerchantCodeMustBeSame' => 'مقدار شناسه ترمینال و شماره پذیرنده باید در تنظیمات ارسالی یکسان باشد.'
 ];

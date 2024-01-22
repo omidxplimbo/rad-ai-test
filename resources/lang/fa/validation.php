@@ -870,5 +870,13 @@ return [
         'autoServiceSet' => 'تنظیم خودکار روز سانس',
         'invoicePrintType' => 'نحوه چاپ فاکتور',
         'invoiceUserId' => 'ثبت شناسه کاربر در صدور فاکتور',
+        'referenceUrl' => 'لینک مرجع',
+        'useStepsUniqueId' => 'شناسه یکتامراحل استفاده بلیت',
+        'useStepsUniqueId.*' => 'شناسه یکتامراحل استفاده بلیت',
+        'useStepsName' => 'نام مراحل استفاده بلیت',
+        'useStepsName.*' => 'نام مراحل استفاده بلیت',
+        'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
+        'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
+
     ]
 ];
