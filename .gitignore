@@ -24,3 +24,4 @@ public/vendor/
 .vscode/
 /storage/api-docs
 /config/templates
+/config/database.php

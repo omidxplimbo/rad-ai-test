@@ -231,6 +231,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@children',
     'Core\Packages\drives\src\controllers\DrivesController@rename',
     'Core\Packages\drives\src\controllers\DrivesController@destroy',
+    'Core\Packages\drives\src\controllers\DrivesController@batchDelete',
     'Core\Packages\drives\src\controllers\DrivesController@breadcrumbs',
     'Core\Packages\drives\src\controllers\DrivesController@copy',
     'Core\Packages\drives\src\controllers\DrivesController@cut',
@@ -241,6 +242,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@getSharesDetail',
     'Core\Packages\drives\src\controllers\DrivesController@addUserToShare',
     'Core\Packages\drives\src\controllers\DrivesController@removeUserFromShare',
+    'Core\Packages\drives\src\controllers\DrivesController@zipDownload',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@lists',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@store',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@options',
@@ -655,4 +657,5 @@ return [
     "Core\Packages\\tms\src\controllers\TmsPackageController@store",
     "Core\Packages\\tms\src\controllers\TmsPackageController@update",
     "Core\Packages\\tms\src\controllers\TmsPackageController@delete",
+    'Core\Packages\financial\src\controllers\FinancialPackageController@businessCreditLists',
 ];

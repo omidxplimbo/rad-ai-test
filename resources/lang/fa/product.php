@@ -73,7 +73,7 @@ return [
     'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
     'productIsNotActive' => "محصول فعال نمی باشد.",
     'productUniqueIdError' => "محصول از نوع :uniqueId نمی باشد.",
-    'youAreNotProvider' => "ایجاد، ویرایش و دریافت لیست محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
+    'youAreNotProvider' => "ویرایش محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
     'entityIdIsNotProduct' => "شناسه وارد شده از نوع محصول نمی باشد.",
     'entityIdIsNotProductWithId' => "محصول با شناسه :id یافت نشد",
     'entityIdIsNotContentWithId' => "محتوا با شناسه :id یافت نشد",
@@ -131,4 +131,6 @@ return [
     'fieldValueMustNumericArray' => 'مقادیر فیلد :title با کد :field باید عددی باشند.',
     'fieldValueMustNumeric' => 'فیلد :title با کد :field باید مقدار عددی  داشته باشد.',
     'validateRelatedContentSchema' => 'پارامتر تغییر نحوه نمایش محتوای مرتبط فقط می‌تواند true یا false وارد شود.',
+    'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
+
 ];

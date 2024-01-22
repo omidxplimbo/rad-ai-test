@@ -82,34 +82,19 @@ class PodImportContents extends Command
         return $payload;
     }
 
-    public function setOauth($clientInfo)
+    public function sendRequest($row, $data, $apiTokens)
     {
-        $clientInfo = (array)$clientInfo;
-
-        if ($clientInfo['is_active'] == 0) {
-            throw new CoreException('خطایی برای این کسب وکار رخ داده است. لطفا با مدیر سیستم تماس بگیرید');
-        }
-
-        $clientInfo = $this->createTreeResult($clientInfo);
-
-        $finalResult = $this->setAddress($clientInfo);
-
-        config(['oauth' => $finalResult]);
-    }
-
-    public function sendRequest($row, $data)
-    {
+        $baseUrl = env('RAD_ENV');
         $url = $row->url;
-        $inputs=json_decode($row->inputs);
+        $inputs = json_decode($row->inputs);
         foreach ((array)$inputs->pathParams as $param => $value) {
-            $url = str_replace('{'.$param.'}', $value, $url);
+            $url = str_replace('{' . $param . '}', $value, $url);
         }
-
         $response = Http::withHeaders([
-            'Access-Token' => request()->header('access-token'),
-            'Client-Id' => request()->header('client-id'),
+            'Access-Token' => $apiTokens[$row->client_id],
+            'Client-Id' => $row->client_id,
             'Accept' => 'application/json',
-        ])->post(url($url), $data);
+        ])->post($baseUrl . $url, $data);
         $response = (object)$response->json();
         return $response;
     }
@@ -126,35 +111,43 @@ class PodImportContents extends Command
             ->limit(50)
             ->get();
 
+        $contentTypeUniqueIds = [];
+        $clientIds = [];
+        foreach ($rows as $row) {
+            $clientIds[] = $row->client_id;
+            $inputs = json_decode($row->inputs);
+            $contentTypeUniqueIds[$row->client_id] = $inputs->pathParams->contentTypeUniqueId;
+        }
         $pivotBusinesses = DB::table('pivot_businesses')
             ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
+            ->whereIn('client_id', $clientIds)
             ->get();
 
-        $clientIds = [];
+        $apiTokens = [];
         foreach ($pivotBusinesses as $pivotBusiness) {
-            $clientIds[$pivotBusiness->client_id] = $pivotBusiness;
-        }
-
-        $contentTypeUniqueIds = [];
-        foreach ($rows as $row) {
-            $inputs = json_decode($row->inputs);
-            $contentTypeUniqueIds[] = $inputs->pathParams->contentTypeUniqueId;
+            $apiTokens[$pivotBusiness->client_id] = $pivotBusiness->api_token;
         }
 
         $multiValues = [];
         if (count($contentTypeUniqueIds)) {
+            foreach ($clientIds as $clientId) {
+                $response = Http::withHeaders([
+                    'Access-Token' => $apiTokens[$clientId],
+                    'Client-Id' => $clientId,
+                    'Accept' => 'application/json',
+                ])->post(env("LUMEN_API_URL") . ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
+                $rowUniqueIds = (object)$response->json();
+                if ($rowUniqueIds->hasError) {
+                    return $rowUniqueIds;
+                }
 
-            $rowUniqueIds = ApiRepository::_()->post(ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
-            if ($rowUniqueIds->hasError) {
-                return $rowUniqueIds;
-            }
-
-            if (!empty($rowUniqueIds->result)) {
-                foreach ($rowUniqueIds->result as $uId) {
-                    if ($uId->metadata->fields) {
-                        foreach ($uId->metadata->fields as $field) {
-                            if (isset($field->multiValue)) {
-                                $multiValues[$uId->uniqueId][$field->code] = $field->multiValue;
+                if (!empty($rowUniqueIds->result)) {
+                    foreach ($rowUniqueIds->result as $uId) {
+                        if ($uId['metadata']['fields']) {
+                            foreach ($uId['metadata']['fields'] as $field) {
+                                if (isset($field['multiValue'])) {
+                                    $multiValues[$clientId][$uId['uniqueId']][$field['code']] = $field['multiValue'];
+                                }
                             }
                         }
                     }
@@ -166,18 +159,15 @@ class PodImportContents extends Command
             foreach ($rows as $row) {
                 $inputs = json_decode($row->inputs);
                 $contentTypeUniqueId = $inputs->pathParams->contentTypeUniqueId;;
-                $entityId = isset($inputs->pathParams->entityId) ? $inputs->pathParams->entityId : NULL;
 
                 $data = [];
-
-                $this->setOauth($clientIds[$row->client_id]);
 
                 foreach ($inputs->fields as $fc => $fv) {
                     if (isset($fv)) {
                         $data['fieldCode'][] = $fc;
-                        if (count($multiValues) && isset($multiValues[$contentTypeUniqueId])
-                            && isset($multiValues[$contentTypeUniqueId][$fc])
-                            && $multiValues[$contentTypeUniqueId][$fc]
+                        if (count($multiValues) && isset($multiValues[$row->client_id][$contentTypeUniqueId])
+                            && isset($multiValues[$row->client_id][$contentTypeUniqueId][$fc])
+                            && $multiValues[$row->client_id][$contentTypeUniqueId][$fc]
                         ) {
                             $data['fieldValue'][] = explode(',,', $fv);
                         } else {
@@ -216,11 +206,11 @@ class PodImportContents extends Command
                     $data['canRate'] = $inputs->canRate == "true" ? '1' : '0';
                 }
 
-                $data['cron']=true;
+                $data['cron'] = true;
 
                 DB::connection('content')->beginTransaction();
                 try {
-                    $response = $this->sendRequest($row, $data);
+                    $response = $this->sendRequest($row, $data, $apiTokens);
                     if ($response->hasError == true || empty($response->result)) {
                         $this->errorPodRequestLog($response, $row, $data);
                     } else {

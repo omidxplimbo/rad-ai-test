@@ -61,5 +61,12 @@ return [
     'Core\Packages\group_sales\src\controllers\GroupSalesPackageController@cancelRequest',
     'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@issueInvoice',
     'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@previewInvoice',
+    'Core\Packages\loan\src\controllers\LoanContractController@list',
+    'Core\Packages\loan\src\controllers\LoanContractController@edit',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@samat',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@cheque',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@macna',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@pod',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@status',
 
 ];
