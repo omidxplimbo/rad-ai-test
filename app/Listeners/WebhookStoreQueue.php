@@ -6,6 +6,8 @@ use App\Events\WebhookApiCalled;
 use App\Http\Helper\WebhookHelper;
 use App\Webhook;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class WebhookStoreQueue
 {
@@ -38,11 +40,11 @@ class WebhookStoreQueue
             $this->pullOutParamsValue($responseResult);
             $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']];
 
-            $customConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
+            $customConfig = $selectedConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
             if (!$customConfig) {
-                $generalConfig = $this->getGeneralConfig($event->service);
+                $selectedConfig= $this->getGeneralConfig($event->service);
             }
-            $selectedConfig = $customConfig ?? $generalConfig;
+
             if ($selectedConfig)
             {
                 Webhook::create([
@@ -56,7 +58,7 @@ class WebhookStoreQueue
                 ]);
             }
         } catch (\Exception $e) {
-            dd($e->getMessage());
+            Log::error($e->getMessage());
         }
     }
 
@@ -69,7 +71,7 @@ class WebhookStoreQueue
     {
         $service = WebhookHelper::sanitizeActionUrl($service);
         $webhookConfigsUrls = WebhookHelper::sanitizeActionUrl($this->webhookConfigUrls);
-        $key = array_search($service, array_column($webhookConfigsUrls, 'url'));
+        $key = array_search($service, $webhookConfigsUrls);
         return $this->allWebhookConfig[$key];
     }
 
@@ -104,29 +106,44 @@ class WebhookStoreQueue
 
     private function getGeneralConfig($service)
     {
+        $cacheKey = 'webhook_general_config_' . request()->header('client-id');
         $service = WebhookHelper::sanitizeActionUrl($service);
-        $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
-        if (!$result['result'] || empty($result['config'])) {
-            throw new \Exception('Failed to get webhook general config');
+        if (Cache::has($cacheKey)) {
+            $configs = Cache::get($cacheKey);
+        } else {
+            $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
+            if (!$result['result'] || empty($result['config'])) {
+                throw new \Exception('Failed to get webhook general config');
+            }
+            Cache::put($cacheKey, $result['config']);
+            $configs = $result['config'];
         }
-        $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
-        return $result['config'][array_search($service, $services)];
+        $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
+        return $configs[array_search($service, $services)];
     }
+
 
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
-        $service = WebhookHelper::sanitizeActionUrl($service);
-        $webhookConfig = $this->allWebhookConfig[array_search($service, $this->allWebhookConfig)];
-        $result = \Core\Packages\webhook\Webhook::_()->{$webhookConfig['customConfigMethod']}($subjectTypeUniqueId);
-        if (!$result['result']) {
-            throw new \Exception('Failed to get webhook custom config');
-        }
-        if ($result['config']) {
-            $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
-            return $result['config'][array_search($service, $services)];
+        $cacheKey = 'webhook_custom_config_' . request()->header('client-id');
+        $cacheConfig = Cache::get($cacheKey);;
+        if (Cache::has($cacheKey) && $cacheConfig) {
+            $config = Cache::get($cacheKey);
         } else {
-            return null;
+            $service = WebhookHelper::sanitizeActionUrl($service);
+            $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
+            if (!$result['result']) {
+                throw new \Exception('Failed to get webhook custom config');
+            }
+            if ($result['config']) {
+                $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
+                $config = $result['config'][array_search($service, $services)];
+            } else {
+                $config = [];
+            }
+            Cache::put($cacheKey, $config);
         }
+        return $config;
     }
 
 
