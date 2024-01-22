@@ -49,4 +49,8 @@ return [
     'tagTreeNotFound' => 'برچسب درختی :tagTreeId یافت نشد.',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTreeId متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'tagTreeCategoryIdAndTagTreeIdSame' => 'تعداد شناسه برچسب درختی و  شناسه دسته‌بندی باید یکسان باشد',
+    'simultaneousTagTreeCategoryId' => 'امکان ارسال پارامتر tagTreeCategoryId  و tagTreeCategoryIds  وجود ندارد.',
+    'webhookFieldsSame' => 'تعداد فیلدِها و مقادیر وب هوک باید یکسان باشد',
+    'webhookServiceNotValid' => 'سرویس :service معتبر نمی باشد',
+    'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
 ];

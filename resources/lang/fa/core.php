@@ -764,5 +764,6 @@ return [
     'postNotFound' => "پست مورد نظر یافت نشد.",
     'postAlreadyFavorite' => "این پست قبلا به علاقه مندی های شما اضافه شده است.",
     'validateInputBoolean' => 'فیلد :input فقط می‌تواند true یا false وارد شود.',
+    'errorClientIdAndClientSecret' => 'اطلاعات وارد شده برای شناسه و رمز مشتری معتبر نمی‌باشد',
 
 ];
