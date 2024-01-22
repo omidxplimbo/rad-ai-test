@@ -13,5 +13,6 @@ return [
     'searchTimelineByMetadata'=>'/nzh/biz/searchTimelineByMetadata',
     'getPostContent'=>'/nzh/postContent/',
     'loudProduct'=>'/nzh/biz/loadProduct/',
-    'customPostListEnabled'=>'/nzh/biz/customPostList/'
+    'customPostListEnabled'=>'/nzh/biz/customPostList/',
+    'getLoanContractPermittedUserList'=>'/nzh/biz/getLoanContractPermittedUserList',
 ];

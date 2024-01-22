@@ -5,9 +5,9 @@ return [
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
-        [
-            'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
-        ],
+            [
+                'Core\Packages\role\src\controllers\RolePackageController@contentTypePermission',
+            ],
         'denyOnRoles' => [
             'content_store_enable'
         ],
@@ -1361,11 +1361,11 @@ return [
                 'content_update_my_content' => 'ویرایش محتوای من',
                 'content_update_unpublish' => 'ویرایش محتوا در وضعیت عدم انتشار',
                 'dump_upload_file' => 'آپلود فایل برای import داده',
-                'dump_list_file'=> 'لیست فایل‌های import شده',
-                'dump_report_file'=> 'گزارش خروجی اکسل فایل import شده',
-                'dump_template_file'=> 'دریافت فایل قالب اکسل برای import داده',
-                'dump_list_file_items'=> 'لیست رکورد‌های فایل import شده',
-                'dump_edit_file_items'=> 'دریافت جزییات فایل import شده',
+                'dump_list_file' => 'لیست فایل‌های import شده',
+                'dump_report_file' => 'گزارش خروجی اکسل فایل import شده',
+                'dump_template_file' => 'دریافت فایل قالب اکسل برای import داده',
+                'dump_list_file_items' => 'لیست رکورد‌های فایل import شده',
+                'dump_edit_file_items' => 'دریافت جزییات فایل import شده',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -2024,6 +2024,8 @@ return [
                 'tms_services_pos_sync' => 'POS Sync',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
+                'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
+                'financials' => 'مالی',
 
             ]
         ]
