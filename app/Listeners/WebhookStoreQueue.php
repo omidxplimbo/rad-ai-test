@@ -122,6 +122,7 @@ class WebhookStoreQueue
         return $configs[array_search($service, $services)];
     }
 
+
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
         $cacheKey = 'webhook_custom_config_' . request()->header('client-id');
