@@ -15,6 +15,32 @@ use Stomp\SimpleStomp;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
 
+
+
+class GenericRequest
+{
+    public $uri;
+    public $method;
+    public $body;
+    public $headers;
+    public $timeout;
+}
+
+class MessageVO
+{
+    public $content;
+    public $receivers;
+    public $messageId;
+}
+
+class MessageWrapperVO
+{
+    public $type;
+    public $content;
+}
+
+
+
 class WebhookSendToQueues extends Command
 {
     private array $webhookConfigs;
@@ -40,83 +66,50 @@ class WebhookSendToQueues extends Command
      */
     public function handle()
     {
+        $messageId = rand(1000000, 1000000000);
+        $peerId = 9156;
         $queue = $this->queueConfig();
-        $this->sendToQueue($queue);
+
+        // Assuming there's a JsonUtil class or function available in your PHP environment.
+
+// Set your STOMP broker details
+        $stompBroker = $queue['uri'];
+        $stompUsername = $queue['user'];
+        $stompPassword = $queue['password'];
+
+// Create a STOMP connection
+        $client = new Client($stompBroker);
+        $client->setLogin($queue["user"], $queue["password"]);
+
+        $stomp = new SimpleStomp($client);
+
+        $genericRequest = new GenericRequest();
+        $genericRequest->uri = "https://dummy.restapiexample.com/api/v1/employees";
+        $genericRequest->method = "GET";
+        $genericRequest->body = '{"id":1}';
+        $genericRequest->headers = [
+            'Accept' => ['application/json'],
+            'Content-type' => ['application/json'],
+        ];
+        $genericRequest->timeout = 1000;
+
+        $messageWrapperVO = new MessageWrapperVO();
+        $messageWrapperVO->type = 3;
+
+        $messageVO = new MessageVO();
+        $messageVO->content = json_encode($genericRequest); // Assuming JsonUtil is available
+        $messageVO->receivers = [$peerId];
+        $messageVO->messageId = $messageId;
+
+        $messageWrapperVO->content = json_encode($messageVO); // Assuming JsonUtil is available
+
+// Send the message to a STOMP queue
+        $res = $stomp->send($queue['out'], new Message(json_encode($messageWrapperVO)));
+        dump('id:' . $messageId, 'result:' . $res);
+// Disconnect from the STOMP server
+        $client->disconnect();
     }
 
-    public function sendToQueue($queue)
-    {
-        try {
-
-            $connection = new Connection($queue["uri"]);
-
-            $client = new Client($connection);
-
-            $client->setLogin($queue["user"], $queue["password"]);
-
-            $client->setHeartbeat(0, 500);
-
-            $emitter = new HeartbeatEmitter($client->getConnection());
-
-            $client->getConnection()->getObservers()->addObserver($emitter);
-
-            $connection->setReadTimeout(36000);
-
-            $stomp = new StatefulStomp($client);
-
-            $client->connect();
-        } catch (Exception $e) {
-            dump('#1 exception');
-            dd($e->getMessage());
-        }
-
-        try {
-
-//            $stomp->subscribe($queue["in"], null, 'client');
-//
-//            $response = $stomp->read();
-//            $body = json_decode($response->body);
-
-            $trackerId = 12332112334;
-            try {
-                $result = json_encode(
-                    [
-
-                        "content" => json_encode(
-
-                            [
-                                "content" => json_encode(
-                                    ["uri" => "https://api.pod.ir/srv/core/nzh/getUserProfile/", "method" => 'GET']
-                                ),
-                                "peerName" => "cms-server-webhook",
-                                "messageId" => 9156,
-                            ]
-
-                        ),
-                        "trackerId" => $trackerId,
-                        "type" => 3
-                    ]
-                );
-
-                $stomp->begin();
-
-                $res = $stomp->send($queue["out"], new Message($result));
-                dump($res);
-
-                $stomp->commit();
-            } catch (Exception $sendEx) {
-
-                dump('#3 exception');
-                dd($sendEx->getMessage());
-            }
-
-
-        } catch (Exception $e) {
-            dump('#2 exception');
-            dd($e->getMessage());
-        }
-
-    }
 
     private function queueConfig()
     {
