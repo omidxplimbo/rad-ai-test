@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Webhook;
+use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
 use Core\System\Helper\AsyncStompHelper;
 use Illuminate\Console\Command;
 
@@ -33,19 +35,39 @@ class SendWebhookRequest extends Command
 
     public function handle()
     {
-
-        $result = json_encode([
-            "content" => json_encode([
-                "messageId" => 9156,
-                "peerName" => "cms-server-webhook",
-                "content" => json_encode(["uri" => "https://api.pod.ir/srv/core/nzh/getUserProfile/", "method" => "GET"
-            ])]),
-            "type" => 3
-        ]);
-
+        $queues = $this->unsendedQueues();
         $stomp = new AsyncStompHelper("webhook-local");
 
-        $stomp->writeOut($result);
- 
+        foreach ($queues as $queue) {
+            $queryStrings = http_build_query($queue->params);
+            $this->info($queue->url . '?' . $queryStrings);
+            $result = json_encode([
+                "content" => json_encode([
+                    "messageId" => $queue->trackerId,
+                    "peerName" => "cms-server-webhook",
+                    "content" => json_encode([
+                        "uri" => $queue->url . '?' . $queryStrings,
+                        "method" => "GET",
+                    ])
+                ]),
+                "type" => 3
+            ]);
+            $result = $stomp->writeOut($result);
+            if ($result) {
+                $queue->queue_status = WebhookQueueStatusEnum::SENT;
+                $queue->save();
+                $this->info('queue sent: #' . $queue->id);
+            }
+
+        }
+    }
+
+    private function unsendedQueues()
+    {
+        return Webhook::where([
+            'queue_status' => WebhookQueueStatusEnum::PENDING,
+            'enable' => 1,
+            ['execution_time', '<=', now()]
+        ])->get();
     }
 }

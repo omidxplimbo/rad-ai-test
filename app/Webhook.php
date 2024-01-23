@@ -11,12 +11,9 @@ class Webhook extends Model
     use HasFactory;
     protected $connection = 'webhook';
     protected $guarded = ['id'];
-    protected $appends = ['queue_status_title'];
-
-    public function getQueueStatusTitleAttribute()
-    {
-        $case = WebhookQueueStatusEnum::tryFrom($this->queue_status) ?? '';
-        return $case ? $case->getTitle() : "";
-    }
+    protected $casts = [
+        'queue_status' => WebhookQueueStatusEnum::class,
+        'params' => 'array'
+    ];
 
 }
