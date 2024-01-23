@@ -47,9 +47,9 @@ class WebhookStoreQueue
 
             if ($selectedConfig and $selectedConfig->enable ?? false) {
                 Webhook::create([
-                    'client-id' => request()->header('client-id'),
-                    'trackerId' => abs(crc32(uniqid())),
-                    'subjectTypeUniqueId' => $subjectTypeUniqueId,
+                    'client_id' => request()->header('client-id'),
+                    'tracker_id' => abs(crc32(uniqid())),
+                    'subject_type_unique_id' => $subjectTypeUniqueId,
                     'service' => $event->service,
                     'params' => $this->paramsAndValues,
                     'url' => $selectedConfig->url,

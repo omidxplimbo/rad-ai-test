@@ -16,8 +16,8 @@ return new class extends Migration {
         Schema::connection('webhook')->create('webhooks', function (Blueprint $table) {
             $table->id();
             $table->string('service')->nullable();
-            $table->string('trackerId')->index();
-            $table->string('subjectTypeUniqueId')->nullable();
+            $table->string('tracker_id')->index();
+            $table->string('subject_type_unique_id')->nullable();
             $table->string('url')->nullable();
             $table->boolean('enable')->nullable();
             $table->unsignedInteger('duration')->default(0);
