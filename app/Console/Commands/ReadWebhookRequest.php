@@ -34,12 +34,10 @@ class ReadWebhookRequest extends Command
     {
         try {
             $stomp = new AsyncStompHelper("webhook-local");
-            $this->info('processing queues:');
-            $readInstance = $stomp->readInstance();
+            $readConnection = $stomp->readConnection();
             while (true) {
-                $body = $stomp->readIn($readInstance);
+                $body = $stomp->readIn($readConnection);
                 if (!empty($body) and isset($body->senderMessageId)) {
-                    $this->info('process queue ' . $body->senderMessageId);
                     $queue = Webhook::where('tracker_id', $body->senderMessageId)->first();
                     if ($queue) {
                         $queue->response_result = $body->content ?? null;

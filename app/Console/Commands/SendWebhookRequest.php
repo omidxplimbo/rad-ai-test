@@ -42,7 +42,6 @@ class SendWebhookRequest extends Command
 
             foreach ($queues as $queue) {
                 $queryStrings = http_build_query($queue->params);
-                $this->info($queue->url . '?' . $queryStrings);
                 $result = json_encode([
                     "content" => json_encode([
                         "messageId" => $queue->tracker_id,
@@ -58,7 +57,6 @@ class SendWebhookRequest extends Command
                 if ($result) {
                     $queue->queue_status = WebhookQueueStatusEnum::SENT;
                     $queue->save();
-                    $this->info('queue sent: #' . $queue->id);
                 }
             }
         } catch (\Exception $e) {
