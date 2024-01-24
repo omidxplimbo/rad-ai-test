@@ -28,7 +28,7 @@ return new class extends Migration {
             );
             $table->mediumInteger('response_status')->nullable();
             $table->text('response_result')->nullable();
-            $table->string('client_id')->nullable();
+            $table->string('client_id')->index()->nullable();
             $table->timestamp('execution_time')->nullable();
             $table->timestamps();
             $table->index(['enable', 'execution_time', 'queue_status']);
