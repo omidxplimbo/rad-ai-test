@@ -45,7 +45,7 @@ class SendWebhookRequest extends Command
                 $this->info($queue->url . '?' . $queryStrings);
                 $result = json_encode([
                     "content" => json_encode([
-                        "messageId" => $queue->trackerId,
+                        "messageId" => $queue->tracker_id,
                         "peerName" => "cms-server-webhook",
                         "content" => json_encode([
                             "uri" => $queue->url . '?' . $queryStrings,
