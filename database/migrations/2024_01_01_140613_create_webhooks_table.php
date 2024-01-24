@@ -5,8 +5,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -17,16 +16,20 @@ return new class extends Migration
         Schema::connection('webhook')->create('webhooks', function (Blueprint $table) {
             $table->id();
             $table->string('service')->nullable();
-            $table->string('subjectTypeUniqueId')->nullable();
+            $table->string('tracker_id')->index();
+            $table->string('subject_type_unique_id')->nullable();
             $table->string('url')->nullable();
-            $table->boolean('enable')->nullable()->index();
+            $table->boolean('enable')->nullable();
             $table->unsignedInteger('duration')->default(0);
             $table->json('params')->nullable();
-            $table->boolean('queue_status')->nullable()->default(WebhookQueueStatusEnum::UNPREPARED->value);
-            $table->unsignedTinyInteger('queue_retry')->default(0);
-            $table->boolean('response_status')->nullable()->index();
+            $table->enum(
+                'queue_status',
+                [WebhookQueueStatusEnum::PENDING->value, WebhookQueueStatusEnum::SENT->value, WebhookQueueStatusEnum::COMPLETED->value]
+            );
+            $table->mediumInteger('response_status')->nullable();
             $table->text('response_result')->nullable();
-            $table->timestamp('execution_time')->nullable()->index();
+            $table->string('client_id')->index()->nullable();
+            $table->timestamp('execution_time')->nullable();
             $table->timestamps();
             $table->index(['enable', 'execution_time', 'queue_status']);
         });

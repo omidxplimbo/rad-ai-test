@@ -42,15 +42,16 @@ class WebhookStoreQueue
 
             $customConfig = $selectedConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
             if (!$customConfig) {
-                $selectedConfig= $this->getGeneralConfig($event->service);
+                $selectedConfig = $this->getGeneralConfig($event->service);
             }
 
-            if ($selectedConfig)
-            {
+            if ($selectedConfig and $selectedConfig->enable ?? false) {
                 Webhook::create([
-                    'subjectTypeUniqueId' => $subjectTypeUniqueId,
+                    'client_id' => request()->header('client-id'),
+                    'tracker_id' => abs(crc32(uniqid())),
+                    'subject_type_unique_id' => $subjectTypeUniqueId,
                     'service' => $event->service,
-                    'params' => json_encode($this->paramsAndValues),
+                    'params' => $this->paramsAndValues,
                     'url' => $selectedConfig->url,
                     'enable' => $selectedConfig->enable,
                     'duration' => $selectedConfig->duration,

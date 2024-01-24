@@ -829,7 +829,8 @@ return [
             'support_action_delete',
             'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
-            'tms_services_secret'
+            'tms_services_secret',
+            'webhook_manage_queues'
         ],
         'translate' => [
             'pages' => [
@@ -2051,6 +2052,8 @@ return [
                 'webhook_config_edit' => 'نمایش تنظیمات کلی وب هوک',
                 'webhook_config_store' => 'ذخیره تنظیمات کلی وب هوک',
                 'webhook_config_update' => 'ویرایش تنظیمات کلی وب هوک',
+                'webhook_manage_queues' => 'سرویس لیست مدیریتی وب هوک های ارسال شده',
+                'webhook_list_queues' => 'لیست وب‌هوک های ارسال شده کسب‌وکار',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
             ]
