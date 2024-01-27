@@ -128,7 +128,7 @@ class WebhookStoreQueue
 
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
-        $cacheKey = 'webhook_custom_config_' . request()->header('client-id');
+        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
         $cacheConfig = Cache::get($cacheKey);;
         if (Cache::has($cacheKey) && $cacheConfig) {
             $config = Cache::get($cacheKey);
