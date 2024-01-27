@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Events\WebhookApiCalled;
 use App\Http\Helper\WebhookHelper;
 use App\Webhook;
+use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -48,6 +49,7 @@ class WebhookStoreQueue
             if ($selectedConfig and $selectedConfig->enable ?? false) {
                 Webhook::create([
                     'client_id' => request()->header('client-id'),
+                    'queue_status' => WebhookQueueStatusEnum::PENDING,
                     'tracker_id' => abs(crc32(uniqid())),
                     'subject_type_unique_id' => $subjectTypeUniqueId,
                     'service' => $event->service,

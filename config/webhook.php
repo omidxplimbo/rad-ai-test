@@ -15,7 +15,6 @@ $productsParams = [
 $productUniqueId = 'contentTypeUniqueId';
 
 
-
 return [
     'validServices' => [
         [
@@ -217,6 +216,18 @@ return [
             "category" => "محصولات",
             'params' => $productsParams,
             'uniqueId' => $productUniqueId
+        ],
+        [
+            "title" => "عدم انتشار دسته‌ای محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublishManage",
+            "name" => "product_manage_batch_unpublish",
+            "category" => "محصولات"
+        ],
+        [
+            "title" => "انتشار دسته‌ای مدیریتی محصولات",
+            "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublishManage",
+            "name" => "product_manage_batch_publish",
+            "category" => "محصولات"
         ]
     ]
 ];
