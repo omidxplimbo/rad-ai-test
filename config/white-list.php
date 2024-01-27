@@ -45,4 +45,5 @@ return [
     'Core\Packages\support\src\controllers\SupportActionPackageController@lists',
     'Core\Packages\support\src\controllers\SupportActionPackageController@delete',
     'Core\Packages\webhook\src\controllers\WebhookQueueController@manageListQueues',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@manageSettings',
 ];
