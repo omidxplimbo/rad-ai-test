@@ -5,6 +5,7 @@ namespace App\Exceptions;
 use Core\System\Exceptions\CoreException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -50,6 +51,9 @@ class Handler extends ExceptionHandler
     {
         if (!($exception instanceof CoreException) && !($exception instanceof ValidationException) && env('APP_ENV') != 'local') {
             logException($exception);
+            if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() == 404) {
+                throw new CoreException(__("error_handler.undefinedService"), 404);
+            }
             throw new CoreException(__("error_handler.undefinedError"), 999);
         }
         return parent::render($request, $exception);
