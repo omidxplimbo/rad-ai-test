@@ -180,5 +180,6 @@ return [
     * Exception
     */
 
-    'undefinedError' =>  'بروز خطای سیستمی'
+    'undefinedError' => 'بروز خطای سیستمی',
+    'undefinedService' => 'سرویس مورد نظر یافت نشد',
 ];

@@ -830,7 +830,9 @@ return [
             'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret',
-            'webhook_manage_lists'
+            'webhook_manage_lists',
+            'webhook_manage_queues',
+            'sub_business_settings_manage',
         ],
         'translate' => [
             'pages' => [
@@ -2056,6 +2058,7 @@ return [
                 'webhook_lists' => 'لیست وب‌هوک های ارسال شده کسب‌وکار',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
+                'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
             ]
         ]
     ]
