@@ -114,6 +114,14 @@ return [
             'uniqueId' => $contentUniqueId,
         ],
         [
+            "title" => "ویرایش و تعیین وضعیت انتشار محتوا",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@edit_and_publish",
+            "name" => "content_edit_publish",
+            "category" => "محتواها",
+            'params' => $contentParams,
+            'uniqueId' => $contentUniqueId,
+        ],
+        [
             "title" => "ذخیره محصولات",
             "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@store",
             "name" => "product_store",
@@ -221,13 +229,17 @@ return [
             "title" => "عدم انتشار دسته‌ای محصولات",
             "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchUnPublishManage",
             "name" => "product_manage_batch_unpublish",
-            "category" => "محصولات"
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
         ],
         [
             "title" => "انتشار دسته‌ای مدیریتی محصولات",
             "url" => "Core\\Packages\\product\\src\\controllers\\ProductController@batchPublishManage",
             "name" => "product_manage_batch_publish",
-            "category" => "محصولات"
+            "category" => "محصولات",
+            'params' => $productsParams,
+            'uniqueId' => $productUniqueId
         ]
     ]
 ];
