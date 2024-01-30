@@ -105,5 +105,10 @@ return [
     'uniqueIdNotFound' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد',
     'multiInvoicePercentNotFound' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده یافت نشد',
     'businessLevelIsDuplicate' => ' فیلد طبقه‌بندی فروشنده نمیتواند تکراری باشد ',
+    'accessTokenRequired' => ' فیلد توکن الزامی است ',
+    'userNotGranted' => ' کاربر از طرف فروشنده (granted) وارد نشده است. ',
+    'sellerIsNOtValid' => ' فروشنده معتبر نمیباشد. ',
+    'sellerIsNOtActive' => ' فروشنده فعال نیست ',
+    'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
 
 ];
