@@ -109,7 +109,7 @@ class WebhookStoreQueue
 
     private function getGeneralConfig($service)
     {
-        $cacheKey = 'webhook_general_config_' . request()->header('client-id');
+        $cacheKey = request()->header('client-id') . '_webhook_general_config';
         $service = WebhookHelper::sanitizeActionUrl($service);
         if (Cache::has($cacheKey)) {
             $configs = Cache::get($cacheKey);
@@ -128,7 +128,8 @@ class WebhookStoreQueue
 
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
-        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
+//        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
+        $cacheKey = request()->header('client-id') . '_contentType_' . $subjectTypeUniqueId;
         $cacheConfig = Cache::get($cacheKey);;
         if (Cache::has($cacheKey) && $cacheConfig) {
             $config = Cache::get($cacheKey);
