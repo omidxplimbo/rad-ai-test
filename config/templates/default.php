@@ -29,7 +29,7 @@ $config = [
 
     "environment" => "sandbox",
 
-    "notification" => "",
+    'notification' => 'http://sandbox.pod.ir/srv/notif-sandbox',
 
     'core' => 'https://sandbox.pod.ir/srv/basic-platform/',
 
