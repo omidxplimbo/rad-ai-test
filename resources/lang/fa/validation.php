@@ -883,6 +883,7 @@ return [
         'useStepsUniqueId.*' => 'شناسه یکتامراحل استفاده بلیت',
         'useStepsName' => 'نام مراحل استفاده بلیت',
         'useStepsName.*' => 'نام مراحل استفاده بلیت',
+        'sellerType' => 'نوع فروشنده',
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'checkWithdraw' => 'وضعیت قابل برداشت شدن',
