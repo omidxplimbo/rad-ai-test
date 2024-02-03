@@ -130,9 +130,13 @@ class WebhookStoreQueue
     {
 //        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
         $cacheKey = request()->header('client-id') . '_contentType_' . $subjectTypeUniqueId;
-        $cacheConfig = Cache::get($cacheKey);;
+        $cacheConfig = Cache::get($cacheKey);
         if (Cache::has($cacheKey) && $cacheConfig) {
-            $config = Cache::get($cacheKey);
+            $configs = Cache::get($cacheKey);
+            dump($configs);
+            $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
+            $config = $configs[array_search($service, $services)];
+            dd($config);
         } else {
             $service = WebhookHelper::sanitizeActionUrl($service);
             $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
@@ -142,10 +146,10 @@ class WebhookStoreQueue
             if ($result['config']) {
                 $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
                 $config = $result['config'][array_search($service, $services)];
+                Cache::put($cacheKey, $result['config']);
             } else {
                 $config = [];
             }
-            Cache::put($cacheKey, $config);
         }
         return $config;
     }
