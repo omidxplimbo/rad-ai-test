@@ -54,6 +54,9 @@ class Handler extends ExceptionHandler
             if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() == 404) {
                 throw new CoreException(__("error_handler.undefinedService"), 404);
             }
+            if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() == 405) {
+                throw new CoreException(__("error_handler.undefinedService"), 404);
+            }
             throw new CoreException(__("error_handler.undefinedError"), 999);
         }
         return parent::render($request, $exception);
