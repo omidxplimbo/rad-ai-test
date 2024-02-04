@@ -404,4 +404,5 @@ return [
     'webhook_config_store',
     'webhook_config_update',
     'financial_credit_lists',
+    'user_exist',
 ];
