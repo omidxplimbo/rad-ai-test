@@ -123,34 +123,31 @@ class WebhookStoreQueue
             $configs = $result['config'];
         }
         $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
-        return $configs[array_search($service, $services)];
+        return in_array($service, $services) ? $configs[array_search($service, $services)] : [];
     }
 
 
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
-//        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
+        $service = WebhookHelper::sanitizeActionUrl($service);
         $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
-        $cacheConfig = Redis::get($cacheKey);
-        if ($cacheConfig) {
+        Cache::delete($cacheKey);
+        if (Cache::has($cacheKey)){
+            $cacheConfig = Cache::get($cacheKey);
             $services = WebhookHelper::sanitizeActionUrl(array_column($cacheConfig, 'service'));
-            $config = $cacheConfig[array_search($service, $services)];
-        } else {
-            if ($cacheConfig == []){
+            $config = in_array($services, $services) ? $cacheConfig[array_search($service, $services)] : [];
+        }else{
+            $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
+            if (!$result['result']) {
+                throw new \Exception('Failed to get webhook custom config');
+            }
+            if ($result['config']) {
+                $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
+                $config = in_array($service, $services) ? $result['config'][array_search($service, $services)] : [];
+                Cache::put($cacheKey, $result['config']);
+            } else {
                 $config = [];
-            }else{
-                $service = WebhookHelper::sanitizeActionUrl($service);
-                $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
-                if (!$result['result']) {
-                    throw new \Exception('Failed to get webhook custom config');
-                }
-                if ($result['config']) {
-                    $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
-                    $config = $result['config'][array_search($service, $services)];
-                } else {
-                    $config = [];
-                }
-                Redis::set($cacheKey, $result['config']);
+                Cache::put($cacheKey, $config);
             }
         }
         return $config;
