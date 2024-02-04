@@ -9,6 +9,7 @@ use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redis;
 
 class WebhookStoreQueue
 {
@@ -129,23 +130,27 @@ class WebhookStoreQueue
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
 //        $cacheKey = 'webhook_custom_config_' . $subjectTypeUniqueId . '_' . request()->header('client-id');
-        $cacheKey = request()->header('client-id') . '_contentType_' . $subjectTypeUniqueId;
-        $cacheConfig = Cache::get($cacheKey);
+        $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
+        $cacheConfig = Redis::get($cacheKey);
         if ($cacheConfig) {
             $services = WebhookHelper::sanitizeActionUrl(array_column($cacheConfig, 'service'));
             $config = $cacheConfig[array_search($service, $services)];
         } else {
-            $service = WebhookHelper::sanitizeActionUrl($service);
-            $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
-            if (!$result['result']) {
-                throw new \Exception('Failed to get webhook custom config');
-            }
-            if ($result['config']) {
-                $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
-                $config = $result['config'][array_search($service, $services)];
-                Cache::put($cacheKey, $result['config']);
-            } else {
+            if ($cacheConfig == []){
                 $config = [];
+            }else{
+                $service = WebhookHelper::sanitizeActionUrl($service);
+                $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
+                if (!$result['result']) {
+                    throw new \Exception('Failed to get webhook custom config');
+                }
+                if ($result['config']) {
+                    $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
+                    $config = $result['config'][array_search($service, $services)];
+                } else {
+                    $config = [];
+                }
+                Redis::set($cacheKey, $result['config']);
             }
         }
         return $config;
