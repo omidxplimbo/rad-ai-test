@@ -131,7 +131,6 @@ class WebhookStoreQueue
     {
         $service = WebhookHelper::sanitizeActionUrl($service);
         $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
-        Cache::delete($cacheKey);
         if (Cache::has($cacheKey)){
             $cacheConfig = Cache::get($cacheKey);
             $services = WebhookHelper::sanitizeActionUrl(array_column($cacheConfig, 'service'));
