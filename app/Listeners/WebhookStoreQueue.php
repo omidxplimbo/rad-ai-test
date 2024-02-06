@@ -118,7 +118,7 @@ class WebhookStoreQueue
             if (!$result['result'] || empty($result['config'])) {
                 throw new \Exception('Failed to get webhook general config');
             }
-            Cache::put($cacheKey, $result['config']);
+            $this->setCache($cacheKey, $result['config']);
             $configs = $result['config'];
         }
         $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
