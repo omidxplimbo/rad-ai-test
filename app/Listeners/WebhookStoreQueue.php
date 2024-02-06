@@ -112,14 +112,13 @@ class WebhookStoreQueue
     {
         $cacheKey = request()->header('client-id') . '_webhook_general_config';
         $service = WebhookHelper::sanitizeActionUrl($service);
-        if (Cache::has($cacheKey)) {
-            $configs = Cache::get($cacheKey);
-        } else {
+        $configs = $this->getCache($cacheKey);
+        if ($configs === null) {
             $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
             if (!$result['result'] || empty($result['config'])) {
                 throw new \Exception('Failed to get webhook general config');
             }
-            Cache::put($cacheKey, $result['config']);
+            $this->setCache($cacheKey, $result['config']);
             $configs = $result['config'];
         }
         $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
@@ -131,26 +130,39 @@ class WebhookStoreQueue
     {
         $service = WebhookHelper::sanitizeActionUrl($service);
         $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
-        if (Cache::has($cacheKey)){
-            $cacheConfig = Cache::get($cacheKey);
-            $services = WebhookHelper::sanitizeActionUrl(array_column($cacheConfig, 'service'));
-            $config = in_array($services, $services) ? $cacheConfig[array_search($service, $services)] : [];
-        }else{
+        $configs = $this->getCache($cacheKey);
+        if ($configs === null){
             $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
             if (!$result['result']) {
                 throw new \Exception('Failed to get webhook custom config');
             }
-            if ($result['config']) {
-                $services = WebhookHelper::sanitizeActionUrl(array_column($result['config'], 'service'));
-                $config = in_array($service, $services) ? $result['config'][array_search($service, $services)] : [];
-                Cache::put($cacheKey, $result['config']);
-            } else {
-                $config = [];
-                Cache::put($cacheKey, $config);
-            }
+            $this->setCache($cacheKey, $result['config']);
+            $configs = $result['config'];
         }
-        return $config;
+        $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
+        return in_array($service, $services) ? $configs[array_search($service, $services)] : [];
     }
 
+
+    /**
+     * Set cache data redis.
+     * @param $key
+     * @param $data
+     * @return mixed
+     */
+    private function setCache($key, $data)
+    {
+        return Redis::set($key, json_encode($data));
+    }
+
+    /**
+     * Get cache data from redis.
+     * @param $key
+     * @return mixed
+     */
+    private function getCache($key)
+    {
+        return json_decode(Redis::get($key));
+    }
 
 }
