@@ -11,5 +11,9 @@ return [
     'ticketsNotFoundForThisBillNumber' => 'بلیتی برای خدمت :input جهت استفاده در سانس جاری یافت نشد.',
     'ticketNotMach' => 'بلیت با سرویس ارسالی هم خوانی ندارد',
     'ticketNotAllowed' => 'بلیت مُجاز برای استفاده یافت نشد.',
+    'stepUsedBefore' => 'مرحله :input1 با شناسه یکتای :input2 قبلا استفاده شده است',
+    'stepUsedMessage' => 'بلیت مربوط به خدمت :input3 سانس :input2 مرحله :input1 استفاده شد',
+    'useStepsUniqueIdIsNotValid' => 'شناسه یکتای مرحله استفاده بلیت :input یافت نشد.',
+    'useStepsUniqueIdMustBeSend' => 'خدمت :input دارای مراحل استفاده است و ارسال مرحله استفاده بلیت اجباری است',
 
 ];
