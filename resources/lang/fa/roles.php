@@ -14,4 +14,6 @@ return [
     'permissionRoleUnArchive' => 'کاربر اجازه بازیابی نقش با شناسه :roleId را ندارد.',
     'roleNotFoundWithId' => 'نقش با شناسه :id یافت نشد.',
     'roleNotFoundWithPostId' => 'پست با شناسه :id جزو نقش‌ها نمی‌باشد.',
+    'userCantUseProtectedPermissions' => 'کاربر مجاز به افزودن دسترسی‌های مورد نظر نمی‌باشد.',
+    'userCantRemoveProtectedPermissions' => 'کاربر مجاز به حذف دسترسی :input نمی‌باشد.',
 ];

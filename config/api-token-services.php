@@ -12,6 +12,8 @@ return [
     'role_update',
     'role_custom_delete',
     'role_custom_add',
+    'role_add_actions',
+    'role_remove_actions',
     'role_archive_list',
     'role_archive',
     'role_unarchive',
