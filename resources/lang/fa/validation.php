@@ -891,5 +891,7 @@ return [
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'checkWithdraw' => 'وضعیت قابل برداشت شدن',
+        'showDetail' => 'نمایش جزئیات',
+
     ]
 ];
