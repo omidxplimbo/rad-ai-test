@@ -21,6 +21,8 @@ return [
     'Core\Packages\ticket\src\controllers\TicketPackageController@multiFactorCaptcha',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get',
+    'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_user',
+    'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get_user',
     'Core\Packages\ticket\src\controllers\TicketPackageController@factor_preview',
     'Core\Packages\ticket\src\controllers\TicketPackageController@ticket_user_invoices',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception',
