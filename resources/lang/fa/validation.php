@@ -159,6 +159,10 @@ return [
         'availableCount' => 'موجودی',
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
+        'maxPrice' => 'حداکثر قیمت',
+        'maxPrice.*' => 'حداکثر قیمت',
+        'minPrice' => 'حداقل قیمت',
+        'minPrice.*' => 'حداقل قیمت',
         'price' => 'قیمت',
         'price.*' => 'قیمت',
         'businessName' => 'نام کسب‌وکار',
@@ -887,5 +891,7 @@ return [
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'checkWithdraw' => 'وضعیت قابل برداشت شدن',
+        'showDetail' => 'نمایش جزئیات',
+
     ]
 ];
