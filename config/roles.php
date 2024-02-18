@@ -1890,6 +1890,7 @@ return [
                 'drives_storage' => 'مشخصات فضای ذخیره سازی کاربر',
                 'drives_search' => 'جست وجو در فایل ها و پوشه ها',
                 'drives_details' => 'جزییات فایل یا فولدر',
+                'drives_batch_details' => 'جزییات دسته‌ای فایل یا پوشه',
                 'drives_folder_children' => 'محتوای پوشه',
                 'drives_folder_children_enable' => 'محتوای عمومی پوشه',
                 'drives_rename' => 'تغییر نام فایل یا پوشه',

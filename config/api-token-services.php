@@ -317,6 +317,7 @@ return [
     'drives_storage',
     'drives_search',
     'drives_details',
+    'drives_details_batch',
     'drives_folder_children',
     'drives_rename',
     'drives_delete',
