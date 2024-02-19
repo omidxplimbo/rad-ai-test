@@ -140,7 +140,7 @@ class WebhookStoreQueue
             $configs = $result['config'];
         }
         $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
-        return in_array($service, $services) ? $configs[array_search($service, $services)] : [];
+        return ( in_array($service, $services) && $configs)  ? $configs[array_search($service, $services)] : [];
     }
 
 
