@@ -139,8 +139,14 @@ class WebhookStoreQueue
             $this->setCache($cacheKey, $result['config']);
             $configs = $result['config'];
         }
-        $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
-        return ( in_array($service, $services) && $configs)  ? $configs[array_search($service, $services)] : [];
+        if($configs)
+        {
+            $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
+            return (in_array($service, $services))  ? $configs[array_search($service, $services)] : [];
+        }else{
+            return [];
+        }
+
     }
 
 
