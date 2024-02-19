@@ -38,7 +38,7 @@ return [
     'yourBusinessIsNotSeller' => ' کسب و کار شما فروشنده نمی باشد ',
     'businessIsNotSeller' => ' کسب و کار مورد نظر از نوع فروشنده نمی باشد ',
     'fieldCodeArray' => ' فیلد کد باید به صورت آرایه باشد',
-    'tokenInvalid' => 'توکن معتبر نمیباشد ',
+    'tokenInvalid' => 'توکن وارد شده معتبر نیست ',
     'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
     'BusinessIdNotFound' => ' شناسه بیزینس یافت نشد ',
     'BusinessNotFound' => ' کسب‌وکار مورد نظر یافت نشد ',
