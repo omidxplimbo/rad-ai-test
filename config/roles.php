@@ -2047,7 +2047,7 @@ return [
                 'loan_contract_manage_edit' => 'سرویس مدیریتی نمایش قرارداد تسهیلات',
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
-                'tms_services_pos_sync' => 'POS Sync',
+                'tms_services_pos_sync' => 'همگام سازی اطلاعات پرداختی پوز',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
