@@ -891,6 +891,8 @@ return [
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'showDetail' => 'نمایش جزئیات',
-
+        'planId' => 'شناسه طرح',
+        'contractId' => 'شناسه قرارداد',
+        'totalAmount' => 'مبلغ کل'
     ]
 ];

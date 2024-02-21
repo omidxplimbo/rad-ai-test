@@ -2049,6 +2049,7 @@ return [
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'loan_contract_remove_user' => 'حذف کاربر از قرارداد تسهیلات',
+                'loan_user_calculate_installments' => 'محاسبه لیست اقساط با استفاده از شناسه طرح اقساطی',
                 'tms_services_pos_sync' => 'POS Sync',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
