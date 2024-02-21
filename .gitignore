@@ -25,3 +25,4 @@ public/vendor/
 /storage/api-docs
 /config/templates
 /config/database.php
+/config/elastic.php
