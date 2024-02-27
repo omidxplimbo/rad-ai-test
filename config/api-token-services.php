@@ -409,4 +409,5 @@ return [
     'financial_credit_lists',
     'invoices_manage_close',
     'user_exist',
+    'universal_content_type_actions_lists',
 ];

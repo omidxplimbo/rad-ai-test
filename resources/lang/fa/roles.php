@@ -15,5 +15,6 @@ return [
     'roleNotFoundWithId' => 'نقش با شناسه :id یافت نشد.',
     'roleNotFoundWithPostId' => 'پست با شناسه :id جزو نقش‌ها نمی‌باشد.',
     'userCantUseProtectedPermissions' => 'کاربر مجاز به افزودن دسترسی‌های مورد نظر نمی‌باشد.',
+    'userCantUseProtectedPermissionsWithInput' => 'کاربر مجاز به افزودن دسترسی‌ :input نمی‌باشد.',
     'userCantRemoveProtectedPermissions' => 'کاربر مجاز به حذف دسترسی :input نمی‌باشد.',
 ];
