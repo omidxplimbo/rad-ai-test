@@ -2068,6 +2068,7 @@ return [
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
+                'user_exist' => 'بررسی موجود بودن کاربر',
             ]
         ]
     ]
