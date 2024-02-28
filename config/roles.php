@@ -831,7 +831,8 @@ return [
             'support_action_delete',
             'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
-            'tms_services_secret'
+            'tms_services_secret',
+            'loan_contract_remove_user',
         ],
         'translate' => [
             'pages' => [
