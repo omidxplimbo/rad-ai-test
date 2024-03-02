@@ -17,4 +17,5 @@ return [
     'userCantUseProtectedPermissions' => 'کاربر مجاز به افزودن دسترسی‌های مورد نظر نمی‌باشد.',
     'userCantUseProtectedPermissionsWithInput' => 'کاربر مجاز به افزودن دسترسی‌ :input نمی‌باشد.',
     'userCantRemoveProtectedPermissions' => 'کاربر مجاز به حذف دسترسی :input نمی‌باشد.',
+    'roleCannotEmpty' => 'حداقل یک دسترسی باید در نقش وجود داشته باشد.',
 ];
