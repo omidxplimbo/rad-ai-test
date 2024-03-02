@@ -835,6 +835,8 @@ return [
             'webhook_manage_lists',
             'webhook_manage_queues',
             'sub_business_settings_manage',
+            'tms_services_secret',
+            'loan_contract_remove_user',
         ],
         'translate' => [
             'pages' => [
