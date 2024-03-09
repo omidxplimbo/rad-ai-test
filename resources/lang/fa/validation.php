@@ -895,6 +895,10 @@ return [
         'showDetail' => 'نمایش جزئیات',
         'planId' => 'شناسه طرح',
         'contractId' => 'شناسه قرارداد',
-        'totalAmount' => 'مبلغ کل'
+        'totalAmount' => 'مبلغ کل',
+        'loanId' => 'شناسه تسهیلات',
+        'installmentId' => 'شناسه قسط',
+        'grantorId' => 'شناسه تسهیلات دهنده',
+        'loanSubscriptionId' => 'شناسه عضویت'
     ]
 ];
