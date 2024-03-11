@@ -87,6 +87,32 @@ class PodImportContents extends Command
         $baseUrl = env('RAD_ENV');
         $url = $row->url;
         $inputs = json_decode($row->inputs);
+
+        if (!empty($inputs->pathParams->entityId) && strpos($inputs->pathParams->entityId, 'uniqueId-') !== false) {
+            $productUniqueId = explode('-', $inputs->pathParams->entityId)[1];
+
+            $metaQuery = [
+                'field' => 'product_type_id',
+                'exist' => 'true',
+                'and' => [
+                    [
+                        'field' => '_item.uniqueId',
+                        'is' => $productUniqueId
+                    ]
+                ]
+            ];
+
+            $attributes['isProduct'] = true;
+            $attributes['metaQuery'] = $metaQuery;
+            $productUniqueRow = ApiRepository::_()->get(ApiRepository::_()->_postsApi, $attributes);
+            if ($productUniqueRow->hasError || empty($productUniqueRow->result)) {
+//                $this->errorPodRequestLog(['hasError'=>true,'message'=>'شناسه یکتا محصول یافت نشد'] , $row, $data);
+//                return;
+            } else {
+                $productEntityId = $productUniqueRow->result[0]->entityId;
+                $inputs->pathParams->entityId = $productEntityId;
+            }
+        }
         foreach ((array)$inputs->pathParams as $param => $value) {
             $url = str_replace('{' . $param . '}', $value, $url);
         }
@@ -108,8 +134,12 @@ class PodImportContents extends Command
             ->where('dump_file_items.status', 'waiting')
             ->join('dump_files', 'dump_files.id', 'dump_file_items.dump_file_id')
             ->where('try_count', '<', '3')
+            ->orderBy('id', 'ASC')
             ->limit(50)
             ->get();
+        if ($rows->isEmpty()) {
+            return;
+        }
 
         $contentTypeUniqueIds = [];
         $clientIds = [];
@@ -155,89 +185,94 @@ class PodImportContents extends Command
             }
         }
 
-        if (!empty($rows)) {
-            foreach ($rows as $row) {
-                $inputs = json_decode($row->inputs);
-                $contentTypeUniqueId = $inputs->pathParams->contentTypeUniqueId;;
+        foreach ($rows as $row) {
+            $inputs = json_decode($row->inputs);
+            $contentTypeUniqueId = $inputs->pathParams->contentTypeUniqueId;;
 
-                $data = [];
+            $data = [];
 
-                foreach ($inputs->fields as $fc => $fv) {
-                    if (isset($fv)) {
-                        $data['fieldCode'][] = $fc;
-                        if (count($multiValues) && isset($multiValues[$row->client_id][$contentTypeUniqueId])
-                            && isset($multiValues[$row->client_id][$contentTypeUniqueId][$fc])
-                            && $multiValues[$row->client_id][$contentTypeUniqueId][$fc]
-                        ) {
-                            $data['fieldValue'][] = explode(',,', $fv);
-                        } else {
-                            $data['fieldValue'][] = $fv;
-                        }
+            foreach ($inputs->fields as $fc => $fv) {
+                if (isset($fv)) {
+                    $data['fieldCode'][] = $fc;
+                    if (count($multiValues) && isset($multiValues[$row->client_id][$contentTypeUniqueId])
+                        && isset($multiValues[$row->client_id][$contentTypeUniqueId][$fc])
+                        && $multiValues[$row->client_id][$contentTypeUniqueId][$fc]
+                    ) {
+                        $data['fieldValue'][] = explode(',,', $fv);
+                    } else {
+                        $data['fieldValue'][] = $fv;
                     }
                 }
+            }
 
+            if (strpos($row->url, '/api/core/contents') !== false) {
+                $type = 'content';
+            } elseif (strpos($row->url, 'sub-product') !== false) {
+                $type = 'sub-product';
+            } else {
+                $type = 'product';
+            }
+            $data['name'] = $inputs->name;
+            $data[$type == 'content' ? 'contentDescription' : 'productDescription'] = $inputs->description;
+            if ($type != 'sub-product') {
                 $data['keyword'] = !empty($inputs->keyword) ? explode(',', $inputs->keyword) : [];
                 $data['metaDescription'] = $inputs->metaDescription;
-                if (strpos($row->url, '/api/core/contents') !== false) {
-                    $type = 'content';
-                } else {
-                    $type = 'product';
-                }
-
-                $data[$type == 'content' ? 'contentDescription' : 'productDescription'] = $inputs->description;
-                $data['name'] = $inputs->name;
                 $data['tags'] = !empty($inputs->tags) ? explode(',', $inputs->tags) : [];
                 $data['tagTrees'] = !empty($inputs->tagTrees) ? explode(',', $inputs->tagTrees) : [];
                 $data['tagTreeCategoryName'] = $inputs->tagTreeCategoryName;
-
                 $data['isSearchable'] = $inputs->isSearchable == "true" ? true : false;
-                $data['enable'] = $inputs->enable == "true" ? '1' : '0';
+            }
 
+            $data['enable'] = $inputs->enable ;
+
+            if (!empty($inputs->version)) {
                 $data['version'] = $inputs->version;
+            }
 
-                if ($type == 'product') {
-                    $data['providerBusinessId'] = $inputs->providerBusinessId;
-                    $data['canComment'] = $inputs->canComment;
-                    $data['canLike'] = $inputs->canLike;
-                    $data['canRate'] = $inputs->canRate;
+            if ($type == 'product') {
+                $data['providerBusinessId'] = $inputs->providerBusinessId;
+                $data['canComment'] = $inputs->canComment;
+                $data['canLike'] = $inputs->canLike;
+                $data['canRate'] = $inputs->canRate;
+
+            } elseif ($type == 'content') {
+                $data['canComment'] = $inputs->canComment == "true" ? '1' : '0';
+                $data['canLike'] = $inputs->canLike == "true" ? '1' : '0';
+                $data['canRate'] = $inputs->canRate == "true" ? '1' : '0';
+                $data['enable'] = $inputs->enable == "true" ? '1' : '0';
+            }
+
+            $data['cron'] = true;
+
+            DB::connection('content')->beginTransaction();
+            try {
+
+                $response = $this->sendRequest($row, $data, $apiTokens);
+                if ($response->hasError == true || empty($response->result)) {
+                    $this->errorPodRequestLog($response, $row, $data);
                 } else {
-                    $data['canComment'] = $inputs->canComment == "true" ? '1' : '0';
-                    $data['canLike'] = $inputs->canLike == "true" ? '1' : '0';
-                    $data['canRate'] = $inputs->canRate == "true" ? '1' : '0';
+                    $elastic['_id'] = 123;
+                    DB::connection('content')->table('dump_file_items')
+                        ->whereId($row->id)
+                        ->update([
+                            'status' => 'done',
+                            'try_count' => $row->try_count + 1,
+                            'response_success' => json_encode([
+                                'referenceNumber' => $response->referenceNumber,
+                                'refId' => $response->refId,
+                                'postId' => $response->result[0]['id'],
+                                'entityId' => $response->result[0]['entityId'],
+                            ]),
+                            'response_date' => Carbon::now(),
+                            'elastic_ref' => $elastic['_id'],
+                            'updated_at' => Carbon::now()
+                        ]);
                 }
 
-                $data['cron'] = true;
-
-                DB::connection('content')->beginTransaction();
-                try {
-                    $response = $this->sendRequest($row, $data, $apiTokens);
-                    if ($response->hasError == true || empty($response->result)) {
-                        $this->errorPodRequestLog($response, $row, $data);
-                    } else {
-                        $elastic['_id'] = 123;
-                        DB::connection('content')->table('dump_file_items')
-                            ->whereId($row->id)
-                            ->update([
-                                'status' => 'done',
-                                'try_count' => $row->try_count + 1,
-                                'response_success' => json_encode([
-                                    'referenceNumber' => $response->referenceNumber,
-                                    'refId' => $response->refId,
-                                    'postId' => $response->result[0]['id'],
-                                    'entityId' => $response->result[0]['entityId'],
-                                ]),
-                                'response_date' => Carbon::now(),
-                                'elastic_ref' => $elastic['_id'],
-                                'updated_at' => Carbon::now()
-                            ]);
-                    }
-
-                    DB::connection('content')->commit();
-
-                } catch (CoreException $exception) {
-                    DB::connection('content')->rollback();
-                    $this->errorPodRequestLog($exception->getMessage(), $row, $data);
-                }
+                DB::connection('content')->commit();
+            } catch (CoreException $exception) {
+                DB::connection('content')->rollback();
+                $this->errorPodRequestLog($exception->getMessage(), $row, $data);
             }
         }
     }
