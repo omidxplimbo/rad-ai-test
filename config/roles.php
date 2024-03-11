@@ -980,7 +980,7 @@ return [
                 'business_rates' => ' امتیاز دادن کسب‌وکار',
                 'business_followings' => 'دنبال کنندگان کسب‌وکار',
                 'dealer_lists' => 'لیست کسب‌وکارهای واسط',
-                'dealer_store' => 'ذخیره اعتبار دهنده',
+                'dealer_store' => 'اضافه کردن کسب و کار واسط',
                 'dealer_enable' => 'فعال کردن اعتبار',
                 'dealer_disable' => 'غیرفعال کردن اعتبار',
                 'dealer_businesses' => 'لیست کسب‌وکار اعتبار دهنده',
