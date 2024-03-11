@@ -892,6 +892,8 @@ return [
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'checkWithdraw' => 'وضعیت قابل برداشت شدن',
+        'sellerShareType' => 'مقادیر مجاز فروشنده',
+        'providerShareType' => 'مقادیر مجاز خدمت دهنده',
         'showDetail' => 'نمایش جزئیات',
         'planId' => 'شناسه طرح',
         'contractId' => 'شناسه قرارداد',
