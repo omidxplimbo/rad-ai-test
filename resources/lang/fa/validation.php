@@ -901,6 +901,8 @@ return [
         'loanId' => 'شناسه تسهیلات',
         'installmentId' => 'شناسه قسط',
         'grantorId' => 'شناسه تسهیلات دهنده',
-        'loanSubscriptionId' => 'شناسه عضویت'
+        'loanSubscriptionId' => 'شناسه عضویت',
+        'allProductAllow' => 'دسترسی به همه محصولات',
+        'cashBackPercentageAllow' => 'درصد مجاز ثبت مبلغ کش بک'
     ]
 ];
