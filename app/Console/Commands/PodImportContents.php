@@ -270,7 +270,6 @@ class PodImportContents extends Command
                 }
 
                 DB::connection('content')->commit();
-
             } catch (CoreException $exception) {
                 DB::connection('content')->rollback();
                 $this->errorPodRequestLog($exception->getMessage(), $row, $data);

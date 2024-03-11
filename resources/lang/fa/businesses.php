@@ -29,4 +29,6 @@ return [
     'uniqueSsoId' => ' کاربر با شناسه SSO :ssoId و نام مستعار :nickName قبلا به عنوان نماینده فروش اضافه شده است.',
     'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
     'ssoIdNotFound' => 'نماینده فروش با شناسه SSO :ssoId یافت نشد ',
+    'periodTimesOverlap' => ' محدودیت بازه زمانی با نام  :paramName با محدودیت بازه زمانی با نام :param1Name همپوشانی دارند.',
+
 ];

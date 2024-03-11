@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'tokenInvalid' => 'توکن معتبر نمیباشد ',
+    'tokenInvalid' => 'توکن وارد شده معتبر نیست ',
     'sellerNotSet' => 'کسب‌وکار ایجاد کننده روز-سانس سرویس به عنوان نماینده فروش (clientMappers) در سیستم تنظیم نشده است. ',
     'serviceNotFound-1' => ' سرویس با شناسه :serviceId یافت نشد ',
     'notFoundSectionName' => ' جایگاه با نام :sectionName یافت نشد ',

@@ -21,6 +21,8 @@ return [
     'Core\Packages\ticket\src\controllers\TicketPackageController@multiFactorCaptcha',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get',
+    'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_user',
+    'Core\Packages\ticket\src\controllers\TicketPackageController@reception_aggregate_get_user',
     'Core\Packages\ticket\src\controllers\TicketPackageController@factor_preview',
     'Core\Packages\ticket\src\controllers\TicketPackageController@ticket_user_invoices',
     'Core\Packages\ticket\src\controllers\TicketPackageController@reception',
@@ -63,10 +65,14 @@ return [
     'Core\Packages\invoice\src\controllers\InquiryInvoicePackageController@previewInvoice',
     'Core\Packages\loan\src\controllers\LoanContractController@list',
     'Core\Packages\loan\src\controllers\LoanContractController@edit',
+    'Core\Packages\loan\src\controllers\LoanUserController@addUser',
+    'Core\Packages\loan\src\controllers\LoanUserController@calculateInstallments',
+    'Core\Packages\loan\src\controllers\LoanUserController@loanInstallmentsLists',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@samat',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@cheque',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@macna',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@pod',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@status',
+    'Core\Packages\user\src\controllers\UserPackageController@userExist',
 
 ];

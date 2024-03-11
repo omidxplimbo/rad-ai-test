@@ -21,6 +21,7 @@ class Kernel extends HttpKernel
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         \App\Http\Middleware\ConvertStringBooleans::class,
         \Core\System\Http\Middleware\RequestLogger::class,
+        \Core\System\Http\Middleware\WebhookMiddleware::class,
 
     ];
 

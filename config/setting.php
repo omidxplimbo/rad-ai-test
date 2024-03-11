@@ -1,5 +1,5 @@
 <?php
 return [
     'production_apiToken_notifications' => 'cd0c854f175f40e8b926cae420b568c7',
-    'sandBox_apiToken_notifications' => 'ed35f998a9624c239d07ce5ce61d61b9',
+    'sandBox_apiToken_notifications' => 'f2bd3d2098d247598583eeb59f951590.XzIwMjM5',
 ];

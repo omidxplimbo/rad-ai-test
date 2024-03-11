@@ -19,7 +19,7 @@ class Kernel extends ConsoleKernel
     /**
      * Define the application's command schedule.
      *
-     * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
+     * @param \Illuminate\Console\Scheduling\Schedule $schedule
      * @return void
      */
     protected function schedule(Schedule $schedule)
@@ -34,6 +34,9 @@ class Kernel extends ConsoleKernel
         $schedule->command("tempBusinessUpdate:start")->hourly();
         $schedule->command("tempBusinesses:updateName")->cron('0 4 * * *');
         $schedule->command("sub:name")->cron('0 4 * * *');
+        $schedule->command("PosSyncRetry:start")->everyMinute();
+        $schedule->command("sendWebhook:start")->everyMinute()->withoutOverlapping();
+        $schedule->command("checkWithdraw:start")->everySixHours();
     }
 
     /**
