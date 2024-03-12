@@ -12,6 +12,8 @@ return [
     'role_update',
     'role_custom_delete',
     'role_custom_add',
+    'role_add_actions',
+    'role_remove_actions',
     'role_archive_lists',
     'role_archive',
     'role_unarchive',
@@ -407,4 +409,5 @@ return [
     'financial_credit_lists',
     'invoices_manage_close',
     'user_exist',
+    'universal_content_type_actions_lists',
 ];
