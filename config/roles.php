@@ -2051,7 +2051,7 @@ return [
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'tms_services_pos_sync' => 'همگام سازی اطلاعات پرداختی پوز',
                 'loan_contract_remove_user' => 'حذف کاربر از قرارداد تسهیلات',
-                'loan_user_calculate_installments_lists' => 'محاسبه لیست اقساط با استفاده از شناسه طرح اقساطی',
+                'loan_user_calculate_installments_lists' => 'محاسبه لیست اقساط',
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
