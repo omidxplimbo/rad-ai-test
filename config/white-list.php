@@ -44,5 +44,4 @@ return [
     'Core\Packages\support\src\controllers\SupportActionPackageController@store',
     'Core\Packages\support\src\controllers\SupportActionPackageController@lists',
     'Core\Packages\support\src\controllers\SupportActionPackageController@delete',
-    'Core\Packages\loan\src\controllers\LoanUserController@removeUserFromLoanContract',
 ];
