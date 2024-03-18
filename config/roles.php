@@ -836,7 +836,6 @@ return [
             'webhook_manage_queues',
             'sub_business_settings_manage',
             'tms_services_secret',
-            'loan_contract_remove_user',
             'tickets_user_lists',
             'Core\Packages\ticket\src\controllers\TicketPackageController@userList'
         ],
