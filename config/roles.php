@@ -832,6 +832,8 @@ return [
             'sub_business_parent_percent_sub',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
             'tms_services_secret',
+            'tickets_user_lists',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@userList'
         ],
         'translate' => [
             'pages' => [
@@ -1695,6 +1697,7 @@ return [
                 'tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
                 'tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
+                'tickets_user_lists' => 'لیست بلیت‌های کاربر',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
