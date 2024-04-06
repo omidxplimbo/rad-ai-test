@@ -34,7 +34,7 @@ return [
     'fieldNoChange' => "نوع این فیلد :code قابل تغییر نمی‌باشد.",
     'fieldNoEdit' => "فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
     'fieldNoDuplicate' => "مقادیر فیلد نباید کد تکراری داشته باشند.",
-    'haveManyContentNoEditField' => "قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
+    'haveManyContentNoEditField' => "قادر به حذف مقدار :code از فیلد :title نمی باشید، چون برای آن :type تعریف شده است ",
     'fieldNotValues' => "این نوع فیلد نمی تواند مقادیر داشته باشد.",
     'fieldNotCommonNoDelete' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
     'uiTypeFieldNotMatch' => "نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
