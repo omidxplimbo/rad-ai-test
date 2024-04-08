@@ -407,4 +407,12 @@ return [
     'financial_credit_lists',
     'invoices_manage_close',
     'user_exist',
+    'agent_lists_enable',
+    'agent_lists_manage',
+    'agent_store',
+    'agent_edit',
+    'agent_update',
+    'agent_enable',
+    'agent_disable',
+
 ];
