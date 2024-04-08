@@ -400,5 +400,12 @@ return [
     'temporary_business_edit',
     'financial_credit_lists',
     'invoices_manage_close',
+    'agent_lists_enable',
+    'agent_lists_manage',
+    'agent_store',
+    'agent_edit',
+    'agent_update',
+    'agent_enable',
+    'agent_disable',
 
 ];
