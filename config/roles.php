@@ -834,7 +834,8 @@ return [
             'tms_services_secret',
             'tickets_user_lists',
             'tickets_used_lists',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@userList'
+            'Core\Packages\ticket\src\controllers\TicketPackageController@userList',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
         ],
         'translate' => [
             'pages' => [
