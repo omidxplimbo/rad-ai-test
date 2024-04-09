@@ -68,6 +68,7 @@ return [
     'Core\Packages\loan\src\controllers\LoanUserController@addUser',
     'Core\Packages\loan\src\controllers\LoanUserController@calculateInstallments',
     'Core\Packages\loan\src\controllers\LoanUserController@loanInstallmentsLists',
+    'Core\Packages\loan\\src\controllers\LoanContractController@loanContractAgreements',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@samat',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@cheque',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@macna',

@@ -2057,6 +2057,7 @@ return [
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
+                'loan_contract_agreements' => 'لیست توافق نامه های قرارداد تسهیلات',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
 

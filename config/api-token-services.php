@@ -400,5 +400,5 @@ return [
     'temporary_business_edit',
     'financial_credit_lists',
     'invoices_manage_close',
-
+    'loan_contract_agreements',
 ];
