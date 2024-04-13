@@ -407,6 +407,7 @@ return [
     'financial_credit_lists',
     'invoices_manage_close',
     'user_exist',
+    'loan_contract_agreements',
     'agent_lists_enable',
     'agent_lists_manage',
     'agent_store',
@@ -414,5 +415,4 @@ return [
     'agent_update',
     'agent_enable',
     'agent_disable',
-
 ];
