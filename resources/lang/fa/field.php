@@ -66,5 +66,7 @@ return [
     'iconTypeInvalid' => 'مقدار فیلد نوع آیکون فقط میتواند image یا className باشد',
     'entityHaveNotFieldsObject' => 'ساختار شناسه یکتا مورد نظر صحیح نیست',
     'homatUserSize' => 'سایز فیلد ::fieldCode از حداکثر محدودیت متادیتا بیشتر است.',
+    'minFileSize' => 'حداقل فایل سایز باید بین 1 تا 1000000000 بایت باشد',
+    'maxFileSize' => 'حداکثر فایل سایز باید بین 1 تا 1000000000 بایت باشد',
 
 ];
