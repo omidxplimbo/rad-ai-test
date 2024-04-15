@@ -837,7 +837,9 @@ return [
             'sub_business_settings_manage',
             'tms_services_secret',
             'tickets_user_lists',
-            'Core\Packages\ticket\src\controllers\TicketPackageController@userList'
+            'tickets_used_lists',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@userList',
+            'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
         ],
         'translate' => [
             'pages' => [
@@ -1702,6 +1704,7 @@ return [
                 'tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
                 'tickets_user_lists' => 'لیست بلیت‌های کاربر',
+                'tickets_used_lists' => 'لیست بلیت‌های استفاده شده کاربر',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
@@ -2069,6 +2072,7 @@ return [
                 'webhook_config_update' => 'ویرایش تنظیمات کلی وب هوک',
                 'webhook_manage_lists' => 'سرویس لیست مدیریتی وب هوک های ارسال شده',
                 'webhook_lists' => 'لیست وب‌هوک های ارسال شده کسب‌وکار',
+                'loan_contract_agreements' => 'لیست توافق نامه های قرارداد تسهیلات',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
