@@ -89,6 +89,7 @@ class PodImportContents extends Command
         $inputs = json_decode($row->inputs);
 
         if (!empty($inputs->pathParams->entityId) && strpos($inputs->pathParams->entityId, 'uniqueId-') !== false) {
+            sleep(3);
             $productUniqueId = explode('-', $inputs->pathParams->entityId)[1];
 
             $metaQuery = [
