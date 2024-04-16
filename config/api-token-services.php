@@ -336,6 +336,8 @@ return [
     'drives_remove_share_user',
     'drives_offline_stream_state',
     'drives_zip_download',
+    'drives_upload_link',
+    'drives_download_link',
     'product_store',
     'product_manage_lists',
     'product_manage_all',
