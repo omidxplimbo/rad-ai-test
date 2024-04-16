@@ -903,6 +903,16 @@ return [
         'grantorId' => 'شناسه تسهیلات دهنده',
         'loanSubscriptionId' => 'شناسه عضویت',
         'allProductAllow' => 'دسترسی به همه محصولات',
-        'cashBackPercentageAllow' => 'درصد مجاز ثبت مبلغ کش بک'
+        'cashBackPercentageAllow' => 'درصد مجاز ثبت مبلغ کش بک',
+        'refundPenaltyValue' => 'مقدار جریمه استرداد',
+        'refundPenaltyValue.*' => 'مقدار جریمه استرداد',
+        'refundPenaltyValueType' => 'مقادیر مجاز جریمه استرداد',
+        'refundPenaltyValueType.*' => 'مقادیر مجاز جریمه استرداد',
+        'refundPenaltyTime' => 'زمان جریمه استرداد',
+        'refundPenaltyTime.*' => 'زمان جریمه استرداد',
+        'refundPenaltyEnable' => 'وضعیت جریمه استرداد',
+        'refundPenaltyEnable.*' => 'وضعیت جریمه استرداد',
+        'isRefundPenaltyEnabled' => 'وضعیت کلی جریمه استرداد',
+        'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
     ]
 ];
