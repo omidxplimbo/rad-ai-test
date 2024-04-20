@@ -899,6 +899,7 @@ return [
         'loanId' => 'شناسه تسهیلات',
         'installmentId' => 'شناسه قسط',
         'grantorId' => 'شناسه تسهیلات دهنده',
-        'loanSubscriptionId' => 'شناسه عضویت'
+        'loanSubscriptionId' => 'شناسه عضویت',
+        'cellPhoneNumber' => 'شماره همراه',
     ]
 ];
