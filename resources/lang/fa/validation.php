@@ -914,5 +914,6 @@ return [
         'refundPenaltyEnable.*' => 'وضعیت جریمه استرداد',
         'isRefundPenaltyEnabled' => 'وضعیت کلی جریمه استرداد',
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
+        'cellPhoneNumber' => 'شماره همراه',
     ]
 ];
