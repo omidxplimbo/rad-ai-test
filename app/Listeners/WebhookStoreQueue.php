@@ -6,10 +6,9 @@ use App\Events\WebhookApiCalled;
 use App\Http\Helper\WebhookHelper;
 use App\Webhook;
 use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
-use Core\System\Http\Traits\Cache;
+use Fanap\Platform\traits\Cache;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 
 class WebhookStoreQueue
 {
