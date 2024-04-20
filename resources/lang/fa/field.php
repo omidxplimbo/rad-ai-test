@@ -34,7 +34,7 @@ return [
     'fieldNoChange' => "نوع این فیلد :code قابل تغییر نمی‌باشد.",
     'fieldNoEdit' => "فیلد :fieldName قابل ویرایش نمی باشد زیرا :desc ",
     'fieldNoDuplicate' => "مقادیر فیلد نباید کد تکراری داشته باشند.",
-    'haveManyContentNoEditField' => "قادر به ویرایش مقدار  :code از فیلد کد :type نمی باشید، چون برای آن محتوا تعریف شده است ",
+    'haveManyContentNoEditField' => "قادر به حذف مقدار :code از فیلد :title نمی باشید، چون برای آن :type تعریف شده است ",
     'fieldNotValues' => "این نوع فیلد نمی تواند مقادیر داشته باشد.",
     'fieldNotCommonNoDelete' => "فیلد :code سفارشی نمی باشد و از این طریق نمی توان آنرا حذف کرد.",
     'uiTypeFieldNotMatch' => "نوع فیلد :uiType صحیح نمی باشد. کد فیلد :code.",
@@ -66,5 +66,7 @@ return [
     'iconTypeInvalid' => 'مقدار فیلد نوع آیکون فقط میتواند image یا className باشد',
     'entityHaveNotFieldsObject' => 'ساختار شناسه یکتا مورد نظر صحیح نیست',
     'homatUserSize' => 'سایز فیلد ::fieldCode از حداکثر محدودیت متادیتا بیشتر است.',
+    'minFileSize' => 'حداقل فایل سایز باید بین 1 تا 1000000000 بایت باشد',
+    'maxFileSize' => 'حداکثر فایل سایز باید بین 1 تا 1000000000 بایت باشد',
 
 ];

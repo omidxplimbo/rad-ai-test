@@ -89,6 +89,7 @@ class PodImportContents extends Command
         $inputs = json_decode($row->inputs);
 
         if (!empty($inputs->pathParams->entityId) && strpos($inputs->pathParams->entityId, 'uniqueId-') !== false) {
+            sleep(3);
             $productUniqueId = explode('-', $inputs->pathParams->entityId)[1];
 
             $metaQuery = [
@@ -104,12 +105,18 @@ class PodImportContents extends Command
 
             $attributes['isProduct'] = true;
             $attributes['metaQuery'] = $metaQuery;
-            $productUniqueRow = ApiRepository::_()->get(ApiRepository::_()->_postsApi, $attributes);
+
+            $productUniqueRow = Http::withHeaders([
+                'Access-Token' => $apiTokens[$row->client_id],
+                'Client-Id' => $row->client_id,
+                'Accept' => 'application/json',
+            ])->get( rtrim(env("LUMEN_API_URL"), '/') . ApiRepository::_()->_postsApi ,$attributes);
+            $productUniqueRow = (object)$productUniqueRow->json();
             if ($productUniqueRow->hasError || empty($productUniqueRow->result)) {
 //                $this->errorPodRequestLog(['hasError'=>true,'message'=>'شناسه یکتا محصول یافت نشد'] , $row, $data);
 //                return;
             } else {
-                $productEntityId = $productUniqueRow->result[0]->entityId;
+                $productEntityId = $productUniqueRow->result[0]['entityId'];
                 $inputs->pathParams->entityId = $productEntityId;
             }
         }
