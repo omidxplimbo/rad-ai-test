@@ -38,10 +38,9 @@ class WebhookStoreQueue
             $responseObject = $event->responseObject;
             $this->params = $this->webhookConfig['params'];
             $this->podParams = array_keys($this->params);
-            $responseResult = $responseObject['result'][0];
+            $responseResult = $responseObject['result'][0] ?? $responseObject['result'];
             $this->pullOutParamsValue($responseResult);
-            $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']];
-
+            $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']] ?? null;
             $customConfig = $selectedConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
             if (!$customConfig) {
                 $selectedConfig = $this->getGeneralConfig($event->service);
@@ -88,6 +87,14 @@ class WebhookStoreQueue
     {
         $this->paramsAndValues = [];
         $this->iterateObjectAndArray($object);
+
+        //Set values to null if not present
+        foreach ($this->params as $localKey)
+        {
+            if (!array_key_exists($localKey, $this->paramsAndValues)){
+                $this->paramsAndValues[$localKey] = null;
+            }
+        }
     }
 
     /**
@@ -95,14 +102,18 @@ class WebhookStoreQueue
      * @param $object
      * @return void
      */
-    private function iterateObjectAndArray($object)
+    private function iterateObjectAndArray($object, $parentKey=null)
     {
         foreach ($object as $key => $value) {
             if (is_array($value) || is_object($value)) {
-                $this->iterateObjectAndArray($value);
+                $this->iterateObjectAndArray($value, $key);
             } else {
                 if (in_array($key, $this->podParams)) {
                     $this->paramsAndValues[$this->params[$key]] = $value;
+                }
+                //for nested keys.
+                if (in_array("$parentKey.$key", $this->podParams)) {
+                    $this->paramsAndValues[$this->params["$parentKey.$key"]] = $value;
                 }
             }
         }
@@ -128,6 +139,9 @@ class WebhookStoreQueue
 
     private function getCustomConfig($service, $subjectTypeUniqueId)
     {
+        if (!isset($subjectTypeUniqueId)) {
+            return [];
+        }
         $service = WebhookHelper::sanitizeActionUrl($service);
         $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
         $configs = $this->getCache($cacheKey);
