@@ -6,13 +6,13 @@ use App\Events\WebhookApiCalled;
 use App\Http\Helper\WebhookHelper;
 use App\Webhook;
 use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
+use Fanap\Platform\traits\Cache;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 
 class WebhookStoreQueue
 {
+    use Cache;
     private $webhookConfig;
     private $allWebhookConfig;
     private $webhookConfigUrls;
@@ -121,15 +121,15 @@ class WebhookStoreQueue
 
     private function getGeneralConfig($service)
     {
-        $cacheKey = request()->header('client-id') . '_webhook_general_config';
+        $cacheKey = 'webhook_general_config';
         $service = WebhookHelper::sanitizeActionUrl($service);
-        $configs = $this->getCache($cacheKey);
+        $configs = json_decode($this->getCache($cacheKey));
         if ($configs === null) {
             $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
             if (!$result['result'] || empty($result['config'])) {
                 throw new \Exception('Failed to get webhook general config');
             }
-            $this->setCache($cacheKey, $result['config']);
+            $this->setCache($cacheKey, json_encode($result['config']));
             $configs = $result['config'];
         }
         $services = WebhookHelper::sanitizeActionUrl(array_column($configs, 'service'));
@@ -143,14 +143,14 @@ class WebhookStoreQueue
             return [];
         }
         $service = WebhookHelper::sanitizeActionUrl($service);
-        $cacheKey = request()->header('client-id') . '_' . $subjectTypeUniqueId . '_webhook';
-        $configs = $this->getCache($cacheKey);
+        $cacheKey = $subjectTypeUniqueId . '_webhook';
+        $configs = json_decode($this->getCache($cacheKey));
         if ($configs === null){
             $result = \Core\Packages\webhook\Webhook::_()->getCustomConfig($subjectTypeUniqueId);
             if (!$result['result']) {
                 throw new \Exception('Failed to get webhook custom config');
             }
-            $this->setCache($cacheKey, $result['config']);
+            $this->setCache($cacheKey, json_encode($result['config']));
             $configs = $result['config'];
         }
         if($configs)
@@ -161,28 +161,6 @@ class WebhookStoreQueue
             return [];
         }
 
-    }
-
-
-    /**
-     * Set cache data redis.
-     * @param $key
-     * @param $data
-     * @return mixed
-     */
-    private function setCache($key, $data)
-    {
-        return Redis::set($key, json_encode($data));
-    }
-
-    /**
-     * Get cache data from redis.
-     * @param $key
-     * @return mixed
-     */
-    private function getCache($key)
-    {
-        return json_decode(Redis::get($key));
     }
 
 }
