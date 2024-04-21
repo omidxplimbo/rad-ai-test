@@ -38,10 +38,11 @@ class WebhookStoreQueue
             $responseObject = $event->responseObject;
             $this->params = $this->webhookConfig['params'];
             $this->podParams = array_keys($this->params);
-            $responseResult = $responseObject['result'][0] ?? $responseObject['result'];
-            $this->pullOutParamsValue($responseResult);
+
+            $this->pullOutParamsValue($responseObject);
             $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']] ?? null;
             $customConfig = $selectedConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
+
             if (!$customConfig) {
                 $selectedConfig = $this->getGeneralConfig($event->service);
             }
@@ -61,7 +62,7 @@ class WebhookStoreQueue
                 ]);
             }
         } catch (\Exception $e) {
-            Log::error($e->getMessage());
+            Log::error($e->getMessage() . ",Line:" . $e->getLine());
         }
     }
 
@@ -85,6 +86,10 @@ class WebhookStoreQueue
      */
     private function pullOutParamsValue($object)
     {
+        if(! is_iterable($object)){
+            throw new \Exception("invalid result format");
+        }
+
         $this->paramsAndValues = [];
         $this->iterateObjectAndArray($object);
 
