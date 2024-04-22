@@ -19,7 +19,7 @@ $multiInvoiceParams = [
     'billNumber' => 'billNumber',
     'customerInvoiceId.invoiceId' => 'customerInvoiceId',
     'invoiceTypeUniqueId' => 'invoiceTypeUniqueId',
-    'totalAmountWithoutDiscount' => 'totalAmountWithoutDiscount'
+    'metadata.totalAmountWithoutDiscount' => 'totalAmountWithoutDiscount'
 ];
 
 $contentCategory = ['name' => 'contents', 'title' => 'محتوا'];
