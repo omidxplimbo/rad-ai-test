@@ -38,7 +38,9 @@ class WebhookStoreQueue
             $responseObject = $event->responseObject;
             $this->params = $this->webhookConfig['params'];
             $this->podParams = array_keys($this->params);
-
+            if(is_array($responseObject) && ! isset($responseObject['result'])) {
+                throw new \Exception('invalid result data');
+            }
             $this->pullOutParamsValue($responseObject);
             $subjectTypeUniqueId = $this->paramsAndValues[$this->webhookConfig['uniqueId']] ?? null;
             $customConfig = $selectedConfig = $this->getCustomConfig($event->service, $subjectTypeUniqueId);
