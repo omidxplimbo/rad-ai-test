@@ -36,10 +36,10 @@ class AsyncQueue extends Command
     {
 
         $stomp = new AsyncStompHelper();
-
+        $readConnection = $stomp->readConnection();
         while (true) {
 
-            $body = $stomp->readIn();
+            $body = $stomp->readIn($readConnection);
 
             if (!empty($body)) {
 

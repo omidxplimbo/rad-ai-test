@@ -38,7 +38,7 @@ class SendWebhookRequest extends Command
     {
         try {
             $queues = $this->unsendedQueues();
-            $stomp = new AsyncStompHelper();
+            $stomp = new AsyncStompHelper('webhook');
 
             foreach ($queues as $queue) {
                 $queryStrings = http_build_query($queue->params);
