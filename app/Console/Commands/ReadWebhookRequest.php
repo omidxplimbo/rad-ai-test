@@ -33,7 +33,7 @@ class ReadWebhookRequest extends Command
     public function handle()
     {
         try {
-            $stomp = new AsyncStompHelper();
+            $stomp = new AsyncStompHelper('webhook');
             $readConnection = $stomp->readConnection();
             while (true) {
                 $body = $stomp->readIn($readConnection);
