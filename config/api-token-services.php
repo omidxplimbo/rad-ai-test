@@ -420,4 +420,12 @@ return [
     'agent_update',
     'agent_enable',
     'agent_disable',
+    'dealer_store',
+    'dealer_enable',
+    'dealer_disable',
+    'dealer_businesses',
+    'dealer_granted_product_enable',
+    'dealer_granted_product_disable',
+    'dealer_product_grant',
+    'dealer_verify_product_permission',
 ];

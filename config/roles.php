@@ -990,6 +990,8 @@ return [
                 'dealer_product_permission' => 'ایجاد یا حذف مجوز فروش محصول',
                 'dealer_product_grant' => 'ایجاد یا حذف مجوز فروش محصول',
                 'dealer_granted_product_lists' => 'لیست محصولات من که مجوز فروش آن به  کسب‌وکار واسط داده شده',
+                'dealer_granted_product_enable' => 'فعال کردن دسترسی فروش محصول در کسب‌و‌کار واسط',
+                'dealer_granted_product_disable' => 'غیرفعال کردن دسترسی فروش محصول در کسب‌و‌کار واسط',
                 'dealer_product_permission_lists' => 'لیست محصولات مجوز فروش صادر شده',
                 'dealer_product_lists' => 'لیست محصولات دارای مجوز فروش برای کسب‌وکار واسط',
                 'dealer_verify_product_permission' => 'تایید مجوز فروش محصول توسط کسب‌وکار واسط',
