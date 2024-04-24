@@ -22,8 +22,8 @@ $multiInvoiceParams = [
     'metadata.totalAmountWithoutDiscount' => 'totalAmountWithoutDiscount'
 ];
 
-$contentCategory = ['name' => 'contents', 'title' => 'محتوا'];
-$productCategory = ['name' => 'products', 'title' => 'محصولات'];
+$contentCategory = ['name' => 'content', 'title' => 'محتوا'];
+$productCategory = ['name' => 'product', 'title' => 'محصول'];
 $multiInvoiceCategory = ['name' => 'multi_invoice', 'title' => 'فاکتور تسهیمی'];
 
 $contentTypeUniqueId = 'contentTypeUniqueId';
