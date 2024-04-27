@@ -893,6 +893,8 @@ return [
         'useStepsOrder' => 'ترتیب مراحل استفاده بلیت',
         'useStepsOrder.*' => 'ترتیب مراحل استفاده بلیت',
         'checkWithdraw' => 'وضعیت قابل برداشت شدن',
+        'sellerShareType' => 'مقادیر مجاز فروشنده',
+        'providerShareType' => 'مقادیر مجاز خدمت دهنده',
         'showDetail' => 'نمایش جزئیات',
         'planId' => 'شناسه طرح',
         'contractId' => 'شناسه قرارداد',
@@ -900,7 +902,9 @@ return [
         'loanId' => 'شناسه تسهیلات',
         'installmentId' => 'شناسه قسط',
         'grantorId' => 'شناسه تسهیلات دهنده',
-        'loanSubscriptionId' => 'شناسه عضویت',
         'cellPhoneNumber' => 'شماره همراه',
+        'loanSubscriptionId' => 'شناسه عضویت',
+        'allProductAllow' => 'دسترسی به همه محصولات',
+        'cashBackPercentageAllow' => 'درصد مجاز ثبت مبلغ کش بک'
     ]
 ];
