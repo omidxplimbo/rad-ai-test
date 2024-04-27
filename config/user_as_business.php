@@ -74,5 +74,6 @@ return [
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@macna',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@pod',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@status',
+    'Core\Packages\user\src\controllers\UserPackageController@userExist',
 
 ];

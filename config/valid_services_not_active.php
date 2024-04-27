@@ -228,6 +228,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@storage',
     'Core\Packages\drives\src\controllers\DrivesController@search',
     'Core\Packages\drives\src\controllers\DrivesController@detail',
+    'Core\Packages\drives\src\controllers\DrivesController@batchDetail',
     'Core\Packages\drives\src\controllers\DrivesController@children',
     'Core\Packages\drives\src\controllers\DrivesController@rename',
     'Core\Packages\drives\src\controllers\DrivesController@destroy',
