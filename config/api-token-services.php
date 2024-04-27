@@ -408,6 +408,7 @@ return [
     'invoices_manage_close',
     'user_exist',
     'loan_contract_agreements',
+    'loan_contract_update_user',
     'agent_lists_enable',
     'agent_lists_manage',
     'agent_store',
