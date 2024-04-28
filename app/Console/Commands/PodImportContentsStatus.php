@@ -2,16 +2,13 @@
 
 namespace App\Console\Commands;
 
-use Core\System\Exceptions\CoreException;
-use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Relations\Pivot;
-use Core\Packages\product\Products;
-use DB;
 use Carbon\Carbon;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 
 class PodImportContentsStatus extends Command
 {
-    protected $signature = 'PodImportContentsStatus:status';
+    protected $signature = 'podImportContentsStatus:start';
     protected $description = 'Command description';
 
     public function handle()
