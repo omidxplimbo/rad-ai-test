@@ -256,7 +256,7 @@ Route::group(['prefix' => 'dumps'], function () {
     });
 
     Route::get('/import/contents/status', function () {
-        Artisan::call('podImportContents:status');
+        Artisan::call('podImportContentsStatus:start');
     });
 
 });
