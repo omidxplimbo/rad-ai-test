@@ -11,7 +11,7 @@ use Carbon\Carbon;
 
 class PodImportContentsStatus extends Command
 {
-    protected $signature = 'PodImportContentsStatus:status';
+    protected $signature = 'podImportContentsStatus:start';
     protected $description = 'Command description';
 
     public function handle()
