@@ -769,6 +769,7 @@ return [
         'excludeContent' => 'حذف محتوا',
         'excludeEmpty' => 'عدم نمایش سبد خرید حذف شده',
         'serviceBase' => 'برپایه سرویس',
+        'modifyResult' => 'تغییر خروجی',
         'owner' => 'مالک',
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
