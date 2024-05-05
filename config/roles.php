@@ -1420,6 +1420,7 @@ return [
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
+                'invoices_edit_2' => 'نمایش فاکتور V2',
                 'invoices_update' => 'ویرایش فاکتور',
 
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
