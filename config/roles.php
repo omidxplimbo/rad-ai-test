@@ -1417,9 +1417,11 @@ return [
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
                 'invoices_verify' => 'تایید فاکتور',
+                'invoices_verify_v2' => 'تایید فاکتور V2',
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
+                'invoices_edit_2' => 'نمایش فاکتور V2',
                 'invoices_update' => 'ویرایش فاکتور',
 
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
