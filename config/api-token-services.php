@@ -413,6 +413,7 @@ return [
     'user_exist',
     'universal_content_type_actions_lists',
     'loan_contract_agreements',
+    'loan_contract_update_user',
     'agent_lists_enable',
     'agent_lists_manage',
     'agent_store',

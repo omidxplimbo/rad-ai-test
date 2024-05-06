@@ -1419,9 +1419,11 @@ return [
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
                 'invoices_verify' => 'تایید فاکتور',
+                'invoices_verify_v2' => 'تایید فاکتور V2',
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
+                'invoices_edit_2' => 'نمایش فاکتور V2',
                 'invoices_update' => 'ویرایش فاکتور',
 
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
@@ -1511,6 +1513,8 @@ return [
                 'role_remove_actions' => 'حذف دسترسی از نقش',
 
                 'service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
+                'service_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش همراه با نمایش سهم فروشنده',
+                'service_limited_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش همراه با نمایش سهم فروشنده',
                 'v2_service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
                 'service_limited_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش',
                 'v2_service_limited_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش',
@@ -2069,6 +2073,7 @@ return [
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
+                'loan_contract_update_user' => 'ویرایش کاربر عضو قرارداد تسهیلات',
                 'webhooks' => 'وب هوک',
                 'webhook_config_services' => 'نمایش سرویس های مجاز برای تنظیمات کلی وب هوک',
                 'webhook_config_edit' => 'نمایش تنظیمات کلی وب هوک',
