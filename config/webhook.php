@@ -288,6 +288,14 @@ return [
             "category" => $multiInvoiceCategory,
             'params' => $multiInvoiceParams,
             'uniqueId' => $invoiceTypeUniqueId
-        ]
+        ],
+        [
+            "title" => "تایید فاکتور V2",
+            "url" => "Core\Packages\invoice\src\controllers\InvoicePackageController@verifyV2",
+            "name" => "invoices_verify_v2",
+            "category" => $multiInvoiceCategory,
+            'params' => $multiInvoiceParams,
+            'uniqueId' => $invoiceTypeUniqueId
+        ],
     ]
 ];
