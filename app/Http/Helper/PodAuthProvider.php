@@ -4,15 +4,11 @@ namespace App\Http\Helper;
 
 use Core\System\Exceptions\CoreException;
 use Fanap\Platform\Fanapium;
-use Fanap\Platform\traits\Cache;
 
 class PodAuthProvider
 {
 
-    use Cache;
-
     protected static $instance = null;
-    protected $oauthIndex = "db_pivot";
 
     public static function __(){
 
@@ -42,9 +38,17 @@ class PodAuthProvider
 
         if (isset($clientId)) {
 
+            $configRedis = config("database.redis.default");
+            $redisIndex = env('CACHE_ENV') .'_'. $clientId . '_db_pivot';
+            $redis = new \Predis\Client('tcp://' . $configRedis["host"] . ':' . $configRedis["port"], [
+                "parameters" => [
+                    "password" => $configRedis["password"],
+                    "database" => $configRedis["database"],
+                ]
+            ]);
 
-            if (!empty($this->getCache($this->oauthIndex))) {
-                $config = unserialize($this->getCache($this->oauthIndex));
+            if ($redis->exists($redisIndex)) {
+                $config = unserialize($redis->get($redisIndex));
             }
 
 
@@ -74,7 +78,7 @@ class PodAuthProvider
 
                     config(['oauth' => $finalResult]);
 
-                    $this->setCache($this->oauthIndex, serialize($finalResult), 300);
+                    $redis->setex($redisIndex, 300, serialize($finalResult));
                 }
             }
         }
@@ -115,3 +119,4 @@ class PodAuthProvider
 
 
 }
+
