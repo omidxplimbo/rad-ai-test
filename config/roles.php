@@ -2067,6 +2067,7 @@ return [
                 'loan_contract_remove_user' => 'حذف کاربر از قرارداد تسهیلات',
                 'loan_user_calculate_installments_lists' => 'محاسبه لیست اقساط',
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
+                'loan_user_plan_update' => 'تغییر طرح بازپرداخت قرارداد تسهیلات توسط کاربر',
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
                 'loan_contract_update_user' => 'ویرایش کاربر عضو قرارداد تسهیلات',
