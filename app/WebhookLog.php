@@ -10,6 +10,5 @@ class WebhookLog extends Model
     use HasFactory;
     protected $connection = 'webhook';
     protected $guarded = ['id'];
-    public $timestamps = false;
 
 }

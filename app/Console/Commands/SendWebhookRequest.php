@@ -55,7 +55,7 @@ class SendWebhookRequest extends Command
                 ]);
                 $result = $stomp->writeOut($result);
 
-                $this->logToDatabase(['webhook_id' => $queue->id, 'created_at' => date('Y-m-d H:i:s')]);
+                $this->logToDatabase(['webhook_id' => $queue->id]);
 
                 if ($result) {
                     $queue->queue_status = WebhookQueueStatusEnum::SENT;
@@ -67,7 +67,7 @@ class SendWebhookRequest extends Command
             $this->log($e);
             if (isset($queue)) {
                 $this->logToDatabase(
-                    ['webhook_id' => $queue->id, 'description' => $e->getMessage(), 'created_at' => date('Y-m-d H:i:s')]
+                    ['webhook_id' => $queue->id, 'description' => $e->getMessage()]
                 );
                 $queue->retry_count = $queue->retry_count + 1;
                 $queue->save();
