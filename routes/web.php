@@ -333,3 +333,115 @@ Route::get("refactor-swagger", function () {
     return response()->json($response);
 
 });
+
+Route::get("refactor-swagger-new", function () {
+    $notBody = [];
+    try {
+        $data = json_decode(file_get_contents(storage_path('api-docs/api-docs.json')), true, 512, JSON_THROW_ON_ERROR);
+    } catch (\Exception $exception) {
+        return response()->json();
+    }
+
+    if (!empty($data['paths'])) {
+
+        foreach ($data['paths'] as $key => &$path) {
+
+            foreach ($path as $method => $endpoint) {
+
+                // check methods and change if is set any parameters in query
+                if (isset($endpoint['parameters'])) {
+                    if ($method == 'get') {
+                        foreach ($endpoint["parameters"] as $pm => $parameter) {
+                            if (!isset($parameter["required"])) {
+                                $parameter["required"] = false;
+                            }
+                            $data['paths'][$key][$method]['parameters'][$pm] = $parameter;
+                        }
+                    } else {
+                        // get last request body to not change
+                        $beforeRequestBody = !empty($data['paths'][$key][$method]['requestBody']) ? $data['paths'][$key][$method]['requestBody'] : [];
+
+                        // make default request body
+                        $requestBody = [
+                            'required' => true,
+                            'content' => [
+                                'application/json' => [
+                                    'schema' => [
+                                        'properties' => [],
+                                    ],
+                                ],
+                            ],
+                        ];
+
+                        // change all query params to  request body
+                        foreach ($endpoint['parameters'] as $p => $parameter) {
+                            if ($parameter['in'] === 'query') {
+                                $name = $parameter['name'];
+                                $type = !empty($parameter['schema']['type']) ? $parameter['schema']['type'] : "";
+
+                                if (isset($parameter['schema']['enum'])) {
+
+                                    $type = 'string';
+                                    $requestBody['content']['application/json']['schema']['properties'][$name] = [
+                                        'type' => $type,
+                                        'enum' => $parameter['schema']['enum'],
+                                    ];
+                                } elseif (isset($type) && $parameter['name'][-2] === '[' && $parameter['schema']['type'] === 'array') {
+
+                                    $name = substr($name, 0, -2); // Remove brackets from name
+                                    $requestBody['content']['application/json']['schema']['properties'][$name] = [
+                                        'type' => 'array',
+                                        'items' => [
+                                            'type' => $parameter['schema']['items']['type'] ?? null,
+                                        ],
+                                    ];
+                                } else {
+
+                                    $requestBody['content']['application/json']['schema']['properties'][$name] = [
+                                        'type' => $type,
+                                    ];
+                                }
+
+                                unset($data['paths'][$key][$method]['parameters'][$p]);
+                            } else {
+                                if (!isset($parameter['required'])) {
+                                    $parameter['required'] = false;
+                                }
+                                $notBody[] = $parameter;
+                            }
+
+                        }
+                        if (!empty($notBody)) {
+                            $data['paths'][$key][$method]['parameters'] = $notBody;
+                        } else {
+                            unset($data['paths'][$key][$method]['parameters']);
+                        }
+
+
+                        // merge new data to base json file
+                        if (!empty($requestBody['content']['application/json']['schema']['properties']) || !empty($beforeRequestBody['content']['application/json']['schema']['properties'])) {
+                            if (!empty($beforeRequestBody)) {
+                                if (!empty($requestBody['content']['application/json']['schema']['properties'])) {
+                                    if (empty($beforeRequestBody['content']['application/json'])) {
+                                        $getKey = array_key_first($beforeRequestBody['content']);
+                                        $beforeRequestBody['content']['application/json']['schema']['properties'] = $beforeRequestBody['content'][$getKey]['schema']['properties'];
+                                    }
+                                    $requestBody['content']['application/json']['schema']['properties'] =
+                                        array_merge($requestBody['content']['application/json']['schema']['properties'], $beforeRequestBody['content']['application/json']['schema']['properties']);
+                                } else {
+                                    $requestBody = $beforeRequestBody;
+                                }
+                            }
+                            $data['paths'][$key][$method]['requestBody'] = $requestBody;
+                        }
+                        $notBody = [];
+                    }
+                }
+            }
+
+        }
+    }
+
+    return response()->json($data);
+
+});
