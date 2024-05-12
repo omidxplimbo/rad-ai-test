@@ -10,8 +10,6 @@ use Fanap\Platform\traits\Cache;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 
-use const Siler\Config\config;
-
 class WebhookStoreQueue
 {
     use Cache;
@@ -52,9 +50,9 @@ class WebhookStoreQueue
             }
 
             if ($selectedConfig and $selectedConfig->enable ?? false) {
-                $businessId = config('oauth.businessId');
+                $businessId = config('oauth.business_id');
                 Webhook::create([
-                    'businessId' => $businessId,
+                    'business_id' => $businessId,
                     'client_id' => request()->header('client-id'),
                     'queue_status' => WebhookQueueStatusEnum::PENDING,
                     'tracker_id' => abs(crc32(uniqid())),

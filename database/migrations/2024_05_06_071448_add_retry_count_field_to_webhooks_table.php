@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::connection('webhook')->table('webhooks', function (Blueprint $table) {
             $table->unsignedTinyInteger('retry_count')->default(0)->after('id');
-            $table->string('business_id')->default(null)->after('retry_count');
+            $table->string('business_id')->nullable()->default(null)->after('retry_count');
         });
     }
 

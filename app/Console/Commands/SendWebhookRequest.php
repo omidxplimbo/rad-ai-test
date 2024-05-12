@@ -41,37 +41,39 @@ class SendWebhookRequest extends Command
             $queues = $this->unsendedQueues();
             $stomp = new AsyncStompHelper('webhook');
             foreach ($queues as $queue) {
-                $queryStrings = http_build_query($queue->params);
-                $result = json_encode([
-                    "content" => json_encode([
-                        "messageId" => $queue->tracker_id,
-                        "peerName" => "cms-server-webhook",
+                try{
+                    $queryStrings = http_build_query($queue->params);
+                    $result = json_encode([
                         "content" => json_encode([
-                            "uri" => $queue->url . '?' . $queryStrings,
-                            "method" => "GET",
-                        ])
-                    ]),
-                    "type" => 3
-                ]);
-                $result = $stomp->writeOut($result);
+                            "messageId" => $queue->tracker_id,
+                            "peerName" => "cms-server-webhook",
+                            "content" => json_encode([
+                                "uri" => $queue->url . '?' . $queryStrings,
+                                "method" => "GET",
+                            ])
+                        ]),
+                        "type" => 3
+                    ]);
+                    $result = $stomp->writeOut($result);
 
-                $this->logToDatabase(['webhook_id' => $queue->id]);
+                    $this->logToDatabase(['webhook_id' => $queue->id]);
 
-                if ($result) {
-                    $queue->queue_status = WebhookQueueStatusEnum::SENT;
+                    if ($result) {
+                        $queue->queue_status = WebhookQueueStatusEnum::SENT;
+                        $queue->retry_count = $queue->retry_count + 1;
+                        $queue->save();
+                    }
+                }catch (\Exception $e){
+                    $this->logToDatabase(
+                        ['webhook_id' => $queue->id, 'description' => $e->getMessage()]
+                    );
                     $queue->retry_count = $queue->retry_count + 1;
                     $queue->save();
+                    continue;
                 }
             }
         } catch (\Exception $e) {
             $this->log($e);
-            if (isset($queue)) {
-                $this->logToDatabase(
-                    ['webhook_id' => $queue->id, 'description' => $e->getMessage()]
-                );
-                $queue->retry_count = $queue->retry_count + 1;
-                $queue->save();
-            }
         }
     }
 
