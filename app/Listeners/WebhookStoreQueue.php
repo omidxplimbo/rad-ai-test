@@ -50,7 +50,9 @@ class WebhookStoreQueue
             }
 
             if ($selectedConfig and $selectedConfig->enable ?? false) {
+                $businessId = config('oauth.business_id');
                 Webhook::create([
+                    'business_id' => $businessId,
                     'client_id' => request()->header('client-id'),
                     'queue_status' => WebhookQueueStatusEnum::PENDING,
                     'tracker_id' => abs(crc32(uniqid())),
