@@ -10,7 +10,6 @@ return [
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
     'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
 
-
     'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
     'hashValidate' => 'فرمت ورودی هش صحیح نمی‌باشد.',
     'guildCodeValidate' => 'صنف با شناسه :guildCode جز اصناف کسب‌وکار نمی‌باشد.',
@@ -167,4 +166,5 @@ return [
     'maxFileSize' =>  'سایز فایل با کد فیلد :fieldCode با عنوان :fieldTitle حداکثر می بایست :fileSize بایت باشد',
     'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
+    'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
 ];

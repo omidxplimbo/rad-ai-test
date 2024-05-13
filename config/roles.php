@@ -2082,6 +2082,7 @@ return [
                 'webhook_config_update' => 'ویرایش تنظیمات کلی وب هوک',
                 'webhook_manage_lists' => 'سرویس لیست مدیریتی وب هوک های ارسال شده',
                 'webhook_lists' => 'لیست وب‌هوک های ارسال شده کسب‌وکار',
+                'webhook_log_lists' => 'لیست لاگ وب‌هوک‌های ارسال شده',
                 'loan_contract_agreements' => 'لیست توافق نامه های قرارداد تسهیلات',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
