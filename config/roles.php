@@ -1846,6 +1846,7 @@ return [
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
                 'ai_custom_field_delete' => 'حذف فیلد سفارشی کسب‌وکار',
                 'ai-service' => 'هوش مصنوعی',
+                'ai_custom_field_status' => 'دریافت وضعیت فیلد جهت افزودن به لیست فیلدهای سفارشی جستجوی هوشمند',
                 'temporary_business_lists' => 'لیست کسب‌وکارهای موقت',
                 'temporary_business_store' => 'ذخیره کسب‌وکار موقت',
                 'temporary_business_update' => 'ویرایش کسب‌وکار موقت',
