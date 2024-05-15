@@ -1515,6 +1515,7 @@ return [
                 'service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
                 'service_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش همراه با نمایش سهم فروشنده',
                 'service_limited_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش همراه با نمایش سهم فروشنده',
+                'service_seller_share_sub_product' => 'دریافت زیر محصولات به ازای محصول همراه با نمایش سهم فروشنده',
                 'v2_service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
                 'service_limited_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش',
                 'v2_service_limited_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش',
