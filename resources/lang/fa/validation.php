@@ -917,5 +917,7 @@ return [
         'isRefundPenaltyEnabled' => 'وضعیت کلی جریمه استرداد',
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
+        'requested_at_from' => 'زمان درخواست از',
+        'requested_at_to' => 'زمان درخواست تا',
     ]
 ];
