@@ -766,6 +766,7 @@ return [
     'validateInputBoolean' => 'فیلد :input فقط می‌تواند true یا false وارد شود.',
     'errorClientIdAndClientSecret' => 'اطلاعات وارد شده برای شناسه و رمز مشتری معتبر نمی‌باشد',
     'contentTypeUniqueIdOrContentTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های contentTypeUniqueId و contentTypeUniqueIds  استفاده کنید',
-    'productTypeUniqueIdOrProductTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های productTypeUniqueId و productTypeUniqueIds  استفاده کنید'
-
+    'productTypeUniqueIdOrProductTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های productTypeUniqueId و productTypeUniqueIds  استفاده کنید',
+    'contentTypeUniqueIdsMustArray'=>'فیلتر contentTypeUniqueIds باید آرایه باشد',
+    'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد'
 ];
