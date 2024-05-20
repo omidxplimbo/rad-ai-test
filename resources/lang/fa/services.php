@@ -37,6 +37,8 @@ return [
     'tagTreeNameArray' => ' نام تگ درختی می بایست به صورت آرایه باشد',
     'yourBusinessIsNotSeller' => ' کسب و کار شما فروشنده نمی باشد ',
     'businessIsNotSeller' => ' کسب و کار مورد نظر از نوع فروشنده نمی باشد ',
+    'sellerBusinessIdNotFound' => ' شناسه کسب‌وکار فروشنده برای کاربر تنظیم نشده است ',
+    'providerBusinessIdNotFound' => ' شناسه کسب‌وکار خدمت‌دهنده برای کاربر تنظیم نشده است ',
     'fieldCodeArray' => ' فیلد کد باید به صورت آرایه باشد',
     'tokenInvalid' => 'توکن وارد شده معتبر نیست ',
     'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
