@@ -28,7 +28,7 @@ return [
     'startTimeNotFound' => ' زمان شروع :startTime معتبر نیست ',
     'uniqueSsoId' => ' کاربر با شناسه SSO :ssoId و نام مستعار :nickName قبلا به عنوان نماینده فروش اضافه شده است.',
     'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
-    'ssoIdNotFound' => 'نماینده فروش با شناسه SSO :ssoId یافت نشد ',
+    'ssoIdNotFound' => 'کاربر با شناسه sso کاربری :ssoId به عنوان نماینده فروش تنظیم نشده است. ',
     'periodTimesOverlap' => ' محدودیت بازه زمانی با نام  :paramName با محدودیت بازه زمانی با نام :param1Name همپوشانی دارند.',
 
 ];
