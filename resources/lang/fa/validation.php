@@ -107,6 +107,7 @@ return [
         'string' => ':attribute باید برابر با :size کاراکتر باشد.',
         'array' => ':attribute باید شامل :size آیتم باشد.',
     ],
+
     'string' => 'فیلد :attribute باید رشته باشد.',
     'timezone' => 'فیلد :attribute باید یک منطقه زمانی معتبر باشد.',
     'unique' => ':attribute قبلا انتخاب شده است.',
@@ -918,6 +919,7 @@ return [
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
         'requested_at_from' => 'زمان درخواست از',
-        'requested_at_to' => 'زمان درخواست تا',
+        'userInfo' => 'اطلاعات کاربر',
+
     ]
 ];
