@@ -56,8 +56,6 @@ class SendWebhookRequest extends Command
                     ]);
                     $result = $stomp->writeOut($result);
 
-                    $this->logToDatabase(['webhook_id' => $queue->id]);
-
                     if ($result) {
                         $queue->queue_status = WebhookQueueStatusEnum::SENT;
                         $queue->retry_count = $queue->retry_count + 1;
