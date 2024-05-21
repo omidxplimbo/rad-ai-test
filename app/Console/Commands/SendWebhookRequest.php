@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Webhook;
+use App\WebhookLog;
 use Carbon\Carbon;
 use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
 use Core\System\Helper\AsyncStompHelper;
@@ -39,24 +40,34 @@ class SendWebhookRequest extends Command
         try {
             $queues = $this->unsendedQueues();
             $stomp = new AsyncStompHelper('webhook');
-
             foreach ($queues as $queue) {
-                $queryStrings = http_build_query($queue->params);
-                $result = json_encode([
-                    "content" => json_encode([
-                        "messageId" => $queue->tracker_id,
-                        "peerName" => "cms-server-webhook",
+                try{
+                    $queryStrings = http_build_query($queue->params);
+                    $result = json_encode([
                         "content" => json_encode([
-                            "uri" => $queue->url . '?' . $queryStrings,
-                            "method" => "GET",
-                        ])
-                    ]),
-                    "type" => 3
-                ]);
-                $result = $stomp->writeOut($result);
-                if ($result) {
-                    $queue->queue_status = WebhookQueueStatusEnum::SENT;
+                            "messageId" => $queue->tracker_id,
+                            "peerName" => "cms-server-webhook",
+                            "content" => json_encode([
+                                "uri" => $queue->url . '?' . $queryStrings,
+                                "method" => "GET",
+                            ])
+                        ]),
+                        "type" => 3
+                    ]);
+                    $result = $stomp->writeOut($result);
+
+                    if ($result) {
+                        $queue->queue_status = WebhookQueueStatusEnum::SENT;
+                        $queue->retry_count = $queue->retry_count + 1;
+                        $queue->save();
+                    }
+                }catch (\Exception $e){
+                    $this->logToDatabase(
+                        ['webhook_id' => $queue->id, 'description' => $e->getMessage()]
+                    );
+                    $queue->retry_count = $queue->retry_count + 1;
                     $queue->save();
+                    continue;
                 }
             }
         } catch (\Exception $e) {
@@ -69,6 +80,7 @@ class SendWebhookRequest extends Command
         return Webhook::where([
             'queue_status' => WebhookQueueStatusEnum::PENDING,
             'enable' => 1,
+            ['retry_count', '<', 3],
             ['execution_time', '<=', now()]
         ])->get();
     }
@@ -82,5 +94,10 @@ class SendWebhookRequest extends Command
         ];
         $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         file_put_contents(storage_path('logs/requestLogger_queue.log'), $jsonSerialized . "\n", FILE_APPEND);
+    }
+
+    private function logToDatabase($data)
+    {
+        WebhookLog::create($data);
     }
 }
