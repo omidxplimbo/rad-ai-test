@@ -16,6 +16,7 @@
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
+use Fanap\Platform\Fanapium;
 
 Route::get("/", function(){
     return response([ "result" => "CoreCms Api Services" ]);
@@ -263,7 +264,8 @@ Route::group(['prefix' => 'dumps'], function () {
 
 Route::get('/redis/igs', function () {
 
-    $igs=json_decode(Redis::get('igFields'));
+    $cache=Fanapium::_()->getCache('igFields');
+    $igs=json_decode($cache);
 
     return (object)[
         'hasError' => false,
@@ -289,7 +291,7 @@ Route::get('/redis/igs/set', function () {
 
 Route::get('/redis/igs/delete', function () {
 
-     Redis::del('igFields');
+    Fanapium::_()->delCache('igFields');
 
     return (object)[
         'hasError' => false,

@@ -48,7 +48,7 @@ class SetHomatFieldsInRedis extends Command
             }
 
             if (count($igsInfo)) {
-                Redis::set("igFields", json_encode($igsInfo));
+                Fanapium::_()->setCache('igFields',json_encode($igsInfo));
             }
         }
     }

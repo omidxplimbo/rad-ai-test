@@ -3,18 +3,18 @@
 namespace App\Console\Commands;
 
 use Core\Packages\services\Services;
+use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
+use Fanap\Platform\traits\Cache;
 use Illuminate\Bus\Queueable;
+use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-use Core\System\Helper\ApiRepository;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Redis;
 
 class CloneBusinessServices extends command
 {
-    use Dispatchable, Queueable, SerializesModels;
+    use Dispatchable, Queueable, SerializesModels, Cache;
 
     protected $signature = 'cloneBusinessServices:start';
 
@@ -25,7 +25,8 @@ class CloneBusinessServices extends command
      */
     public function handle()
     {
-        $services = json_decode(Redis::get("serviceMarkers"), true);
+        $services = json_decode($this->getCacheWithoutClient("serviceMarkers"), true);
+
         foreach ($services as $serviceKey => $service) {
             $service = (object) $service;
 
@@ -145,7 +146,7 @@ class CloneBusinessServices extends command
                 }
             }
         }
-        Redis::set("serviceMarkers", json_encode($services));
+        $this->setCacheWithoutClient("serviceMarkers", json_encode($services));
     }
 
 }

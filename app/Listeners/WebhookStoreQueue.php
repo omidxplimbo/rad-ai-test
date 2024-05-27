@@ -49,7 +49,7 @@ class WebhookStoreQueue
                 $selectedConfig = $this->getGeneralConfig($event->service);
             }
 
-            if ($selectedConfig and $selectedConfig->enable ?? false) {
+            if ($selectedConfig && $selectedConfig->enable ?? false) {
                 $businessId = config('oauth.business_id');
                 Webhook::create([
                     'business_id' => $businessId,
@@ -136,7 +136,7 @@ class WebhookStoreQueue
         if ($configs === null) {
             $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
             if (!$result['result'] || empty($result['config'])) {
-                throw new \Exception('Failed to get webhook general config');
+                return 0;
             }
             $this->setCache($cacheKey, json_encode($result['config']));
             $configs = $result['config'];
