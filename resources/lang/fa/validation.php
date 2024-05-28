@@ -920,6 +920,8 @@ return [
         'cellPhoneNumber' => 'شماره همراه',
         'requested_at_from' => 'زمان درخواست از',
         'userInfo' => 'اطلاعات کاربر',
+        'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
+        'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
 
     ]
 ];
