@@ -25,11 +25,13 @@ class PodAuthProvider
     public function auth()
     {
 
+        $defaultClient = $this->defaultClients();
+
         $server = request()->server();
 
         $query = request()->all();
 
-        $clientId = 'default';
+        $clientId = '';
 
         if (!empty($server['HTTP_CLIENT_ID'])) {
             $clientId = $server['HTTP_CLIENT_ID'];
@@ -72,7 +74,9 @@ class PodAuthProvider
 
                     config(['oauth' => $finalResult]);
 
-                    $this->setCache($this->oauthIndex, serialize($finalResult), 300);
+                    if (!in_array($clientId, $defaultClient)) {
+                        $this->setCache($this->oauthIndex, serialize($finalResult), 300);
+                    }
                 }
             }
         }
