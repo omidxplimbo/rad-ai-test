@@ -917,5 +917,6 @@ return [
         'isRefundPenaltyEnabled' => 'وضعیت کلی جریمه استرداد',
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
+        'dealerPrice' => 'قیمت محصول برای کسب و کار واسط',
     ]
 ];
