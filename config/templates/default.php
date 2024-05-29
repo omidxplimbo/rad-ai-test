@@ -1,33 +1,23 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: saeed
- * Date: 7/8/18
- * Time: 12:03 PM
- */
-
-$client_id = "19181645k1bb742b1be9af6a9f4c8d79b";
+$client_id = "36a1dga6af46cdbc7e9eece5fe7122";
 $config = [
-    'business_id' => 22140,
+    'business_id' => 37340,
     'tree' => [
-        'root' => '3653',
-        'rootName' => 'دسته‌بندی پیش‌فرض',
-
-        'business' => '7030',
-        'product' => '-',
-        'service' => '7034',
-        'entertainment' => '7037',
-        'collection' => '-',
-        'competition' => '-',
-        'movie' => '7036'
+        'root' => '',
+        'rootName' => '',
+        'business' => '',
+        'product' => '',
+        'service' => '',
+        'entertainment' => '',
+        'collection' => '',
+        'competition' => '',
+        'movie' => ''
     ],
-    "ticketTemplate" => 36701,
-    "elasticIndex" => "bank_qc_index",
-    "elasticNode" => "bank_qc_node",
+
     "client_id" => $client_id,
-    "client_secret" => "fd3b3025fe5748bd",
-    "api_token" => "d9f7bf3f6ea54bf5902e024b1eba9709.XzIwMjM5",
+    "client_secret" => "dba8621b49c247aa",
+    "api_token" => "c06386a3625d40e1a3660fc862282cbd.XzIwMjQ1",
 
     "environment" => "sandbox",
     'env'=>'sandbox',
