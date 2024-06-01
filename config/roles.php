@@ -1923,6 +1923,7 @@ return [
                 'drives_offline_stream_state' => 'وضعیت آماده‌سازی استریم آفلاینِ فایل',
                 'drives_upload_link' => 'لینک آپلود فایل',
                 'drives_download_link' => 'لینک دانلود فایل',
+                'drives_files_metadata_native' => 'دریافت متادیتای native فایل',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
