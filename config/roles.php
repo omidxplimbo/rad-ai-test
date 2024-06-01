@@ -840,6 +840,7 @@ return [
             'tickets_used_lists',
             'Core\Packages\ticket\src\controllers\TicketPackageController@userList',
             'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
+            'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList'
         ],
         'translate' => [
             'pages' => [
