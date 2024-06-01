@@ -922,6 +922,6 @@ return [
         'userInfo' => 'اطلاعات کاربر',
         'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
-
+        'dealerPrice' => 'قیمت محصول برای کسب و کار واسط',
     ]
 ];
