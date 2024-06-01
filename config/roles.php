@@ -2072,6 +2072,7 @@ return [
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'tms_services_pos_sync' => 'همگام سازی اطلاعات پرداختی پوز',
+                'tms_services_pos_sync_list' => 'لیست تلاش های ثبت شده برای همگام سازی تراکنش پوز پادی',
                 'loan_contract_remove_user' => 'حذف کاربر از قرارداد تسهیلات',
                 'loan_user_calculate_installments_lists' => 'محاسبه لیست اقساط',
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
