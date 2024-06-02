@@ -107,6 +107,7 @@ return [
         'string' => ':attribute باید برابر با :size کاراکتر باشد.',
         'array' => ':attribute باید شامل :size آیتم باشد.',
     ],
+
     'string' => 'فیلد :attribute باید رشته باشد.',
     'timezone' => 'فیلد :attribute باید یک منطقه زمانی معتبر باشد.',
     'unique' => ':attribute قبلا انتخاب شده است.',
@@ -917,5 +918,12 @@ return [
         'isRefundPenaltyEnabled' => 'وضعیت کلی جریمه استرداد',
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
+        'requested_at_from' => 'زمان درخواست از',
+        'userInfo' => 'اطلاعات کاربر',
+        'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
+        'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
+        'dealerPrice' => 'قیمت محصول برای کسب و کار واسط',
+        'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
+        'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
     ]
 ];

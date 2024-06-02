@@ -803,6 +803,7 @@ return [
             'v2_service_enable_lists',
             'service_seller_lists',
             'service_seller_provider_lists',
+            'service_edit_enable_uniqueId',
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@clientList',
@@ -840,6 +841,7 @@ return [
             'tickets_used_lists',
             'Core\Packages\ticket\src\controllers\TicketPackageController@userList',
             'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
+            'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList'
         ],
         'translate' => [
             'pages' => [
@@ -1921,6 +1923,7 @@ return [
                 'drives_offline_stream_state' => 'وضعیت آماده‌سازی استریم آفلاینِ فایل',
                 'drives_upload_link' => 'لینک آپلود فایل',
                 'drives_download_link' => 'لینک دانلود فایل',
+                'drives_files_metadata_native' => 'دریافت متادیتای native فایل',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',
@@ -2070,6 +2073,7 @@ return [
                 'loan_contract_lists' => 'نمایش لیست قراردادهای تسهیلات',
                 'loan_contract_edit' => 'سرویس نمایش قرارداد تسهیلات',
                 'tms_services_pos_sync' => 'همگام سازی اطلاعات پرداختی پوز',
+                'tms_services_pos_sync_list' => 'لیست تلاش های ثبت شده برای همگام سازی تراکنش پوز پادی',
                 'loan_contract_remove_user' => 'حذف کاربر از قرارداد تسهیلات',
                 'loan_user_calculate_installments_lists' => 'محاسبه لیست اقساط',
                 'loan_user_installments_lists' => 'لیست اقساط کاربر',
