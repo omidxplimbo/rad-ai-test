@@ -923,5 +923,7 @@ return [
         'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
         'dealerPrice' => 'قیمت محصول برای کسب و کار واسط',
+        'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
+        'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
     ]
 ];
