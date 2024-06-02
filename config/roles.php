@@ -1627,6 +1627,8 @@ return [
                 'order_status_lists' => 'لیست وضعیت‌های فاکتور ',
                 'order_status_store' => 'ذخیره وضعیت‌های فاکتور ',
                 'order_status_update' => 'ویرایش وضعیت‌های فاکتور ',
+                'order_status_enable' => 'فعال کردن وضعیت فاکتور',
+                'order_status_disable' => 'غیرفعال کردن وضعیت فاکتور',
                 'sub_business_cms_installation' => 'تنظیم کسب وکار سازمان توسط والد همراه با ایجاد نقش و دسترسی کاربر',
                 'sub_business_upload_file_lists' => 'لیست لوگو و عکس پس‌زمینه برای تنظیمات پنل کسب‌وکار',
                 'sub_business_upload_file' => 'آپلود لوگو و عکس پس‌زمینه برای تنظیمات پنل کسب‌وکار',
