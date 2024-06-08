@@ -26,3 +26,4 @@ public/vendor/
 /config/templates
 /config/database.php
 /config/elastic.php
+/config/acl.php
