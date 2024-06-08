@@ -430,4 +430,6 @@ return [
     'dealer_granted_product_disable',
     'dealer_product_grant',
     'dealer_verify_product_permission',
+    'order_status_enable',
+    'order_status_disable'
 ];
