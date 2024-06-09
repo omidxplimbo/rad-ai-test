@@ -144,6 +144,7 @@ return [
 
     'attributes' => [
         'name' => 'نام',
+        'name.*' => 'نام',
         'description' => 'توضیحات',
         'tagTrees' => 'برچسب درختی',
         'link' => 'آدرس',
@@ -925,5 +926,6 @@ return [
         'dealerPrice' => 'قیمت محصول برای کسب و کار واسط',
         'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
+        'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
     ]
 ];
