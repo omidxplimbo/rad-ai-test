@@ -416,4 +416,6 @@ return [
     'agent_update',
     'agent_enable',
     'agent_disable',
+    'invoices_manage_lists',
+    'invoices_parent_lists',
 ];
