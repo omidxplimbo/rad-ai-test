@@ -2073,7 +2073,7 @@ return [
                 'sub_business_parent_percent_sub' => 'ویرایش درصد والد یک سازمان',
                 'loan_contract_add_user' => 'افزودن کاربر به قرارداد تسهیلات',
                 'loan_contract_update_user' => 'ویرایش کاربر عضو قرارداد تسهیلات',
-                'loan_user_pay_installments' => 'پرداخت قسط از طریق درگاه پرداخت',
+                'loan_user_pay_installments_by_PEP' => 'پرداخت قسط از طریق درگاه پرداخت',
                 'webhooks' => 'وب هوک',
                 'webhook_config_services' => 'نمایش سرویس های مجاز برای تنظیمات کلی وب هوک',
                 'webhook_config_edit' => 'نمایش تنظیمات کلی وب هوک',
