@@ -431,5 +431,7 @@ return [
     'dealer_product_grant',
     'dealer_verify_product_permission',
     'order_status_enable',
-    'order_status_disable'
+    'order_status_disable',
+    'invoices_manage_lists',
+    'invoices_parent_lists',
 ];
