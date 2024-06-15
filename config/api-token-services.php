@@ -338,7 +338,7 @@ return [
     'drives_zip_download',
     'drives_upload_link',
     'drives_download_link',
-    'drives_files_metadata_native',
+    'drives_metadata_native_details',
     'product_store',
     'product_manage_lists',
     'product_manage_all',
