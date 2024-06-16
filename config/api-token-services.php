@@ -307,6 +307,8 @@ return [
     'tms_services_update',
     'tms_services_secret',
     'tms_services_delete',
+    'tms_services_enable',
+    'tms_services_disable',
     'drives_root',
     'drives_upload',
     'drives_batch_copy',
@@ -338,7 +340,7 @@ return [
     'drives_zip_download',
     'drives_upload_link',
     'drives_download_link',
-    'drives_files_metadata_native',
+    'drives_metadata_native_details',
     'product_store',
     'product_manage_lists',
     'product_manage_all',
@@ -431,5 +433,7 @@ return [
     'dealer_product_grant',
     'dealer_verify_product_permission',
     'order_status_enable',
-    'order_status_disable'
+    'order_status_disable',
+    'invoices_manage_lists',
+    'invoices_parent_lists',
 ];
