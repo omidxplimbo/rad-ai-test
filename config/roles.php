@@ -2066,6 +2066,8 @@ return [
                 'tms_services_store' => 'سرویس ذخیره تنظیمات ترمینال',
                 'tms_services_update' => 'سرویس ویرایش تنظیمات ترمینال',
                 'tms_services_delete' => 'سرویس حذف تنظیمات ترمینال',
+                'tms_services_enable' => 'فعال کردن تنظیمات ترمینال',
+                'tms_services_disable' => 'غیرفعال کردن تنظیمات ترمینال',
                 'businesses_update' => 'ویرایش کسب‌وکار پادی',
                 'businesses_edit' => 'نمایش فرم ویرایش کسب‌وکار پادی',
                 'loans' => 'قراردادهای تسهیلات',
