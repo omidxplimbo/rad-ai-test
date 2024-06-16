@@ -307,6 +307,8 @@ return [
     'tms_services_update',
     'tms_services_secret',
     'tms_services_delete',
+    'tms_services_enable',
+    'tms_services_disable',
     'drives_root',
     'drives_upload',
     'drives_batch_copy',
