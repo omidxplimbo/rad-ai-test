@@ -429,4 +429,6 @@ return [
     'dealer_granted_product_disable',
     'dealer_product_grant',
     'dealer_verify_product_permission',
+    'invoices_manage_lists',
+    'invoices_parent_lists',
 ];
