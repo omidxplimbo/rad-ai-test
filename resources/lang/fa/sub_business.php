@@ -74,6 +74,9 @@ return [
     'businessUniqueError' => 'کسب‌وکار مورد نظر قبلا ثبت‌نام کرده است',
     'scProductIdMustBeUnique' => ' فیلد شناسه سرویس :scProductId ازقبل وجود دارد و باید منحصر به فرد باشد ',
     'scNotExist' => 'اطلاعات سرویس‌کال یافت نشد.',
-    'scProductIdNotExist' => 'شناسه سرویس یافت نشد.',
+    'scProductIdNotExist' => 'شناسه سرویس :scProductId یافت نشد.',
+    'countNotSame' => ' تعداد پارامترهای شناسه سرویس و کلید فراخوانی سرویس همخوانی ندارد. ',
+    'mustBeArray' => ' کلید فراخوانی سرویس باید آرایه باشد. ',
+
 
 ];

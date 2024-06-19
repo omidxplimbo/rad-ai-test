@@ -927,5 +927,7 @@ return [
         'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
         'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
+        'scProductId' => 'شناسه سرویس',
+        'scProductId.*' => 'شناسه سرویس',
     ]
 ];
