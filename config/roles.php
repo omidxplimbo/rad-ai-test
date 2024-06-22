@@ -93,6 +93,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'tms_services_pos_sync_list',
             'add_comment_post',
             'comment_comment_enable',
             'social_like_post',
