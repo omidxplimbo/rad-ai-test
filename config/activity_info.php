@@ -11,4 +11,16 @@ return [
     'service_market_enable_list',
     'v2_service_edit_enable',
     'v2_service_enable_lists',
+    'content_manage_lists',
+    'content_manage_lists_my',
+    'content_lists',
+    'content_edit',
+    'content_manage_draft_lists',
+    'content_draft_lists',
+    'content_draft_edit',
+    'by_content_unique_id',
+    'by_draft_unique_id',
+
+
+
 ];
