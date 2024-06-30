@@ -1422,7 +1422,6 @@ return [
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
                 'invoices_verify' => 'تایید فاکتور',
-                'invoices_verify_v2' => 'تایید فاکتور V2',
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
