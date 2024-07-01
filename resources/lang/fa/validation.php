@@ -932,5 +932,6 @@ return [
         'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
         'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
+        'providerInvoiceType' => 'نوع فاکتور گیشه خدمت‌دهنده'
     ]
 ];
