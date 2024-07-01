@@ -2086,6 +2086,7 @@ return [
                 'financials' => 'مالی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
+                'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
             ]
         ]
     ]
