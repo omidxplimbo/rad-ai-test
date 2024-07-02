@@ -93,6 +93,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'tms_services_pos_sync_list',
             'add_comment_post',
             'comment_comment_enable',
             'social_like_post',
@@ -1422,7 +1423,6 @@ return [
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
                 'invoices_verify' => 'تایید فاکتور',
-                'invoices_verify_v2' => 'تایید فاکتور V2',
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
@@ -2100,6 +2100,7 @@ return [
                 'financials' => 'مالی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
+                'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
             ]
         ]
     ]
