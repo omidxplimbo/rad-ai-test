@@ -21,5 +21,6 @@ return [
     'not_existed_unique_id_error' => 'تنظیمات ترمینال با این شناسه یکتا یافت نشد.',
     'invalidGuildCode' => 'صنف وارد شده معتبر نیست',
     'terminalIdAndMerchantCodeMustBeSame' => 'مقدار شناسه ترمینال و شماره پذیرنده باید در تنظیمات ارسالی یکسان باشد.',
-    'oneToOneArrayError' => 'تعداد پارامترهای شناسه مشتری و :field همخوانی ندارد.'
+    'oneToOneArrayError' => 'تعداد پارامترهای شناسه مشتری و :field همخوانی ندارد.',
+    'unrelated_new_tokens' => 'تنظیمات ترمینال ثبت شده، متعلق به کسب وکار با شناسه :businessId است. توکن‌های کسب‌وکاری ارائه شده متعلق به این کسب‌وکار نیست.'
 ];
