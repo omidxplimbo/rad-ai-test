@@ -67,7 +67,7 @@ return [
     'entityIdFieldMostBeArray' => " شناسه موجودیت باید به صورت آرایه باشد",
     'thisProductTypeIsNotExists' => 'نوع محصول :uniqueId وجود ندارد.',
     'thisContentTypeIsNotProductType' => 'نوع کانتنت تایپ :uniqueId محصول نمی باشد.',
-    'providerIsNotActive' => 'خدمت دهنده فعال نمی باشد.',
+    'providerIsNotActive' => 'خدمت‌دهنده فعال نمی‌باشد.',
     'noInfoForThisUniqueId' => 'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد.',
     'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
     'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
@@ -132,7 +132,8 @@ return [
     'fieldValueMustNumericArray' => 'مقادیر فیلد :title با کد :field باید عددی باشند.',
     'fieldValueMustNumeric' => 'فیلد :title با کد :field باید مقدار عددی  داشته باشد.',
     'validateRelatedContentSchema' => 'پارامتر تغییر نحوه نمایش محتوای مرتبط فقط می‌تواند true یا false وارد شود.',
-    'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
+    'relatedHasQuery' => 'نوع محتوای :uniqueId دارای query است ',
     'filedWithCodeCantArray' => 'مقدار فیلد با کد :fieldCode نمی‌تواند از نوع آرایه باشد',
     'fieldMustBetweenZeroToOne' => 'مقدار فیلد با کد :fieldCode باید بین ۰ تا ۱ وارد شود',
+    'providerNotFound' => 'خدمت‌دهنده یافت نشد',
 ];
