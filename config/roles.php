@@ -2100,6 +2100,7 @@ return [
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
                 'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
+                'businesses_agents_edit' => 'دریافت کسب‌وکاری که نماینده آن هستیم',
             ]
         ]
     ]
