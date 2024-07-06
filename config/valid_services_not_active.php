@@ -660,4 +660,5 @@ return [
     "Core\Packages\\tms\src\controllers\TmsPackageController@delete",
     'Core\Packages\financial\src\controllers\FinancialPackageController@businessCreditLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
+    'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
 ];
