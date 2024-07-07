@@ -44,6 +44,7 @@ return [
     'Core\Packages\businesses\src\controllers\BusinessPackageController@userAndBusinessStore',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@userAndBusinessEdit',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForOwnerEdit',
+    'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForOwnerLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@userLists',
