@@ -923,5 +923,6 @@ return [
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
         'userInfo' => 'نام کاربر',
+        'banner' => 'بنر',
     ]
 ];
