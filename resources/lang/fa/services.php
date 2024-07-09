@@ -126,5 +126,6 @@ return [
     'sumPriceIsWrong-1' => 'قیمت :price باید بیشتر از مجموع مبلغ تسهیم ثابت (:sumPrice ریال) باشد.',
     'sellerIsNOtActive' => ' فروشنده فعال نیست ',
     'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
+    'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
 
 ];
