@@ -933,6 +933,8 @@ return [
         'fromDealerPrice' => 'از قیمت محصول برای کسب و کار واسط',
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
         'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
+        'otpType' => 'نوع OTP',
+        'webOtpDomain' => 'آدرس دامین OTP',
         'userInfo' => 'نام کاربر',
         'banner' => 'بنر',
     ]
