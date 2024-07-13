@@ -16,8 +16,10 @@ $productsParams = [
 $multiInvoiceParams = [
     // pod key => local config key
     'mainInvoiceId.invoiceId' => 'invoiceId',
+    'mainInvoiceId.status' => 'mainInvoiceIdStatus',
     'billNumber' => 'billNumber',
     'customerInvoiceId.invoiceId' => 'customerInvoiceId',
+    'customerInvoiceId.status' => 'customerInvoiceIdStatus',
     'invoiceTypeUniqueId' => 'invoiceTypeUniqueId',
     'metadata.totalAmountWithoutDiscount' => 'totalAmountWithoutDiscount'
 ];
@@ -290,9 +292,9 @@ return [
             'uniqueId' => $invoiceTypeUniqueId
         ],
         [
-            "title" => "تایید فاکتور V2",
-            "url" => "Core\Packages\invoice\src\controllers\InvoicePackageController@verifyV2",
-            "name" => "invoices_verify_v2",
+            "title" => "ویرایش وضعیت فاکتور",
+            "url" => "Core\Packages\invoice\src\controllers\InvoicePackageController@status_update",
+            "name" => "invoices_status_update",
             "category" => $multiInvoiceCategory,
             'params' => $multiInvoiceParams,
             'uniqueId' => $invoiceTypeUniqueId

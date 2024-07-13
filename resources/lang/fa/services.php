@@ -117,11 +117,15 @@ return [
     'multiInvoicePercentNotFound' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده یافت نشد',
     'businessLevelIsDuplicate' => ' فیلد طبقه‌بندی فروشنده نمیتواند تکراری باشد ',
     'accessTokenRequired' => ' فیلد توکن الزامی است ',
+    'productsRequired' => ' فیلد شناسه محصول الزامی است ',
+    'productNotValid' => ' شناسه محصول :productId با شناسه سرویس ارسالی مطابقت ندارد ',
+    'dateProductNotValid' => ' تاریخ شناسه محصول :productId با تاریخ ارسالی مطابقت ندارد ',
     'userNotGranted' => ' کاربر از طرف فروشنده (granted) وارد نشده است. ',
     'sellerIsNOtValid' => ' فروشنده معتبر نمیباشد. ',
     'sumPriceIsWrong' => 'مجموع مبلغ تسهیم خدمت، نباید از کمترین قیمت با نام :name با مبلغ :price ریال بیشتر باشد',
     'sumPriceIsWrong-1' => 'قیمت :price باید بیشتر از مجموع مبلغ تسهیم ثابت (:sumPrice ریال) باشد.',
     'sellerIsNOtActive' => ' فروشنده فعال نیست ',
     'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
+    'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
 
 ];

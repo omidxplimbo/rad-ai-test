@@ -662,4 +662,6 @@ return [
     'Core\Packages\financial\src\controllers\FinancialPackageController@businessCreditLists',
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@enableStatus",
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@disableStatus",
+    'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
+    'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
 ];

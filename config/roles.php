@@ -93,6 +93,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'tms_services_pos_sync_list',
             'add_comment_post',
             'comment_comment_enable',
             'social_like_post',
@@ -1336,6 +1337,7 @@ return [
                 'configuration_create_multiInvoice' => 'ایجاد تنظیمات فاکتور',
                 'configuration_get_multiInvoice' => 'دریافت تنظیمات فاکتور',
                 'configuration_create_initialize' => 'ایجاد تنظیمات گیشه',
+                'configuration_create_initialize_standard' => 'ایجاد تنظیمات گیشه',
                 'configuration_get_initialize' => 'دریافت تنظیمات گیشه',
 
                 'content_enable_list' => 'لیست محتوای انتشار یافته کاربر نهایی',
@@ -1422,7 +1424,6 @@ return [
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
                 'invoices_verify' => 'تایید فاکتور',
-                'invoices_verify_v2' => 'تایید فاکتور V2',
                 'invoices_close' => 'بستن فاکتور',
                 'invoices_reduce' => 'کاهش فاکتور',
                 'invoices_edit' => 'نمایش فاکتور',
@@ -1518,6 +1519,8 @@ return [
                 'service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
                 'service_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش همراه با نمایش سهم فروشنده',
                 'service_limited_seller_share_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش همراه با نمایش سهم فروشنده',
+                'service_seller_lists' => 'لیست سرویس‌های منتشر شده فروشنده',
+                'service_seller_provider_lists' => 'لیست سرویس‌های منتشر شده خدمت‌دهنده با دسترسی فروش',
                 'service_seller_share_sub_product' => 'دریافت زیر محصولات به ازای محصول همراه با نمایش سهم فروشنده',
                 'v2_service_product_list' => 'لیست ساعت سانس‌های قابل فروش',
                 'service_limited_product_lists' => 'لیست ساعت سانس‌های قابل فروش با محدودیت زمان ساعت فروش',
@@ -2100,6 +2103,8 @@ return [
                 'financials' => 'مالی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
+                'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
+                'businesses_agents_edit' => 'دریافت کسب‌وکاری که نماینده آن هستیم',
             ]
         ]
     ]
