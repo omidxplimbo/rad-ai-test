@@ -162,6 +162,7 @@ return [
     'client_mapper_edit',
     'client_mapper_delete',
     'configuration_create_initialize',
+    'configuration_create_initialize_standard',
     'configuration_create_cancel',
     'configuration_get_initialize',
     'configuration_get_cancel',

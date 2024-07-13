@@ -925,7 +925,6 @@ return [
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
         'requested_at_from' => 'زمان درخواست از',
-        'userInfo' => 'اطلاعات کاربر',
         'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessId.*' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
@@ -935,5 +934,9 @@ return [
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
         'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
         'ignoreLimits' => 'عدم بررسی محدودیت ها',
+        'otpType' => 'نوع OTP',
+        'webOtpDomain' => 'آدرس دامین OTP',
+        'userInfo' => 'نام کاربر',
+        'banner' => 'بنر',
     ]
 ];
