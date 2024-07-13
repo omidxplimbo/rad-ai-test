@@ -46,5 +46,6 @@ return [
     'Core\Packages\support\src\controllers\SupportActionPackageController@delete',
     'Core\Packages\webhook\src\controllers\WebhookQueueController@manageListQueues',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@manageSettings',
-    'Core\Packages\tms\src\controllers\PosSyncController@index'
+    'Core\Packages\tms\src\controllers\PosSyncController@index',
+    'Core\Packages\webhook\src\controllers\WebhookConfigController@test',
 ];
