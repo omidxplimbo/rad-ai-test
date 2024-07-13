@@ -188,6 +188,7 @@ return [
         'productTagtrees' => 'شناسه برچسب درختی محصول مرتبط',
         'productTagtrees.*' => 'شناسه برچسب درختی محصول مرتبط',
         'productId' => 'شناسه محصول',
+        'products' => 'شناسه محصول',
         'productId.*' => 'شناسه محصول',
         'entityId' => 'شناسه',
         'year' => 'سال',
@@ -805,6 +806,7 @@ return [
 
         'cancelInvoiceInvalidOrderStatus' => 'وضعیت‌های سفارشی که امکان استرداد فاکتور وجود ندارد',
         'serviceBase' => 'دریافت جزئیات خدمت از سرویس در صدور فاکتور',
+        'serviceBase' => 'دریافت جزئیات خدمت از سرویس ',
         'cancelGapTime' => 'زمان مجاز استرداد فاکتورهای دارای خدمت',
         'cancelGapType' => 'نوع محاسبه زمان مجاز استرداد فاکتورهای دارای خدمت',
         'cancelGapState' => 'نحوه محاسبه زمان مجاز استرداد فاکتورهای دارای خدمت',
@@ -923,7 +925,6 @@ return [
         'refundPenaltyType' => 'تنظیم برای شروع سانس یا پایان سانس جریمه استرداد',
         'cellPhoneNumber' => 'شماره همراه',
         'requested_at_from' => 'زمان درخواست از',
-        'userInfo' => 'اطلاعات کاربر',
         'dealerBusinessId' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessId.*' => 'شناسه کسب و کار های فروشنده',
         'dealerBusinessPercent' => 'درصد سهم کسب و کار های فروشنده',
@@ -933,5 +934,10 @@ return [
         'toDealerPrice' => 'تا قیمت محصول برای کسب و کار واسط',
         'saleDeactiveMessage' => 'پیامِ غیر فعال بودن گیشه',
         'providerInvoiceType' => 'نوع فاکتور گیشه خدمت‌دهنده'
+        'ignoreLimits' => 'عدم بررسی محدودیت ها',
+        'otpType' => 'نوع OTP',
+        'webOtpDomain' => 'آدرس دامین OTP',
+        'userInfo' => 'نام کاربر',
+        'banner' => 'بنر',
     ]
 ];
