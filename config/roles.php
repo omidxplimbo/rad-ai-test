@@ -1233,6 +1233,8 @@ return [
                 'v2_service_update' => 'ویرایش سرویس',
                 'service_update_manage' => 'ویرایش مدیریتی سرویس',
                 'service_enable' => 'فعال کردن سرویس',
+                'service_manage_enable' => 'فعال کردن دسته ای سرویس',
+                'service_manage_disable' => 'غیرفعال کردن دسته ای سرویس',
                 'v2_service_enable' => 'فعال کردن سرویس',
                 'service_disable' => 'غیرفعال کردن سرویس',
                 'v2_service_disable' => 'غیرفعال کردن سرویس',
