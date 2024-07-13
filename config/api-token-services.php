@@ -414,6 +414,7 @@ return [
     'webhook_config_update',
     'financial_credit_lists',
     'invoices_manage_close',
+    'invoices_manage_cancel',
     'user_exist',
     'universal_content_type_actions_lists',
     'loan_contract_agreements',
