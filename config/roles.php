@@ -802,8 +802,6 @@ return [
             'service_edit_enable',
             'v2_service_edit_enable',
             'v2_service_enable_lists',
-            'service_seller_lists',
-            'service_seller_provider_lists',
             'service_edit_enable_uniqueId',
             'agent_lists_enable',
             'Core\Packages\agents\src\controllers\AgentPackageController@lists_enable',
