@@ -794,8 +794,6 @@ return [
             'service_enable_lists',
             'Core\Packages\service\src\controllers\ServicePackageController@enable_lists',
             'Core\Packages\services\src\controllers\ServicePackageController@enable_lists',
-            'Core\Packages\services\src\controllers\ServicePackageController@seller_lists',
-            'Core\Packages\services\src\controllers\ServicePackageController@seller_provider_lists',
             'Core\Packages\service\src\controllers\ServicePackageController@edit_enable',
             'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
             'service_edit_enable',
