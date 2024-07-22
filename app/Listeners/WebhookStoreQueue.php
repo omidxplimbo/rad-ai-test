@@ -55,6 +55,7 @@ class WebhookStoreQueue
                     'business_id' => $businessId,
                     'client_id' => request()->header('client-id'),
                     'queue_status' => WebhookQueueStatusEnum::PENDING,
+                    'retry_count' => 0,
                     'tracker_id' => abs(crc32(uniqid())),
                     'subject_type_unique_id' => $subjectTypeUniqueId,
                     'service' => $event->service,
