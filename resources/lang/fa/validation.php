@@ -582,7 +582,7 @@ return [
         'isSearchable' => 'قابلیت سرچ',
         'permissionType' => 'نوع دسترسی',
         'route' => 'آدرس صفحه',
-        'parentBusinessPercent' => 'درصد والد',
+        'parentBusinessPercent' => 'درصد سهم کسب‌وکار والد',
         'prepaid' => 'علی‌الحساب',
         'fromDate' => 'از تاریخ',
         'fromDate.*' => 'از تاریخ',
@@ -947,5 +947,7 @@ return [
         'dealerBusinessShareType.*' => 'نوع سهم کارگذار',
         'clientMetadata' => 'متادیتای کاربر',
         'categoryType' => 'دسته‌بندی نوع فاکتور',
+        'parentSharePercent' => 'درصد سهم کسب‌وکار والد',
+        'parentSharePrice' => 'مبلغ سهم کسب‌وکار والد',
     ]
 ];
