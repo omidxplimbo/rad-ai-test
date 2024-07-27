@@ -39,15 +39,17 @@ class PodImportContents extends Command
 
     public function errorPodRequestLog($response, $row, $data)
     {
+        $nowTime= Carbon::now();
         $descriptionLog = $this->descriptionLog($response, $row, $data);
         $lastCount = $row->try_count + 1;
         DB::connection('content')->table('dump_file_items')
             ->whereId($row->id)
             ->update([
-                'response_error' => $descriptionLog,
+                'response_date' => $nowTime,
+                'response_error' => json_encode($descriptionLog,JSON_UNESCAPED_UNICODE),
                 'try_count' => $lastCount,
                 'status' => $lastCount == 3 ? 'failed' : 'waiting',
-                'updated_at' => Carbon::now()
+                'updated_at' => $nowTime
             ]);
     }
 
@@ -174,6 +176,7 @@ class PodImportContents extends Command
                     'Accept' => 'application/json',
                 ])->post(env("LUMEN_API_URL") . ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
                 $rowUniqueIds = (object)$response->json();
+
                 if ($rowUniqueIds->hasError) {
                     return $rowUniqueIds;
                 }
