@@ -324,6 +324,7 @@ return [
         'notPostIds.*' => 'شناسه پست حذفی',
         'entity_ids' => 'شناسه موجودیت',
         'entityIds' => 'شناسه موجودیت',
+        'entityIds.*' => 'شناسه موجودیت',
         'parentHash' => 'کد والد',
         'enable' => 'وضعیت انتشار',
         'enable.*' => 'وضعیت انتشار',
