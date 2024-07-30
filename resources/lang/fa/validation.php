@@ -942,7 +942,7 @@ return [
         'dealerBusinessShare.*' => 'سهم کارگذار',
         'mainBusinessShareType' => 'نوع سهم سازمان',
         'providerBusinessShareType' => ' نوع سهم خدمت دهنده',
-        'sellerBusinessShareType' => 'نوع سهم کارگذار',
+        'sellerBusinessShareType' => 'نوع سهم فروشنده',
         'dealerBusinessShareType' => 'نوع سهم کارگذار',
         'dealerBusinessShareType.*' => 'نوع سهم کارگذار',
         'clientMetadata' => 'متادیتای کاربر',
