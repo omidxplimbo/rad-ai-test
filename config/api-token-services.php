@@ -438,4 +438,5 @@ return [
     'order_status_disable',
     'invoices_manage_lists',
     'invoices_parent_lists',
+    'businesses_sale_rule_manage_report',
 ];
