@@ -431,4 +431,5 @@ return [
     'dealer_verify_product_permission',
     'invoices_manage_lists',
     'invoices_parent_lists',
+    'businesses_sale_rule_manage_report',
 ];
