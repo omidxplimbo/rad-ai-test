@@ -43,8 +43,8 @@ class PodAuthProvider
 
         if (isset($clientId)) {
 
-            if (!empty($this->getCache($this->oauthIndex))) {
-                $config = unserialize($this->getCache($this->oauthIndex));
+            if (!empty($this->getCacheWithoutOauth($this->oauthIndex))) {
+                $config = unserialize($this->getCacheWithoutOauth($this->oauthIndex));
             }
 
 
@@ -76,6 +76,11 @@ class PodAuthProvider
 
                     if (!in_array($clientId, $defaultClient)) {
                         $this->setCache($this->oauthIndex, serialize($finalResult), 300);
+                    }
+                } else {
+                    if (file_exists(config_path('templates/default.php'))) {
+                        include config_path('templates/default.php');
+                        config(['oauth' => $config]);
                     }
                 }
             }
