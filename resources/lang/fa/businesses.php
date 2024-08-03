@@ -30,6 +30,7 @@ return [
     'ruleUniqueIdsNotFound' => 'محدودیت فروش با شناسه یکتای :ruleUniqueId یافت نشد ',
     'ssoIdNotFound' => 'کاربر با شناسه sso کاربری :ssoId به عنوان نماینده فروش تنظیم نشده است. ',
     'ssoIdNotActive' => 'نماینده فروش فعال نیست. ',
+    'saleRulesNotFound' => 'محدودیت فروش تنظیم نشده است. ',
     'periodTimesOverlap' => ' محدودیت بازه زمانی با نام  :paramName با محدودیت بازه زمانی با نام :param1Name همپوشانی دارند.',
 
 ];

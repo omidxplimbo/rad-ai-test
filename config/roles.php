@@ -1953,6 +1953,8 @@ return [
                 'businesses_sale_rule_edit' => 'دریافت محدودیت فروش برای فروشنده',
                 'businesses_sale_rule_delete' => 'حذف محدودیت فروش برای فروشنده',
                 'businesses_sale_rule_update' => 'ویرایش محدودیت فروش برای فروشنده',
+                'businesses_sale_rule_manage_report' => 'گزارش مدیریتی میزان باقی‌مانده از محدودیت فروش برای فروشنده',
+                'businesses_sale_rule_report' => 'گزارش میزان باقی‌مانده از محدودیت فروش برای فروشنده',
                 'businesses_agent_store' => 'ایجاد نماینده فروشنده',
                 'businesses_agent_edit' => 'دریافت نماینده فروشنده',
                 'businesses_agent_delete' => 'حذف نماینده فروشنده',
