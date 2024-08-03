@@ -924,5 +924,6 @@ return [
         'cellPhoneNumber' => 'شماره همراه',
         'userInfo' => 'نام کاربر',
         'banner' => 'بنر',
+        'saleDeactiveMessage' => 'پیام غیر فعال بودن وضعیت فروش'
     ]
 ];
