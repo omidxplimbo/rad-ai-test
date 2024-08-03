@@ -113,7 +113,7 @@ return [
     'unique' => ':attribute قبلا انتخاب شده است.',
     'uploaded' => 'بارگذاری فایل :attribute موفقیت آمیز نبود.',
     'url' => ' :attribute معتبر نمی‌باشد.',
-
+    'prohibits' => 'وارد کردن همزمان فیلدهای :attribute و :other مجاز نیست',
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines
@@ -937,11 +937,11 @@ return [
         'banner' => 'بنر',
         'mainBusinessShare' => 'سهم سازمان',
         'providerBusinessShare' => 'سهم خدمت دهنده',
-        'sellerBusinessShare' => ' سهم فروشنده',
+        'sellerBusinessShare' => 'سهم فروشنده',
         'dealerBusinessShare' => 'سهم کارگذار',
         'dealerBusinessShare.*' => 'سهم کارگذار',
         'mainBusinessShareType' => 'نوع سهم سازمان',
-        'providerBusinessShareType' => ' نوع سهم خدمت دهنده',
+        'providerBusinessShareType' => 'نوع سهم خدمت دهنده',
         'sellerBusinessShareType' => 'نوع سهم فروشنده',
         'dealerBusinessShareType' => 'نوع سهم کارگذار',
         'dealerBusinessShareType.*' => 'نوع سهم کارگذار',
