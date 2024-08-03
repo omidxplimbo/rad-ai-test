@@ -113,7 +113,7 @@ return [
     'unique' => ':attribute قبلا انتخاب شده است.',
     'uploaded' => 'بارگذاری فایل :attribute موفقیت آمیز نبود.',
     'url' => ' :attribute معتبر نمی‌باشد.',
-
+    'prohibits' => 'وارد کردن همزمان فیلدهای :attribute و :other مجاز نیست',
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines
