@@ -39,15 +39,17 @@ class PodImportContents extends Command
 
     public function errorPodRequestLog($response, $row, $data)
     {
+        $nowTime= Carbon::now();
         $descriptionLog = $this->descriptionLog($response, $row, $data);
         $lastCount = $row->try_count + 1;
         DB::connection('content')->table('dump_file_items')
             ->whereId($row->id)
             ->update([
-                'response_error' => $descriptionLog,
+                'response_date' => $nowTime,
+                'response_error' => json_encode($descriptionLog,JSON_UNESCAPED_UNICODE),
                 'try_count' => $lastCount,
                 'status' => $lastCount == 3 ? 'failed' : 'waiting',
-                'updated_at' => Carbon::now()
+                'updated_at' => $nowTime
             ]);
     }
 
@@ -153,7 +155,7 @@ class PodImportContents extends Command
         foreach ($rows as $row) {
             $clientIds[] = $row->client_id;
             $inputs = json_decode($row->inputs);
-            $contentTypeUniqueIds[$row->client_id] = $inputs->pathParams->contentTypeUniqueId;
+            $contentTypeUniqueIds[$row->client_id][] = $inputs->pathParams->contentTypeUniqueId;
         }
         $pivotBusinesses = DB::table('pivot_businesses')
             ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
@@ -172,7 +174,7 @@ class PodImportContents extends Command
                     'Access-Token' => $apiTokens[$clientId],
                     'Client-Id' => $clientId,
                     'Accept' => 'application/json',
-                ])->post(env("LUMEN_API_URL") . ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds)]);
+                ])->post(env("LUMEN_API_URL") . ApiRepository::_()->_postsApi . '/' . 'by-uniqueId', ['uniqueIds' => array_unique($contentTypeUniqueIds[$clientId])]);
                 $rowUniqueIds = (object)$response->json();
                 if ($rowUniqueIds->hasError) {
                     return $rowUniqueIds;
@@ -226,7 +228,7 @@ class PodImportContents extends Command
                 $data['metaDescription'] = $inputs->metaDescription;
                 $data['tags'] = !empty($inputs->tags) ? explode(',', $inputs->tags) : [];
                 $data['tagTrees'] = !empty($inputs->tagTrees) ? explode(',', $inputs->tagTrees) : [];
-                $data['tagTreeCategoryName'] = $inputs->tagTreeCategoryName;
+//                $data['tagTreeCategoryName'] = $inputs->tagTreeCategoryName;
                 $data['isSearchable'] = $inputs->isSearchable == "true" ? true : false;
             }
 
