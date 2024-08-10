@@ -2035,6 +2035,33 @@ return [
                 'vouchers_sub_disable' => 'غیرفعال کردن کد تخفیف سازمان',
                 //                'batch_unpublish' => 'عدم انتشار دسته ای',
                 //                'batch_unpublish' => 'عدم انتشار دسته ای',
+
+
+                'vouchers_parents_store' => 'ذخیره کد تخفیف والد',
+                'vouchers_main_store' => ' ذخیره کد تخفیف سازمان',
+                'vouchers_providers_store' => 'ذخیره کد تخفیف خدمت‌دهنده',
+                'vouchers_sellers_store' => ' ذخیره کد تخفیف فروشنده',
+
+
+                'vouchers_parents_lists' => 'لیست کدهای تخفیف والد',
+                'vouchers_main_lists' => 'لیست کدهای تخفیف سازمان',
+                'vouchers_providers_lists' => 'لیست کدهای تخفیف خدمت‌دهنده',
+                'vouchers_sellers_lists' => 'لیست کدهای تخفیف فروشنده',
+
+
+                'vouchers_parents_active' => 'فعال کردن کد تخفیف والد',
+                'vouchers_main_active' => 'فعال کردن کد تخفیف سازمان',
+                'vouchers_providers_active' => 'فعال کردن کد تخفیف خدمت‌دهنده',
+                'vouchers_sellers_active' => 'فعال کردن کد تخفیف فروشنده',
+
+
+                'vouchers_parents_deactive' => 'غیرفعال کردن کد تخفیف والد',
+                'vouchers_main_deactive' => 'غیرفعال کردن کد تخفیف سازمان',
+                'vouchers_providers_deactive' => 'غیرفعال کردن کد تخفیف خدمت‌دهنده',
+                'vouchers_sellers_deactive' => 'غیرفعال کردن کد تخفیف فروشنده',
+
+
+
                 'drives_public' => 'اشتراک گذاری عمومی فایل',
                 'drives_remove_share_user' => 'حذف اشتراک گذاری فایل با کاربر',
                 'drives_share_user' => 'اشتراک گذاری فایل با کاربر',
