@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("tempBusinesses:updateName")->cron('0 4 * * *');
         $schedule->command("sub:name")->cron('0 4 * * *');
         $schedule->command("PosSyncRetry:start")->everyMinute();
-        $schedule->command("sendWebhook:start")->everyMinute()->withoutOverlapping();
+        $schedule->command("sendWebhook:start")->everyMinute();
         $schedule->command("checkWithdraw:start")->everySixHours();
     }
 
