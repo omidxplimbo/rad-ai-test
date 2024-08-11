@@ -1722,6 +1722,7 @@ return [
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیت',
+                'tickets_reissue' => 'صادر کردن مجدد بلیت',
                 'ticket_increase_credit' => 'افزایش موجودی',
                 'ticket_secure_factor' => 'صادر کردن فاکتور امن',
                 'provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
