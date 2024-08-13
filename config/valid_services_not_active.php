@@ -664,4 +664,5 @@ return [
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@disableStatus",
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
+    'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
 ];
