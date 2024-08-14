@@ -925,6 +925,9 @@ return [
         'cellPhoneNumber' => 'شماره همراه',
         'userInfo' => 'نام کاربر',
         'banner' => 'بنر',
-        'saleDeactiveMessage' => 'پیام غیر فعال بودن وضعیت فروش'
+        'saleDeactiveMessage' => 'پیام غیر فعال بودن وضعیت فروش',
+        'providerInvoicePrintType' => 'نحوه چاپ فاکتور',
+        'providerQrPrintType' => 'نوع تنظیمات چاپ qr',
+        'providerQrPrintType.*' => 'نوع تنظیمات چاپ qr',
     ]
 ];
