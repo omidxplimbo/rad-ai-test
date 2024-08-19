@@ -931,10 +931,11 @@ return [
         'providerQrPrintType.*' => 'نوع تنظیمات چاپ qr',
         'businessCustomName' => 'نام سفارشی کسب وکار',
         'invoiceListInterval' => 'بازه زمانی دریافت لیست فاکتورها',
-        'ticketListInterval' => 'بازه زمانی دریافت لیست بلیت ها',
+        'ticketListInterval' => 'بازه زمانی دریافت لیست بلیت‌ها',
         'invoicePayStatus' => 'وضعیت پرداخت فاکتور',
         'invoiceCancelStatus' => 'وضعیت استرداد فاکتور',
         'invoiceCloseStatus' => 'وضعیت بستن فاکتور',
-        'ticketStatus' => 'وضعیت بلیت ها'
+        'ticketStatus' => 'وضعیت بلیت‌ها',
+        'showBusinessNameBasedOn' => 'نمایش نام کسب‌وکار براساس',
     ]
 ];
