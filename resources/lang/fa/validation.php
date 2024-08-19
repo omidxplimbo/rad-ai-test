@@ -953,5 +953,13 @@ return [
         'categoryType' => 'دسته‌بندی نوع فاکتور',
         'parentSharePercent' => 'درصد سهم کسب‌وکار والد',
         'parentSharePrice' => 'مبلغ سهم کسب‌وکار والد',
+        'businessCustomName' => 'نام سفارشی کسب وکار',
+        'invoiceListInterval' => 'بازه زمانی دریافت لیست فاکتورها',
+        'ticketListInterval' => 'بازه زمانی دریافت لیست بلیت‌ها',
+        'invoicePayStatus' => 'وضعیت پرداخت فاکتور',
+        'invoiceCancelStatus' => 'وضعیت استرداد فاکتور',
+        'invoiceCloseStatus' => 'وضعیت بستن فاکتور',
+        'ticketStatus' => 'وضعیت بلیت‌ها',
+        'showBusinessNameBasedOn' => 'نمایش نام کسب‌وکار براساس',
     ]
 ];
