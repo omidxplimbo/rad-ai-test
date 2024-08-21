@@ -943,5 +943,6 @@ return [
         'dealerBusinessShare.*' => 'سهم کارگزار',
         'dealerBusinessShareType' => 'نوع سهم کارگزار',
         'dealerBusinessShareType.*' => 'نوع سهم کارگزار',
+        'mainShareType' => 'نوع سهم سازمان',
     ]
 ];
