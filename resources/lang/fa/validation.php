@@ -929,5 +929,11 @@ return [
         'providerInvoicePrintType' => 'نحوه چاپ فاکتور',
         'providerQrPrintType' => 'نوع تنظیمات چاپ qr',
         'providerQrPrintType.*' => 'نوع تنظیمات چاپ qr',
+        'dealerBusinessId' => 'شناسه کسب‌وکار کارگزار',
+        'dealerBusinessId.*' => 'شناسه کسب‌و‌کار کارگزار',
+        'dealerBusinessShare' => 'سهم کارگزار',
+        'dealerBusinessShare.*' => 'سهم کارگزار',
+        'dealerBusinessShareType' => 'نوع سهم کارگزار',
+        'dealerBusinessShareType.*' => 'نوع سهم کارگزار',
     ]
 ];
