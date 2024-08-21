@@ -937,5 +937,11 @@ return [
         'invoiceCloseStatus' => 'وضعیت بستن فاکتور',
         'ticketStatus' => 'وضعیت بلیت‌ها',
         'showBusinessNameBasedOn' => 'نمایش نام کسب‌وکار براساس',
+        'dealerBusinessId' => 'شناسه کسب‌وکار کارگزار',
+        'dealerBusinessId.*' => 'شناسه کسب‌و‌کار کارگزار',
+        'dealerBusinessShare' => 'سهم کارگزار',
+        'dealerBusinessShare.*' => 'سهم کارگزار',
+        'dealerBusinessShareType' => 'نوع سهم کارگزار',
+        'dealerBusinessShareType.*' => 'نوع سهم کارگزار',
     ]
 ];
