@@ -129,5 +129,6 @@ return [
     'sellerIsNOtActive' => ' فروشنده فعال نیست ',
     'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
     'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
+    'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
 
 ];
