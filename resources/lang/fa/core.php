@@ -769,6 +769,6 @@ return [
     'productTypeUniqueIdOrProductTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های productTypeUniqueId و productTypeUniqueIds  استفاده کنید',
     'contentTypeUniqueIdsMustArray'=>'فیلتر contentTypeUniqueIds باید آرایه باشد',
     'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد',
-    'distanceInvalid' => 'فیلتر فاصله باید عددی بالاتر از صفر باشد',
-    'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و فاصله باقی پارامتر ها نیز اجباری می باشند ',
+    'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
+    'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
 ];
