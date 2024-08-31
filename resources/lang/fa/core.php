@@ -11,8 +11,8 @@ return [
     'tagsArray' => ' تگ می بایست به صورت آرایه باشد',
     'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
 
-    'tagTreeArray' => ' تگ درختی می بایست به صورت آرایه باشد',
-    'tagTreeNameArray' => ' نام تگ درختی می بایست به صورت آرایه باشد',
+    'tagTreeArray' => ' برچسب درختی می بایست به صورت آرایه باشد',
+    'tagTreeNameArray' => ' نام برچسب درختی می بایست به صورت آرایه باشد',
     'tagTreeNotFound' => 'تگ تری یافت نشد',
     'tagTreeHasChild' => ' دسته بندی ارسال شده با نام :tagTreeName  دارای فرزند می باشد ',
     'tagTreeInvalid' => 'شناسه دسته بندی معتبر نمی باشد',
@@ -93,6 +93,7 @@ return [
 
     'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
     'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
+    'notPostIdArray' => ' فیلتر عدم نمایش پست باید به صورت آرایه باشد',
     'postIdNotContent' => 'پست :postId مربوط به محتوا نمی باشد',
     'postIdNotMatchUniqueId' => 'شناسه پست  :postId با نوع محتوای :uniqueId مطابقت ندارد ',
     'postIdInvalid' => 'شناسه پست :postIdمعتبر نمی باشد',
@@ -199,7 +200,7 @@ return [
 
     'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
 
-    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+    'excludeItemsInvalid' => ' مقدار :item برای فیلتر امکان عدم نمایش (excludeItems) معتبر نمی باشد.',
 
     /*
        * ---------------------------------------------CONTENT---------------------------------------------
@@ -758,7 +759,7 @@ return [
     /** ---------------------------------------------BUNDLE---------------------------------------------*/
     'notEnableEntityId' => 'شناسه موجودیت  :entityId فعال نمی باشد ',
     'expireDate' => ' شناسه موجودیت  :entityId در بازه زمانی مجاز نمیباشد',
-    'tagTreesCategory' => 'دسته‌بندی تگ درختی باید آرایه باشد',
+    'tagTreesCategory' => 'دسته‌بندی برچسب درختی باید آرایه باشد',
 
     'oneOfPostIdOrEntityId' => "ارسال یکی از پارامتر های شناسه پست یا شناسه موجودیت مجاز است.",
     'postNotFound' => "پست مورد نظر یافت نشد.",
@@ -769,6 +770,7 @@ return [
     'productTypeUniqueIdOrProductTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های productTypeUniqueId و productTypeUniqueIds  استفاده کنید',
     'contentTypeUniqueIdsMustArray'=>'فیلتر contentTypeUniqueIds باید آرایه باشد',
     'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد',
+    'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
 ];

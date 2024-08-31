@@ -15,8 +15,6 @@ return [
     'contentTypeHaveArchive' => 'برای نوع محتوای :uniqueId چندین :typeName آرشیو شده وجود دارد',
     'contentTypeHaveDraft' => 'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
     'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
-    'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
-    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
     'excludeFieldNotMandatory' => 'فیلدکد code: جزء فیلدهای اجباری پیش‌فرض است. امکان جلوگیری از اضافه شدن فیلد اجباری پیش‌فرض وجود ندارد.',
     'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
     'permissionTypeNotValid' => 'فیلد مجوز دسترسی معتبر نمی باشد(member,guest,private)',

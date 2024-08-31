@@ -136,4 +136,5 @@ return [
     'filedWithCodeCantArray' => 'مقدار فیلد با کد :fieldCode نمی‌تواند از نوع آرایه باشد',
     'fieldMustBetweenZeroToOne' => 'مقدار فیلد با کد :fieldCode باید بین ۰ تا ۱ وارد شود',
     'providerNotFound' => 'خدمت‌دهنده یافت نشد',
+    'productTypeUniqueIdsMustArray' =>  ' فیلد نوع محصول باید به صورت آرایه باشد',
 ];
