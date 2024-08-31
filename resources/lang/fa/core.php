@@ -771,4 +771,6 @@ return [
     'contentTypeUniqueIdsMustArray'=>'فیلتر contentTypeUniqueIds باید آرایه باشد',
     'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد',
     'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
+    'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
+    'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
 ];
