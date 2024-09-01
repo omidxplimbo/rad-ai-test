@@ -970,5 +970,6 @@ return [
         'dealerBusinessShareType.*' => 'نوع سهم کارگزار',
         'mainShareType' => 'نوع سهم سازمان',
         'clientMetadata' => 'متادیتای کاربر',
+        'getProvider' => 'دریافت خدمت دهنده',
     ]
 ];
