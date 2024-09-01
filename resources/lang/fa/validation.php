@@ -699,6 +699,7 @@ return [
         'collection_id' => 'دسته‌بندی',
         'permit' => 'پروانه',
         'startActivityDate' => 'زمان شروع فعالیت',
+        'customName' => 'نام سفارشی',
         'endActivityDate' => 'زمان اتمام فعالیت',
         'location' => 'محل ارائه خدمت',
         'video' => 'ویدئو',
