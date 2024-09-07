@@ -455,4 +455,5 @@ return [
     'vouchers_main_deactive',
     'vouchers_providers_deactive',
     'vouchers_sellers_deactive',
+    'ticket_manage_update',
 ];
