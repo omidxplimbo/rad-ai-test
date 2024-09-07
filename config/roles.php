@@ -808,7 +808,6 @@ return [
             'sub_business_client_lists',
             'sub_business_client_store',
             'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@client',
-            'ticket_manage_update',
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageClose',
             'Core\Packages\invoice\src\controllers\InvoicePackageController@manageCancel',
             'invoices_manage_close',
