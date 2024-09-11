@@ -350,7 +350,6 @@ return [
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
     'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
-    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
@@ -773,4 +772,16 @@ return [
     'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
+
+    'multiInvoicePercentAdded' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentAddedWithThisLevel' => ' درصد تسهیم با این طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentAddedWithThisLevelAndPriceUniqueId' => ' درصد تسهیم با این طبقه‌بندی فروشنده و شناسه یکتا قیمت از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'uniqueIdIsDuplicate' => ' فیلد شناسه یکتا :uniqueId نمیتواند تکراری باشد ',
+    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
+    'priceUniqueIdRequired' => ' فیلد شناسه یکتاقیمت الزامی است ',
+    'businessLevelRequired' => ' فیلد طبقه‌بندی فروشنده الزامی است ',
+    'notFoundConfigMultiInvoice' => 'تنظیمات تسهیم یافت نشد',
+    'notFoundUniqueIdMultiInvoiceForDelete' => 'تنظیمات تسهیم با شناسه :uniqueId یافت نشد',
+    'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
+
 ];
