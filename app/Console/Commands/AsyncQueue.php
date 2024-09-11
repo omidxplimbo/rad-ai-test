@@ -2,9 +2,12 @@
 
 namespace App\Console\Commands;
 
+use Carbon\Carbon;
 use Core\System\Helper\AsyncStompHelper;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Console\Command;
+use Illuminate\Http\Request;
+use ReflectionClass;
 
 class AsyncQueue extends Command
 {
@@ -39,7 +42,11 @@ class AsyncQueue extends Command
         $readConnection = $stomp->readConnection();
         while (true) {
 
-            $body = $stomp->readIn($readConnection);
+            list($body, $fullResponse) = $stomp->readIn($readConnection, true);
+
+            // set read time
+            $readTime = Carbon::now('Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+
 
             if (!empty($body)) {
 
@@ -79,6 +86,9 @@ class AsyncQueue extends Command
                     }
                 }
 
+                // add async headers
+                $this->setHeaders($body,$fullResponse,$request,$readTime);
+
                 $request->server->set('REQUEST_URI', $uri);
 
                 $response = $kernel->handle($request);
@@ -89,9 +99,35 @@ class AsyncQueue extends Command
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
 
-                $stomp->writeOut($result);
+                $stomp->writeOut($result,true);
 
             }
         }
+    }
+
+    private function setHeaders(mixed $body, mixed $response,Request $request,$readTime)
+    {
+
+        $headers = $this->getFrameHeaders($response);
+
+        $timeBody = Carbon::createFromTimestamp($body->time / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+        $timeJmx = Carbon::createFromTimestamp($headers['timestamp'] / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+
+        // set async headers
+        $request->headers->set('asyncJmxTime', $timeJmx);
+        $request->headers->set('asyncProductTime', $timeBody);
+        $request->headers->set('asyncTrackerId', $body->trackerId);
+        $request->headers->set('asyncReadTime', $readTime);
+
+    }
+
+    private function getFrameHeaders($response)
+    {
+        // Use reflection to access private/protected properties
+        $reflectionClass = new ReflectionClass($response);
+
+        // Access the 'headers' property
+        $headersProperty = $reflectionClass->getProperty('headers');
+        return $headersProperty->getValue($response);
     }
 }
