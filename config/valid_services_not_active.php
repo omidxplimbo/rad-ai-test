@@ -145,6 +145,8 @@ return [
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@installation',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@installationTagTree',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@create_initialize',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@createInitProvider',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@createInitSeller',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@create_cancel',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@get_initialize',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@get_cancel',
