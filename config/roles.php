@@ -1443,6 +1443,13 @@ return [
                 'inquiry_type_edit' => 'دریافت نوع استعلام',
                 'inquiry_type_lists' => 'لیست نوع استعلام',
 
+                'vip-users' => 'کاربران VIP',
+                'vip_user_store' => 'ذخیره کاربران VIP',
+                'vip_user_update' => 'ویرایش کاربران VIP',
+                'vip_user_edit' => 'دریافت کاربران VIP',
+                'vip_user_delete' => 'حذف کاربران VIP',
+                'vip_user_lists' => 'لیست کاربران VIP',
+
                 'inquiry' => 'استعلام',
                 'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
                 'inquiry_cheque' => 'استعلام چک برگشتی - صیاد',
