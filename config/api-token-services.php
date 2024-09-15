@@ -164,6 +164,8 @@ return [
     'configuration_create_initialize',
     'configuration_create_initialize_provider',
     'configuration_create_initialize_seller',
+    'configuration_get_initialize_seller',
+    'configuration_get_initialize_provider',
     'configuration_create_cancel',
     'configuration_get_initialize',
     'configuration_get_cancel',
