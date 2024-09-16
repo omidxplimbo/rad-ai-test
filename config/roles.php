@@ -1332,7 +1332,11 @@ return [
                 'configuration_create_multiInvoice' => 'ایجاد تنظیمات فاکتور',
                 'configuration_get_multiInvoice' => 'دریافت تنظیمات فاکتور',
                 'configuration_create_initialize' => 'ایجاد تنظیمات گیشه',
+                'configuration_create_initialize_provider' => 'ایجاد تنظیمات گیشه خدمت دهنده',
+                'configuration_create_initialize_seller' => 'ایجاد تنظیمات گیشه فروشنده',
                 'configuration_get_initialize' => 'دریافت تنظیمات گیشه',
+                'configuration_get_initialize_seller' => 'دریافت تنظیمات گیشه فروشنده',
+                'configuration_get_initialize_provider' => 'دریافت تنظیمات گیشه خدمت دهنده',
 
                 'content_enable_list' => 'لیست محتوای انتشار یافته کاربر نهایی',
                 'content_search' => 'جستجوی متنی در محتواهای منتشر شده',
