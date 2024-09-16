@@ -5,5 +5,11 @@ return [
     'itemBiggerThanZero' => ':item باید بیشتر از صفر باشد.',
     'timeNotValid' => 'تاریخ شروع نمی‌تواند بعد از تاریخ اتمام باشد.',
     'timeNotValidDay' => 'تاریخ شروع باید از روز جاری به بعد انتخاب شود.',
-    'orderStatusNotValid' => 'وضعیت سفارش :input معتبر نمی‌باشد.'
+    'orderStatusNotValid' => 'وضعیت سفارش :input معتبر نمی‌باشد.',
+    'dealerAndBusinessPercentLimit' => 'امکان تنظیم همزمان کارگزار و تسهیم سازمان با استفاده از فیلد businessPercent وجود ندارد.',
+    'dealerAndMerchantPercentLimit' => 'امکان تنظیم همزمان کارگزار و تسهیم خدمت‌دهنده با استفاده از فیلد merchantPercent وجود ندارد.',
+    'dealerAndBusinessLevelPercent' => 'امکان تنظیم همزمان کارگزار و تسهیم فروشنده با استفاده از فیلد businessLevelPercent وجود ندارد.',
+    'totalPercentLimit' => 'مجموع درصدهای ارسال شده باید برابر 100 باشد',
+    'dealerTypePercentLimit' => 'هیچ کدام از فیلدهای سهم در نوع فاکتور نمی تواند درصدی باشد',
+    'dealerTypeNoPercentLimit' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
 ];

@@ -57,7 +57,7 @@ class ReadWebhookRequest extends Command
     {
         $log = [
             'uniqueId' => uniqid(),
-            'date' => Carbon::now()->format('Y/m/d H:i:s.u'),
+            'date' => Carbon::now()->timezone('Asia/Tehran')->format('Y/m/d H:i:s.u'),
             'message' => $exception->getMessage()
         ];
         $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

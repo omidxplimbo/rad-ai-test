@@ -138,7 +138,8 @@ return [
     'entityIdNotEnable' => 'شناسه موجودیت  :entityId در حالت منتشر شده است',
 
     'codeNotRelated' => 'فیلد :code نمیتواند جز فیلد های مرتبط مربوط به این نوع :type باشد.',
-
+    'contentRelatedNotEnable'=>'امکان انتخاب محتوای مرتبط منتشر نشده برای :entityId وجود ندارد.',
+    'productRelatedNotEnable'=>'امکان انتخاب محصول مرتبط منتشر نشده برای :entityId وجود ندارد.',
     'relatedContentNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
     'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
 

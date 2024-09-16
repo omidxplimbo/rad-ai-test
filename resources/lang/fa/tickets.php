@@ -3,6 +3,7 @@
 return [
     'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.',
     'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.',
+    'barcodeNotExpired' => 'زمان پایان سانسِ بلیت با بارکد :input نگذشته است و امکان تنظیم وضعیت منقضی شده وجود ندارد.',
     'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
     'invoiceNotFound' => 'فاکتور با شماره قبض :input یافت نشد',
     'invoiceNotPayed' => 'فاکتور با شماره قبض :input پرداخت نشده است',

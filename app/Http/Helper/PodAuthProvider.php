@@ -4,11 +4,14 @@ namespace App\Http\Helper;
 
 use Core\System\Exceptions\CoreException;
 use Fanap\Platform\Fanapium;
+use Fanap\Platform\traits\Cache;
 
 class PodAuthProvider
 {
+    use Cache;
 
     protected static $instance = null;
+    protected $oauthIndex = "db_pivot";
 
     public static function __(){
 
@@ -22,11 +25,13 @@ class PodAuthProvider
     public function auth()
     {
 
+        $defaultClient = $this->defaultClients();
+
         $server = request()->server();
 
         $query = request()->all();
 
-        $clientId = 'default';
+        $clientId = '';
 
         if (!empty($server['HTTP_CLIENT_ID'])) {
             $clientId = $server['HTTP_CLIENT_ID'];
@@ -38,17 +43,8 @@ class PodAuthProvider
 
         if (isset($clientId)) {
 
-            $configRedis = config("database.redis.default");
-            $redisIndex = env('CACHE_ENV') .'_'. $clientId . '_db_pivot';
-            $redis = new \Predis\Client('tcp://' . $configRedis["host"] . ':' . $configRedis["port"], [
-                "parameters" => [
-                    "password" => $configRedis["password"],
-                    "database" => $configRedis["database"],
-                ]
-            ]);
-
-            if ($redis->exists($redisIndex)) {
-                $config = unserialize($redis->get($redisIndex));
+            if (!empty($this->getCacheWithoutOauth($this->oauthIndex))) {
+                $config = unserialize($this->getCacheWithoutOauth($this->oauthIndex));
             }
 
 
@@ -78,7 +74,14 @@ class PodAuthProvider
 
                     config(['oauth' => $finalResult]);
 
-                    $redis->setex($redisIndex, 300, serialize($finalResult));
+                    if (!in_array($clientId, $defaultClient)) {
+                        $this->setCache($this->oauthIndex, serialize($finalResult), 300);
+                    }
+                } else {
+                    if (file_exists(config_path('templates/default.php'))) {
+                        include config_path('templates/default.php');
+                        config(['oauth' => $config]);
+                    }
                 }
             }
         }
@@ -119,4 +122,3 @@ class PodAuthProvider
 
 
 }
-

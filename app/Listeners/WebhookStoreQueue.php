@@ -49,12 +49,13 @@ class WebhookStoreQueue
                 $selectedConfig = $this->getGeneralConfig($event->service);
             }
 
-            if ($selectedConfig and $selectedConfig->enable ?? false) {
+            if ($selectedConfig && $selectedConfig->enable ?? false) {
                 $businessId = config('oauth.business_id');
                 Webhook::create([
                     'business_id' => $businessId,
                     'client_id' => request()->header('client-id'),
                     'queue_status' => WebhookQueueStatusEnum::PENDING,
+                    'retry_count' => 0,
                     'tracker_id' => abs(crc32(uniqid())),
                     'subject_type_unique_id' => $subjectTypeUniqueId,
                     'service' => $event->service,
@@ -62,7 +63,7 @@ class WebhookStoreQueue
                     'url' => $selectedConfig->url,
                     'enable' => $selectedConfig->enable,
                     'duration' => $selectedConfig->duration,
-                    'execution_time' => Carbon::now()->addSeconds($selectedConfig->duration),
+                    'execution_time' => Carbon::now()->timezone('Asia/Tehran')->addSeconds($selectedConfig->duration),
                 ]);
             }
         } catch (\Exception $e) {
@@ -136,7 +137,7 @@ class WebhookStoreQueue
         if ($configs === null) {
             $result = \Core\Packages\webhook\Webhook::_()->getGeneralConfig();
             if (!$result['result'] || empty($result['config'])) {
-                throw new \Exception('Failed to get webhook general config');
+                return 0;
             }
             $this->setCache($cacheKey, json_encode($result['config']));
             $configs = $result['config'];
