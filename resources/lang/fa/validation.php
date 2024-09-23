@@ -840,7 +840,7 @@ return [
         'productType' => 'نوع محصول موجود در فاکتور',
         'productType.*' => 'نوع محصول موجود در فاکتور',
         'metaQuery' => 'عبارت جستجو در متادیتا',
-        'activityInfo' => 'اضافه شدن اطلاعات فعالیت',
+        'activityInfo' => 'نمایش رفتار اجتماعی کاربر',
         'tagTreesCategory' => 'دسته بندی برچسب درختی',
         'tagTreesCategory.*' => 'دسته بندی برچسب درختی',
         'extraServicesDescription' => 'توضیحات خدمات اضافی',
