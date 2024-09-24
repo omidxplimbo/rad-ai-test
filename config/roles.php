@@ -896,6 +896,7 @@ return [
                 'tag_categories_update' => 'ویرایش دسته‌بندی برچسب درختی',
                 'movie_lists' => 'لیست فیلم',
                 'ticket_reprint' => 'چاپ مجدد بلیت',
+                'ticket_reprint_by_unique_number' => 'چاپ مجدد بلیت با شناسه یونیک',
                 'ticket_reprint_user' => 'چاپ مجدد بلیت (کاربر نهایی)',
                 'movie_store' => 'ذخیره فیلم',
                 'movie_status' => 'تعیین وضعیت فیلم',
@@ -1331,7 +1332,11 @@ return [
                 'configuration_create_multiInvoice' => 'ایجاد تنظیمات فاکتور',
                 'configuration_get_multiInvoice' => 'دریافت تنظیمات فاکتور',
                 'configuration_create_initialize' => 'ایجاد تنظیمات گیشه',
+                'configuration_create_initialize_provider' => 'ایجاد تنظیمات گیشه خدمت دهنده',
+                'configuration_create_initialize_seller' => 'ایجاد تنظیمات گیشه فروشنده',
                 'configuration_get_initialize' => 'دریافت تنظیمات گیشه',
+                'configuration_get_initialize_seller' => 'دریافت تنظیمات گیشه فروشنده',
+                'configuration_get_initialize_provider' => 'دریافت تنظیمات گیشه خدمت دهنده',
 
                 'content_enable_list' => 'لیست محتوای انتشار یافته کاربر نهایی',
                 'content_search' => 'جستجوی متنی در محتواهای منتشر شده',
@@ -1437,6 +1442,13 @@ return [
                 'inquiry_type_update' => 'ویرایش نوع استعلام',
                 'inquiry_type_edit' => 'دریافت نوع استعلام',
                 'inquiry_type_lists' => 'لیست نوع استعلام',
+
+                'vip-users' => 'کاربران VIP',
+                'vip_user_store' => 'ذخیره کاربران VIP',
+                'vip_user_update' => 'ویرایش کاربران VIP',
+                'vip_user_edit' => 'دریافت کاربران VIP',
+                'vip_user_delete' => 'حذف کاربران VIP',
+                'vip_user_lists' => 'لیست کاربران VIP',
 
                 'inquiry' => 'استعلام',
                 'inquiry_samat' => 'استعلام بدهی بانکی - سمات',
