@@ -51,7 +51,7 @@ return [
     'serviceIdMustBeSend' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، فیلد شناسه سرویس اجباری است',
     'toDateMustBeSend' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، فیلد تا تاریخ اجباری است',
     'refundPenaltyValueTypeMustBeSend' => 'در صورت ارسال پارامتر مقدار جریمه استرداد، فیلد مقادیر مجاز جریمه استرداد اجباری است',
-    'refundPenaltyValueIsNotValid' => 'مقداردرصد جریمه استرداد باید عددی بین 0 تا100 باشد',
+    'refundPenaltyValueIsNotValid' => 'مقدار جریمه استرداد باید عددی بین 0 تا100 باشد',
     'oneItemMustBeTrue' => 'درصورتی که تنظیمات جریمه استرداد فعال باشد، باید حداقل یک مورد جریمه فعال تعریف شده باشد',
     'timeMustBeOneDay' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، بازه زمانی فقط میتواند یک روزه باشد',
     'notFoundPrices' => ' برای سرویس  :serviceName ساختار قیمت وجود ندارد',
