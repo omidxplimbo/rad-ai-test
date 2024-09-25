@@ -1726,6 +1726,7 @@ return [
                 'tickets_user_lists' => 'لیست بلیت‌های کاربر',
                 'tickets_used_lists' => 'لیست بلیت‌های استفاده شده کاربر',
                 'invoices_status_update' => 'ویرایش وضعیت فاکتور',
+                'invoices_send_notification' => 'ارسال پیام جزییات فاکتور و بلیت فاکتور پرداخت شده',
                 'by_product_unique_id' => 'نمایش فرم ویرایش محصولات با شناسه یکتا',
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیت',

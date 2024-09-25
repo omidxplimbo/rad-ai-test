@@ -16,6 +16,8 @@ return [
     'parentHasNotChild' => 'برای والد وارد شده کسب‌وکار فرزندی یافت نشد.',
     'verifyInvoiceLockError' => "درخواست تایید پرداخت در حال پردازش است. لطفا چند لحظه دیگر تلاش کنید.",
     'invoiceIdInvalid' => "شناسه فاکتور وارد شده صحیح نیست.",
+    'invoiceNotFound' => "فاکتور مورد نظر یافت نشد",
+    'invoiceUserNotFound' => "فاکتور با شماره قبض :billNumber مشتری ندارد و امکان ارسال پیامک وجود ندارد.",
     'billNumberNotForSubCancel' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان استرداد فاکتور وجود ندارد.',
 
     ];
