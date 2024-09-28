@@ -979,5 +979,6 @@ return [
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
         'emailPayInvoiceMessage' => 'ایمیل پرداخت فاکتور',
+        "calculationMethod" => "روش محاسبه",
     ]
 ];
