@@ -62,11 +62,17 @@ class AsyncQueue extends Command
 
                 if (!empty($content["parameters"])) {
                     foreach ($content["parameters"] as $pr => $parameter) {
-                        $word = "{" . $pr . "}";
-                        if (strpos($content["uri"], $word) !== false) {
+                        $key = rtrim($pr, '[]');
+
+                        $word = "{" . $key . "}";
+                        if (str_contains($content["uri"], $word)) {
                             $uri = str_replace($word, $parameter[0], $uri);
                         } else {
-                            $request->merge([$pr => $parameter[0]]);
+                            if (str_contains($pr, '[]')) {
+                                $request->merge([$key => $parameter]);
+                            } else {
+                                $request->merge([$key => $parameter[0]]);
+                            }
                         }
                     }
                 }
@@ -100,8 +106,12 @@ class AsyncQueue extends Command
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
 
                 $stomp->writeOut($result,true);
+                // Clear variables
+                unset($body, $fullResponse, $content, $request, $response);
+                gc_collect_cycles();
 
             }
+            usleep(100000);
         }
     }
 
