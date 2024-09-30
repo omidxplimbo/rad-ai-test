@@ -5,6 +5,7 @@ return [
     'vipUserStoreError' => 'ایجاد کاربران VIP با خطا مواجه شد.',
     'vipUserUpdateError' => 'ویرایش کاربران VIP با خطا مواجه شد.',
     'countNotAllowed' => 'امکان حذف بیشتر از ۵۰ عدد وجود ندارد',
+    'mobileIsDuplicated' => 'شماره همراه قبلا انتخاب شده است.',
     'vipUserNotFound' => ' کاربربا شناسه یکتا :uniqueId یافت نشد ',
 
 
