@@ -268,6 +268,7 @@ return [
         'accuracy_vehicle_class' => 'دقت کلاس خودرو',
         'registrationNumber' => 'شناسه ملی کسب‌وکار',
         'nationalCode' => 'کد ملی',
+        'nationalCode.*' => 'کد ملی',
         'result' => 'نتیجه',
         'reason' => 'دلیل',
         'province' => 'استان',
