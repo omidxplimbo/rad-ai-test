@@ -119,6 +119,8 @@ return [
     'accessTokenRequired' => ' فیلد توکن الزامی است ',
     'productsRequired' => ' فیلد شناسه محصول الزامی است ',
     'productNotValid' => ' شناسه محصول :productId با شناسه سرویس ارسالی مطابقت ندارد ',
+    'configNotFound' => 'تنظیمات گیشه :param یافت نشد',
+    'defaultConfigNotFound' => 'تنظیمات پیش فرض سیستم یافت نشد',
     'dateProductNotValid' => ' تاریخ شناسه محصول :productId با تاریخ ارسالی مطابقت ندارد ',
     'userNotGranted' => ' کاربر از طرف فروشنده (granted) وارد نشده است. ',
     'sellerIsNOtValid' => ' فروشنده معتبر نمیباشد. ',
