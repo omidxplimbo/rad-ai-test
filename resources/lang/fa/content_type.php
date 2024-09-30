@@ -40,10 +40,8 @@ return [
     'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
     'onlyProduct' => 'شناسه :uniqueId از نوع محصول نمی باشد',
     'multiInvoicePercentSumMust100' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
-    'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
     'igVersion' => 'نسخه ig حتما باید بالاتر باشد',
-    'uniqueIdNotFound' => 'شناسه یکتا :uniqueId یافت نشد',
+    'uniqueIdNotFound' =>'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد',
     'tagTreeNotFound' => 'برچسب درختی :tagTreeId یافت نشد.',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTreeId متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'tagTreeCategoryIdAndTagTreeIdSame' => 'تعداد شناسه برچسب درختی و  شناسه دسته‌بندی باید یکسان باشد',
@@ -52,4 +50,5 @@ return [
     'webhookServiceNotValid' => 'سرویس :service معتبر نمی باشد',
     'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
     'webhookConfigMatchCategory' => 'سرویس :service با نام :name مربوط به :type نمی باشد',
+
 ];
