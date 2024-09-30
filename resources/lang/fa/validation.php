@@ -980,5 +980,6 @@ return [
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
         'emailPayInvoiceMessage' => 'ایمیل پرداخت فاکتور',
+        'serviceSetAllowedDays' => 'تعداد روز مجاز سرویس ست',
     ]
 ];
