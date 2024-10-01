@@ -442,4 +442,6 @@ return [
     'invoices_parent_lists',
     'businesses_sale_rule_manage_report',
     'ticket_manage_update',
+    'invoice_metadata_manage_update',
+
 ];

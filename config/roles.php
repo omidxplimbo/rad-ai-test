@@ -1842,6 +1842,7 @@ return [
                 'invoices_parent_cancel' => 'استرداد فاکتور توسط کسب‌وکار والد',
                 'invoices_manage_close' => 'بستن فاکتور مدیریتی',
                 'invoices_manage_cancel' => 'استرداد فاکتور مدیریتی',
+                'invoice_metadata_manage_update' => 'ویرایش مدیریتی متادیتای فاکتور',
                 'tags_tree_code_update' => 'ویرایش کد برچسب درختی',
                 'parent_business_sub' => 'لیست کسب‌وکارهای فرزند یک کسب‌وکار والد',
                 'parent-business' => 'والد',
