@@ -107,7 +107,7 @@ class AsyncQueue extends Command
 
                 $stomp->writeOut($result,true);
                 // Clear variables
-                unset($body, $fullResponse, $content, $request, $response);
+                unset($body, $fullResponse, $content, $request, $response,$readTime,$kernel,$uri,$result,$serverKey,$items);
                 gc_collect_cycles();
 
             }
