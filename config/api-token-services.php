@@ -460,4 +460,6 @@ return [
     'vouchers_main_deactive',
     'vouchers_providers_deactive',
     'vouchers_sellers_deactive',
+    'invoice_metadata_manage_update',
+
 ];
