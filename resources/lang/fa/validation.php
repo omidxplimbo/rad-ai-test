@@ -982,5 +982,6 @@ return [
         'emailPayInvoiceMessage' => 'ایمیل پرداخت فاکتور',
         "calculationMethod" => "روش محاسبه",
         'serviceSetAllowedDays' => 'تعداد روز مجاز سرویس ست',
+        'getDealerBusiness' => 'دریافت کسب وکار کارگزار',
     ]
 ];
