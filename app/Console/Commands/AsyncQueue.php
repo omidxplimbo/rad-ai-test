@@ -57,11 +57,12 @@ class AsyncQueue extends Command
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 $decodes = json_decode($response->getContent());
                 if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
+                    \Log::info('Error: 404');
                     $response = $this->handleKernel($content, $body, $fullResponse, $readTime);
+                    \Log::info('Error: 404'.$response->getContent());
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 }
                 $stomp->writeOut($result, true);
-
                 // Clear variables
                 unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items);
                 gc_collect_cycles();
