@@ -893,7 +893,6 @@ return [
                 'tag_categories_update' => 'ویرایش دسته‌بندی برچسب درختی',
                 'movie_lists' => 'لیست فیلم',
                 'ticket_reprint' => 'چاپ مجدد بلیت',
-                'ticket_reprint_by_unique_number' => 'چاپ مجدد بلیت با شناسه یونیک',
                 'ticket_reprint_user' => 'چاپ مجدد بلیت (کاربر نهایی)',
                 'movie_store' => 'ذخیره فیلم',
                 'movie_status' => 'تعیین وضعیت فیلم',
