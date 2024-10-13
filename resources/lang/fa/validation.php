@@ -171,6 +171,7 @@ return [
         'cellphone' => 'تلفن',
         'economicCode' => 'کد اقتصادی',
         'guildCode' => 'صنف',
+        'guildCode.*' => 'صنف',
         'address' => 'آدرس',
         'state' => 'استان',
         // 'state' => 'وضعیت',
