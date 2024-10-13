@@ -982,5 +982,8 @@ return [
         'emailPayInvoiceMessage' => 'ایمیل پرداخت فاکتور',
         'serviceSetAllowedDays' => 'تعداد روز مجاز سرویس ست',
         'getDealerBusiness' => 'دریافت کسب وکار کارگزار',
+        'canCloseAfter' => 'زمان مجاز بستن فاکتور',
+        'canCancelTill' => 'زمان مجاز استرداد فاکتور',
+        'autoClose' => 'بسته شدن خودکار فاکتور',
     ]
 ];
