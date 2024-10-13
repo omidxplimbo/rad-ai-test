@@ -52,70 +52,32 @@ class AsyncQueue extends Command
 
                 $content = json_decode($body->content, true);
 
-                $kernel = app()->make(Kernel::class);
-
-                $request = new \Illuminate\Http\Request();
-
-                $request->setMethod($content["method"]);
-
-                $uri = $content["uri"];
-
-                if (!empty($content["parameters"])) {
-                    foreach ($content["parameters"] as $pr => $parameter) {
-                        $key = rtrim($pr, '[]');
-
-                        $word = "{" . $key . "}";
-                        if (str_contains($content["uri"], $word)) {
-                            $uri = str_replace($word, $parameter[0], $uri);
-                        } else {
-                            if (str_contains($pr, '[]')) {
-                                $request->merge([$key => $parameter]);
-                            } else {
-                                $request->merge([$key => $parameter[0]]);
-                            }
-                        }
-                    }
-                }
-
-                if (!empty($content["body"])) {
-                    $items = json_decode($content["body"], true);
-                    foreach ($items as $b =>  $item) {
-                        $request->merge([$b => $item]);
-                    }
-                }
-
-                if (!empty($content["headers"])) {
-                    foreach ($content["headers"] as $h => $header) {
-                        $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
-                        $request->server->set($serverKey, $header[0]);
-                        $request->headers->set($h, $header[0]);
-                    }
-                }
-
-                // add async headers
-                $this->setHeaders($body,$fullResponse,$request,$readTime);
-
-                $request->server->set('REQUEST_URI', $uri);
-
-                $response = $kernel->handle($request);
-
-                $response->send();
-
-                $kernel->terminate($request, $response);
+                $response = $this->handleKernel($content, $body, $fullResponse, $readTime);
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
-
-                $stomp->writeOut($result,true);
+                $decodes = json_decode($response->getContent());
+                if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
+                    \Log::info('Error: 404');
+                    $response = $this->handleKernel($content, $body, $fullResponse, $readTime);
+                    \Log::info('Error: 404'.$response->getContent());
+                    $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
+                }
+                $stomp->writeOut($result, true);
                 // Clear variables
-                unset($body, $fullResponse, $content, $request, $response,$readTime,$kernel,$uri,$result,$serverKey,$items);
+                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items);
                 gc_collect_cycles();
+                $musage = memory_get_usage();
+                if( $musage > 15000000  ){
+                    \Log::info("killed_memory_get_usage_" .  memory_get_usage() . "\n");
+                    die;
+                }
 
             }
             usleep(100000);
         }
     }
 
-    private function setHeaders(mixed $body, mixed $response,Request $request,$readTime)
+    private function setHeaders(mixed $body, mixed $response, Request $request, $readTime)
     {
 
         $headers = $this->getFrameHeaders($response);
@@ -139,5 +101,61 @@ class AsyncQueue extends Command
         // Access the 'headers' property
         $headersProperty = $reflectionClass->getProperty('headers');
         return $headersProperty->getValue($response);
+    }
+
+    private function handleKernel($content, $body, $fullResponse, $readTime)
+    {
+        $kernel = app()->make(Kernel::class);
+
+        $request = new \Illuminate\Http\Request();
+
+        $request->setMethod($content["method"]);
+
+        $uri = $content["uri"];
+
+        if (!empty($content["parameters"])) {
+            foreach ($content["parameters"] as $pr => $parameter) {
+                $key = rtrim($pr, '[]');
+
+                $word = "{" . $key . "}";
+                if (str_contains($content["uri"], $word)) {
+                    $uri = str_replace($word, $parameter[0], $uri);
+                } else {
+                    if (str_contains($pr, '[]')) {
+                        $request->merge([$key => $parameter]);
+                    } else {
+                        $request->merge([$key => $parameter[0]]);
+                    }
+                }
+            }
+        }
+
+        if (!empty($content["body"])) {
+            $items = json_decode($content["body"], true);
+            foreach ($items as $b => $item) {
+                $request->merge([$b => $item]);
+            }
+        }
+
+        if (!empty($content["headers"])) {
+            foreach ($content["headers"] as $h => $header) {
+                $serverKey = "HTTP_" . strtoupper(str_replace("-", "_", $h));
+                $request->server->set($serverKey, $header[0]);
+                $request->headers->set($h, $header[0]);
+            }
+        }
+
+        // add async headers
+        $this->setHeaders($body, $fullResponse, $request, $readTime);
+
+        $request->server->set('REQUEST_URI', $uri);
+
+        $response = $kernel->handle($request);
+
+        $response->send();
+
+        $kernel->terminate($request, $response);
+
+        return $response;
     }
 }
