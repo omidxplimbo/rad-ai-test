@@ -81,7 +81,7 @@ class SendWebhookRequest extends Command
             'queue_status' => WebhookQueueStatusEnum::PENDING,
             'enable' => 1,
             ['retry_count', '<', 3],
-            ['execution_time', '<=', now()]
+            ['execution_time', '<=', now()->timezone('Asia/Tehran')->toDateTimeString()]
         ])->get();
     }
 
@@ -89,7 +89,7 @@ class SendWebhookRequest extends Command
     {
         $log = [
             'uniqueId' => uniqid(),
-            'date' => Carbon::now()->format('Y/m/d H:i:s.u'),
+            'date' => Carbon::now()->timezone('Asia/Tehran')->format('Y/m/d H:i:s.u'),
             'message' => $exception->getMessage()
         ];
         $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

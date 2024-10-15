@@ -145,8 +145,12 @@ return [
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@installation',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@installationTagTree',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@create_initialize',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@createInitProvider',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@createInitSeller',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@create_cancel',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@get_initialize',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@getInitSeller',
+    'Core\Packages\configuration\src\controllers\ConfigurationPackageController@getInitProvider',
     'Core\Packages\configuration\src\controllers\ConfigurationPackageController@get_cancel',
     'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@store',
     'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@edit',
@@ -664,4 +668,5 @@ return [
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@disableStatus",
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
+    'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
 ];
