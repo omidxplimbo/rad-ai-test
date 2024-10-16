@@ -984,6 +984,7 @@ return [
         'mainShareType' => 'نوع سهم سازمان',
         'clientMetadata' => 'متادیتای کاربر',
         'getProvider' => 'دریافت خدمت دهنده',
+        'getServiceDetail' => 'دریافت جزئیات خدمت',
         'sendPayInvoiceSms' => 'وضعیت پیام پرداخت فاکتور',
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
