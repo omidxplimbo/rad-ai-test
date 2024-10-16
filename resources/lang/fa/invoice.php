@@ -19,5 +19,5 @@ return [
     'invoiceNotFound' => "فاکتور مورد نظر یافت نشد",
     'invoiceUserNotFound' => "فاکتور با شماره قبض :billNumber مشتری ندارد و امکان ارسال پیامک وجود ندارد.",
     'billNumberNotForSubCancel' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان استرداد فاکتور وجود ندارد.',
-
+    'cancelInvoiceHasUsedTicketError' => 'فاکتور دارای بلیت استفاده شده است و امکان استرداد وجود ندارد.',
     ];
