@@ -14,4 +14,6 @@ return [
     'totalPercentLimit' => 'مجموع درصدهای ارسال شده باید برابر 100 باشد',
     'dealerTypePercentLimit' => 'هیچ کدام از فیلدهای سهم در نوع فاکتور نمی تواند درصدی باشد',
     'dealerTypeNoPercentLimit' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
+    'uniqueIdsInvalid' => 'شناسه یکتای نوع فاکتورهای زیر نامعتبر می باشد : :uniqueIds',
+
 ];
