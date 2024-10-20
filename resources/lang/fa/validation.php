@@ -989,5 +989,7 @@ return [
         'canCloseAfter' => 'زمان مجاز بستن فاکتور',
         'canCancelTill' => 'زمان مجاز استرداد فاکتور',
         'autoClose' => 'بسته شدن خودکار فاکتور',
+        'fromAmount' => 'از مبلغ',
+        'toAmount' => 'تا مبلغ',
     ]
 ];
