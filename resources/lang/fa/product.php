@@ -137,4 +137,5 @@ return [
     'fieldMustBetweenZeroToOne' => 'مقدار فیلد با کد :fieldCode باید بین ۰ تا ۱ وارد شود',
     'providerNotFound' => 'خدمت‌دهنده یافت نشد',
     'productTypeUniqueIdsMustArray' =>  ' فیلد نوع محصول باید به صورت آرایه باشد',
+    'productStructureIsNotValidWithId' => 'ساختار محصول با شناسه :entityId صحیح نمی‌باشد.',
 ];
