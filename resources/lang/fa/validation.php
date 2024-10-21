@@ -990,5 +990,15 @@ return [
         'canCancelTill' => 'زمان مجاز استرداد فاکتور',
         'autoClose' => 'بسته شدن خودکار فاکتور',
         'published' => 'اطلاعات مربوط به سرویس با توکن کاربر',
+        'orderByLike' => 'مرتب‌سازی بر اساس تعداد لایک',
+        'orderByRate' => 'مرتب‌سازی بر اساس ریت',
+        'orderBySale' => 'مرتب‌سازی بر اساس فروش',
+        'orderByPrice' => 'مرتب‌سازی بر اساس قیمت',
+        'tagTreeCategoryNames' => 'نام دسته‌بندی برچسب‌ درختی',
+        'tagTreeIds' => 'شناسه برچسب درختی',
+        'attributeTemplateCodes' => 'کد قالب',
+        'fieldCodes' => 'کد فیلد',
+        'fieldValues' => 'مقدار فیلد',
+        'productUniqueIds' => 'شناسه یکتای محصول',
     ]
 ];
