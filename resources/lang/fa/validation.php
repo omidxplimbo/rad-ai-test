@@ -390,7 +390,7 @@ return [
         'common' => 'وضعیت مشترک/غیر مشترک',
         'environment' => 'محیط',
         'perUserUsageLimitCount' => 'تعداد دفعات مجاز استفاده از ووچر به ازای هر کاربر',
-        'device_uid' => 'دستگاه',
+        'device_uid' => 'شناسه دستگاه',
         'keyId' => 'شناسه',
         'businessClientId' => 'کلاینت کسب و کار',
         'checkCaptcha' => 'چک کردن کپچا',
@@ -999,6 +999,12 @@ return [
         'fieldCodes' => 'کد فیلد',
         'fieldValues' => 'مقدار فیلد',
         'productUniqueIds' => 'شناسه یکتای محصول',
+        'deviceLat' => 'طول جغرافیایی دستگاه',
+        'deviceLong' => 'عرض جغرافیایی دستگاه',
+        'algorithm' => 'الگوریتم',
+        'deviceAppVersion' => 'نسخه اپلیکیشن دستگاه',
+        'deviceAppName' => 'نام اپلیکیشن دستگاه',
+
 
     ]
 ];
