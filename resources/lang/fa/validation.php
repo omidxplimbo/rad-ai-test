@@ -1006,5 +1006,14 @@ return [
         'deviceAppName' => 'نام اپلیکیشن دستگاه',
 
 
+        'fromAmount' => 'از مبلغ',
+        'toAmount' => 'تا مبلغ',
+        'depositNumber' => 'شماره سپرده',
+        'block' => 'فیلتر روی حساب های مسدودی',
+        'debtor' => 'وضیعت بدهکار یا بستانکار',
+        'withdrawableAccount' => 'وضعیت قابل برداشت صورت‌حساب',
+        'documentId' => 'شماره سند',
+        'entityType' => 'نوع علت سند',
+
     ]
 ];

@@ -2118,6 +2118,7 @@ return [
                 'loan_contract_agreements' => 'لیست توافق نامه های قرارداد تسهیلات',
                 'financial_credit_lists' => 'لیست اعتبارات کسب‌وکار',
                 'financials' => 'مالی',
+                'financials_account_report' => 'گزارش صورت حساب',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
                 'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
