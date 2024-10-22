@@ -312,6 +312,7 @@ return [
     'product_ai_timeline_group_custom_fields_search',
     'product_ai_timeline_group_generic_fields_search',
     'multiFactorInvoiceType',
+    'invoices_multi_invoice',
     'invoices_pay_invoice_pos',
     'factor_preview',
     'tms_services_edit',
