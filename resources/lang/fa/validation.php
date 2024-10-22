@@ -989,6 +989,7 @@ return [
         'canCloseAfter' => 'زمان مجاز بستن فاکتور',
         'canCancelTill' => 'زمان مجاز استرداد فاکتور',
         'autoClose' => 'بسته شدن خودکار فاکتور',
+        'published' => 'اطلاعات مربوط به سرویس با توکن کاربر',
         'orderByLike' => 'مرتب‌سازی بر اساس تعداد لایک',
         'orderByRate' => 'مرتب‌سازی بر اساس ریت',
         'orderBySale' => 'مرتب‌سازی بر اساس فروش',
@@ -1004,8 +1005,6 @@ return [
         'algorithm' => 'الگوریتم',
         'deviceAppVersion' => 'نسخه اپلیکیشن دستگاه',
         'deviceAppName' => 'نام اپلیکیشن دستگاه',
-
-
         'fromAmount' => 'از مبلغ',
         'toAmount' => 'تا مبلغ',
         'depositNumber' => 'شماره سپرده',
@@ -1014,6 +1013,5 @@ return [
         'withdrawableAccount' => 'وضعیت قابل برداشت صورت‌حساب',
         'documentId' => 'شماره سند',
         'entityType' => 'نوع علت سند',
-
     ]
 ];
