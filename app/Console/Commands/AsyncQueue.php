@@ -45,26 +45,27 @@ class AsyncQueue extends Command
             list($body, $fullResponse) = $stomp->readIn($readConnection, true);
 
             // set read time
-            $readTime = Carbon::now('Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+            $readTime = (int)Carbon::now('Asia/Tehran')->valueOf();
+            $readTimeDate = Carbon::createFromTimestamp($readTime / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
 
 
             if (!empty($body)) {
 
                 $content = json_decode($body->content, true);
 
-                $response = $this->handleKernel($content, $body, $fullResponse, $readTime);
+                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate);
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 $decodes = json_decode($response->getContent());
                 if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
                     \Log::info('Error: 404');
-                    $response = $this->handleKernel($content, $body, $fullResponse, $readTime);
-                    \Log::info('Error: 404'.$response->getContent());
+                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate);
+                    \Log::info('Error: 404' . $response->getContent());
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 }
                 $stomp->writeOut($result, true);
                 // Clear variables
-                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items);
+                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items,$readTimeDate);
                 gc_collect_cycles();
                 $musage = memory_get_usage();
                 if( $musage > 15000000  ){
@@ -82,12 +83,12 @@ class AsyncQueue extends Command
 
         $headers = $this->getFrameHeaders($response);
 
-        $timeBody = Carbon::createFromTimestamp($body->time / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
-        $timeJmx = Carbon::createFromTimestamp($headers['timestamp'] / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+        $produceTime = Carbon::createFromTimestamp($headers['produceTime'] / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+        $timestamp = Carbon::createFromTimestamp($headers['timestamp'] / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
 
         // set async headers
-        $request->headers->set('asyncJmxTime', $timeJmx);
-        $request->headers->set('asyncProductTime', $timeBody);
+        $request->headers->set('asyncJmxTime', $timestamp);
+        $request->headers->set('asyncProduceTime', $produceTime);
         $request->headers->set('asyncTrackerId', $body->trackerId);
         $request->headers->set('asyncReadTime', $readTime);
 
