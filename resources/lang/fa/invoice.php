@@ -20,4 +20,8 @@ return [
     'invoiceUserNotFound' => "فاکتور با شماره قبض :billNumber مشتری ندارد و امکان ارسال پیامک وجود ندارد.",
     'billNumberNotForSubCancel' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان استرداد فاکتور وجود ندارد.',
     'cancelInvoiceHasUsedTicketError' => 'فاکتور دارای بلیت استفاده شده است و امکان استرداد وجود ندارد.',
-    ];
+    'invoiceIdNotCorrect' => 'شناسه فاکتور ارسال شده معتبر نیست.',
+    'invalidToken' => 'توکن ارسال شده معتبر نیست. فقط توکن کسب‌وکار مجاز است',
+    'invalidPaymentType' => 'روش پرداخت فاکتور با شناسه :invoiceId از نوع کیف‌پول کسب‌وکار نیست.',
+
+];
