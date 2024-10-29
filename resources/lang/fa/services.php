@@ -132,6 +132,6 @@ return [
     'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
     'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
-    'multiInvoicePercentNotExist' => 'الگوریتم تسهیمی برای حذف وجود ندارد',
+    'multiInvoicePercentNotExist' => 'تنظیمات تسهیم با شناسه :uniqueId وجود ندارد.',
 
 ];
