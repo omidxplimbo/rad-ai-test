@@ -1013,5 +1013,7 @@ return [
         'withdrawableAccount' => 'وضعیت قابل برداشت صورت‌حساب',
         'documentId' => 'شماره سند',
         'entityType' => 'نوع علت سند',
+        'showSellerDetail' => 'نمایش جزییات فروشنده',
+        'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
     ]
 ];
