@@ -1730,6 +1730,8 @@ return [
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیت',
                 'tickets_reissue' => 'صادر کردن مجدد بلیت',
+                'ticket_reception_aggregate_seller' => ' صدور بلیت‌های یک فاکتور (تک مرحله ای-فروشنده)',
+                'ticket_reprint_seller' => 'چاپ مجدد بلیت (فروشنده)',
                 'ticket_increase_credit' => 'افزایش موجودی',
                 'ticket_secure_factor' => 'صادر کردن فاکتور امن',
                 'provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
