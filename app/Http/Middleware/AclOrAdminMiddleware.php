@@ -19,9 +19,18 @@ class AclOrAdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         try {
-            app(AclHandler::class)->handle($request, $next);
+            $response = app(AclHandler::class)->handle($request, function ($request) {
+                return null;
+            });
+
+            if (!is_null($response)) {
+                app(AdminHandler::class)->handle($request, $next);
+            }
+
         } catch (\Exception $exception) {
-            app(AdminHandler::class)->handle($request, $next);
+            if ($exception->getCode() == 400) {
+                app(AdminHandler::class)->handle($request, $next);
+            }
         }
 
         return $next($request);
