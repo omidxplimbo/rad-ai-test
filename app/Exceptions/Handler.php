@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Core\System\Exceptions\CoreException;
+use Fanap\Platform\traits\Logger;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -10,6 +11,7 @@ use Throwable;
 
 class Handler extends ExceptionHandler
 {
+    use Logger;
     /**
      * A list of the exception types that are not reported.
      *
@@ -50,7 +52,7 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $exception)
     {
         if (!($exception instanceof CoreException) && !($exception instanceof ValidationException) && env('APP_ENV') != 'local') {
-            logException($exception);
+            $this->logException($exception);
             if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() == 404) {
                 throw new CoreException(__("error_handler.undefinedService"), 404);
             }
