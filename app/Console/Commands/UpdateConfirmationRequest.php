@@ -25,6 +25,9 @@ class UpdateConfirmationRequest extends Command
      */
     protected $description = 'Update confirmation request in temporary business';
 
+    protected const multiRequestHandleCount = 20;
+    protected const pgSize = 50;
+
     /**
      * Create a new command instance.
      *
@@ -74,7 +77,15 @@ class UpdateConfirmationRequest extends Command
                         ]
                     ];
                 }
-                $response = Fanapium::_()->guzzleRequestsAsync($process, true);
+
+
+                if (count($process) > self::multiRequestHandleCount) {
+
+                    $response = $this->handleRequests($process, true);
+
+                } else {
+                    $response = Fanapium::_()->guzzleRequestsAsync($process, true);
+                }
 
 
                 // create response
@@ -136,7 +147,12 @@ class UpdateConfirmationRequest extends Command
 
                 // async process for get businesses
                 if (!empty($promisesBusinessData)) {
-                    $getBusinessesData = Fanapium::_()->guzzleRequestsAsync($promisesBusinessData);
+                    if (count($promisesBusinessData) > self::multiRequestHandleCount) {
+                        $getBusinessesData = $this->handleRequests($promisesBusinessData);
+                    } else {
+                        $getBusinessesData = Fanapium::_()->guzzleRequestsAsync($promisesBusinessData);
+                    }
+
                     foreach ($getBusinessesData as $key => $value) {
                         if (!$value->hasError && !empty($value->result)) {
                             if (!empty($notificationArray[$key])) {
@@ -245,6 +261,7 @@ class UpdateConfirmationRequest extends Command
         // init
         $configTemplate = $this->getConfig();
         $templatesData = [];
+        $ids = [];
 
         // get templates
         if (!empty($configTemplate)) {
@@ -254,11 +271,31 @@ class UpdateConfirmationRequest extends Command
             }
 
 
-            $template = Fanapium::_()->listTimelineWithResult(['multiIds' => $ids]);
-            if ($template->hasError != true && !empty($template->result)) {
-                foreach ($template->result as $temp) {
-                    $temp = json_decode($temp->metadata, true);
-                    $templatesData[$temp['type']] = $temp;
+            if (count($ids) > self::pgSize) {
+                $multiTimeLine = [];
+                for ($i = 0; $i < count($ids); $i += self::pgSize) {
+                    $multiTimeLine[] = Fanapium::_()->listTimelineWithResult(['multiIds' => array_slice($ids, $i, self::pgSize)], 4096, true);
+                }
+                $templates = $this->handleRequests($multiTimeLine);
+                foreach ($templates as $template) {
+                    if (!$template->hasError && !empty($template->result)) {
+                        foreach ($template->result as $temp) {
+                            if (isset($temp->metadata)) {
+                                $templatesData[$temp['type']] = json_decode($temp->metadata, true);
+                            }
+
+                        }
+                    }
+                }
+
+            } else {
+                $template = Fanapium::_()->listTimelineWithResult(['multiIds' => $ids]);
+                if (!$template->hasError && !empty($template->result)) {
+                    foreach ($template->result as $temp) {
+                        if (isset($temp->metadata)) {
+                            $templatesData[$temp['type']] = json_decode($temp->metadata, true);
+                        }
+                    }
                 }
             }
         }
@@ -332,7 +369,12 @@ class UpdateConfirmationRequest extends Command
                     Fanapium::_()->sendNotificationMessage($process['data'], $process['type'] == 'sms' ? 'sendSmsNotification' : 'sendEmailNotification', true);
             }
             if (!empty($finalProcess)) {
-                Fanapium::_()->guzzleRequestsAsync($finalProcess, true);
+                if (count($finalProcess) > self::multiRequestHandleCount) {
+                    $this->handleRequests($finalProcess, true, true);
+                } else {
+                    Fanapium::_()->guzzleRequestsAsync($finalProcess, true);
+                }
+
             }
         }
     }
@@ -436,8 +478,40 @@ class UpdateConfirmationRequest extends Command
             }
 
             if (!empty($finalProcess)) {
-                Fanapium::_()->guzzleRequestsAsync($finalProcess, true);
+                if (count($finalProcess) > self::multiRequestHandleCount) {
+                    $this->handleRequests($finalProcess, true, true);
+                } else {
+                    Fanapium::_()->guzzleRequestsAsync($finalProcess, true);
+                }
             }
+        }
+
+    }
+
+    private function handleRequests($process, $url = false, $void = false)
+    {
+        $groupedData = [];
+        $response = [];
+        foreach ($process as $key => $value) {
+            $tempPair[$key] = $value;
+
+            if (count($tempPair) === self::multiRequestHandleCount) {
+                $groupedData[] = $tempPair;
+                $tempPair = [];
+            }
+        }
+
+        if (!empty($tempPair)) {
+            $groupedData[] = $tempPair;
+        }
+        foreach ($groupedData as $key => $datum) {
+            $result = Fanapium::_()->guzzleRequestsAsync($datum, $url);
+            foreach ($result as $id => $data) {
+                $response[$id] = $data;
+            }
+        }
+        if (!$void) {
+            return $response;
         }
     }
 
