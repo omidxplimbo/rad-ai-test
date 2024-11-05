@@ -1426,7 +1426,7 @@ return [
                 'invoices_edit' => 'نمایش فاکتور',
                 'invoices_edit_2' => 'نمایش فاکتور V2',
                 'invoices_update' => 'ویرایش فاکتور',
-
+                'invoices_pay_business_wallet' => 'پرداخت فاکتور با کیف پول کسب وکار',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
