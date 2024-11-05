@@ -21,7 +21,8 @@ return [
     'billNumberNotForSubCancel' => 'کسب‌وکار :businessName فرزند کسب‌وکار والد نیست، در نتیجه امکان استرداد فاکتور وجود ندارد.',
     'cancelInvoiceHasUsedTicketError' => 'فاکتور دارای بلیت استفاده شده است و امکان استرداد وجود ندارد.',
     'invoiceIdNotCorrect' => 'شناسه فاکتور ارسال شده معتبر نیست.',
-    'invalidToken' => 'توکن ارسال شده معتبر نیست. فقط توکن کسب‌وکار مجاز است',
+    'invalidToken' => 'توکن ارسال شده معتبر نیست.',
+    'paramsRequiredWithToken' => 'ورودی‌های امضا، زمان امضا و شناسه کلید اجباری است.',
     'invalidPaymentType' => 'روش پرداخت فاکتور با شناسه :invoiceId از نوع کیف‌پول کسب‌وکار نیست.',
 
 ];
