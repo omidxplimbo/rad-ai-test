@@ -1016,5 +1016,6 @@ return [
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
         'getRole' => 'دریافت نام نقش ها',
+        'follow' => 'دنبال کردن کسب‌وکار',
     ]
 ];
