@@ -93,6 +93,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'ticket_reprint_by_unique_number',
             'tms_services_pos_sync_list',
             'add_comment_post',
             'comment_comment_enable',
