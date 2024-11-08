@@ -1015,5 +1015,7 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'invoiceItemIds' => 'شناسه بند فاکتور',
+        'invoiceItemIds.*' => 'شناسه بند فاکتور',
     ]
 ];
