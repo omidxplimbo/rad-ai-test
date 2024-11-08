@@ -1015,6 +1015,10 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'itemId' => 'شناسه بند',
+        'itemUniqueId' => 'شناسه بند',
+        'getRole' => 'دریافت نام نقش ها',
+        'follow' => 'دنبال کردن کسب‌وکار',
         'invoiceItemIds' => 'شناسه بند فاکتور',
         'invoiceItemIds.*' => 'شناسه بند فاکتور',
     ]
