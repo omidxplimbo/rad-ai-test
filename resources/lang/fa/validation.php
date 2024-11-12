@@ -1028,7 +1028,7 @@ return [
         'itemUniqueId' => 'شناسه بند',
         'getRole' => 'دریافت نام نقش ها',
         'follow' => 'دنبال کردن کسب‌وکار',
-        'invoiceItemIds' => 'شناسه بند فاکتور',
-        'invoiceItemIds.*' => 'شناسه بند فاکتور',
+        'itemUniqueIds' => 'بند فاکتور',
+        'itemUniqueIds.*' => 'بند فاکتور',
     ]
 ];

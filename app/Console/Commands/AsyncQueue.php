@@ -37,7 +37,6 @@ class AsyncQueue extends Command
 
     public function handle()
     {
-
         $stomp = new AsyncStompHelper();
         $readConnection = $stomp->readConnection();
         while (true) {
