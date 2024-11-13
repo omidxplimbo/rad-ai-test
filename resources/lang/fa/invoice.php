@@ -29,5 +29,7 @@ return [
     "cause" => "علت درخواست",
     "issuerNote" => "یادداشت",
     'state' => 'وضعیت درخواست',
-    'adminNote' => 'یادداشت مدیر'
+    'adminNote' => 'یادداشت مدیر',
+    'invalidItemUniqueId' => 'شناسه :uniqueId وارد شده معتبر نیست.',
+    'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد'
 ];
