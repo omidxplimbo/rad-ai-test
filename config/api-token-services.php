@@ -242,6 +242,7 @@ return [
     'invoices_cancel_request_update',
     'invoices_cancel_request_manage_lists',
     'invoices_cancel_request_edit',
+    'invoices_cancel_request_cancel',
     'parent_business_sub',
     'ai_advance_search',
     'ai_custom_field_store',
