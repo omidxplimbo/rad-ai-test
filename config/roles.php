@@ -1739,6 +1739,7 @@ return [
                 'tickets_reissue' => 'صادر کردن مجدد بلیت',
                 'ticket_reception_aggregate_seller' => ' صدور بلیت‌های یک فاکتور توسط فروشنده',
                 'ticket_reprint_seller' => 'چاپ مجدد بلیت توسط فروشنده',
+                'ticket_reprint_provider' => 'چاپ مجدد بلیت توسط خدمت دهنده',
                 'ticket_increase_credit' => 'افزایش موجودی',
                 'ticket_secure_factor' => 'صادر کردن فاکتور امن',
                 'provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
