@@ -12,6 +12,14 @@ return [
         'service_market_enable_list',
         'v2_service_edit_enable',
         'v2_service_enable_lists',
+
+        'product_enable_list',
+        'product_enable_user_list',
+        'product_enable_user_activity_list',
+        'product_enable_edit',
+        'product_enable_by_entity_edit',
+        'product_enable_user_activity_edit',
+        'product_enable_by_unique_id_edit'
     ],
     'manage'=>[
         'content_manage_lists',
