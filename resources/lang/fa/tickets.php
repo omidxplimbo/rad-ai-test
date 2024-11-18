@@ -8,6 +8,7 @@ return [
     'invoiceNotFound' => 'فاکتور با شماره قبض :input یافت نشد',
     'invoiceNotPayed' => 'فاکتور با شماره قبض :input پرداخت نشده است',
     'barcodeInInvoiceNotFound' => 'بلیت با بارکد :barcode در فاکتور با شماره قبض :billNumber یافت نشد.',
+    'barcodeNotRelatedToService' => 'بلیت با بارکد :barcode  مرتبط به خدمتِ :serviceName با شناسه :serviceId نیست',
     'ticketsNotFound' => 'بلیت بااین بارکدها یافت نشده است',
     'ticketsNotFoundForThisBillNumber' => 'بلیتی برای خدمت :input جهت استفاده در سانس جاری یافت نشد.',
     'ticketNotMach' => 'بلیت با سرویس ارسالی هم خوانی ندارد',
