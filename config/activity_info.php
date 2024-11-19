@@ -17,9 +17,10 @@ return [
         'product_enable_user_list',
         'product_enable_user_activity_list',
         'product_enable_edit',
-        'product_enable_by_entity_edit',
         'product_enable_user_activity_edit',
-        'product_enable_by_unique_id_edit'
+
+//        'product_enable_by_entity_edit',
+//        'product_enable_by_unique_id_edit'
     ],
     'manage'=>[
         'content_manage_lists',
@@ -31,5 +32,9 @@ return [
         'content_draft_edit',
         'by_content_unique_id',
         'by_draft_unique_id',
+        'product_manage_lists',
+        'product_lists',
+        'product_manage_edit',
+        'product_edit',
     ],
 ];
