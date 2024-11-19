@@ -8,6 +8,7 @@ return [
         'content_edit_enable_entityId',
         'content_by_content_unique_id_enable',
         'content_edit_enable',
+
         'service_market_edit_enable',
         'service_market_enable_list',
         'v2_service_edit_enable',
@@ -18,7 +19,6 @@ return [
         'product_enable_user_activity_list',
         'product_enable_edit',
         'product_enable_user_activity_edit',
-
 //        'product_enable_by_entity_edit',
 //        'product_enable_by_unique_id_edit'
     ],
@@ -32,6 +32,9 @@ return [
         'content_draft_edit',
         'by_content_unique_id',
         'by_draft_unique_id',
+
+        'product_manage',
+        'product_manage_all',
         'product_manage_lists',
         'product_lists',
         'product_manage_edit',
