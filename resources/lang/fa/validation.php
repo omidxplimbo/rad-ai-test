@@ -1030,5 +1030,7 @@ return [
         'follow' => 'دنبال کردن کسب‌وکار',
         'itemUniqueIds' => 'بند فاکتور',
         'itemUniqueIds.*' => 'بند فاکتور',
+        'changeRelatedContentSchema' => 'تغییر نحوه نمایش محتوای مرتبط',
+        'version' => 'نسخه',
     ]
 ];

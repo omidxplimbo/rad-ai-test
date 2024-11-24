@@ -669,4 +669,6 @@ return [
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
     'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
+    'Core\Packages\product\src\controllers\SubProductController@addPublish',
+    'Core\Packages\product\src\controllers\SubProductController@editPublish',
 ];
