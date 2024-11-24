@@ -493,5 +493,6 @@ return [
     'vouchers_providers_deactive',
     'vouchers_sellers_deactive',
     'invoice_metadata_manage_update',
-
+    'sub_product_add_publish',
+    'sub_product_edit_publish',
 ];
