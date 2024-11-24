@@ -1032,5 +1032,6 @@ return [
         'itemUniqueIds.*' => 'بند فاکتور',
         'changeRelatedContentSchema' => 'تغییر نحوه نمایش محتوای مرتبط',
         'version' => 'نسخه',
+        'documentHash' => 'هش سند',
     ]
 ];
