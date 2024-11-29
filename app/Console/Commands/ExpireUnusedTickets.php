@@ -60,6 +60,7 @@ class ExpireUnusedTickets extends Command
                             $this->info('checking ' . $invoice->id);
                             if ($invoice->subInvoice == false) {
                                 $invoice->metadata = json_decode($invoice->metadata);
+                                $invoiceMeta = $invoice->metadata;
                                 $isAllTicketsExpired = true;
                                 $metaQuery = [
                                     'field' => 'ticket.billNumber',
@@ -91,13 +92,13 @@ class ExpireUnusedTickets extends Command
                                         }
                                     }
 
-                                    $invoiceMeta = $invoice->metadata;
-                                    $invoiceMeta->ticketsChecked = true;
                                     if ($isAllTicketsExpired) {
                                         $invoiceMeta->ticketsExpired = true;
                                     }
-                                    $this->updateInvoiceMetadata($invoice, $invoiceMeta, $apiToken);
                                 }
+                                $invoiceMeta->ticketsChecked = true;
+                                $this->updateInvoiceMetadata($invoice, $invoiceMeta, $apiToken);
+
                             }
                             $this->info('invocie: ' . $invoice->id . ' checked');
                         }
