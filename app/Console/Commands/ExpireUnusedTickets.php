@@ -16,7 +16,7 @@ class ExpireUnusedTickets extends Command
      *
      * @var string
      */
-    protected $signature = 'app:expire-unused-tickets';
+    protected $signature = 'expireUnusedTickets:start';
 
     /**
      * The console command description.
@@ -31,8 +31,8 @@ class ExpireUnusedTickets extends Command
     public function handle()
     {
         try {
-            $currentTimestamp = Carbon::now()->timezone('Asia/Tehran')->getTimestamp() ;
-
+            $currentTimestamp = Carbon::now()->timezone('Asia/Tehran')->getTimestamp();
+            $developTime = strtotime("2024-11-25");
             $apiTokens = DB::table('pivot_businesses')
                 ->get('api_token')->toArray();
             foreach ($apiTokens as $apiToken) {
@@ -45,6 +45,10 @@ class ExpireUnusedTickets extends Command
                             'and' => [[
                                 'field' => 'ticketsExpired',
                                 'exist' => false,
+                                'and' => [[
+                                    'field' => 'date',
+                                    'gte' => $developTime
+                                ]]
                             ]]
                         ]),
                         'isCustomerInvoice' => 'false',
@@ -54,7 +58,7 @@ class ExpireUnusedTickets extends Command
                     ];
 
                     $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
-
+                    
                     if (!empty($invoices->result)) {
                         foreach ($invoices->result as $invoice) {
                             $this->info('checking ' . $invoice->id);
@@ -105,6 +109,7 @@ class ExpireUnusedTickets extends Command
                     }
                 }catch (\Exception $exception){
                     $this->info($exception->getMessage() . ' Line: ' . $exception->getLine());
+                    continue;
                 }
             }
 
