@@ -1589,9 +1589,9 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصد تسهیم سرویس',
                 'service_update_multi_invoice_percent' => 'ویرایش درصد تسهیم سرویس',
                 'service_delete_multi_invoice_percent' => 'حذف درصد تسهیم سرویس',
-                'content_type_add_multi_invoice_percent' => 'افزودن درصد تسهیم نوع محتوا',
-                'content_type_update_multi_invoice_percent' => 'ویرایش درصد تسهیم نوع محتوا',
-                'content_type_delete_multi_invoice_percent' => 'حذف درصد تسهیم نوع محتوا',
+                'content_type_multi_invoice_percent_add' => 'افزودن درصد تسهیم نوع محتوا',
+                'content_type_multi_invoice_percent_update' => 'ویرایش درصد تسهیم نوع محتوا',
+                'content_type_multi_invoice_percent_delete' => 'حذف درصد تسهیم نوع محتوا',
                 'service_clone' => 'کپی سرویس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
