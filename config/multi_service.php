@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'addCustomPost' => '/nzh/biz/addCustomPost',
     'updateCustomPost' => '/nzh/biz/updateCustomPost',
     'updateTagTreeName' => '/nzh/biz/updateTagTreeName',
     'updateTagTreeParent' => '/nzh/biz/updateTagTreeParent',
