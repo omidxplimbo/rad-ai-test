@@ -783,5 +783,6 @@ return [
     'notFoundConfigMultiInvoice' => 'تنظیمات تسهیم یافت نشد',
     'notFoundUniqueIdMultiInvoiceForDelete' => 'تنظیمات تسهیم با شناسه :uniqueId یافت نشد',
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
-
+    'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
+    'keywordsArray' => 'کلمه کلیدی به صورت آرایه باشد',
 ];
