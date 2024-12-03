@@ -1033,5 +1033,6 @@ return [
         'changeRelatedContentSchema' => 'تغییر نحوه نمایش محتوای مرتبط',
         'version' => 'نسخه',
         'documentHash' => 'هش سند',
+        'isOffline' => 'وضعیت آفلاین',
     ]
 ];
