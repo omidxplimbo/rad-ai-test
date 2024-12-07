@@ -835,8 +835,10 @@ return [
             'tickets_used_lists',
             'Core\Packages\ticket\src\controllers\TicketPackageController@userList',
             'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
-            'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList'
+            'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList',
+            'pod_core_less_save_or_update',
         ],
+        'translate' => [
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
@@ -1878,6 +1880,7 @@ return [
                 'ticket_manage_update' => 'ویرایش مدیریتی بلیت',
                 'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
                 'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار',
+                'pod_core_less_save_or_update' => 'به‌روزرسانی تنظیمات آفلاین',
                 'ai_advance_search' => 'جستجوی هوشمند پیشرفته',
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
