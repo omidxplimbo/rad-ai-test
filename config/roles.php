@@ -839,7 +839,6 @@ return [
             'pod_core_less_save_or_update',
         ],
         'translate' => [
-        'translate' => [
             'pages' => [
                 'lists' => 'لیست',
                 'store' => 'ذخیره',
