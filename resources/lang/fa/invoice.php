@@ -31,5 +31,10 @@ return [
     'state' => 'وضعیت درخواست',
     'adminNote' => 'یادداشت مدیر',
     'invalidItemUniqueId' => 'شناسه :uniqueId وارد شده معتبر نیست.',
-    'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد'
+    'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد',
+    'invalidUniqueIdForCancelRequest' => ' درخواست استرداد فاکتور با شناسه :uniqueId یافت نشد',
+    'invalidInvoiceId' => 'فاکتور با شناسه :invoiceId یافت نشد',
+    'openCancelRequestError' => 'برای فاکتور با شماره قبض :billNumber قبلا درخواست استرداد ثبت شده است. درخواست در وضعیت :state قرار دارد، لطفا تا تعیین وضعیت نهایی توسط مدیر منتظر بمانید.',
+    'canceledInvoiceError' => 'فاکتور با شماره قبض :billNumber قبلا کنسل شده است.',
+    'unpaidInvoiceError' => 'فاکتور با شماره قبض :billNumber پرداخت نشده است به همین علت امکان ثبت درخواست استرداد وجود ندارد.',
 ];

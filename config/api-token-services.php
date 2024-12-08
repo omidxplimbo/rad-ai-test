@@ -265,9 +265,9 @@ return [
     'product_archive_manage',
     'product_unarchive_manage',
     'product_manage_update',
-    //    'content_type_add_multi_invoice_percent',
-    //    'content_type_update_multi_invoice_percent',
-    //    'content_type_delete_multi_invoice_percent',
+    //    'content_type_multi_invoice_percent_add',
+    //    'content_type_multi_invoice_percent_update',
+    //    'content_type_multi_invoice_percent_delete',
     'voucher_parent_lists',
     'voucher_parent_create',
     'voucher_parent_delete',
@@ -477,5 +477,6 @@ return [
     'vouchers_providers_deactive',
     'vouchers_sellers_deactive',
     'invoice_metadata_manage_update',
-
+    'sub_product_add_publish',
+    'sub_product_edit_publish',
 ];

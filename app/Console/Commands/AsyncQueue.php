@@ -135,6 +135,8 @@ class AsyncQueue extends Command
             foreach ($items as $b => $item) {
                 $request->merge([$b => $item]);
             }
+            // set ip address
+            $request->merge(['clientIp' => $body->address]);
         }
 
         if (!empty($content["headers"])) {
