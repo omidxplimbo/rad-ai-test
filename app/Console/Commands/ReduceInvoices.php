@@ -42,10 +42,13 @@ class ReduceInvoices extends Command
 
                 if (config('oauth.api_token') !== $apiToken) {
                     config(['oauth.api_token' => $apiToken]);
+                    request()->headers->set('access-token', $apiToken);
                 }
 
                 if (config('oauth.client_id') !== $record->clientId) {
                     config(['oauth.client_id' => $record->clientId]);
+                    request()->headers->set('client-id', $record->clientId);
+
                 }
 
                 $invoice = Invoices::_()->getInvoice($record->billNumber);

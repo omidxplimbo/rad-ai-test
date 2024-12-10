@@ -30,10 +30,13 @@ class CancelTickets extends Command
 
                 if (config('oauth.api_token') !== $apiToken) {
                     config(['oauth.api_token' => $apiToken]);
+                    request()->headers->set('access-token', $apiToken);
+
                 }
 
                 if (config('oauth.client_id') !== $record->clientId) {
                     config(['oauth.client_id' => $record->clientId]);
+                    request()->headers->set('client-id', $record->clientId);
                 }
 
                 $record->update(['retry_count' => $record->retry_count+1]);
