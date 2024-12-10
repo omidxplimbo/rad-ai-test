@@ -14,7 +14,7 @@ class CancelTickets extends Command
     public function handle()
     {
         $records = CancelTicketLog::where('done', false)
-            ->havingRaw('retry_count < max_retry_count')
+            ->whereColumn('retry_count', '<', 'max_retry_count')
             ->get();
 
         foreach ($records as $record) {

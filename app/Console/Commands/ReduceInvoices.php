@@ -52,8 +52,8 @@ class ReduceInvoices extends Command
         return ReduceInvoiceLog::where(function ($q) {
             $q->where('invoice_reduced', false)
                 ->orWhere('new_invoice_metadata_updated', false);
-        })->havingRaw('invoice_reduced_retry_count < invoice_reduced_max_retry_count')
-            ->havingRaw('new_invoice_metadata_updated_retry_count < new_invoice_metadata_updated_max_retry_count')
+            })->whereColumn('invoice_reduced_retry_count', '<', 'invoice_reduced_max_retry_count')
+            ->whereColumn('new_invoice_metadata_updated_retry_count', '<', 'new_invoice_metadata_updated_max_retry_count')
             ->get();
     }
 
