@@ -8,6 +8,7 @@ use Core\Packages\invoice\ReduceInvoiceLog;
 use Core\Packages\tickets\CancelTicketLog;
 use Core\System\Helper\ApiRepository;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class ReduceInvoices extends Command
@@ -26,6 +27,14 @@ class ReduceInvoices extends Command
                 $ticketCancelRecord = CancelTicketLog::find($record->cancel_ticket_log_id);
                 if (!$ticketCancelRecord->done) continue;
             }
+
+            $apiToken = DB::table('pivot_businesses')
+                ->where('client_id', $record->clientId)
+                ->first('api_token')
+                ->api_token;
+
+            config(['oauth.api_token' => $apiToken]);
+            config(['oauth.client_id' => $record->clientId]);
 
             $data = [
                 'itemUniqueId'=> $record->itemUniqueId,

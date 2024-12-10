@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 use Core\Packages\tickets\CancelTicketLog;
 use Core\Packages\tickets\Tickets;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 
 class CancelTickets extends Command
 {
@@ -20,6 +21,14 @@ class CancelTickets extends Command
         foreach ($records as $record) {
             $success = true;
             try {
+                $apiToken = DB::table('pivot_businesses')
+                    ->where('client_id', $record->clientId)
+                    ->first('api_token')
+                    ->api_token;
+
+                config(['oauth.api_token' => $apiToken]);
+                config(['oauth.client_id' => $record->clientId]);
+
                 $record->update(['retry_count' => $record->retry_count+1]);
                 $tickets = Tickets::_()->getTicketByTag($record->barcodes, 'barcode');
                 if (!empty($tickets->hasError)) {
