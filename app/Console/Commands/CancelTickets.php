@@ -18,16 +18,26 @@ class CancelTickets extends Command
             ->whereColumn('retry_count', '<', 'max_retry_count')
             ->get();
 
+        $apiTokens = DB::table('pivot_businesses')
+            ->get(['client_id', 'api_token']);
+
         foreach ($records as $record) {
             $success = true;
             try {
-                $apiToken = DB::table('pivot_businesses')
+                $apiToken = $apiTokens
                     ->where('client_id', $record->clientId)
-                    ->first('api_token')
-                    ->api_token;
+                    ->first()->api_token;
 
-                config(['oauth.api_token' => $apiToken]);
-                config(['oauth.client_id' => $record->clientId]);
+                if (config('oauth.api_token') !== $apiToken) {
+                    config(['oauth.api_token' => $apiToken]);
+                    request()->headers->set('access-token', $apiToken);
+
+                }
+
+                if (config('oauth.client_id') !== $record->clientId) {
+                    config(['oauth.client_id' => $record->clientId]);
+                    request()->headers->set('client-id', $record->clientId);
+                }
 
                 $record->update(['retry_count' => $record->retry_count+1]);
                 $tickets = Tickets::_()->getTicketByTag($record->barcodes, 'barcode');
