@@ -19,6 +19,9 @@ class ReduceInvoices extends Command
     {
         $records = $this->getRecords();
 
+        $apiTokens = DB::table('pivot_businesses')
+            ->get(['client_id', 'api_token']);
+
         foreach ($records as $record) {
 
             if (!empty($record->cancel_ticket_log_id)) {
@@ -33,13 +36,17 @@ class ReduceInvoices extends Command
             ];
 
             try {
-                $apiToken = DB::table('pivot_businesses')
+                $apiToken = $apiTokens
                     ->where('client_id', $record->clientId)
-                    ->first('api_token')
-                    ->api_token;
+                    ->first()->api_token;
 
-                config(['oauth.api_token' => $apiToken]);
-                config(['oauth.client_id' => $record->clientId]);
+                if (config('oauth.api_token') !== $apiToken) {
+                    config(['oauth.api_token' => $apiToken]);
+                }
+
+                if (config('oauth.client_id') !== $record->clientId) {
+                    config(['oauth.client_id' => $record->clientId]);
+                }
 
                 $invoice = Invoices::_()->getInvoice($record->billNumber);
 
