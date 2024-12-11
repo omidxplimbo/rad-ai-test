@@ -1397,6 +1397,9 @@ return [
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
                 'contenttypes_excel_export' => 'دریافت خروجی اکسل از نوع محتوا',
                 'contenttypes_export_excel' => 'دریافت خروجی اکسل از نوع محتوا',
+                'contenttypes_multi_invoice_percent_add' => 'افزودن درصد تسهیم نوع محتوا',
+                'contenttypes_multi_invoice_percent_update' => 'ویرایش درصد تسهیم نوع محتوا',
+                'contenttypes_multi_invoice_percent_delete' => 'حذف درصد تسهیم نوع محتوا',
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
                 'fields_custom_delete' => 'حذف فیلد سفارشی',
                 'fields_custom_update' => 'ویرایش گروهی فیلد‌های سفارشی',
@@ -1589,9 +1592,7 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصد تسهیم سرویس',
                 'service_update_multi_invoice_percent' => 'ویرایش درصد تسهیم سرویس',
                 'service_delete_multi_invoice_percent' => 'حذف درصد تسهیم سرویس',
-                'content_type_multi_invoice_percent_add' => 'افزودن درصد تسهیم نوع محتوا',
-                'content_type_multi_invoice_percent_update' => 'ویرایش درصد تسهیم نوع محتوا',
-                'content_type_multi_invoice_percent_delete' => 'حذف درصد تسهیم نوع محتوا',
+
                 'service_clone' => 'کپی سرویس',
 
                 'sub_business_manage_list' => 'لیست مدیریتی کسب‌وکارهای فرزند',
