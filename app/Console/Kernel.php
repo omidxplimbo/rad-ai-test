@@ -37,6 +37,8 @@ class Kernel extends ConsoleKernel
         $schedule->command("PosSyncRetry:start")->everyMinute();
         $schedule->command("sendWebhook:start")->everyMinute();
         $schedule->command("checkWithdraw:start")->everySixHours();
+        $schedule->command("reduceInvoices:start")->everyMinute();
+        $schedule->command("cancelTickets:start")->everyMinute();
         $schedule->command("expireUnusedTickets:start")->everyFiveMinutes();
         //$schedule->command("expireTickets:start")->hourly();
     }
