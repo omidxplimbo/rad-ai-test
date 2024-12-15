@@ -57,6 +57,7 @@ class ReduceInvoices extends Command
 
             } catch (\Exception $exception) {
                 $record->update(['last_retry_error' => $exception->getMessage()]);
+                Log::error($exception);
 
             }
         }
