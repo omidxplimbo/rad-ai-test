@@ -618,6 +618,78 @@ return [
             ]
     ],
 ],
+    'invoiceCancelRequestBusiness' => [
+        'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات ثبت درخواست استرداد فاکتور',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => 'ثبت درخواست استرداد فاکتور',
+        'defaultSmsMessage' => 'درخواست استرداد فاکتور با شماره قبض #billNumber و به شماره پیگیری #uniqueId در تاریخ #date #time ثبت شد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>درخواست استرداد فاکتور با شماره قبض #billNumber و به شماره پیگیری #uniqueId در تاریخ #date #time ثبت شد.</p></div>',
+        'variables' => [
+            [
+                'key' => 'billNumber',
+                'value' => 'شماره قبض'
+            ],
+            [
+                'key' => 'uniqueId',
+                'value' => 'شماره پیگیری'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست استرداد فاکتور'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست استرداد فاکتور'
+            ],
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ]
+
+        ],
+    ],
+    'cancelInvoiceCancelRequestBusiness' => [
+        'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات لغو درخواست استرداد فاکتور',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => 'لغو درخواست استرداد فاکتور',
+        'defaultSmsMessage' => 'درخواست لغو استرداد فاکتور با شماره پیگیری #uniqueId در تاریخ #date #time ثبت شد.',
+        'defaultEmailMessage' => '<div style="direction: rtl"><p>درخواست لغو استرداد فاکتور با شماره پیگیری uniqueId# در تاریخ #date #time ثبت شد.</p></div>',
+        'variables' => [
+            [
+                'key' => 'billNumber',
+                'value' => 'شماره قبض'
+            ],
+            [
+                'key' => 'uniqueId',
+                'value' => 'شماره پیگیری'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ ارسال درخواست لغو استرداد فاکتور'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت ارسال درخواست لغو استرداد فاکتور'
+            ],
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ]
+
+        ],
+    ],
     'test' => [
         'name' => 'قالب ارسال تست',
         'ssoIdConfigurable' => true,
