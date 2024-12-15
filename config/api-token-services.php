@@ -476,6 +476,7 @@ return [
     'vouchers_providers_deactive',
     'vouchers_sellers_deactive',
     'ticket_manage_update',
+    'ticket_manage_note_update',
     'vouchers_parents_store',
     'vouchers_main_store',
     'vouchers_providers_store',

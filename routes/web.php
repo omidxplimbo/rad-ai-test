@@ -388,9 +388,10 @@ Route::get("refactor-swagger-new", function () {
                                         'type' => $type,
                                         'enum' => $parameter['schema']['enum'],
                                     ];
-                                } elseif (isset($type) && $parameter['name'][-2] === '[' && $parameter['schema']['type'] === 'array') {
-
-                                    $name = substr($name, 0, -2); // Remove brackets from name
+                                } elseif (isset($type) && $type == 'array' && $parameter['schema']['type'] === 'array') {
+                                    if ($parameter['name'][-2] !== '[') {
+                                        $parameter['name'] = $parameter['name'] . '[]';
+                                    }
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
                                         'type' => 'array',
                                         'items' => [
