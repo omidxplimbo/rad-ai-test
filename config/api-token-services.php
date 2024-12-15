@@ -460,6 +460,7 @@ return [
     'invoices_parent_lists',
     'businesses_sale_rule_manage_report',
     'ticket_manage_update',
+    'ticket_manage_note_update',
     'vouchers_parents_store',
     'vouchers_main_store',
     'vouchers_providers_store',
