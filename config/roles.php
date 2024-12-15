@@ -1879,6 +1879,7 @@ return [
                 'voucher_manage_store' => 'ذخیره کد تخفیف',
                 'sub_business_parent_percent' => 'ویرایش درصد والد یک سازمان',
                 'ticket_manage_update' => 'ویرایش مدیریتی بلیت',
+                'ticket_manage_note_update' => 'ثبت توضیحات برای بلیت',
                 'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
                 'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار',
                 'pod_core_less_save_or_update' => 'به‌روزرسانی تنظیمات آفلاین',
