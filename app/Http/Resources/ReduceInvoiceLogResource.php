@@ -22,14 +22,14 @@ class ReduceInvoiceLogResource extends JsonResource
             $data[underlinesToCamelCase($key)] = $value;
         }
 
-        if (!empty($data['ticket'])) {
-            foreach ($data['ticket'] as $key => $value) {
-                unset($data['ticket'][$key]);
-                $data['ticket'][underlinesToCamelCase($key)] = $value;
+        if (!empty($data['tickets'])) {
+            foreach ($data['tickets'] as $key => $value) {
+                unset($data['tickets'][$key]);
+                $data['tickets'][underlinesToCamelCase($key)] = $value;
             }
 
-            unset($data['ticket']['createdAt']);
-            unset($data['ticket']['updatedAt']);
+            unset($data['tickets']['createdAt']);
+            unset($data['tickets']['updatedAt']);
         }
 
         $createdAtTimestamp = Carbon::parse($data['createdAt'])->timestamp;
