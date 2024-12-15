@@ -218,6 +218,7 @@ return [
         'text' => 'متن',
         'terminalId' => 'شناسه ترمینال',
         'barCodes' => 'بارکد',
+        'barCode' => 'بارکد',
         'invoices' => 'فاکتورها',
         'verifyNeeded' => 'تعیین وضعیت مراحل پرداخت',
         'date' => 'تاریخ',
@@ -1034,5 +1035,9 @@ return [
         'version' => 'نسخه',
         'documentHash' => 'هش سند',
         'isOffline' => 'وضعیت آفلاین',
+        'isFailed' => 'ناموفق',
+        'isTicketsCanceled' => 'بلیت ها کنسل شده',
+        'isInvoiceReduced' => 'فاکتور کاهش یافته',
+        'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
     ]
 ];
