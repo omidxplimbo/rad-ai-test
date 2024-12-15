@@ -48,4 +48,5 @@ return [
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@manageSettings',
     'Core\Packages\tms\src\controllers\PosSyncController@index',
     'Core\Packages\webhook\src\controllers\WebhookConfigController@test',
+    'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@list',
 ];

@@ -837,6 +837,7 @@ return [
             'Core\Packages\ticket\src\controllers\TicketPackageController@usedList',
             'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList',
             'pod_core_less_save_or_update',
+            'invoices_reduce_report',
         ],
         'translate' => [
             'pages' => [
@@ -1419,6 +1420,7 @@ return [
                 'invoices_inquiry_issue_invoice' => 'صدور فاکتور برای استعلام کاربر',
                 'invoices_inquiry_preview_invoice' => 'صدور پیش‌فاکتور برای استعلام کاربر',
                 'invoices_prepaid_settlement' => 'تسویه‌ی فاکتور پیش‌پرداخت',
+                'invoices_reduce_report' => 'لیست گزارش کاهش فاکتور',
                 'invoices_preview' => 'دریافت پیش نمایش فاکتور',
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
