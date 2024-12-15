@@ -58,7 +58,7 @@ class ExpireUnusedTickets extends Command
                     ];
 
                     $invoices = Fanapium::_()->getInvoiceListByMetadata($data);
-                    
+
                     if (!empty($invoices->result)) {
                         foreach ($invoices->result as $invoice) {
                             $this->info('checking ' . $invoice->id);
@@ -82,6 +82,7 @@ class ExpireUnusedTickets extends Command
                                             $ticket->statusModifierUserId = 1815607 /* userId */;
                                             $ticket->statusModifierId = 8154786 /* ssoId */;
                                             $ticket->statusModifierDateime = time();
+                                            $ticket->expireDate = time();
                                             $data['metadata'] = json_encode([
                                                 'ticket' => $ticket
                                             ]);
