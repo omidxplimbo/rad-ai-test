@@ -7,6 +7,7 @@ use Core\Packages\tickets\CancelTicketLog;
 use Core\Packages\tickets\Tickets;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CancelTickets extends Command
 {
@@ -58,6 +59,7 @@ class CancelTickets extends Command
 
             } catch (\Exception $exception) {
                 $record->update(['last_retry_error' => $exception->getMessage()]);
+                Log::error($exception);
 
             }
 
