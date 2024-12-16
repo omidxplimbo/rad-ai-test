@@ -435,6 +435,7 @@ return [
     'financials_account_report',
     'invoices_manage_close',
     'invoices_manage_cancel',
+    'invoices_manage_note_update',
     'user_exist',
     'universal_content_type_actions_lists',
     'loan_contract_agreements',
