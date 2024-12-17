@@ -1440,6 +1440,7 @@ return [
                 'invoices_cancel_request_edit' => 'دریافت تکی جزییات درخواست استرداد فاکتور',
                 'invoices_cancel_request_lists' => 'سرویس لیست درخواست های استرداد یک فاکتور',
                 'invoices_cancel_request_cancel' => 'لغو درخواست استرداد فاکتور',
+                'invoices_manage_note_update' => 'ثبت توضیحات برای فاکتور',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
