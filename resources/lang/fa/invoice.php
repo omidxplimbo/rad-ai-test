@@ -38,4 +38,6 @@ return [
     'canceledInvoiceError' => 'فاکتور با شماره قبض :billNumber قبلا کنسل شده است.',
     'unpaidInvoiceError' => 'فاکتور با شماره قبض :billNumber پرداخت نشده است به همین علت امکان ثبت درخواست استرداد وجود ندارد.',
     'changeStateSmsMessage' => "وضعیت درخواست استرداد فاکتور به شماره پیگیری :uniqueId به :state تغییر یافت",
+    'notProductItemUniqueIdError' => 'بند با شناسه یکتای :uniqueId از نوع خدماتی است و برای ثبت درخواست استرداد باید از بارکد بلیت استفاده شود.',
+    'invalidBarcodeError' => 'بارکد :barcode وارد شده معتبر نیست.',
 ];
