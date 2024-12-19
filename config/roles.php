@@ -1292,6 +1292,8 @@ return [
                 'action_store' => 'ذخیره اکشن',
                 'action_update' => 'ویرایش اکشن',
 
+                'pod_core_less_services' => 'درخواست استفاده آفلاین از سرویس ها',
+
                 'sub_business_store' => 'ذخیره پست مرتبط سازمان',
                 'business_related_post_publish' => 'انتشار پست مرتبط کسب‌وکار',
                 'business_related_post_unpublish' => 'عدم انتشار پست مرتبط کسب‌وکار',
