@@ -49,4 +49,5 @@ return [
     'Core\Packages\tms\src\controllers\PosSyncController@index',
     'Core\Packages\webhook\src\controllers\WebhookConfigController@test',
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@list',
+    'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@modifyMaxRetry',
 ];
