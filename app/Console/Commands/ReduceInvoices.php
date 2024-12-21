@@ -51,7 +51,14 @@ class ReduceInvoices extends Command
 
                 }
 
-                $invoice = Invoices::_()->getInvoice($record->billNumber);
+                $invoice = Invoices::_()->trackingInvoiceById($record->invoiceId);
+
+                if ($invoice->hasError == true) {
+                    $record->update(['last_retry_error' => $invoice->message]);
+                    continue;
+                }
+
+                $invoice = $invoice->result[0];
 
                 Invoices::_()->reduceInvoice($data, $invoice, $record);
 
