@@ -1041,5 +1041,6 @@ return [
         'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
         'note' => 'توضیحات',
         'barcodes' => 'بارکد',
+        'issuanceState' => 'وضعیت صدور',
     ]
 ];
