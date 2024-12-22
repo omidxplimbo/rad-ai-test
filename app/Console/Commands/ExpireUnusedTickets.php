@@ -69,6 +69,10 @@ class ExpireUnusedTickets extends Command
                                 $metaQuery = [
                                     'field' => 'ticket.billNumber',
                                     'is' => $invoice->metadata->billNumber,
+                                    'and' => [[
+                                        'field' => 'ticket.state',
+                                        'is' => 'active'
+                                    ]]
                                 ];
                                 $data = ['_token_' => $apiToken];
                                 $customPosts = Fanapium::_()->searchTimelineByMetadata(4096, $metaQuery, $data);
@@ -77,7 +81,7 @@ class ExpireUnusedTickets extends Command
                                     {
                                         $customPost->metadata = json_decode($customPost->metadata);
                                         $ticket = data_get($customPost, 'metadata.ticket');
-                                        if ($ticket->state == 'active' && $ticket->unix_endTime < $currentTimestamp) {
+                                        if ($ticket->unix_endTime < $currentTimestamp) {
                                             $ticket->state = 'expired';
                                             $ticket->statusModifierUserId = 1815607 /* userId */;
                                             $ticket->statusModifierId = 8154786 /* ssoId */;
@@ -91,8 +95,7 @@ class ExpireUnusedTickets extends Command
                                             $data['content'] = $customPost->data;
                                             $data['_token_'] = $apiToken;
                                             Fanapium::_()->createPost($data, $customPost->entityId);
-                                        }
-                                        if ($ticket->state != 'expired') {
+                                        }else{
                                             $isAllTicketsExpired = false;
                                         }
                                     }
@@ -100,9 +103,9 @@ class ExpireUnusedTickets extends Command
                                     if ($isAllTicketsExpired) {
                                         $invoiceMeta->ticketsExpired = true;
                                     }
+                                    $invoiceMeta->ticketsChecked = true;
+                                    $this->updateInvoiceMetadata($invoice, $invoiceMeta, $apiToken);
                                 }
-                                $invoiceMeta->ticketsChecked = true;
-                                $this->updateInvoiceMetadata($invoice, $invoiceMeta, $apiToken);
 
                             }
                             $this->info('invocie: ' . $invoice->id . ' checked');
