@@ -1039,5 +1039,7 @@ return [
         'isTicketsCanceled' => 'بلیت ها کنسل شده',
         'isInvoiceReduced' => 'فاکتور کاهش یافته',
         'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
+        'barcodes' => 'بارکد',
+        'issuanceState' => 'وضعیت صدور',
     ]
 ];
