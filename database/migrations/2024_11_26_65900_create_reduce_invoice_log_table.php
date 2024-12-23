@@ -15,12 +15,13 @@ return new class extends Migration
     {
         Schema::create('reduce_invoice_log', function (Blueprint $table) {
             $table->id();
-            $table->string('billNumber');
-            $table->json('itemUniqueId');
+            $table->string('bill_number');
+            $table->bigInteger("invoice_id")->unique();
+            $table->json('item_unique_id');
             $table->json('quantity');
-            $table->json('barCode');
-            $table->string('clientId');
-            $table->bigInteger('businessId');
+            $table->json('barcode');
+            $table->string('client_id');
+            $table->bigInteger('business_id');
             $table->boolean('invoice_reduced')->default(0);
             $table->integer('invoice_reduced_max_retry_count')->default(0);
             $table->integer('invoice_reduced_retry_count')->default(0);
