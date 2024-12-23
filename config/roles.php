@@ -838,6 +838,7 @@ return [
             'Core\Packages\order_status\src\controllers\OrderStatusesPackageController@enabledList',
             'pod_core_less_save_or_update',
             'invoices_reduce_report',
+            'invoices_reduce_modify_max_retry',
         ],
         'translate' => [
             'pages' => [
@@ -891,6 +892,7 @@ return [
                 'tags_lists' => 'لیست برچسب‌ها',
                 'tags_store' => 'ذخیره برچسب‌ درختی',
                 'tags_edit' => 'نمایش فرم ویرایش برچسب درختی‌',
+                'invoices_reduce_modify_max_retry' => 'تغییر تعداد تلاش های مجاز کاهش فاکتور',
                 'tags_update' => 'ویرایش برچسب‌ درختی',
                 'tag_categories_edit' => 'نمایش فرم ویرایش دسته‌بندی برچسب درختی',
                 'tag_categories_update' => 'ویرایش دسته‌بندی برچسب درختی',
