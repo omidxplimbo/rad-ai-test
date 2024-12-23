@@ -19,8 +19,8 @@ return new class extends Migration
             $table->boolean('done')->default(0);
             $table->integer('max_retry_count')->default(0);
             $table->integer('retry_count')->default(0);
-            $table->string('clientId');
-            $table->bigInteger('businessId');
+            $table->string('client_id');
+            $table->bigInteger('business_id');
             $table->text('last_retry_error')->nullable();
             $table->timestamps();
         });
