@@ -30,14 +30,14 @@ class ReduceInvoices extends Command
             }
 
             $data = [
-                'itemUniqueId'=> $record->itemUniqueId,
+                'itemUniqueId'=> $record->item_unique_id,
                 'quantity'=> $record->quantity,
-                'barCode'=> $record->barCode,
+                'barCode'=> $record->barcode,
             ];
 
             try {
                 $apiToken = $apiTokens
-                    ->where('client_id', $record->clientId)
+                    ->where('client_id', $record->client_id)
                     ->first()->api_token;
 
                 if (config('oauth.api_token') !== $apiToken) {
@@ -45,13 +45,20 @@ class ReduceInvoices extends Command
                     request()->headers->set('access-token', $apiToken);
                 }
 
-                if (config('oauth.client_id') !== $record->clientId) {
-                    config(['oauth.client_id' => $record->clientId]);
-                    request()->headers->set('client-id', $record->clientId);
+                if (config('oauth.client_id') !== $record->client_id) {
+                    config(['oauth.client_id' => $record->client_id]);
+                    request()->headers->set('client-id', $record->client_id);
 
                 }
 
-                $invoice = Invoices::_()->getInvoice($record->billNumber);
+                $invoice = Invoices::_()->trackingInvoiceById($record->invoice_id);
+
+                if ($invoice->hasError == true) {
+                    $record->update(['last_retry_error' => $invoice->message]);
+                    continue;
+                }
+
+                $invoice = $invoice->result[0];
 
                 Invoices::_()->reduceInvoice($data, $invoice, $record);
 
