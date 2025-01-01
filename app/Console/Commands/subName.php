@@ -4,11 +4,14 @@ namespace App\Console\Commands;
 
 use Core\Packages\sub_business\SubBusinesses;
 use Fanap\Platform\Fanapium;
+use Fanap\Platform\traits\Cache;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 class subName extends Command
 {
+    use Cache;
+
     /**
      * The name and signature of the console command.
      *
@@ -75,11 +78,16 @@ class subName extends Command
                         if ($value->hasError || empty($value->result) || !isset($value->result->id)) {
                             continue;
                         }
-                        $nameAndDec[] = ['businessId' => $value->result->id, 'name' => $value->result->name, 'description' => $value->result->description];
+                        $nameAndDec[] = ['businessId' => $value->result->id, 'name' => $value->result->name, 'description' => $value->result->description,
+                            'pod_make' => 0];
                     }
 
                 }
                 if (!empty($nameAndDec)) {
+                    $keys = $this->getCacheKeysWithoutClient('*db_pivot');
+                    if (!empty($keys)) {
+                        $this->delCacheArray($keys);
+                    }
                     try {
                         DB::beginTransaction();
                         foreach ($nameAndDec as $key => $item) {
