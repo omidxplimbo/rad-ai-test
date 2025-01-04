@@ -88,6 +88,15 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
+    Route::get('pivot-custom', function () {
+        Artisan::call('pivotCustom:start');
+    });
+    Route::get('sub-custom', function () {
+        Artisan::call('subCustom:start');
+    });
+    Route::get('parent-custom', function () {
+        Artisan::call('parentCustom:start');
+    });
 });
 Route::get('swagger', function () {
     die(file_get_contents(storage_path('api-docs/api-docs.json')));
