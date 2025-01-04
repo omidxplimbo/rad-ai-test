@@ -38,10 +38,18 @@ class MakePivotCustomPost extends Command
     protected $podName = ' ارتباط کسب‌وکار سازمان با والد';
     private $pgSize = 50;
 
+    private $env;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->env = env('CACHE_ENV');
+    }
+
     public function handle()
     {
         // check database;
-        $podMakeData = PivotBusinesses::where('pod_make', false)->get()->makeHidden(['api_token', 'client_secret','pod_make'])->toArray();
+        $podMakeData = PivotBusinesses::where('pod_make', false)->get()->makeHidden(['api_token', 'client_secret', 'pod_make'])->toArray();
 
         // make changes
         if (!empty($podMakeData)) {
@@ -75,7 +83,7 @@ class MakePivotCustomPost extends Command
         foreach ($data as $chunk) {
             $uniqueIds = [];
             foreach ($chunk as $item) {
-                $key = $this->uniqueId . '_' . $item['client_id'];
+                $key = $this->env . '_' . $this->uniqueId . '_' . $item['client_id'];
                 $uniqueIds[$key] = $item;
             }
 
@@ -163,7 +171,7 @@ class MakePivotCustomPost extends Command
     private function makeFinalPayload($data)
     {
         $payload['tags'] = [$this->tag];
-        $payload['uniqueId'] = $this->uniqueId . '_' . $data['client_id'];
+        $payload['uniqueId'] = $this->env . '_' . $this->uniqueId . '_' . $data['client_id'];
         $payload['name'] = $payload['content'] = $this->podName;
         $payload['_token_'] = $this->getToken();
         $payload['canLike'] = $payload['canComment'] = $payload['canRate'] = false;
@@ -177,7 +185,7 @@ class MakePivotCustomPost extends Command
         $finalData = [];
 
         foreach ($parentData as $item) {
-            $finalData[$this->uniqueId . '_' . $item['client_id']] = $item;
+            $finalData[$this->env . '_' . $this->uniqueId . '_' . $item['client_id']] = $item;
         }
 
         return $finalData;
