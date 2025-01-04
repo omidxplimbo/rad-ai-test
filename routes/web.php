@@ -18,8 +18,8 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
 use Fanap\Platform\Fanapium;
 
-Route::get("/", function(){
-    return response([ "result" => "CoreCms Api Services" ]);
+Route::get("/", function () {
+    return response(["result" => "CoreCms Api Services"]);
 });
 
 
@@ -87,6 +87,15 @@ Route::group(['prefix' => '/jobs/'], function () {
         Artisan::call('selfDeclarationToPayBack:start', [
             'counter' => $request->get('counter')
         ]);
+    });
+    Route::get('pivot-custom', function () {
+        Artisan::call('pivotCustom:start');
+    });
+    Route::get('sub-custom', function () {
+        Artisan::call('subCustom:start');
+    });
+    Route::get('parent-custom', function () {
+        Artisan::call('parentCustom:start');
     });
 });
 Route::get('swagger', function () {
@@ -194,7 +203,6 @@ Route::group(['prefix' => 'processes'], function () {
 });
 
 
-
 Route::group(['prefix' => 'variables'], function () {
 
     Route::get('/', [
@@ -227,7 +235,6 @@ Route::group(['prefix' => 'variables'], function () {
         'uses' => 'VariableController@bulkUpdate',
         'as' => 'variables_bulk_update'
     ]);
-
 
 
     Route::get('/argument/{id}', [
@@ -264,13 +271,13 @@ Route::group(['prefix' => 'dumps'], function () {
 
 Route::get('/redis/igs', function () {
 
-    $cache=Fanapium::_()->getCache('igFields');
-    $igs=json_decode($cache);
+    $cache = Fanapium::_()->getCache('igFields');
+    $igs = json_decode($cache);
 
     return (object)[
         'hasError' => false,
         'count' => count((array)$igs),
-        'result' =>  $igs
+        'result' => $igs
     ];
 
 });
@@ -284,7 +291,7 @@ Route::get('/redis/igs/set', function () {
     return (object)[
         'hasError' => false,
         'count' => 0,
-        'result' =>  'Set homat fields in redis'
+        'result' => 'Set homat fields in redis'
     ];
 
 });
@@ -296,7 +303,7 @@ Route::get('/redis/igs/delete', function () {
     return (object)[
         'hasError' => false,
         'count' => 0,
-        'result' =>  'Delete homat fields in redis'
+        'result' => 'Delete homat fields in redis'
 
     ];
 
