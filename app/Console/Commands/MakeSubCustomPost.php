@@ -38,6 +38,14 @@ class MakeSubCustomPost extends Command
     protected $podName = 'کسب‌وکار سازمان';
     private $pgSize = 50;
 
+    private $env;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->env = env('CACHE_ENV');
+    }
+
     public function handle()
     {
         // check database;
@@ -75,7 +83,7 @@ class MakeSubCustomPost extends Command
         foreach ($data as $chunk) {
             $uniqueIds = [];
             foreach ($chunk as $item) {
-                $key = $this->uniqueId . '_' . $item['business_id'];
+                $key = $this->env . '_' . $this->uniqueId . '_' . $item['business_id'];
                 $uniqueIds[$key] = $item;
             }
 
@@ -162,7 +170,7 @@ class MakeSubCustomPost extends Command
     private function makeFinalPayload($data)
     {
         $payload['tags'] = [$this->tag];
-        $payload['uniqueId'] = $this->uniqueId . '_' . $data['business_id'];
+        $payload['uniqueId'] = $this->env . '_' . $this->uniqueId . '_' . $data['business_id'];
         $payload['name'] = $payload['content'] = $this->podName;
         $payload['_token_'] = $this->getToken();
         $payload['canLike'] = $payload['canComment'] = $payload['canRate'] = false;
@@ -176,7 +184,7 @@ class MakeSubCustomPost extends Command
         $finalData = [];
 
         foreach ($parentData as $item) {
-            $finalData[$this->uniqueId . '_' . $item['business_id']] = $item;
+            $finalData[$this->env . '_' . $this->uniqueId . '_' . $item['business_id']] = $item;
         }
 
         return $finalData;
@@ -209,6 +217,6 @@ class MakeSubCustomPost extends Command
 
     private function getToken()
     {
-        return  config('oauth.api_token');
+        return config('oauth.api_token');
     }
 }
