@@ -40,9 +40,9 @@ class Kernel extends ConsoleKernel
         $schedule->command("reduceInvoices:start")->everyMinute();
         $schedule->command("cancelTickets:start")->everyMinute();
         $schedule->command("expireUnusedTickets:start")->everyFiveMinutes();
-        $schedule->command("pivotCustom:start")->cron('0 2 * * *');
-        $schedule->command("parentCustom:start")->cron('0 2 * * *');
-        $schedule->command("subCustom:start")->cron('0 2 * * *');
+        $schedule->command("pivotCustom:start")->hourly();
+        $schedule->command("parentCustom:start")->hourly();
+        $schedule->command("subCustom:start")->hourly();
         //$schedule->command("expireTickets:start")->hourly();
     }
 
