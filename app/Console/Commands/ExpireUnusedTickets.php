@@ -3,10 +3,14 @@
 namespace App\Console\Commands;
 
 use Core\Packages\invoice\src\traits\InvoiceUpdateTrait;
+use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use function Siler\Encoder\Json\encode;
+use function Siler\Http\Request\is_json;
 
 class ExpireUnusedTickets extends Command
 {
@@ -63,12 +67,12 @@ class ExpireUnusedTickets extends Command
                         foreach ($invoices->result as $invoice) {
                             $this->info('checking ' . $invoice->id);
                             if ($invoice->subInvoice == false) {
-                                $invoice->metadata = json_decode($invoice->metadata);
-                                $invoiceMeta = $invoice->metadata;
+                                $invoiceMeta = json_decode($invoice->metadata);
                                 $isAllTicketsExpired = true;
+                                $isTicketUpdated = false;
                                 $metaQuery = [
                                     'field' => 'ticket.billNumber',
-                                    'is' => $invoice->metadata->billNumber,
+                                    'is' => $invoiceMeta->billNumber,
                                     'and' => [[
                                         'field' => 'ticket.state',
                                         'is' => 'active'
@@ -95,15 +99,18 @@ class ExpireUnusedTickets extends Command
                                             $data['content'] = $customPost->data;
                                             $data['_token_'] = $apiToken;
                                             Fanapium::_()->createPost($data, $customPost->entityId);
+                                            $isTicketUpdated = true;
                                         }else{
                                             $isAllTicketsExpired = false;
                                         }
                                     }
 
+                                    if($isTicketUpdated) {
+                                        $invoiceMeta->ticketsChecked = true;
+                                    }
                                     if ($isAllTicketsExpired) {
                                         $invoiceMeta->ticketsExpired = true;
                                     }
-                                    $invoiceMeta->ticketsChecked = true;
                                     $this->updateInvoiceMetadata($invoice, $invoiceMeta, $apiToken);
                                 }
 
@@ -127,26 +134,29 @@ class ExpireUnusedTickets extends Command
 
     private function updateInvoiceMetadata($invoice, $metadata, $token)
     {
-        $url = Fanapium::_()->getFanapiumServices()['updateInvoiceMetadata'];
+        $multiService = config('multi_service');
         $invoiceIds[] = $invoice->id;
         $invoiceIds[] = $invoice->customerInvoice->id;
         foreach ($invoice->subInvoices as $subInvoice) {
             $invoiceIds[] = $subInvoice->id;
         }
 
-        $promises = [];
+        $promises = [
+            '_token_' => $token,
+            'data' => [],
+            'transactional' => 'true',
+        ];
 
         foreach ($invoiceIds as $id) {
-
-            $promises[] =  [
-                'url' => $url,
-                'data' => [
-                    'invoiceId' => $id,
-                    'metadata' => json_encode($metadata, JSON_UNESCAPED_UNICODE),
-                    '_token_' => $token
-                ],
+            $promises['data'][] =  [
+                'uri' => $multiService['updateInvoiceMetadata'],
+                'parameters' => [
+                    'invoiceId' => [$id],
+                    'metadata' => [json_encode($metadata, JSON_UNESCAPED_UNICODE)],
+                ]
             ];
         }
-        Fanapium::_()->guzzleRequestsAsync($promises, true);
+
+        ApiRepository::_()->post(ApiRepository::_()->_threadApi . '/multi-services', $promises);
     }
 }
