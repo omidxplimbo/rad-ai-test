@@ -40,4 +40,5 @@ return [
     'changeStateSmsMessage' => "وضعیت درخواست استرداد فاکتور به شماره پیگیری :uniqueId به :state تغییر یافت",
     'notProductItemUniqueIdError' => 'بند با شناسه یکتای :uniqueId از نوع خدماتی است و برای ثبت درخواست استرداد باید از بارکد بلیت استفاده شود.',
     'invalidBarcodeError' => 'بارکد :barcode وارد شده معتبر نیست.',
+    'notActiveTicketError' => 'فقط استرداد بلیت ها با وضعیت فعال امکان پذیر است',
 ];
