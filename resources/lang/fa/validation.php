@@ -1041,7 +1041,7 @@ return [
         'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
         'barcodes' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
-        'cartNumber' => 'شماره کارت',
-        'cartName' => 'نام کارت',
+        'cardNumber' => 'شماره کارت',
+        'cardName' => 'نام کارت',
     ]
 ];
