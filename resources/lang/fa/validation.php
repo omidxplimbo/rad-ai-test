@@ -1042,7 +1042,7 @@ return [
         'note' => 'توضیحات',
         'barcodes' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
-        'cartNumber' => 'شماره کارت',
-        'cartName' => 'نام کارت',
+        'cardNumber' => 'شماره کارت',
+        'cardName' => 'نام کارت',
     ]
 ];
