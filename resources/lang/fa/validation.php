@@ -159,6 +159,7 @@ return [
         'order' => 'ترتیب',
         'order.*' => 'ترتیب',
         'availableCount' => 'موجودی',
+        'availableCount.*' => 'موجودی',
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
         'maxPrice' => 'حداکثر قیمت',
