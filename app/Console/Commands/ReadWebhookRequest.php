@@ -7,10 +7,14 @@ use Carbon\Carbon;
 use Core\Packages\webhook\src\enums\WebhookQueueStatusEnum;
 use Core\System\Helper\AsyncStompHelper;
 use Exception;
+use Fanap\Platform\traits\Logger;
 use Illuminate\Console\Command;
 
 class ReadWebhookRequest extends Command
 {
+
+    use Logger;
+
     /**
      * The name and signature of the console command.
      *
@@ -61,6 +65,7 @@ class ReadWebhookRequest extends Command
             'message' => $exception->getMessage()
         ];
         $jsonSerialized = json_encode($log, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $this->setLogPermission(storage_path('logs/requestLogger_queue.log'));
         file_put_contents(storage_path('logs/requestLogger_queue.log'), $jsonSerialized . "\n", FILE_APPEND);
     }
 }

@@ -72,6 +72,7 @@ return [
     'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
     'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
     'productIsNotActive' => "محصول فعال نمی باشد.",
+    'productIsNotActiveWithId' => "محصول با شناسه :entityId فعال نمی باشد.",
     'productUniqueIdError' => "محصول از نوع :uniqueId نمی باشد.",
     'youAreNotProvider' => "ویرایش محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
     'entityIdIsNotProduct' => "شناسه وارد شده از نوع محصول نمی باشد.",
