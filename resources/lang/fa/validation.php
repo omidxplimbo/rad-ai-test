@@ -159,6 +159,7 @@ return [
         'order' => 'ترتیب',
         'order.*' => 'ترتیب',
         'availableCount' => 'موجودی',
+        'availableCount.*' => 'موجودی',
         'discount' => 'درصد تخفیف',
         'discount.*' => 'درصد تخفیف',
         'maxPrice' => 'حداکثر قیمت',
@@ -190,6 +191,7 @@ return [
         'productTagtrees.*' => 'شناسه برچسب درختی محصول مرتبط',
         'productId' => 'شناسه محصول',
         'products' => 'شناسه محصول',
+        'products.*' => 'شناسه محصول',
         'productId.*' => 'شناسه محصول',
         'entityId' => 'شناسه',
         'year' => 'سال',
@@ -989,6 +991,7 @@ return [
         'clientMetadata' => 'متادیتای کاربر',
         'getProvider' => 'دریافت خدمت دهنده',
         'getServiceDetail' => 'دریافت جزئیات خدمت',
+        'getProductDetail' => 'دریافت جزئیات محصول',
         'sendPayInvoiceSms' => 'وضعیت پیام پرداخت فاکتور',
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
@@ -1042,5 +1045,7 @@ return [
         'note' => 'توضیحات',
         'barcodes' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
+        'cardNumber' => 'شماره کارت',
+        'cardName' => 'نام کارت',
     ]
 ];

@@ -32,7 +32,7 @@ return [
     'relatedContentEntityIdInvalid' => 'شناسه :entityId نمی تواند به عنوان محتوای مرتبط باشد ',
     'idNotFound' => 'شناسه :id یافت نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
-    'productTypeUsed' => 'از این نوع محصول در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
+    'productTypeUsed' => 'از این نوع محصول در برخی محصول ها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
     'productTypeUsed2' => 'برای نوع محصول :postId چندین محصول ثبت شده است',
     'postIdArchived' => 'پست :postId قبلا آرشیو شده است',
     'postIdNotContentType' => 'پست :postId مربوط به نوع محتوا نمی باشد',
