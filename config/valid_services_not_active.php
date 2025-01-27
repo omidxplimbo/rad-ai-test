@@ -674,6 +674,7 @@ return [
     "Core\Packages\\tms\src\controllers\TmsPackageController@update",
     "Core\Packages\\tms\src\controllers\TmsPackageController@delete",
     'Core\Packages\financial\src\controllers\FinancialPackageController@businessCreditLists',
+    'Core\Packages\financial\src\controllers\FinancialPackageController@cardInquiry',
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@enableStatus",
     "Core\Packages\order_status\src\\controllers\OrderStatusesPackageController@disableStatus",
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',

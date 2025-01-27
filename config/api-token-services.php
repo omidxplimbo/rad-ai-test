@@ -433,6 +433,7 @@ return [
     'webhook_config_update',
     'financial_credit_lists',
     'financials_account_report',
+    'financials_card_inquiry',
     'invoices_manage_close',
     'invoices_manage_cancel',
     'user_exist',
