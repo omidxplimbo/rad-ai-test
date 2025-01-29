@@ -15,8 +15,6 @@ return [
     'contentTypeHaveArchive' => 'برای نوع محتوای :uniqueId چندین :typeName آرشیو شده وجود دارد',
     'contentTypeHaveDraft' => 'برای نوع محتوای :uniqueId چندین محتوای پیش نویس وجود دارد',
     'showEndUserPublicOrGuest' => 'در نوع محتوای مهمان یا عمومی، در صورتی که فیلد اجباری باشد، نمی‌توان فیلد نمایش به کاربر نهایی (showEndUser) را برابر با false قرار داد.',
-    'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
-    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
     'excludeFieldNotMandatory' => 'فیلدکد code: جزء فیلدهای اجباری پیش‌فرض است. امکان جلوگیری از اضافه شدن فیلد اجباری پیش‌فرض وجود ندارد.',
     'permissionTypeNotWithGuestPublic' => 'فیلد مجوز دسترسی  نمی‌تواند با فیلد حالت عمومی (public) یا مهمان (guest) ارسال شود.',
     'permissionTypeNotValid' => 'فیلد مجوز دسترسی معتبر نمی باشد(member,guest,private)',
@@ -42,10 +40,8 @@ return [
     'accessContentOrProduct' => 'لطفا برای نوع دسترسی ها ورودی product یا content وارد نمایید',
     'onlyProduct' => 'شناسه :uniqueId از نوع محصول نمی باشد',
     'multiInvoicePercentSumMust100' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
-    'multiInvoicePercentNotAdded' => ' برای :uniqueId ساختار درصد تسهیم وجود ندارد ',
     'igVersion' => 'نسخه ig حتما باید بالاتر باشد',
-    'uniqueIdNotFound' => 'شناسه یکتا :uniqueId یافت نشد',
+    'uniqueIdNotFound' =>'اطلاعاتی برای شناسه یکتا :uniqueId یافت نشد',
     'tagTreeNotFound' => 'برچسب درختی :tagTreeId یافت نشد.',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTreeId متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'tagTreeCategoryIdAndTagTreeIdSame' => 'تعداد شناسه برچسب درختی و  شناسه دسته‌بندی باید یکسان باشد',
@@ -54,4 +50,5 @@ return [
     'webhookServiceNotValid' => 'سرویس :service معتبر نمی باشد',
     'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
     'webhookConfigMatchCategory' => 'سرویس :service با نام :name مربوط به :type نمی باشد',
+
 ];

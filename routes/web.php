@@ -355,22 +355,24 @@ Route::get("refactor-swagger-new", function () {
 
         foreach ($data['paths'] as $key => &$path) {
 
-            foreach ($path as $method => $endpoint) {
+            foreach ($path as $method => &$endpoint) {
 
-                // check methods and change if is set any parameters in query
                 if (isset($endpoint['parameters'])) {
                     if ($method == 'get') {
                         foreach ($endpoint["parameters"] as $pm => $parameter) {
+                            if (!empty($parameter['schema']['type']) && $parameter['schema']['type'] === 'array') {
+                                if (!str_ends_with($parameter['name'], '[]')) {
+                                    $parameter['name'] .= '[]';
+                                }
+                            }
                             if (!isset($parameter["required"])) {
                                 $parameter["required"] = false;
                             }
-                            $data['paths'][$key][$method]['parameters'][$pm] = $parameter;
+                            $endpoint['parameters'][$pm] = $parameter;
                         }
                     } else {
-                        // get last request body to not change
-                        $beforeRequestBody = !empty($data['paths'][$key][$method]['requestBody']) ? $data['paths'][$key][$method]['requestBody'] : [];
+                        $beforeRequestBody = $endpoint['requestBody'] ?? [];
 
-                        // make default request body
                         $requestBody = [
                             'required' => true,
                             'content' => [
@@ -382,22 +384,19 @@ Route::get("refactor-swagger-new", function () {
                             ],
                         ];
 
-                        // change all query params to  request body
                         foreach ($endpoint['parameters'] as $p => $parameter) {
                             if ($parameter['in'] === 'query') {
                                 $name = $parameter['name'];
-                                $type = !empty($parameter['schema']['type']) ? $parameter['schema']['type'] : "";
+                                $type = $parameter['schema']['type'] ?? "";
 
                                 if (isset($parameter['schema']['enum'])) {
-
-                                    $type = 'string';
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
-                                        'type' => $type,
+                                        'type' => 'string',
                                         'enum' => $parameter['schema']['enum'],
                                     ];
-                                } elseif (isset($type) && $type == 'array' && $parameter['schema']['type'] === 'array') {
-                                    if ($parameter['name'][-2] !== '[') {
-                                        $parameter['name'] = $parameter['name'] . '[]';
+                                } elseif ($type === 'array') {
+                                    if (!str_ends_with($name, '[]')) {
+                                        $name .= '[]';
                                     }
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
                                         'type' => 'array',
@@ -406,52 +405,61 @@ Route::get("refactor-swagger-new", function () {
                                         ],
                                     ];
                                 } else {
-
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
                                         'type' => $type,
                                     ];
                                 }
 
-                                unset($data['paths'][$key][$method]['parameters'][$p]);
+                                unset($endpoint['parameters'][$p]);
                             } else {
                                 if (!isset($parameter['required'])) {
                                     $parameter['required'] = false;
                                 }
                                 $notBody[] = $parameter;
                             }
-
                         }
+
                         if (!empty($notBody)) {
-                            $data['paths'][$key][$method]['parameters'] = $notBody;
+                            $endpoint['parameters'] = $notBody;
                         } else {
-                            unset($data['paths'][$key][$method]['parameters']);
+                            unset($endpoint['parameters']);
                         }
 
-
-                        // merge new data to base json file
-                        if (!empty($requestBody['content']['application/json']['schema']['properties']) || !empty($beforeRequestBody['content']['application/json']['schema']['properties'])) {
+                        if (!empty($requestBody['content']['application/json']['schema']['properties']) || !empty($beforeRequestBody['content']['application/json']['schema']['properties'] ?? [])) {
                             if (!empty($beforeRequestBody)) {
-                                if (!empty($requestBody['content']['application/json']['schema']['properties'])) {
-                                    if (empty($beforeRequestBody['content']['application/json'])) {
-                                        $getKey = array_key_first($beforeRequestBody['content']);
-                                        $beforeRequestBody['content']['application/json']['schema']['properties'] = $beforeRequestBody['content'][$getKey]['schema']['properties'];
-                                    }
-                                    $requestBody['content']['application/json']['schema']['properties'] =
-                                        array_merge($requestBody['content']['application/json']['schema']['properties'], $beforeRequestBody['content']['application/json']['schema']['properties']);
-                                } else {
-                                    $requestBody = $beforeRequestBody;
+                                if (empty($beforeRequestBody['content']['application/json'] ?? [])) {
+                                    $key = array_key_first($beforeRequestBody['content']);
+                                    $beforeRequestBody['content']['application/json']['schema']['properties'] = $beforeRequestBody['content'][$key]['schema']['properties'];
                                 }
+                                $requestBody['content']['application/json']['schema']['properties'] = array_merge(
+                                    $requestBody['content']['application/json']['schema']['properties'],
+                                    $beforeRequestBody['content']['application/json']['schema']['properties']
+                                );
                             }
-                            $data['paths'][$key][$method]['requestBody'] = $requestBody;
+                            $endpoint['requestBody'] = $requestBody;
                         }
                         $notBody = [];
                     }
                 }
-            }
 
+                if (isset($endpoint['requestBody']) && !empty($endpoint['requestBody']['content'])) {
+                    foreach ($endpoint['requestBody']['content'] as $contentKey => &$contentType) {
+                        $updatedProperties = [];
+                        foreach ($contentType['schema']['properties'] as $item => $properties) {
+                            if (!empty($properties['type']) && $properties['type'] === 'array') {
+                                if (!str_ends_with($item, '[]')) {
+                                    $item .= '[]';
+                                }
+                            }
+                            $updatedProperties[$item] = $properties;
+                        }
+                        $contentType['schema']['properties'] = $updatedProperties;
+                    }
+                }
+            }
         }
     }
 
     return response()->json($data);
-
 });
+
