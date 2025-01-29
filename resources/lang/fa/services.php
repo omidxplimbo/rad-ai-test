@@ -135,4 +135,5 @@ return [
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
     'multiInvoicePercentNotExist' => 'تنظیمات تسهیم با شناسه :uniqueId وجود ندارد.',
     'emptyMultiInvoicePercent' => 'تنظیمات تسهیم وجود ندارد',
+    'relatedPostNotFound' => 'پست مرنبط خدمت مورد نظر یافت نشد',
 ];
