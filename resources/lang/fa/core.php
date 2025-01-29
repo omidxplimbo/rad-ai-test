@@ -772,7 +772,8 @@ return [
     'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
-
+    'fieldMustJson' => 'فیلد :field باید یک رشته از نوع JSON باشد.',
+    'metaQueryNotAllowSomeFilters' => 'درصورت وارد کردن فیلتر عبارت جستجو در متادیتا فیلتر :field را نمیتوان استفاده کرد',
     'multiInvoicePercentAdded' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentAddedWithThisLevel' => ' درصد تسهیم با این طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentAddedWithThisLevelAndPriceUniqueId' => ' درصد تسهیم با این طبقه‌بندی فروشنده و شناسه یکتا قیمت از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
@@ -783,5 +784,4 @@ return [
     'notFoundConfigMultiInvoice' => 'تنظیمات تسهیم یافت نشد',
     'notFoundUniqueIdMultiInvoiceForDelete' => 'تنظیمات تسهیم با شناسه :uniqueId یافت نشد',
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
-
 ];
