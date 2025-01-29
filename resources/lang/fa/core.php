@@ -771,4 +771,6 @@ return [
     'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
+    'fieldMustJson' => 'فیلد :field باید یک رشته از نوع JSON باشد.',
+    'metaQueryNotAllowSomeFilters' => 'درصورت وارد کردن فیلتر عبارت جستجو در متادیتا فیلتر :field را نمیتوان استفاده کرد',
 ];
