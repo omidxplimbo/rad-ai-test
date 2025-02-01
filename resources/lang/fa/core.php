@@ -349,7 +349,6 @@ return [
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
@@ -772,7 +771,8 @@ return [
     'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
-
+    'fieldMustJson' => 'فیلد :field باید یک رشته از نوع JSON باشد.',
+    'metaQueryNotAllowSomeFilters' => 'درصورت وارد کردن فیلتر عبارت جستجو در متادیتا فیلتر :field را نمیتوان استفاده کرد',
     'multiInvoicePercentAdded' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentAddedWithThisLevel' => ' درصد تسهیم با این طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentAddedWithThisLevelAndPriceUniqueId' => ' درصد تسهیم با این طبقه‌بندی فروشنده و شناسه یکتا قیمت از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',

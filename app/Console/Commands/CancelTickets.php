@@ -60,7 +60,7 @@ class CancelTickets extends Command
             } catch (\Exception $exception) {
                 $record->update(['last_retry_error' => $exception->getMessage()]);
                 Log::error($exception);
-
+                $success = false;
             }
 
             if ($success) {
