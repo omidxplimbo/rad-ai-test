@@ -997,6 +997,7 @@ return [
         'getProvider' => 'دریافت خدمت دهنده',
         'getServiceDetail' => 'دریافت جزئیات خدمت',
         'getProductDetail' => 'دریافت جزئیات محصول',
+        'getInvoiceTypeDetail' => 'دریافت جزئیات نوع فاکتور',
         'sendPayInvoiceSms' => 'وضعیت پیام پرداخت فاکتور',
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
