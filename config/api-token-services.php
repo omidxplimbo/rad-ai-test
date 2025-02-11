@@ -406,6 +406,8 @@ return [
     'sub_product_update',
     'sub_product_store',
     'sub_product_lists',
+    'sub_product_publish',
+    'sub_product_unpublish',
     'inquiry_samat',
     'inquiry_cheque',
     'inquiry_macna',

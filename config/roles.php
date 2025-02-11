@@ -1717,6 +1717,8 @@ return [
                 'sub_product_manage' => 'لیست مدیریتی همه زیرمحصولات',
                 'sub_product_update' => 'ویرایش زیرمحصول',
                 'sub_product_lists' => 'لیست زیرمحصول‌های یک محصول',
+                'sub_product_publish' => 'انتشار زیر محصول',
+                'sub_product_unpublish' => 'عدم انتشار زیر محصول',
                 'service_store_cancel' => 'ذخیره درصد تسهیم جریمه استرداد سرویس',
                 'blockcredit_block' => 'افزودن مبلغ مسدودی',
                 //                'v2_blockcredit_block' => 'افزودن مبلغ مسدودی',
