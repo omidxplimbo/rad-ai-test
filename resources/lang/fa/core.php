@@ -785,5 +785,7 @@ return [
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
     'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
     'keywordsArray' => 'کلمه کلیدی به صورت آرایه باشد',
-    'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!'
+    'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!',
+    'excludeTagsArray' => 'فیلتر مثتثنی برچسب باید به صورت آرایه باشد',
+
 ];
