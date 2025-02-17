@@ -37,4 +37,7 @@ return [
     'serviceIdsMustArray' => 'فیلتر شناسه سرویس باید به صورت آرایه باشد',
     'productIdsMustArray' => 'فیلتر شناسه محصول باید به صورت آرایه باشد',
     'entityIdsMustArray' => 'فیلتر شناسه موجودیت باید به صورت آرایه باشد',
+    'requiredPrice' => 'فیلد قیمت الزامی است',
+    'requiredDiscount' => 'فیلد درصد تخفیف الزامی است',
+    'requiredQuantity' => 'فیلد تعداد الزامی است',
 ];
