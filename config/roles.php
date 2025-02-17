@@ -2190,5 +2190,4 @@ return [
                 'v2_service_edit_enable' => 'دریافت سرویس فعال',
             ]
         ]
-    ]
 ];
