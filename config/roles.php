@@ -839,6 +839,18 @@ return [
             'pod_core_less_save_or_update',
             'invoices_reduce_report',
             'invoices_reduce_modify_max_retry',
+
+            'product_enable_list',
+            'product_search_enable_list',
+            'product_enable_user_list',
+            'product_enable_user_activity_list',
+            'product_enable_by_entity_edit',
+            'sub_product_enable_manage_list',
+            'sub_product_enable_list',
+            'product_enable_edit',
+            'product_enable_by_unique_id_edit',
+            'product_enable_user_activity_edit',
+        ],
         ],
         'translate' => [
             'pages' => [
