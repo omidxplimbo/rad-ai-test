@@ -246,6 +246,7 @@ return [
         'htmlContent' => 'محتوای ایمیل',
         'merchantId' => 'شناسه خدمت دهنده',
         'sellers' => 'فروشنده ها',
+        'sellers.*' => 'فروشنده ها',
         'services' => 'سرویس ها',
         'services.*' => 'سرویس ها',
         'gateways' => 'دروازه',
@@ -1048,5 +1049,7 @@ return [
         'issuanceState' => 'وضعیت صدور',
         'cardNumber' => 'شماره کارت',
         'cardName' => 'نام کارت',
+        'providers' => 'خدمت‌دهنده‌ها',
+        'providers.*' => 'خدمت‌دهنده‌ها',
     ]
 ];
