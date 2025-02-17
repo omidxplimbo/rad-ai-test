@@ -851,7 +851,6 @@ return [
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
         ],
-        ],
         'translate' => [
             'pages' => [
                 'lists' => 'لیست',
