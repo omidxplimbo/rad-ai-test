@@ -241,6 +241,7 @@ return [
     'invoices_parent_close',
     'invoices_parent_cancel',
     'invoices_cancel_request_store',
+    'invoices_provider_cancel_request_store',
     'invoices_cancel_request_lists',
     'invoices_cancel_request_update',
     'invoices_cancel_request_manage_lists',
