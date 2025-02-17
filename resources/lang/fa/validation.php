@@ -1047,5 +1047,6 @@ return [
         'issuanceState' => 'وضعیت صدور',
         'cardNumber' => 'شماره کارت',
         'cardName' => 'نام کارت',
+        'providers' => 'خدمت‌دهنده‌ها'
     ]
 ];

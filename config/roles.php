@@ -1439,6 +1439,7 @@ return [
                 'invoices_update' => 'ویرایش فاکتور',
                 'invoices_pay_business_wallet' => 'پرداخت فاکتور با کیف پول کسب‌وکار',
                 'invoices_cancel_request_store' => 'ثبت درخواست استرداد فاکتور',
+                'invoices_provider_cancel_request_store' => 'سرویس ثبت درخواست استرداد توسط خدمت‌دهنده',
                 'invoices_cancel_request_manage_lists' => 'لیست درخواست‌‌های استرداد فاکتور',
                 'invoices_cancel_request_update' => 'تغییر وضعیت درخواست استرداد فاکتور',
                 'invoices_cancel_request_edit' => 'دریافت تکی جزییات درخواست استرداد فاکتور',
