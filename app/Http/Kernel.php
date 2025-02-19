@@ -22,6 +22,7 @@ class Kernel extends HttpKernel
         \App\Http\Middleware\ConvertStringBooleans::class,
        // \Core\System\Http\Middleware\ConvertPersianNumber::class,
         \Core\System\Http\Middleware\RequestLogger::class,
+        \Core\System\Http\Middleware\CoreLessCacheMiddleware::class,
         \Core\System\Http\Middleware\WebhookMiddleware::class,
 
     ];

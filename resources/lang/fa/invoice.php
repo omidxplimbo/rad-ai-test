@@ -45,4 +45,7 @@ return [
     'cancelCanceledError' => 'درخواست شما قبلا لغو شده است و امکان لغو مجدد درخواست وجود ندارد',
     'changeStateCanceledError' => 'درخواست استرداد مورد نظر توسط درخواست دهنده کنسل شده است و امکان تغییر وضعیت ان وجود ندارد',
     'notSetApiKeyError' => 'تنظیمات scApiKey برای سرویس با شناسه :scProductId برای کسب وکار با شناسه :businessId تنظیم نشده است.',
+    'invalidInvoiceProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شماره قبض :billNumber نیست.',
+    'notAllowedToStoreRequest' => 'کاربر جاری خدمت‌دهنده‌ی اقلام انتخاب شده از فاکتور با شماره قبض :billNumber نیست.',
+    'invalidInvoiceIdProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شناسه :invoiceId نیست.',
 ];

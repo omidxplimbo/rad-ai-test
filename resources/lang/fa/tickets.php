@@ -17,5 +17,5 @@ return [
     'stepUsedMessage' => 'بلیت مربوط به خدمت :input3 سانس :input2 مرحله :input1 استفاده شد',
     'useStepsUniqueIdIsNotValid' => 'شناسه یکتای مرحله استفاده بلیت :input یافت نشد.',
     'useStepsUniqueIdMustBeSend' => 'خدمت :input دارای مراحل استفاده است و ارسال مرحله استفاده بلیت اجباری است',
-
+    'subInvoiceError' => 'امکان دریافت فاکتور از نوع subInvoice وجود ندارد.',
 ];

@@ -246,6 +246,7 @@ return [
         'htmlContent' => 'محتوای ایمیل',
         'merchantId' => 'شناسه خدمت دهنده',
         'sellers' => 'فروشنده ها',
+        'sellers.*' => 'فروشنده ها',
         'services' => 'سرویس ها',
         'services.*' => 'سرویس ها',
         'gateways' => 'دروازه',
@@ -992,6 +993,7 @@ return [
         'getProvider' => 'دریافت خدمت دهنده',
         'getServiceDetail' => 'دریافت جزئیات خدمت',
         'getProductDetail' => 'دریافت جزئیات محصول',
+        'getInvoiceTypeDetail' => 'دریافت جزئیات نوع فاکتور',
         'sendPayInvoiceSms' => 'وضعیت پیام پرداخت فاکتور',
         'smsPayInvoiceMessage' => 'پیام پرداخت فاکتور',
         'sendPayInvoiceEmail' => 'وضعیت ایمیل پرداخت فاکتور',
@@ -1047,5 +1049,7 @@ return [
         'issuanceState' => 'وضعیت صدور',
         'cardNumber' => 'شماره کارت',
         'cardName' => 'نام کارت',
+        'providers' => 'خدمت‌دهنده‌ها',
+        'providers.*' => 'خدمت‌دهنده‌ها',
     ]
 ];
