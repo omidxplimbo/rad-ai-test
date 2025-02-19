@@ -349,7 +349,6 @@ return [
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
@@ -786,5 +785,7 @@ return [
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
     'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
     'keywordsArray' => 'کلمه کلیدی به صورت آرایه باشد',
-    'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!'
+    'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!',
+    'excludeTagsArray' => 'فیلتر مثتثنی برچسب باید به صورت آرایه باشد',
+
 ];
