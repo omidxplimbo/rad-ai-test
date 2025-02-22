@@ -47,4 +47,5 @@ return [
     'notSetApiKeyError' => 'تنظیمات scApiKey برای سرویس با شناسه :scProductId برای کسب وکار با شناسه :businessId تنظیم نشده است.',
     'invalidInvoiceProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شماره قبض :billNumber نیست.',
     'notAllowedToStoreRequest' => 'کاربر جاری خدمت‌دهنده‌ی اقلام انتخاب شده از فاکتور با شماره قبض :billNumber نیست.',
+    'invalidInvoiceIdProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شناسه :invoiceId نیست.',
 ];
