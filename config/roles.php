@@ -1439,6 +1439,7 @@ return [
                 'invoices_inquiry_preview_invoice' => 'صدور پیش‌فاکتور برای استعلام کاربر',
                 'invoices_prepaid_settlement' => 'تسویه‌ی فاکتور پیش‌پرداخت',
                 'invoices_reduce_report' => 'لیست گزارش کاهش فاکتور',
+                'invoices_offline_lists' => 'لیست فاکتور های آفلاین',
                 'invoices_preview' => 'دریافت پیش نمایش فاکتور',
                 'invoices_cancel' => 'استرداد فاکتور',
                 'invoices_pay_invoice' => 'پرداخت فاکتور',
