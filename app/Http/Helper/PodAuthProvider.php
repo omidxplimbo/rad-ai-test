@@ -43,7 +43,7 @@ class PodAuthProvider
 
         if (isset($clientId)) {
 
-            $newIndex = $this->oauthIndex . "_". $clientId;
+            $newIndex = $this->oauthIndex;
 
 
             if (!empty($this->getCacheWithoutOauth($newIndex))) {
