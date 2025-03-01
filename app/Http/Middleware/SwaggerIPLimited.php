@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Core\System\Exceptions\CoreException;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
+
+class SwaggerIPLimited
+{
+
+    /**
+     * @param Request $request
+     * @param Closure $next
+     * @return Application|Factory|View
+     */
+    public function handle(Request $request, Closure $next)
+    {
+        $range = request()->ip();
+        $validIps = [
+            "10.20.168.11",
+            "5.160.85.117",
+            "4.182.208.233",
+            "5.160.85.117",
+            "217.146.208.130",
+            "10.20.168.10",
+            "127.0.0.1",
+            "94.182.219.148"
+        ];
+
+        if (!in_array($range, $validIps)) {
+            throw new CoreException(__("error_handler.undefinedService"), 404);
+        }
+        return $next($request);
+    }
+}
