@@ -20,7 +20,6 @@ class SwaggerIPLimited
     public function handle(Request $request, Closure $next)
     {
         $range = request()->ip();
-	\Log::info($range);
         $validIps = [
             "10.20.168.11",
             "5.160.85.117",
@@ -30,7 +29,7 @@ class SwaggerIPLimited
             "10.20.168.10",
             "127.0.0.1",
             "94.182.219.148",
-	    "94.182.208.233"
+            "94.182.208.233"
         ];
 
         if (!in_array($range, $validIps)) {
