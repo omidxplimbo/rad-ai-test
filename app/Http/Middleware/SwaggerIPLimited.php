@@ -31,7 +31,8 @@ class SwaggerIPLimited
             "127.0.0.1",
             "94.182.219.148",
             "94.182.208.233",
-	    "94.182.201.185"
+	    "94.182.201.185",
+	    "94.182.208.233"
         ];
 //dd(in_array($range, $validIps));
         if (!in_array($range, $validIps)) {
