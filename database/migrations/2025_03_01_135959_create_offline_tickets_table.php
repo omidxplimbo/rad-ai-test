@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('offline_tickets', function (Blueprint $table) {
+        Schema::connection('coreless')->create('offline_tickets', function (Blueprint $table) {
             $table->id();
             $table->string('client_id');
             $table->bigInteger('business_id');
@@ -35,6 +35,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('offline_tickets');
+        Schema::connection('coreless')->dropIfExists('offline_tickets');
     }
 };
