@@ -17,6 +17,7 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
 use Fanap\Platform\Fanapium;
+use Illuminate\Support\Facades\Route;
 
 Route::get("/", function () {
     return response(["result" => "CoreCms Api Services"]);
@@ -100,7 +101,7 @@ Route::group(['prefix' => '/jobs/'], function () {
 });
 Route::get('swagger', function () {
     die(file_get_contents(storage_path('api-docs/api-docs.json')));
-});
+})->middleware('limitedIp');
 
 
 Route::get('police', function (\Illuminate\Http\Request $request) {
@@ -341,7 +342,7 @@ Route::get("refactor-swagger", function () {
 
     return response()->json($response);
 
-});
+})->middleware('limitedIp');
 
 Route::get("refactor-swagger-new", function () {
     $notBody = [];
@@ -461,5 +462,5 @@ Route::get("refactor-swagger-new", function () {
     }
 
     return response()->json($data);
-});
+})->middleware('limitedIp');
 

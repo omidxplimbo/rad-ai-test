@@ -49,16 +49,23 @@ class AsyncQueue extends Command
 
 
             if (!empty($body)) {
+                $options=[];
+                if(!empty($body->arn)){
+                    $options=[
+                        'arn'=>$body->arn,
+                        'arnStep'=>$body->arnstep
+                    ];
+                }
 
                 $content = json_decode($body->content, true);
 
-                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate);
+                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate,$options);
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 $decodes = json_decode($response->getContent());
                 if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
                     \Log::info('Error: 404');
-                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate);
+                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate,$options);
                     \Log::info('Error: 404' . $response->getContent());
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 }
@@ -77,7 +84,7 @@ class AsyncQueue extends Command
         }
     }
 
-    private function setHeaders(mixed $body, mixed $response, Request $request, $readTime)
+    private function setHeaders(mixed $body, mixed $response, Request $request, $readTime,$options)
     {
 
         $headers = $this->getFrameHeaders($response);
@@ -90,7 +97,10 @@ class AsyncQueue extends Command
         $request->headers->set('asyncProduceTime', $produceTime);
         $request->headers->set('asyncTrackerId', $body->trackerId);
         $request->headers->set('asyncReadTime', $readTime);
-
+        if(!empty($options['arn'])){
+            $request->headers->set('arn', $options['arn']);
+            $request->headers->set('arnStep', $options['arnStep']);
+        }
     }
 
     private function getFrameHeaders($response)
@@ -103,7 +113,7 @@ class AsyncQueue extends Command
         return $headersProperty->getValue($response);
     }
 
-    private function handleKernel($content, $body, $fullResponse, $readTime)
+    private function handleKernel($content, $body, $fullResponse, $readTime,$options)
     {
         $kernel = app()->make(Kernel::class);
 
@@ -151,7 +161,7 @@ class AsyncQueue extends Command
         }
 
         // add async headers
-        $this->setHeaders($body, $fullResponse, $request, $readTime);
+        $this->setHeaders($body, $fullResponse, $request, $readTime,$options);
 
         $request->server->set('REQUEST_URI', $uri);
 
