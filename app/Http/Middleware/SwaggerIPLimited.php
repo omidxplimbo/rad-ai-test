@@ -19,26 +19,27 @@ class SwaggerIPLimited
      */
     public function handle(Request $request, Closure $next)
     {
-        $range = request()->ip();     
-	\Log::info($range);
-	$validIps = [
+        $range = request()->ip();
+        //\Log::info($range);
+        $validIps = [
             "10.20.168.11",
             "5.160.85.117",
             "4.182.208.233",
-    //        "5.160.85.117",
+            //        "5.160.85.117",
             "217.146.208.130",
             "10.20.168.10",
             "127.0.0.1",
             "94.182.219.148",
             "94.182.208.233",
-	    "94.182.201.185",
-	    "94.182.208.233"
+            "94.182.201.185",
+            "94.182.208.233",
+            "80.253.128.101",
         ];
 //dd(in_array($range, $validIps));
         if (!in_array($range, $validIps)) {
             throw new CoreException(__("error_handler.undefinedService"), 404);
-	}
-	
+        }
+
         return $next($request);
     }
 }
