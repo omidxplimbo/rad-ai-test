@@ -22,9 +22,6 @@ return [
         'product_enable_user_activity_edit',
         'product_enable_by_entity_edit',
         'product_enable_by_unique_id_edit',
-
-        'sub_product_enable_manage_list',
-        'sub_product_enable_list',
     ],
     'manage'=>[
         'content_manage_lists',
