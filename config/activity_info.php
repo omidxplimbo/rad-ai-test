@@ -17,10 +17,14 @@ return [
         'product_enable_list',
         'product_enable_user_list',
         'product_enable_user_activity_list',
+
         'product_enable_edit',
         'product_enable_user_activity_edit',
-//        'product_enable_by_entity_edit',
-//        'product_enable_by_unique_id_edit'
+        'product_enable_by_entity_edit',
+        'product_enable_by_unique_id_edit',
+
+        'sub_product_enable_manage_list',
+        'sub_product_enable_list',
     ],
     'manage'=>[
         'content_manage_lists',
@@ -33,11 +37,17 @@ return [
         'by_content_unique_id',
         'by_draft_unique_id',
 
-        'product_manage',
-        'product_manage_all',
-        'product_manage_lists',
-        'product_lists',
-        'product_manage_edit',
-        'product_edit',
+        'product_manage',// /manage
+        'product_manage_all',// /all
+        'product_manage_lists',//   /
+        'product_lists',//  /uid
+
+        /*
+         *  The activityInfo filter does not exist in show product routes. Therefore, this filter is not supported in these routes.
+         *  api/core/products/activity-info-test/220381
+         *  api/core/products/manage/220381
+         */
+        'product_manage_edit',//   /manage/eid
+        'product_edit',// /uid/eid
     ],
 ];
