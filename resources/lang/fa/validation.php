@@ -1052,5 +1052,6 @@ return [
         'providers.*' => 'خدمت‌دهنده‌ها',
         'invoiceStatus' => 'وضعیت صدور فاکتور',
         'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
+        'maxRetryCount' => 'حداکثر تعداد مجاز تلاش'
     ]
 ];
