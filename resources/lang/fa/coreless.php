@@ -5,4 +5,5 @@ return [
     'serviceIdsNotFound' => 'هیچ شناسه خدمتی یافت نشد',
     'productIdsNotFound' => 'هیچ محصولی یافت نشد',
     'timeout' => 'سیستم قادربه پاسخگویی نمیباشد',
+    'invalidBillNumberError' => 'شماره قبض :billNumber وارد شده معتبر نیست.',
 ];
