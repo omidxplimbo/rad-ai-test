@@ -15,7 +15,9 @@ class IssueOfflineInvoices extends Command implements ShouldBeUnique
 
     public function handle()
     {
-        $records = OfflineInvoice::where('status', 'waiting')->where('retry_count', '<=', 5)->limit(10)->get();
+        $records = OfflineInvoice::where('status', 'waiting')->where('retry_count', '<', 5)->limit(10)->get();
+
+        if (empty($records->toArray())) return true;
 
         $apiTokens = DB::table('pivot_businesses')
             ->get(['client_id', 'api_token']);
@@ -48,6 +50,8 @@ class IssueOfflineInvoices extends Command implements ShouldBeUnique
             if (empty($podResponse->hasError)) {
                 $record->invoice_id = $podResponse->result->id;
                 $record->status = 'success';
+                $record->error_code = null;
+                $record->last_error = null;
                 $record->response = $podResponse;
                 $record->save();
             } else {
