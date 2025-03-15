@@ -839,7 +839,6 @@ return [
             'pod_core_less_save_or_update',
             'invoices_reduce_report',
             'invoices_reduce_modify_max_retry',
-
             'product_enable_list',
             'product_search_enable_list',
             'product_enable_user_list',
@@ -850,6 +849,7 @@ return [
             'product_enable_edit',
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
+            'pod_core_less_invoices',
         ],
         'translate' => [
             'pages' => [
@@ -1903,6 +1903,7 @@ return [
                 'configurations_business_store' => 'ذخیره تنظیمات کسب‌وکار',
                 'configurations_business_edit' => 'فرم نمایش ویرایش تنظیمات کسب‌وکار',
                 'pod_core_less_save_or_update' => 'به‌روزرسانی تنظیمات آفلاین',
+                'pod_core_less_invoices' => 'گزارش لیست فاکتورها و بلیت‌ها‌ی coreless مدیریتی',
                 'ai_advance_search' => 'جستجوی هوشمند پیشرفته',
                 'ai_custom_field_store' => 'ذخیره فیلد سفارشی کسب‌وکار',
                 'ai_custom_field_lists' => 'لیست فیلدهای سفارشی کسب‌وکار',
