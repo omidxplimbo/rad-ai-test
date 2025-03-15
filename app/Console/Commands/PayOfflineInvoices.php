@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Console\Commands;
+
+
+use Core\Packages\invoice\Invoices;
+use Core\Packages\invoice\OfflinePayInvoice;
+use Illuminate\Console\Command;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Support\Facades\DB;
+
+class PayOfflineInvoices extends Command implements ShouldBeUnique
+{
+    protected $signature = 'payOfflineInvoices:start';
+
+    public function handle()
+    {
+        $records = OfflinePayInvoice::where('offline_pay_invoices.status', 'waiting')
+            ->where('offline_pay_invoices.retry_count', '<', 5)
+            ->whereHas('offlineInvoice', function ($q) {
+                $q->where('status', 'success');
+            })
+            ->with('offlineInvoice')
+            ->limit(10)
+            ->get();
+
+        if (empty($records->toArray())) return true;
+
+        $apiTokens = DB::table('pivot_businesses')
+            ->get(['client_id', 'api_token']);
+
+        foreach ($records as $record) {
+            $apiToken = $apiTokens
+                ->where('client_id', $record->client_id)
+                ->first()->api_token;
+
+            if (config('oauth.api_token') !== $apiToken) {
+                config(['oauth.api_token' => $apiToken]);
+                request()->headers->set('access-token', $apiToken);
+            }
+
+            if (config('oauth.client_id') !== $record->client_id) {
+                config(['oauth.client_id' => $record->client_id]);
+                request()->headers->set('client-id', $record->client_id);
+            }
+
+            $podResponse = Invoices::_()->payInvoiceByPos(array_merge($record->pod_body, [
+                'invoiceId' => $record->offlineInvoice->invoice_id
+            ]));
+
+            $record->response = $podResponse;
+            $record->retry_count = $record->retry_count + 1;
+
+            $errorLogs = $record->error_log ?? [];
+
+            if (empty($podResponse->hasError)) {
+                $record->invoice_id = $podResponse->result->id;
+                $record->status = 'success';
+                $record->error_code = null;
+                $record->last_error = null;
+                $record->response = $podResponse;
+                $record->save();
+            } else {
+                $record->error_code = $podResponse->errorCode ?? null;
+                $record->last_error = $podResponse->message ?? null;
+
+                $errorLogs[] = [
+                    'date' => now(),
+                    'errorCode' => $podResponse->errorCode ?? null,
+                    'errorMessage' => $podResponse->message ?? null,
+                ];
+                $record->error_log = $errorLogs;
+                $record->save();
+            }
+        }
+
+        return true;
+    }
+
+
+}
