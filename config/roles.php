@@ -839,7 +839,10 @@ return [
             'pod_core_less_save_or_update',
             'invoices_reduce_report',
             'invoices_reduce_modify_max_retry',
-            'pod_core_less_invoices'
+            'pod_core_less_invoices',
+            'pod_core_less_invoices_update',
+            'pod_core_less_tickets_update',
+            'pod_core_less_pay_invoice_update',
         ],
         'translate' => [
             'pages' => [
@@ -1296,6 +1299,9 @@ return [
                 'action_update' => 'ویرایش اکشن',
 
                 'pod_core_less_services' => 'درخواست استفاده آفلاین از سرویس ها',
+                'pod_core_less_invoices_update' => 'ویرایش وضعیت صدور فاکتور',
+                'pod_core_less_tickets_update' => 'ویرایش جزئیات صدور بلیت coreless',
+                'pod_core_less_pay_invoice_update' => 'ویرایش جزئیات پرداخت فاکتور coreless',
 
                 'sub_business_store' => 'ذخیره پست مرتبط سازمان',
                 'business_related_post_publish' => 'انتشار پست مرتبط کسب‌وکار',
