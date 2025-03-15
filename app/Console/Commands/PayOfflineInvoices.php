@@ -54,7 +54,6 @@ class PayOfflineInvoices extends Command implements ShouldBeUnique
             $errorLogs = $record->error_log ?? [];
 
             if (empty($podResponse->hasError)) {
-                $record->invoice_id = $podResponse->result->id;
                 $record->status = 'success';
                 $record->error_code = null;
                 $record->last_error = null;
