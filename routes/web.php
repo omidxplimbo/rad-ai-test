@@ -22,7 +22,7 @@ use Fanap\Platform\Fanapium;
 
 
 //Route::get("/wer4fwed", function () {
-//    return app(\App\Console\Commands\IssueOfflineInvoices::class)->handle();
+//    return app(\App\Console\Commands\PayOfflineInvoices::class)->handle();
 //});
 
 
