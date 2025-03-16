@@ -49,10 +49,13 @@ class AsyncQueue extends Command
 
 
             if (!empty($body)) {
-                $options=[
-                    'arn'=>$body->arn,
-                    'arnStep'=>$body->arnstep
-                ];
+                $options=[];
+                if(!empty($body->arn)){
+                    $options=[
+                        'arn'=>$body->arn,
+                        'arnStep'=>$body->arnstep
+                    ];
+                }
 
                 $content = json_decode($body->content, true);
 
@@ -94,9 +97,10 @@ class AsyncQueue extends Command
         $request->headers->set('asyncProduceTime', $produceTime);
         $request->headers->set('asyncTrackerId', $body->trackerId);
         $request->headers->set('asyncReadTime', $readTime);
-        $request->headers->set('arn', $options['arn']);
-        $request->headers->set('arnStep', $options['arnStep']);
-
+        if(!empty($options['arn'])){
+            $request->headers->set('arn', $options['arn']);
+            $request->headers->set('arnStep', $options['arnStep']);
+        }
     }
 
     private function getFrameHeaders($response)

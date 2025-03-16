@@ -18,6 +18,23 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
 use Fanap\Platform\Fanapium;
 
+
+
+
+//Route::get("/wer4fwed", function () {
+//    app(\App\Console\Commands\IssueOfflineInvoices::class)->handle();
+//
+//    app(\App\Console\Commands\PayOfflineInvoices::class)->handle();
+//
+//    app(\App\Console\Commands\IssueOfflineTickets::class)->handle();
+//
+//    echo 'done';
+//});
+
+
+
+
+
 Route::get("/", function () {
     return response(["result" => "CoreCms Api Services"]);
 });
