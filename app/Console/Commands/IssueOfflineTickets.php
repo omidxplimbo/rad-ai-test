@@ -86,7 +86,6 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
                     'date' => Carbon::now()->timezone('Asia/Tehran')->format('Y/m/d H:i:s.u'),
                     'errorCode' => $errorCode,
                     'errorMessage' => $error,
-                    'response' => $podResponse ?? null
 
                 ];
                 $record->error_log = $errorLogs;
