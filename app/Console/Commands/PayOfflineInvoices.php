@@ -45,6 +45,10 @@ class PayOfflineInvoices extends Command implements ShouldBeUnique
                 request()->headers->set('client-id', $record->client_id);
             }
 
+            $isOffline = Invoices::_()->checkIsOffline();
+
+            if ($isOffline) continue;
+
             $podResponse = Invoices::_()->payInvoiceByPos(array_merge($record->pod_body, [
                 'invoiceId' => $record->offlineInvoice->invoice_id
             ]));
