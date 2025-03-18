@@ -52,6 +52,7 @@ return [
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@modifyMaxRetry',
     'Core\Packages\coreless\src\controllers\CorelessController@offlineInvoices',
     'Core\Packages\coreless\src\controllers\CorelessController@updateInvoice',
+    'Core\Packages\coreless\src\controllers\CorelessController@showInvoice',
     'Core\Packages\coreless\src\controllers\CorelessController@updateTicket',
     'Core\Packages\coreless\src\controllers\CorelessController@updatePayInvoice',
 ];
