@@ -41,6 +41,10 @@ class IssueOfflineInvoices extends Command implements ShouldBeUnique
 
             }
 
+            $isOffline = Invoices::_()->checkIsOffline();
+
+            if ($isOffline) continue;
+
             $podResponse = Invoices::_()->issueMultiInvoice($record->pod_body);
 
             $record->response = $podResponse;

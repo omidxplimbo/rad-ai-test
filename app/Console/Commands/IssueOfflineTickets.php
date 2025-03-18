@@ -52,6 +52,10 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
                 request()->headers->set('client-id', $record->client_id);
             }
 
+            $isOffline = Invoices::_()->checkIsOffline();
+
+            if ($isOffline) continue;
+
             try {
 
                 $response = Tickets::_()->receptionAggregate([
