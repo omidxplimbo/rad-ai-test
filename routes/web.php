@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Route;
 //
 //    app(\App\Console\Commands\PayOfflineInvoices::class)->handle();
 //
-//    app(\App\Console\Commands\IssueOfflineTickets::class)->handle();
+//    return app(\App\Console\Commands\IssueOfflineTickets::class)->handle();
 //
 //    echo 'done';
 //});
