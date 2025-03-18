@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 
+use Carbon\Carbon;
 use Core\Packages\invoice\Invoices;
 use Core\Packages\invoice\OfflinePayInvoice;
 use Illuminate\Console\Command;
@@ -16,7 +17,7 @@ class PayOfflineInvoices extends Command implements ShouldBeUnique
     public function handle()
     {
         $records = OfflinePayInvoice::where('offline_pay_invoices.status', 'waiting')
-            ->where('offline_pay_invoices.retry_count', '<', 5)
+            ->whereRaw('offline_pay_invoices.retry_count < offline_pay_invoices.max_retry_count')
             ->whereHas('offlineInvoice', function ($q) {
                 $q->where('status', 'success');
             })
@@ -64,9 +65,10 @@ class PayOfflineInvoices extends Command implements ShouldBeUnique
                 $record->last_error = $podResponse->message ?? null;
 
                 $errorLogs[] = [
-                    'date' => now(),
+                    'date' => Carbon::now()->timezone('Asia/Tehran')->format('Y/m/d H:i:s.u'),
                     'errorCode' => $podResponse->errorCode ?? null,
                     'errorMessage' => $podResponse->message ?? null,
+                    'response' => $podResponse ?? null
                 ];
                 $record->error_log = $errorLogs;
                 $record->save();

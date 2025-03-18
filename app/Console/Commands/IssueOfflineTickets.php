@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 
+use Carbon\Carbon;
 use Core\Packages\invoice\Invoices;
 use Core\Packages\invoice\OfflinePayInvoice;
 use Core\Packages\ticket\OfflineTicket;
@@ -10,6 +11,7 @@ use Core\Packages\ticket\Tickets;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class IssueOfflineTickets extends Command implements ShouldBeUnique
 {
@@ -18,7 +20,7 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
     public function handle()
     {
         $records = OfflineTicket::where('offline_tickets.status', 'waiting')
-            ->where('offline_tickets.retry_count', '<', 5)
+            ->whereRaw('offline_tickets.retry_count < offline_tickets.max_retry_count')
             ->whereHas('offlinePayInvoice', function ($q) {
                 $q->where('status', 'success');
             })
@@ -51,6 +53,7 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
             }
 
             try {
+
                 $response = Tickets::_()->receptionAggregate([
                     'billNumber' => $record->bill_number,
                     'ignoreOffline' => true
@@ -80,9 +83,11 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
                 $record->last_error = $error;
 
                 $errorLogs[] = [
-                    'date' => now(),
+                    'date' => Carbon::now()->timezone('Asia/Tehran')->format('Y/m/d H:i:s.u'),
                     'errorCode' => $errorCode,
                     'errorMessage' => $error,
+                    'response' => $podResponse ?? null
+
                 ];
                 $record->error_log = $errorLogs;
                 $record->save();
