@@ -21,28 +21,16 @@ class PasswordLimitation
         $password = request()->header("password");
 
         if(empty($username) || empty($password)){
-            return (object)[
-                'hasError' => true,
-                "message" => ["لطفا نام کاربری و رمز را وارد نمایید"],
-                'result' => [],
-            ];
+            throw new CoreException("لطفا نام کاربری و رمز را وارد نمایید");
         }
 
         if($username != "pod.headless.cms"){
-            return (object)[
-                'hasError' => true,
-                "message" => ["نام کاربری ارسال شده صحیح نمی‌باشد"],
-                'result' => [],
-            ];
+            throw new CoreException("نام کاربری ارسال شده صحیح نمی‌باشد");
         }
 
 
         if($password != "Cms-AttRes@#$1404"){
-            return (object)[
-                'hasError' => true,
-                "message" => ["رمز عبور ارسال شده صحیح نمی‌باشد"],
-                'result' => [],
-            ];
+            throw new CoreException("رمز عبور ارسال شده صحیح نمی‌باشد");
         }
 
 
