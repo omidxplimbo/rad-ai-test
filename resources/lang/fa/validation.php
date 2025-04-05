@@ -1050,5 +1050,8 @@ return [
         'cardName' => 'نام کارت',
         'providers' => 'خدمت‌دهنده‌ها',
         'providers.*' => 'خدمت‌دهنده‌ها',
+        'invoiceStatus' => 'وضعیت صدور فاکتور',
+        'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
+        'maxRetryCount' => 'حداکثر تعداد مجاز تلاش'
     ]
 ];
