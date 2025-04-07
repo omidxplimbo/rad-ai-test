@@ -850,8 +850,8 @@ return [
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
             'pod_core_less_invoices',
-            'pod_core_less_invoices',
             'pod_core_less_invoices_update',
+            'pod_core_less_invoices_show',
             'pod_core_less_tickets_update',
             'pod_core_less_pay_invoice_update',
         ],
@@ -1311,6 +1311,7 @@ return [
 
                 'pod_core_less_services' => 'درخواست استفاده آفلاین از سرویس ها',
                 'pod_core_less_invoices_update' => 'ویرایش وضعیت صدور فاکتور',
+                'pod_core_less_invoices_show' => 'دریافت یک رکورد صدور فاکتور',
                 'pod_core_less_tickets_update' => 'ویرایش جزئیات صدور بلیت coreless',
                 'pod_core_less_pay_invoice_update' => 'ویرایش جزئیات پرداخت فاکتور coreless',
 
