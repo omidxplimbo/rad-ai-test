@@ -850,7 +850,6 @@ return [
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
             'pod_core_less_invoices',
-            'pod_core_less_invoices',
             'pod_core_less_invoices_update',
             'pod_core_less_invoices_show',
             'pod_core_less_tickets_update',
