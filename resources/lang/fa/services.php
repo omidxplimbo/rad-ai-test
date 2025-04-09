@@ -56,6 +56,7 @@ return [
     'timeMustBeOneDay' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، بازه زمانی فقط میتواند یک روزه باشد',
     'notFoundPrices' => ' برای سرویس  :serviceName ساختار قیمت وجود ندارد',
     'notFoundThisPrice' => 'برای قیمت :priceName در سرویس :serviceName مقدار قیمت ثبت نشده است ',
+    'defaultAvailableCountMustBeSet' => 'موجودی پیش فرض خدمت :serviceName با شناسه :entityId تنظیم نشده است',
     'notFoundMaxCapacity' => 'فیلد حداکثر ظرفیت (تعداد موجودی ) برای سرویس :serviceName تنظیم نشده است',
     'notFoundContentId' => 'فیلد محتوای مرتبط سرویس ست برای سرویس :serviceName تنظیم نشده است',
     'notFoundDate' => 'بازه زمانی مجاز ایجاد محصول (تعریف روز-سانس) روی سرویس :serviceName تنظیم نشده است',
