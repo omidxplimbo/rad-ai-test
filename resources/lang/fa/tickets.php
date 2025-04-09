@@ -18,4 +18,6 @@ return [
     'useStepsUniqueIdIsNotValid' => 'شناسه یکتای مرحله استفاده بلیت :input یافت نشد.',
     'useStepsUniqueIdMustBeSend' => 'خدمت :input دارای مراحل استفاده است و ارسال مرحله استفاده بلیت اجباری است',
     'subInvoiceError' => 'امکان دریافت فاکتور از نوع subInvoice وجود ندارد.',
+    'countNotSame' => ' تعداد پارامترهای بارکد و مراحل استفاده بلیت همخوانی ندارد. ',
+
 ];
