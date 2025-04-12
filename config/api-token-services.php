@@ -243,7 +243,7 @@ return [
     'invoices_cancel_request_store',
     'invoices_provider_cancel_request_store',
     'invoices_cancel_request_lists',
-    'invoices_cancel_request_provider_lists',
+    'invoices_invoice_cancel_request_provider_lists',
     'invoices_cancel_request_update',
     'invoices_cancel_request_manage_lists',
     'invoices_cancel_request_edit',
