@@ -60,6 +60,10 @@ Route::group(['prefix' => '/jobs/'], function () {
         Artisan::call('traverser:noSelfDeclaration');
     });
 
+    Route::get('run_unused_ticket_expire', function () {
+        Artisan::call('expireUnusedTickets:start');
+    });
+
     Route::get('repair_invoice', function () {
         Artisan::call('repair:invoice');
     });
