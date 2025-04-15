@@ -1456,6 +1456,7 @@ return [
                 'invoices_cancel_request_lists' => 'سرویس لیست درخواست های استرداد یک فاکتور',
                 'invoices_cancel_request_provider_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط خدمت‌دهنده',
                 'invoices_cancel_request_cancel' => 'لغو درخواست استرداد فاکتور',
+                'invoices_cancel_request_cancel' => 'تایید درخواست استرداد فاکتور',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
