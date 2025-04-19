@@ -50,4 +50,6 @@ return [
     'invalidInvoiceIdProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شناسه :invoiceId نیست.',
     'invalidBusinessInfo' => 'اطلاعات کسب‌وکار به منظور استعلام نام صاحب کارت برای ثبت درخواست استرداد فاکتور یافت نشد.',
     'requestedProductsProviders' => 'خدمت دهنده های کاهش شده',
+    'reduceAllItemsError' => 'در ثبت درخوست استرداد از نوع کاهش، نمی توان همه اقلام فاکتور را انتخاب کرد.',
+    'providerReduceAllItemsError' => 'نمی توان همه اقلام فاکتور را انتخاب کرد.',
 ];
