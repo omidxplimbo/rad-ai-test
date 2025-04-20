@@ -49,33 +49,33 @@ class AsyncQueue extends Command
 
 
             if (!empty($body)) {
-                $options=[];
-                if(!empty($body->arn)){
-                    $options=[
-                        'arn'=>$body->arn,
-                        'arnStep'=>$body->arnstep
+                $options = [];
+                if (!empty($body->arn)) {
+                    $options = [
+                        'arn' => $body->arn,
+                        'arnStep' => $body->arnstep
                     ];
                 }
 
                 $content = json_decode($body->content, true);
 
-                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate,$options);
+                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate, $options);
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 $decodes = json_decode($response->getContent());
                 if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
                     \Log::info('Error: 404');
-                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate,$options);
+                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate, $options);
                     \Log::info('Error: 404' . $response->getContent());
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 }
                 $stomp->writeOut($result, true);
                 // Clear variables
-                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items,$readTimeDate);
+                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items, $readTimeDate);
                 gc_collect_cycles();
                 $musage = memory_get_usage();
-                if( $musage > 15000000  ){
-                    \Log::info("killed_memory_get_usage_" .  memory_get_usage() . "\n");
+                if ($musage > 15000000) {
+                    \Log::info("killed_memory_get_usage_" . memory_get_usage() . "\n");
                     die;
                 }
 
@@ -84,7 +84,7 @@ class AsyncQueue extends Command
         }
     }
 
-    private function setHeaders(mixed $body, mixed $response, Request $request, $readTime,$options)
+    private function setHeaders(mixed $body, mixed $response, Request $request, $readTime, $options)
     {
 
         $headers = $this->getFrameHeaders($response);
@@ -97,7 +97,7 @@ class AsyncQueue extends Command
         $request->headers->set('asyncProduceTime', $produceTime);
         $request->headers->set('asyncTrackerId', $body->trackerId);
         $request->headers->set('asyncReadTime', $readTime);
-        if(!empty($options['arn'])){
+        if (!empty($options['arn'])) {
             $request->headers->set('arn', $options['arn']);
             $request->headers->set('arnStep', $options['arnStep']);
         }
@@ -113,7 +113,7 @@ class AsyncQueue extends Command
         return $headersProperty->getValue($response);
     }
 
-    private function handleKernel($content, $body, $fullResponse, $readTime,$options)
+    private function handleKernel($content, $body, $fullResponse, $readTime, $options)
     {
         $kernel = app()->make(Kernel::class);
 
@@ -122,6 +122,7 @@ class AsyncQueue extends Command
         $request->setMethod($content["method"]);
 
         $uri = $content["uri"];
+        $nestedArray = [];
 
         if (!empty($content["parameters"])) {
             foreach ($content["parameters"] as $pr => $parameter) {
@@ -131,12 +132,23 @@ class AsyncQueue extends Command
                 if (str_contains($content["uri"], $word)) {
                     $uri = str_replace($word, $parameter[0], $uri);
                 } else {
-                    if (str_contains($pr, '[]')) {
+                    if (preg_match('/\w+\[[a-zA-Z0-9]+\]/', $pr)) {
+                        $getKey = explode('[', $key)[0];
+                        $pattern = '/\[([^\]]+)\]/';
+                        preg_match_all($pattern, $pr, $matches);
+                        $extractedValues = $matches[1][0];
+                        $nestedArray[$getKey][$extractedValues] = str_ends_with($pr, '[]') ? $parameter : $parameter[0];
+                    } elseif (str_contains($pr, '[]')) {
                         $request->merge([$key => $parameter]);
                     } else {
                         $request->merge([$key => $parameter[0]]);
                     }
                 }
+            }
+        }
+        if (!empty($nestedArray)) {
+            foreach ($nestedArray as $item => $value) {
+                $request->merge([$item => $value]);
             }
         }
 
@@ -161,7 +173,7 @@ class AsyncQueue extends Command
         }
 
         // add async headers
-        $this->setHeaders($body, $fullResponse, $request, $readTime,$options);
+        $this->setHeaders($body, $fullResponse, $request, $readTime, $options);
 
         $request->server->set('REQUEST_URI', $uri);
 
