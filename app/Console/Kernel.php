@@ -42,6 +42,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("checkWithdraw:start")->everySixHours();
         //$schedule->command("reduceInvoices:start")->everyMinute();
         //$schedule->command("cancelTickets:start")->everyMinute();
+        //$schedule->command("cancelInvoices:start")->everyMinute();
         $schedule->command("expireUnusedTickets:start")->everyFiveMinutes();
         $schedule->command("pivotCustom:start")->hourly();
         $schedule->command("parentCustom:start")->hourly();
