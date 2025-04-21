@@ -21,13 +21,10 @@ use Illuminate\Support\Facades\Route;
 
 
 
-
+//
 //Route::get("/wer4fwed", function () {
-//    app(\App\Console\Commands\IssueOfflineInvoices::class)->handle();
+//    return app(\App\Console\Commands\CancelInvoices::class)->handle();
 //
-//    app(\App\Console\Commands\PayOfflineInvoices::class)->handle();
-//
-//    return app(\App\Console\Commands\IssueOfflineTickets::class)->handle();
 //
 //    echo 'done';
 //});
