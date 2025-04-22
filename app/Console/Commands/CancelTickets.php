@@ -26,7 +26,7 @@ class CancelTickets extends Command
             $success = true;
             try {
                 $apiToken = $apiTokens
-                    ->where('client_id', $record->clientId)
+                    ->where('client_id', $record->client_id)
                     ->first()->api_token;
 
                 if (config('oauth.api_token') !== $apiToken) {
@@ -35,9 +35,9 @@ class CancelTickets extends Command
 
                 }
 
-                if (config('oauth.client_id') !== $record->clientId) {
-                    config(['oauth.client_id' => $record->clientId]);
-                    request()->headers->set('client-id', $record->clientId);
+                if (config('oauth.client_id') !== $record->client_id) {
+                    config(['oauth.client_id' => $record->client_id]);
+                    request()->headers->set('client-id', $record->client_id);
                 }
 
                 $record->update(['retry_count' => $record->retry_count+1]);
@@ -59,6 +59,7 @@ class CancelTickets extends Command
 
             } catch (\Exception $exception) {
                 $record->update(['last_retry_error' => $exception->getMessage()]);
+                $record->update(['retry_count' => $record->retry_count+1]);
                 Log::error($exception);
                 $success = false;
             }
