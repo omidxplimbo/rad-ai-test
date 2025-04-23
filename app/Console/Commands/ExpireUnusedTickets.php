@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Core\Packages\invoice\src\traits\InvoiceUpdateTrait;
+use Core\Packages\tickets\Tickets;
 use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
@@ -15,6 +16,7 @@ use function Siler\Http\Request\is_json;
 class ExpireUnusedTickets extends Command
 {
     use InvoiceUpdateTrait;
+
     /**
      * The name and signature of the console command.
      *
@@ -38,11 +40,12 @@ class ExpireUnusedTickets extends Command
             $currentTimestamp = Carbon::now()->timezone('Asia/Tehran')->getTimestamp();
             $developTime = strtotime("2024-11-25");
             $apiTokens = DB::table('pivot_businesses as p_b')
-                            ->leftJoin("sub_businesses as s_b", 'p_b.sub_business_id', '=', 's_b.id')
-                            ->get(['p_b.api_token', 's_b.user_id', 's_b.sso_id'])->toArray();
-            foreach ($apiTokens as $apiToken) {
+                ->leftJoin("sub_businesses as s_b", 'p_b.sub_business_id', '=', 's_b.id')
+                ->where('p_b.client_id', "6965967k28ba4b51a553e452879d2a4c")
+                ->get(['p_b.api_token', 's_b.user_id', 's_b.sso_id'])->toArray();
+            foreach ($apiTokens as $apiTokenObject) {
                 try {
-                    $apiToken = $apiToken->api_token;
+                    $apiToken = $apiTokenObject->api_token;
                     $data = [
                         'metaQuery' => json_encode([
                             'field' => 'hasService',
@@ -80,16 +83,31 @@ class ExpireUnusedTickets extends Command
                                     ]]
                                 ];
                                 $data = ['_token_' => $apiToken];
+
+                                // tickets
                                 $customPosts = Fanapium::_()->searchTimelineByMetadata(4096, $metaQuery, $data);
-                                if ($customPosts->result){
-                                    foreach ($customPosts->result as $customPost)
-                                    {
+
+                                $services = $serviceIds = [];
+                                if ($customPosts->result ?? false) {
+                                    foreach ($customPosts->result as $ticket) {
+                                        $metadata = json_decode($ticket->metadata);
+                                        $serviceIds[] = $metadata->ticket->service_id;
+                                    }
+                                    $servicesResult = Fanapium::_()->getMultiplePost(['postIds' => array_unique($serviceIds), '_token_' => $apiToken]);
+                                    foreach ($servicesResult->result ?? [] as $item) {
+                                        $services[$item->entityId] = $item;
+                                    }
+                                }
+
+                                if ($customPosts->result) {
+                                    foreach ($customPosts->result as $customPost) {
                                         $customPost->metadata = json_decode($customPost->metadata);
                                         $ticket = data_get($customPost, 'metadata.ticket');
-                                        if ($ticket->unix_endTime < $currentTimestamp) {
+                                        $result = Tickets::_()->checkExpiredOrNotAllowedTime($customPost, $services[$ticket->service_id], checkExpired: true);
+                                        if ($result == 'expired') {
                                             $ticket->state = 'expired';
-                                            $ticket->statusModifierUserId = $apiTokens->user_id /* userId */;
-                                            $ticket->statusModifierId = $apiTokens->sso_id /* ssoId */;
+                                            $ticket->statusModifierUserId = $apiTokenObject->user_id; /* userId */
+                                            $ticket->statusModifierId = $apiTokenObject->sso_id; /* ssoId */
                                             $ticket->statusModifierDateime = time();
                                             $ticket->expireDate = time();
                                             $data['metadata'] = json_encode([
@@ -101,12 +119,12 @@ class ExpireUnusedTickets extends Command
                                             $data['_token_'] = $apiToken;
                                             Fanapium::_()->createPost($data, $customPost->entityId);
                                             $isTicketUpdated = true;
-                                        }else{
+                                        } else {
                                             $isAllTicketsExpired = false;
                                         }
                                     }
 
-                                    if($isTicketUpdated) {
+                                    if ($isTicketUpdated) {
                                         $invoiceMeta->ticketsChecked = true;
                                     }
                                     if ($isAllTicketsExpired) {
@@ -119,7 +137,7 @@ class ExpireUnusedTickets extends Command
                             $this->info('invocie: ' . $invoice->id . ' checked');
                         }
                     }
-                }catch (\Exception $exception){
+                } catch (\Exception $exception) {
                     $this->info($exception->getMessage() . ' Line: ' . $exception->getLine());
                     continue;
                 }
@@ -135,29 +153,35 @@ class ExpireUnusedTickets extends Command
 
     private function updateInvoiceMetadata($invoice, $metadata, $token)
     {
-        $multiService = config('multi_service');
-        $invoiceIds[] = $invoice->id;
-        $invoiceIds[] = $invoice->customerInvoice->id;
-        foreach ($invoice->subInvoices as $subInvoice) {
-            $invoiceIds[] = $subInvoice->id;
-        }
+        try {
+            $multiService = config('multi_service');
+            $invoiceIds[] = $invoice->id;
+            $invoiceIds[] = $invoice->customerInvoice->id;
+            foreach ($invoice->subInvoices as $subInvoice) {
+                $invoiceIds[] = $subInvoice->id;
+            }
 
-        $promises = [
-            '_token_' => $token,
-            'data' => [],
-            'transactional' => 'true',
-        ];
-
-        foreach ($invoiceIds as $id) {
-            $promises['data'][] =  [
-                'uri' => $multiService['updateInvoiceMetadata'],
-                'parameters' => [
-                    'invoiceId' => [$id],
-                    'metadata' => [json_encode($metadata, JSON_UNESCAPED_UNICODE)],
-                ]
+            $promises = [
+                '_token_' => $token,
+                'data' => [],
+                'transactional' => 'true',
             ];
-        }
 
-        ApiRepository::_()->post(ApiRepository::_()->_threadApi . '/multi-services', $promises);
+            foreach ($invoiceIds as $id) {
+                $promises['data'][] = [
+                    'uri' => $multiService['updateInvoiceMetadata'],
+                    'parameters' => [
+                        'invoiceId' => [$id],
+                        'metadata' => [json_encode($metadata, JSON_UNESCAPED_UNICODE)],
+                    ]
+                ];
+            }
+
+            Fanapium::_()->multiServices($promises);
+
+//            ApiRepository::_()->post(ApiRepository::_()->_threadApi . '/multi-services', $promises);
+        }catch (\Exception $exception) {
+            $this->info("Error invoiceId: $invoice->id= " . $exception->getMessage());
+        }
     }
 }
