@@ -120,9 +120,10 @@ class schedule extends Command
 
             DB::connection('content')->beginTransaction();
             try {
-                $scheduleTime = Carbon::createFromTimestamp(strtotime($row->date))->format('Y-m-d H:i:s');
-                $nowTime = Carbon::createFromTimestamp( strtotime(now()))->format('Y-m-d H:i:s');
-                if($scheduleTime>$nowTime) {
+                $scheduleTime = Carbon::createFromTimestamp((integer)$row->date)->rawFormat('Y/m/d H:i:s');
+                $nowTime =Carbon::now()->timezone('Asia/Tehran')->rawFormat('Y/m/d H:i:s');
+                if($scheduleTime<$nowTime) {
+
                     $data = [];
                     $response = $this->sendRequest($row, [], $apiTokens);
                     if ($response->hasError == true || empty($response->result)) {

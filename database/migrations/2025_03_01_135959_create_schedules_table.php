@@ -16,6 +16,10 @@ return new class extends Migration
         Schema::connection('content')->create('schedules', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('client_id');
+            $table->string('business_id');
+            $table->string('user_id');
+            $table->string('sso_id');
+            $table->string('username');
             $table->string('package');
             $table->string('action');
             $table->string('date');
