@@ -41,7 +41,6 @@ class ExpireUnusedTickets extends Command
             $developTime = strtotime("2024-11-25");
             $apiTokens = DB::table('pivot_businesses as p_b')
                 ->leftJoin("sub_businesses as s_b", 'p_b.sub_business_id', '=', 's_b.id')
-                ->where('p_b.client_id', "6965967k28ba4b51a553e452879d2a4c")
                 ->get(['p_b.api_token', 's_b.user_id', 's_b.sso_id'])->toArray();
             foreach ($apiTokens as $apiTokenObject) {
                 try {
