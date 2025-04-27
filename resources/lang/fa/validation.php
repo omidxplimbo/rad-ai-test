@@ -566,6 +566,7 @@ return [
         'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
         'minCapacity' => 'حداقل ظرفیت',
         'maxCapacity' => 'حداکثر ظرفیت',
+        'maxCapacity.*' => 'حداکثر ظرفیت',
         'minAge' => 'حداقل سن مجاز',
         'maxAge' => 'حداکثر سن مجاز',
         'platform' => 'پلتفرم',
