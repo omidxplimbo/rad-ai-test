@@ -29,6 +29,8 @@ class CancelInvoices extends Command
                 if (!$ticketCancelRecord->done) continue;
             }
 
+            $record->update(['retry_count' => $record->retry_count+1]);
+
             try {
                 $this->setApiToken($apiTokens, $record);
 
