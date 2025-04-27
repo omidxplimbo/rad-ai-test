@@ -50,6 +50,7 @@ return [
     'Core\Packages\webhook\src\controllers\WebhookConfigController@test',
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@list',
     'Core\Packages\invoice\src\controllers\CancelInvoiceLogController@list',
+    'Core\Packages\invoice\src\controllers\CancelInvoiceLogController@modifyMaxRetry',
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@modifyMaxRetry',
     'Core\Packages\coreless\src\controllers\CorelessController@offlineInvoices',
     'Core\Packages\coreless\src\controllers\CorelessController@updateInvoice',
