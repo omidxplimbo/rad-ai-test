@@ -29,6 +29,8 @@ class ReduceInvoices extends Command
                 if (!$ticketCancelRecord->done) continue;
             }
 
+            $record->update(['retry_count' => $record->retry_count+1]);
+
             $data = [
                 'itemUniqueId'=> $record->item_unique_id,
                 'quantity'=> $record->quantity,
