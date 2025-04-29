@@ -4,6 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\App;
 
 class Kernel extends ConsoleKernel
 {
@@ -24,6 +25,12 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+        if (App::environment('sandbox')) {
+            $schedule->command("reduceInvoices:start")->everyMinute();
+            $schedule->command("cancelTickets:start")->everyMinute();
+            $schedule->command("cancelInvoices:start")->everyMinute();
+        }
+
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
         $schedule->command("podImportContents:start")->everyFiveMinutes();
         $schedule->command("issueOfflineInvoices:start")->everyFiveMinutes();
@@ -40,9 +47,6 @@ class Kernel extends ConsoleKernel
         $schedule->command("PosSyncRetry:start")->everyMinute();
         $schedule->command("sendWebhook:start")->everyMinute();
         $schedule->command("checkWithdraw:start")->everySixHours();
-        //$schedule->command("reduceInvoices:start")->everyMinute();
-        //$schedule->command("cancelTickets:start")->everyMinute();
-        //$schedule->command("cancelInvoices:start")->everyMinute();
         $schedule->command("expireUnusedTickets:start")->everyFiveMinutes();
         $schedule->command("pivotCustom:start")->hourly();
         $schedule->command("parentCustom:start")->hourly();
