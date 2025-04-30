@@ -437,6 +437,7 @@ return [
     'financial_credit_lists',
     'financials_account_report',
     'financials_card_inquiry',
+    'financials_sheba_inquiry',
     'invoices_manage_close',
     'invoices_manage_cancel',
     'user_exist',
