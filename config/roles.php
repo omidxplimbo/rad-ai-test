@@ -2196,6 +2196,7 @@ return [
                 'financials' => 'مالی',
                 'financials_account_report' => 'گزارش صورت‌حساب',
                 'financials_card_inquiry' => 'استعلام نام دارنده شماره کارت',
+                'financials_sheba_inquiry' => 'استعلام نام شماره شبای بانکی',
                 'sub_business_settings_manage' => 'تنظیمات مدیریتی کسب‌وکار',
                 'user_exist' => 'بررسی موجود بودن کاربر',
                 'businesses_agent_lists' => 'لیست کسب‌وکارهایی که نماینده آن هستیم',
