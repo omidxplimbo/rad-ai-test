@@ -1053,7 +1053,7 @@ return [
         'isFailed' => 'ناموفق',
         'isTicketsCanceled' => 'بلیت ها کنسل شده',
         'isInvoiceReduced' => 'فاکتور کاهش یافته',
-        'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
+        'isInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
         'note' => 'توضیحات',
         'barcodes' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
