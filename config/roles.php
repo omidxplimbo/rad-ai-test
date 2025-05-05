@@ -856,6 +856,7 @@ return [
             'pod_core_less_invoices_show',
             'pod_core_less_tickets_update',
             'pod_core_less_pay_invoice_update',
+            'schedule_manage_lists'
         ],
         'translate' => [
             'pages' => [
@@ -1411,6 +1412,8 @@ return [
                 'dump_template_file' => 'دریافت فایل قالب اکسل برای import داده',
                 'dump_file_items_lists' => 'لیست رکورد‌های فایل import شده',
                 'dump_edit_file_items' => 'دریافت جزییات فایل import شده',
+                'schedule_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار',
+                'schedule_manage_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده مدیریتی',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',

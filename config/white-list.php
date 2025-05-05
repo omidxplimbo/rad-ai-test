@@ -57,4 +57,5 @@ return [
     'Core\Packages\coreless\src\controllers\CorelessController@showInvoice',
     'Core\Packages\coreless\src\controllers\CorelessController@updateTicket',
     'Core\Packages\coreless\src\controllers\CorelessController@updatePayInvoice',
+    'Core\Packages\schedule\src\controllers\SchedulePackageController@manage_lists',
 ];
