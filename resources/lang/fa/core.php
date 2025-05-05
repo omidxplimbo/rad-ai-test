@@ -789,6 +789,8 @@ return [
     'excludeTagsArray' => 'فیلتر مثتثنی برچسب باید به صورت آرایه باشد',
     'publishDateNotValidDay' => 'تاریخ انتشار باید از زمان جاری به بعد انتخاب شود.',
     'unpublishDateNotValidDay' => 'تاریخ عدم انتشار باید از زمان جاری به بعد انتخاب شود.',
+    'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر  می باشد.',
+    'publishDateNotValidDay' => 'تاریخ انتشار باید از روز جاری به بعد انتخاب شود.',
     'publishDateNotValid' => 'تاریخ انتشار نمی‌تواند بعد از تاریخ عدم انتشار باشد باشد.',
     'userIdNotFound' =>  'شناسه کاربر یافت نشد'
 ];

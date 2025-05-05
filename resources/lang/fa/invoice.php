@@ -32,6 +32,7 @@ return [
     'adminNote' => 'یادداشت مدیر',
     'invalidItemUniqueId' => 'شناسه :uniqueId وارد شده معتبر نیست.',
     'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد',
+    'invalidStateToVerify' => 'درخواست شما :state است',
     'invalidUniqueIdForCancelRequest' => ' درخواست استرداد فاکتور با شناسه :uniqueId یافت نشد',
     'invalidInvoiceId' => 'فاکتور با شناسه یکتای :invoiceId یافت نشد',
     'openCancelRequestError' => 'برای فاکتور با شماره قبض :billNumber قبلا درخواست استرداد ثبت شده است. درخواست در وضعیت :state قرار دارد، لطفا تا تعیین وضعیت نهایی توسط مدیر منتظر بمانید.',
@@ -48,5 +49,9 @@ return [
     'invalidInvoiceProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شماره قبض :billNumber نیست.',
     'notAllowedToStoreRequest' => 'کاربر جاری خدمت‌دهنده‌ی اقلام انتخاب شده از فاکتور با شماره قبض :billNumber نیست.',
     'invalidInvoiceIdProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شناسه :invoiceId نیست.',
-    'invalidBusinessInfo' => 'اطلاعات کسب‌وکار به منظور استعلام نام صاحب کارت برای ثبت درخواست استرداد فاکتور یافت نشد.'
+    'invalidBusinessInfo' => 'اطلاعات کسب‌وکار به منظور استعلام نام صاحب کارت برای ثبت درخواست استرداد فاکتور یافت نشد.',
+    'requestedProductsProviders' => 'خدمت دهنده های کاهش شده',
+    'reduceAllItemsError' => 'در ثبت درخوست استرداد از نوع کاهش، نمی توان همه اقلام فاکتور را انتخاب کرد.',
+    'providerReduceAllItemsError' => 'نمی توان همه اقلام فاکتور را انتخاب کرد.',
+    'invalidQuantity' => 'محصول :productName با شناسه :uniqueId در فاکتور به تعداد :quantity وجود ندارد',
 ];
