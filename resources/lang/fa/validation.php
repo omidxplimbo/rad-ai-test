@@ -792,6 +792,7 @@ return [
         'excludeEmpty' => 'عدم نمایش سبد خرید حذف شده',
         'serviceBase' => 'برپایه سرویس',
         'modifyResult' => 'تغییر خروجی',
+        'modifyAvailableCount' => 'تغییر خروجی موجودی',
         'owner' => 'مالک',
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
@@ -1044,7 +1045,7 @@ return [
         'isFailed' => 'ناموفق',
         'isTicketsCanceled' => 'بلیت ها کنسل شده',
         'isInvoiceReduced' => 'فاکتور کاهش یافته',
-        'isNewInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
+        'isInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
         'barcodes' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
         'cardNumber' => 'شماره کارت',
