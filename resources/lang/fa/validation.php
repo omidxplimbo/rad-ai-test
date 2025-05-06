@@ -797,6 +797,7 @@ return [
         'excludeEmpty' => 'عدم نمایش سبد خرید حذف شده',
         'serviceBase' => 'برپایه سرویس',
         'modifyResult' => 'تغییر خروجی',
+        'modifyAvailableCount' => 'تغییر خروجی موجودی',
         'owner' => 'مالک',
 
         'hasParentVoucher' => 'داشتن تخفیف والد',
