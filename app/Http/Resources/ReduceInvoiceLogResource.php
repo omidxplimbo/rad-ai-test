@@ -32,6 +32,15 @@ class ReduceInvoiceLogResource extends JsonResource
             unset($data['tickets']['updatedAt']);
         }
 
+        $data['invoiceMetadataUpdated'] = $data['newInvoiceMetadataUpdated'];
+        unset($data['newInvoiceMetadataUpdated']);
+
+        $data['invoiceMetadataUpdatedMaxRetryCount'] = $data['newInvoiceMetadataUpdatedMaxRetryCount'];
+        unset($data['newInvoiceMetadataUpdatedMaxRetryCount']);
+
+        $data['invoiceMetadataUpdatedRetryCount'] = $data['newInvoiceMetadataUpdatedRetryCount'];
+        unset($data['newInvoiceMetadataUpdatedRetryCount']);
+
         $createdAtTimestamp = Carbon::parse($data['createdAt'])->timestamp;
         $updatedAtTimestamp = Carbon::parse($data['updatedAt'])->timestamp;
 
