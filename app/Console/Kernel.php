@@ -47,6 +47,7 @@ class Kernel extends ConsoleKernel
         $schedule->command("pivotCustom:start")->hourly();
         $schedule->command("parentCustom:start")->hourly();
         $schedule->command("subCustom:start")->hourly();
+        $schedule->command("schedule:start")->everyMinute();
         //$schedule->command("expireTickets:start")->hourly();
     }
 
