@@ -21,8 +21,10 @@ $config = [
 
     "environment" => "sandbox",
     'env'=>'sandbox',
-    'sso' => 'https://sso-sandbox.sandpod.ir/oauth2/',
-    'sso_service' => 'https://sso-sandbox.sandpod.ir/',
+    'sso' => 'https://sandbox.sandpod.ir/srv/keybod-sandbox/oauth2/',
+    'sso_service' => 'https://sandbox.sandpod.ir/srv/keybod-sandbox/',
+    //'sso' => 'https://sso-sandbox.sandpod.ir/oauth2/',
+    //'sso_service' => 'https://sso-sandbox.sandpod.ir/',
     'core' => 'https://core.sandpod.ir/',
     'service' => 'https://api.sandpod.ir/srv/basic-platform/',
     'social' => 'https://api.sandpod.ir/srv/social/',
