@@ -787,5 +787,5 @@ return [
     'keywordsArray' => 'کلمه کلیدی به صورت آرایه باشد',
     'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!',
     'excludeTagsArray' => 'فیلتر مثتثنی برچسب باید به صورت آرایه باشد',
-
+    'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)'
 ];
