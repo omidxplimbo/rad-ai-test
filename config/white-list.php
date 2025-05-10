@@ -51,6 +51,8 @@ return [
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@list',
     'Core\Packages\invoice\src\controllers\CancelInvoiceLogController@list',
     'Core\Packages\invoice\src\controllers\CancelInvoiceLogController@edit',
+    'Core\Packages\tickets\src\controllers\TicketCancelLogController@list',
+    'Core\Packages\tickets\src\controllers\TicketCancelLogController@edit',
     'Core\Packages\invoice\src\controllers\ReduceInvoiceLogController@edit',
     'Core\Packages\coreless\src\controllers\CorelessController@offlineInvoices',
     'Core\Packages\coreless\src\controllers\CorelessController@updateInvoice',
