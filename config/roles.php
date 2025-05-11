@@ -1488,6 +1488,7 @@ return [
                 'invoices_invoice_cancel_request_provider_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط خدمت‌دهنده',
                 'invoices_cancel_request_provider_lists' => 'لیست درخواست های استراداد ثبت شده برای خدمت‌دهنده',
                 'invoices_cancel_request_seller_lists' => 'لیست درخواست های استراداد ثبت شده برای فروشنده',
+                'invoices_manage_note_update' => 'ثبت توضیحات برای فاکتور',
                 'invoices_cancel_request_cancel' => 'لغو درخواست استرداد فاکتور',
                 'invoices_cancel_request_provider_cancel' => 'لغو درخواست استرداد فاکتور توسط خدمت‌دهنده',
                 'invoices_cancel_request_seller_cancel' => 'لغو درخواست استرداد فاکتور توسط فروشنده',
