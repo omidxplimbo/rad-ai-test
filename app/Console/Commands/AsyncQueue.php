@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Carbon\Carbon;
 use Core\System\Helper\AsyncStompHelper;
+use Fanap\Platform\Fanapium;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Console\Command;
 use Illuminate\Http\Request;
@@ -176,7 +177,12 @@ class AsyncQueue extends Command
         $this->setHeaders($body, $fullResponse, $request, $readTime, $options);
 
         $request->server->set('REQUEST_URI', $uri);
-
+        $request->server->set('PATH_INFO', $uri);
+        $router = app('router');
+        $route = $router->getRoutes()->match($request);
+        $request->setRouteResolver(function () use ($route) {
+            return $route;
+        });
         $response = $kernel->handle($request);
 
         $response->send();

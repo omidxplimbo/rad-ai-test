@@ -54,4 +54,5 @@ return [
     'reduceAllItemsError' => 'در ثبت درخوست استرداد از نوع کاهش، نمی توان همه اقلام فاکتور را انتخاب کرد.',
     'providerReduceAllItemsError' => 'نمی توان همه اقلام فاکتور را انتخاب کرد.',
     'invalidQuantity' => 'محصول :productName با شناسه :uniqueId در فاکتور به تعداد :quantity وجود ندارد',
+    'invalidIssuer' => 'کاربر جاری ثبت‌کننده درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست.',
 ];
