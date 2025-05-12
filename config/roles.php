@@ -1493,6 +1493,7 @@ return [
                 'invoices_cancel_request_provider_cancel' => 'لغو درخواست استرداد فاکتور توسط خدمت‌دهنده',
                 'invoices_cancel_request_seller_cancel' => 'لغو درخواست استرداد فاکتور توسط فروشنده',
                 'invoices_cancel_request_verify' => 'تایید درخواست استرداد فاکتور',
+                'invoices_manage_note_update' => 'ثبت توضیحات برای فاکتور',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
