@@ -8,6 +8,7 @@ return [
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@store',
     'Core\Packages\parent_business\src\controllers\ParentBusinessPackageController@status',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@list',
+    'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@partialUpdate',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@parentSubs',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@update',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@edit',
