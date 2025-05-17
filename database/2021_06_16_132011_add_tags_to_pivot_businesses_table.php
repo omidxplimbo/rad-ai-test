@@ -17,6 +17,8 @@ class AddTagsToPivotBusinessesTable extends Migration
             $table->string('entertainment')->nullable();
             $table->string('movie')->nullable();
             $table->string('activities')->nullable();
+            $table->string('test')->nullable();
+            $table->string('test2')->nullable();
         });
     }
 
