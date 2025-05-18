@@ -55,4 +55,5 @@ return [
     'providerReduceAllItemsError' => 'نمی توان همه اقلام فاکتور را انتخاب کرد.',
     'invalidQuantity' => 'محصول :productName با شناسه :uniqueId در فاکتور به تعداد :quantity وجود ندارد',
     'invalidIssuer' => 'کاربر جاری ثبت‌کننده درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست.',
+    'closedInvoiceError' => 'فاکتور با شماره قبض :billNumber ، بسته شده است و امکان ثبت درخواست استرداد وجود ندارد',
 ];
