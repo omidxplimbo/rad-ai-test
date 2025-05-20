@@ -31,6 +31,7 @@ return [
     'bundleMetaStructureError' => 'ساختار متادیتای پکیج :entityId صحیح نمی‌باشد.',
     'entityIdIsNotValid' => 'سبد خرید با شناسه :entityId وجود ندارد.',
     'justOneIsAllowed' => 'تنها مجاز به ارسال یکی از فیلترهای شماره تلفن، کد ملی یا شناسه sso کاربر هستید',
+    'priceInServiceMustBeSet' => 'برای خدمت :serviceName قیمت تنظیم نشده است، به همین علت امکان نمایش لیست محصولات وجود ندارد.',
 
 
 ];
