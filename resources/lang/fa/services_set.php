@@ -37,5 +37,6 @@ return [
     'isOnOffDatesCreate' => 'امکان ایجاد محصول در روزهای تعطیل وجود ندارد',
     'startTimeRequired' => 'فیلد زمان شروع الزامی است.',
     'notFoundSectionName' => 'جایگاه بانام :sectionName یافت نشد',
-
+    'pricesMustBeSend' => 'ساختار قیمت برای جایگاه :sectionUniqueId نمیتواند خالی باشد',
+    'relatedProductSansFormatIsNotValid' => 'ساختار محصول مرتبط با شناسه :entityId در تاریخ :date و سانس :startTime معتبر نیست',
 ];
