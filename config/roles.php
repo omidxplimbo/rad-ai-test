@@ -1,7 +1,6 @@
 <?php
 return [
     'routes' => [
-
         'cms_content_prefix' => 'CRC',
         'cms_product_prefix' => 'CRP',
         'contentTypePermission' =>
@@ -93,6 +92,7 @@ return [
         ],
         'merged' => [],
         'denyAccessChecker' => [
+            'sub_business_partial_update',
             'ticket_reprint_by_unique_number',
             'tms_services_pos_sync_list',
             'add_comment_post',
@@ -1662,6 +1662,7 @@ return [
                 //'sub_business_status' => 'فعال یا غیرفعال کردن یک کسب‌وکار فرزند',
                 'sub_business_update_status' => 'فعال یا غیرفعال کردن یک کسب‌وکار فرزند',
                 'sub_business_update' => 'ویرایش کسب‌وکار فرزند',
+                'sub_business_partial_update' => 'ویرایش کسب‌وکار فرزند',
                 'sub_business_edit' => 'فرم نمایش ویرایش کسب‌وکار فرزند',
                 'sub_business_delete' => 'حذف کسب‌وکار فرزند',
                 'sub_business_parents' => 'لیست والد‌های یک سازمان',
