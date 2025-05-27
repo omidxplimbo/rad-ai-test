@@ -4,14 +4,16 @@ namespace App\Console\Commands;
 
 use Carbon\Carbon;
 use Core\System\Helper\AsyncStompHelper;
-use Fanap\Platform\Fanapium;
-use Illuminate\Contracts\Http\Kernel;
+use Fanap\Platform\traits\Logger;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use ReflectionClass;
 
 class AsyncQueue extends Command
 {
+    use Logger;
+
     /**
      * The name and signature of the console command.
      *
@@ -45,8 +47,7 @@ class AsyncQueue extends Command
             list($body, $fullResponse) = $stomp->readIn($readConnection, true);
 
             // set read time
-            $readTime = (int)Carbon::now('Asia/Tehran')->valueOf();
-            $readTimeDate = Carbon::createFromTimestamp($readTime / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+            $readTime = $this->asyncTimestampMaker();
 
 
             if (!empty($body)) {
@@ -60,19 +61,19 @@ class AsyncQueue extends Command
 
                 $content = json_decode($body->content, true);
 
-                $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate, $options);
+                $response = $this->handleKernel($content, $body, $fullResponse, $readTime['timeDate'], $options, $readTime['timestamp']);
 
                 $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 $decodes = json_decode($response->getContent());
                 if (isset($decodes->errorCode) && $decodes->errorCode == 404) {
                     \Log::info('Error: 404');
-                    $response = $this->handleKernel($content, $body, $fullResponse, $readTimeDate, $options);
+                    $response = $this->handleKernel($content, $body, $fullResponse, $readTime['timeDate'], $options, $readTime['timestamp']);
                     \Log::info('Error: 404' . $response->getContent());
                     $result = json_encode(["content" => json_encode(["content" => json_encode(["body" => $response->getContent(), "statusCode" => 200])]), "trackerId" => $body->trackerId, "type" => 3]);
                 }
                 $stomp->writeOut($result, true);
                 // Clear variables
-                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items, $readTimeDate);
+                unset($body, $fullResponse, $content, $request, $response, $readTime, $kernel, $uri, $result, $serverKey, $items);
                 gc_collect_cycles();
                 $musage = memory_get_usage();
                 if ($musage > 15000000) {
@@ -114,7 +115,7 @@ class AsyncQueue extends Command
         return $headersProperty->getValue($response);
     }
 
-    private function handleKernel($content, $body, $fullResponse, $readTime, $options)
+    private function handleKernel($content, $body, $fullResponse, $readTime, $options, $readTimestamp)
     {
         $kernel = app()->make(Kernel::class);
 
@@ -183,12 +184,44 @@ class AsyncQueue extends Command
         $request->setRouteResolver(function () use ($route) {
             return $route;
         });
+
+
+        // set ref id for async requests
+        $refId = $this->refIdMakerAsync($request);
+
         $response = $kernel->handle($request);
 
         $response->send();
 
+        // set async data log
+        $writeTimeDate = $this->asyncTimestampMaker();
+        $this->asyncDataLog($body, $request, $readTime, $writeTimeDate['timeDate'], $refId, $readTimestamp, $writeTimeDate['timestamp']);
+
         $kernel->terminate($request, $response);
 
         return $response;
+    }
+
+
+    private function refIdMakerAsync(Request $request)
+    {
+        $_SERVER['parentId'] = null;
+        // set id
+        $hostname = gethostname();
+        $serverIp = gethostbyname($hostname);
+        $serverIpSeperateArray = explode('.', $serverIp);
+        $id = end($serverIpSeperateArray) . uniqid();
+
+        $request->headers->set('asyncRefId', $id);
+
+        return ['id' => $id, 'serverIp' => $serverIp];
+    }
+
+    private function asyncTimestampMaker()
+    {
+        $time = (int)Carbon::now('Asia/Tehran')->valueOf();
+        $timeDate = Carbon::createFromTimestamp($time / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s.u');
+        $timeStamp = Carbon::createFromTimestamp($time / 1000, 'Asia/Tehran')->rawFormat('Y/m/d H:i:s');
+        return ['time' => $time, 'timeDate' => $timeDate, 'timestamp' => $timeStamp];
     }
 }
