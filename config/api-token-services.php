@@ -252,6 +252,8 @@ return [
     'invoices_cancel_request_provider_cancel',
     'invoices_cancel_request_seller_cancel',
     'invoices_cancel_request_verify',
+    'invoices_cancel_request_provider_edit',
+    'invoices_cancel_request_seller_edit',
     'parent_business_sub',
     'ai_advance_search',
     'ai_custom_field_store',
