@@ -34,6 +34,8 @@ return [
     'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد',
     'invalidStateToVerify' => 'درخواست شما :state است',
     'invalidUniqueIdForCancelRequest' => ' درخواست استرداد فاکتور با شناسه :uniqueId یافت نشد',
+    'invalidUniqueIdForCancelRequestProvider' => 'کاربر جاری، خدمت دهنده هیچ یک از اقلام ثبت شده در درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست',
+    'invalidUniqueIdForCancelRequestSeller' => 'کاربر جاری، فروشنده درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست',
     'invalidInvoiceId' => 'فاکتور با شناسه یکتای :invoiceId یافت نشد',
     'openCancelRequestError' => 'برای فاکتور با شماره قبض :billNumber قبلا درخواست استرداد ثبت شده است. درخواست در وضعیت :state قرار دارد، لطفا تا تعیین وضعیت نهایی توسط مدیر منتظر بمانید.',
     'canceledInvoiceError' => 'فاکتور با شماره قبض :billNumber قبلا کنسل شده است.',
