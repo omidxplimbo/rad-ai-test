@@ -11,8 +11,8 @@ return [
     'tagsArray' => ' تگ می بایست به صورت آرایه باشد',
     'tagsRequired' => 'مقدار تگ ها نباید خالی باشد',
 
-    'tagTreeArray' => ' تگ درختی می بایست به صورت آرایه باشد',
-    'tagTreeNameArray' => ' نام تگ درختی می بایست به صورت آرایه باشد',
+    'tagTreeArray' => ' برچسب درختی می بایست به صورت آرایه باشد',
+    'tagTreeNameArray' => ' نام برچسب درختی می بایست به صورت آرایه باشد',
     'tagTreeNotFound' => 'تگ تری یافت نشد',
     'tagTreeHasChild' => ' دسته بندی ارسال شده با نام :tagTreeName  دارای فرزند می باشد ',
     'tagTreeInvalid' => 'شناسه دسته بندی معتبر نمی باشد',
@@ -93,6 +93,7 @@ return [
 
     'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
     'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
+    'notPostIdArray' => ' فیلتر عدم نمایش پست باید به صورت آرایه باشد',
     'postIdNotContent' => 'پست :postId مربوط به محتوا نمی باشد',
     'postIdNotMatchUniqueId' => 'شناسه پست  :postId با نوع محتوای :uniqueId مطابقت ندارد ',
     'postIdInvalid' => 'شناسه پست :postIdمعتبر نمی باشد',
@@ -199,7 +200,7 @@ return [
 
     'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
 
-    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
+    'excludeItemsInvalid' => ' مقدار :item برای فیلتر امکان عدم نمایش (excludeItems) معتبر نمی باشد.',
 
     /*
        * ---------------------------------------------CONTENT---------------------------------------------
@@ -224,7 +225,7 @@ return [
     'contentIsNotPossible' => 'امکان :service وجود ندارد.',
 
 
-    'productTypeUsed' => 'از این نوع محصول در برخی محتواها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
+    'productTypeUsed' => 'از این نوع محصول در برخی محصول ها استفاده شده است و امکان حذف یا ویرایش آن وجود ندارد.',
     'productTypeUsed2' => 'برای نوع محصول :postId چندین محصول ثبت شده است',
 
 
@@ -348,8 +349,6 @@ return [
     'ForThisLevelDivisionAlreadyDone' => ' برای این سطح قبلا تسهیم انجام شده است ',
     'sectionHasSaledProduct' => ' امکان حذف جایگاه :sectionName به دلیل فروش خدمات از این جایگاه وجود ندارد ',
     'sansHasSaledProduct' => ' امکان حذف سانس :sans به دلیل فروش خدمات از این سانس وجود ندارد ',
-    'multiInvoicePercentAdded' => ' درصد تسهیم از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
-    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
     'multiInvoicePercentNotAllowed' => ' مجموع درصد ارسال شده باید برابر 100 باشد ',
 
 
@@ -758,7 +757,7 @@ return [
     /** ---------------------------------------------BUNDLE---------------------------------------------*/
     'notEnableEntityId' => 'شناسه موجودیت  :entityId فعال نمی باشد ',
     'expireDate' => ' شناسه موجودیت  :entityId در بازه زمانی مجاز نمیباشد',
-    'tagTreesCategory' => 'دسته‌بندی تگ درختی باید آرایه باشد',
+    'tagTreesCategory' => 'دسته‌بندی برچسب درختی باید آرایه باشد',
 
     'oneOfPostIdOrEntityId' => "ارسال یکی از پارامتر های شناسه پست یا شناسه موجودیت مجاز است.",
     'postNotFound' => "پست مورد نظر یافت نشد.",
@@ -769,6 +768,28 @@ return [
     'productTypeUniqueIdOrProductTypeUniqueIds'=>'همزمان نمی توانید از فیلتر های productTypeUniqueId و productTypeUniqueIds  استفاده کنید',
     'contentTypeUniqueIdsMustArray'=>'فیلتر contentTypeUniqueIds باید آرایه باشد',
     'productTypeUniqueIdsMustArray'=>'فیلتر productTypeUniqueIds باید آرایه باشد',
+    'orderByArray' => 'فیلتر مرتب سازی باید به صورت آرایه باشد.',
     'distanceInvalid' => 'فیلتر مسافت از باید عددی بالاتر از صفر باشد',
     'latLngDistanceRequired' => 'در صورت وارد کردن هر یک از فیلتر های طول جغرافیایی و عرض جغرافیایی و مسافت از باقی پارامتر ها نیز اجباری می باشند ',
+    'fieldMustJson' => 'فیلد :field باید یک رشته از نوع JSON باشد.',
+    'metaQueryNotAllowSomeFilters' => 'درصورت وارد کردن فیلتر عبارت جستجو در متادیتا فیلتر :field را نمیتوان استفاده کرد',
+    'multiInvoicePercentAdded' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentAddedWithThisLevel' => ' درصد تسهیم با این طبقه‌بندی فروشنده از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'multiInvoicePercentAddedWithThisLevelAndPriceUniqueId' => ' درصد تسهیم با این طبقه‌بندی فروشنده و شناسه یکتا قیمت از قبل ثبت شده است، در صورت نیاز میتوانید آن را ویرایش نمایید ',
+    'uniqueIdIsDuplicate' => ' فیلد شناسه یکتا :uniqueId نمیتواند تکراری باشد ',
+    'multiInvoicePercentNotAdded' => ' برای سرویس :serviceName ساختار درصد تسهیم وجود ندارد ',
+    'priceUniqueIdRequired' => ' فیلد شناسه یکتاقیمت الزامی است ',
+    'businessLevelRequired' => ' فیلد طبقه‌بندی فروشنده الزامی است ',
+    'notFoundConfigMultiInvoice' => 'تنظیمات تسهیم یافت نشد',
+    'notFoundUniqueIdMultiInvoiceForDelete' => 'تنظیمات تسهیم با شناسه :uniqueId یافت نشد',
+    'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
+    'tokenNotValid' => 'توکن کاربر معتبر نمی‌باشد.',
+    'keywordsArray' => 'کلمه کلیدی به صورت آرایه باشد',
+    'notConfigMultiInvoiceForUpdate' => 'تنظیمات تسهیم یافت نشد!',
+    'excludeTagsArray' => 'فیلتر مثتثنی برچسب باید به صورت آرایه باشد',
+    'unpublishDateNotValidDay' => 'تاریخ عدم انتشار باید از زمان جاری به بعد انتخاب شود.',
+    'publishDateNotValidDay' => 'تاریخ انتشار باید از روز جاری به بعد انتخاب شود.',
+    'publishDateNotValid' => 'تاریخ انتشار نمی‌تواند بعد از تاریخ عدم انتشار باشد باشد.',
+    'userIdNotFound' =>  'شناسه کاربر یافت نشد',
+    'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)'
 ];

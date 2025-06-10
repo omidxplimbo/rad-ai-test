@@ -77,10 +77,7 @@ class businessNameUpdate extends Command
                         if ($value->hasError == true || empty($value->result) || !isset($value->result->id)) {
                             continue;
                         }
-                        if ($value->result->active == false) {
-                            continue;
-                        }
-                        $nameAndDec[] = ['businessId' => $value->result->id, 'name' => $value->result->name, 'description' => $value->result->description];
+                        $nameAndDec[] = ['businessId' => $value->result->id, 'name' => $value->result->name, 'description' => $value->result->description, 'pod_make' => 0];
                     }
 
                 }
@@ -90,8 +87,10 @@ class businessNameUpdate extends Command
                         foreach ($nameAndDec as $item) {
                             $businessId = $item['businessId'];
                             unset($item['businessId']);
-                            $subField = SubBusinesses::where('business_id',$businessId)->first();
-                            $subField->fill($item)->save();
+                            $subField = SubBusinesses::where('business_id', $businessId)->first();
+                            if ($item['name'] !== $subField->name || $item['description'] !== $subField->description) {
+                                $subField->fill($item)->save();
+                            }
                         }
                         DB::commit();
                     } catch (\Exception $exception) {

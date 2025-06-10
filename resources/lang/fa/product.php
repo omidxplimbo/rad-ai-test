@@ -72,6 +72,7 @@ return [
     'noInfoForThisEntityId' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد.',
     'entityIdAndUniqueIdAreNotRelated' => ' شناسه :entityId با شناسه یکتا محصول :uniqueId همخوانی ندارد. ',
     'productIsNotActive' => "محصول فعال نمی باشد.",
+    'productIsNotActiveWithId' => "محصول با شناسه :entityId فعال نمی باشد.",
     'productUniqueIdError' => "محصول از نوع :uniqueId نمی باشد.",
     'youAreNotProvider' => "ویرایش محصول فقط توسط خدمت‌دهنده امکان‌پذیر است.",
     'entityIdIsNotProduct' => "شناسه وارد شده از نوع محصول نمی باشد.",
@@ -136,4 +137,6 @@ return [
     'filedWithCodeCantArray' => 'مقدار فیلد با کد :fieldCode نمی‌تواند از نوع آرایه باشد',
     'fieldMustBetweenZeroToOne' => 'مقدار فیلد با کد :fieldCode باید بین ۰ تا ۱ وارد شود',
     'providerNotFound' => 'خدمت‌دهنده یافت نشد',
+    'productTypeUniqueIdsMustArray' =>  ' فیلد نوع محصول باید به صورت آرایه باشد',
+    'productStructureIsNotValidWithId' => 'ساختار محصول با شناسه :entityId صحیح نمی‌باشد.',
 ];

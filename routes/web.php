@@ -17,9 +17,24 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redis;
 use Fanap\Platform\Fanapium;
+use Illuminate\Support\Facades\Route;
 
-Route::get("/", function(){
-    return response([ "result" => "CoreCms Api Services" ]);
+
+
+//
+//Route::get("/wer4fwed", function () {
+//    return app(\App\Console\Commands\CancelInvoices::class)->handle();
+//
+//
+//    echo 'done';
+//});
+
+
+
+
+
+Route::get("/", function () {
+    return response(["result" => "CoreCms Api Services"]);
 });
 
 
@@ -40,6 +55,10 @@ Route::group(['prefix' => '/jobs/'], function () {
     });
     Route::get('no_self_declaration', function () {
         Artisan::call('traverser:noSelfDeclaration');
+    });
+
+    Route::get('run_unused_ticket_expire', function () {
+        Artisan::call('expireUnusedTickets:start');
     });
 
     Route::get('repair_invoice', function () {
@@ -88,10 +107,19 @@ Route::group(['prefix' => '/jobs/'], function () {
             'counter' => $request->get('counter')
         ]);
     });
+    Route::get('pivot-custom', function () {
+        Artisan::call('pivotCustom:start');
+    });
+    Route::get('sub-custom', function () {
+        Artisan::call('subCustom:start');
+    });
+    Route::get('parent-custom', function () {
+        Artisan::call('parentCustom:start');
+    });
 });
 Route::get('swagger', function () {
     die(file_get_contents(storage_path('api-docs/api-docs.json')));
-});
+})->middleware('limitedIp');
 
 
 Route::get('police', function (\Illuminate\Http\Request $request) {
@@ -194,7 +222,6 @@ Route::group(['prefix' => 'processes'], function () {
 });
 
 
-
 Route::group(['prefix' => 'variables'], function () {
 
     Route::get('/', [
@@ -227,7 +254,6 @@ Route::group(['prefix' => 'variables'], function () {
         'uses' => 'VariableController@bulkUpdate',
         'as' => 'variables_bulk_update'
     ]);
-
 
 
     Route::get('/argument/{id}', [
@@ -264,13 +290,13 @@ Route::group(['prefix' => 'dumps'], function () {
 
 Route::get('/redis/igs', function () {
 
-    $cache=Fanapium::_()->getCache('igFields');
-    $igs=json_decode($cache);
+    $cache = Fanapium::_()->getCache('igFields');
+    $igs = json_decode($cache);
 
     return (object)[
         'hasError' => false,
         'count' => count((array)$igs),
-        'result' =>  $igs
+        'result' => $igs
     ];
 
 });
@@ -284,7 +310,7 @@ Route::get('/redis/igs/set', function () {
     return (object)[
         'hasError' => false,
         'count' => 0,
-        'result' =>  'Set homat fields in redis'
+        'result' => 'Set homat fields in redis'
     ];
 
 });
@@ -296,7 +322,7 @@ Route::get('/redis/igs/delete', function () {
     return (object)[
         'hasError' => false,
         'count' => 0,
-        'result' =>  'Delete homat fields in redis'
+        'result' => 'Delete homat fields in redis'
 
     ];
 
@@ -334,7 +360,7 @@ Route::get("refactor-swagger", function () {
 
     return response()->json($response);
 
-});
+})->middleware('limitedIp');
 
 Route::get("refactor-swagger-new", function () {
     $notBody = [];
@@ -348,22 +374,24 @@ Route::get("refactor-swagger-new", function () {
 
         foreach ($data['paths'] as $key => &$path) {
 
-            foreach ($path as $method => $endpoint) {
+            foreach ($path as $method => &$endpoint) {
 
-                // check methods and change if is set any parameters in query
                 if (isset($endpoint['parameters'])) {
                     if ($method == 'get') {
                         foreach ($endpoint["parameters"] as $pm => $parameter) {
+                            if (!empty($parameter['schema']['type']) && $parameter['schema']['type'] === 'array') {
+                                if (!str_ends_with($parameter['name'], '[]')) {
+                                    $parameter['name'] .= '[]';
+                                }
+                            }
                             if (!isset($parameter["required"])) {
                                 $parameter["required"] = false;
                             }
-                            $data['paths'][$key][$method]['parameters'][$pm] = $parameter;
+                            $endpoint['parameters'][$pm] = $parameter;
                         }
                     } else {
-                        // get last request body to not change
-                        $beforeRequestBody = !empty($data['paths'][$key][$method]['requestBody']) ? $data['paths'][$key][$method]['requestBody'] : [];
+                        $beforeRequestBody = $endpoint['requestBody'] ?? [];
 
-                        // make default request body
                         $requestBody = [
                             'required' => true,
                             'content' => [
@@ -375,22 +403,20 @@ Route::get("refactor-swagger-new", function () {
                             ],
                         ];
 
-                        // change all query params to  request body
                         foreach ($endpoint['parameters'] as $p => $parameter) {
                             if ($parameter['in'] === 'query') {
                                 $name = $parameter['name'];
-                                $type = !empty($parameter['schema']['type']) ? $parameter['schema']['type'] : "";
+                                $type = $parameter['schema']['type'] ?? "";
 
                                 if (isset($parameter['schema']['enum'])) {
-
-                                    $type = 'string';
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
-                                        'type' => $type,
+                                        'type' => 'string',
                                         'enum' => $parameter['schema']['enum'],
                                     ];
-                                } elseif (isset($type) && $parameter['name'][-2] === '[' && $parameter['schema']['type'] === 'array') {
-
-                                    $name = substr($name, 0, -2); // Remove brackets from name
+                                } elseif ($type === 'array') {
+                                    if (!str_ends_with($name, '[]')) {
+                                        $name .= '[]';
+                                    }
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
                                         'type' => 'array',
                                         'items' => [
@@ -398,52 +424,61 @@ Route::get("refactor-swagger-new", function () {
                                         ],
                                     ];
                                 } else {
-
                                     $requestBody['content']['application/json']['schema']['properties'][$name] = [
                                         'type' => $type,
                                     ];
                                 }
 
-                                unset($data['paths'][$key][$method]['parameters'][$p]);
+                                unset($endpoint['parameters'][$p]);
                             } else {
                                 if (!isset($parameter['required'])) {
                                     $parameter['required'] = false;
                                 }
                                 $notBody[] = $parameter;
                             }
-
                         }
+
                         if (!empty($notBody)) {
-                            $data['paths'][$key][$method]['parameters'] = $notBody;
+                            $endpoint['parameters'] = $notBody;
                         } else {
-                            unset($data['paths'][$key][$method]['parameters']);
+                            unset($endpoint['parameters']);
                         }
 
-
-                        // merge new data to base json file
-                        if (!empty($requestBody['content']['application/json']['schema']['properties']) || !empty($beforeRequestBody['content']['application/json']['schema']['properties'])) {
+                        if (!empty($requestBody['content']['application/json']['schema']['properties']) || !empty($beforeRequestBody['content']['application/json']['schema']['properties'] ?? [])) {
                             if (!empty($beforeRequestBody)) {
-                                if (!empty($requestBody['content']['application/json']['schema']['properties'])) {
-                                    if (empty($beforeRequestBody['content']['application/json'])) {
-                                        $getKey = array_key_first($beforeRequestBody['content']);
-                                        $beforeRequestBody['content']['application/json']['schema']['properties'] = $beforeRequestBody['content'][$getKey]['schema']['properties'];
-                                    }
-                                    $requestBody['content']['application/json']['schema']['properties'] =
-                                        array_merge($requestBody['content']['application/json']['schema']['properties'], $beforeRequestBody['content']['application/json']['schema']['properties']);
-                                } else {
-                                    $requestBody = $beforeRequestBody;
+                                if (empty($beforeRequestBody['content']['application/json'] ?? [])) {
+                                    $key = array_key_first($beforeRequestBody['content']);
+                                    $beforeRequestBody['content']['application/json']['schema']['properties'] = $beforeRequestBody['content'][$key]['schema']['properties'];
                                 }
+                                $requestBody['content']['application/json']['schema']['properties'] = array_merge(
+                                    $requestBody['content']['application/json']['schema']['properties'],
+                                    $beforeRequestBody['content']['application/json']['schema']['properties']
+                                );
                             }
-                            $data['paths'][$key][$method]['requestBody'] = $requestBody;
+                            $endpoint['requestBody'] = $requestBody;
                         }
                         $notBody = [];
                     }
                 }
-            }
 
+                if (isset($endpoint['requestBody']) && !empty($endpoint['requestBody']['content'])) {
+                    foreach ($endpoint['requestBody']['content'] as $contentKey => &$contentType) {
+                        $updatedProperties = [];
+                        foreach ($contentType['schema']['properties'] as $item => $properties) {
+                            if (!empty($properties['type']) && $properties['type'] === 'array') {
+                                if (!str_ends_with($item, '[]')) {
+                                    $item .= '[]';
+                                }
+                            }
+                            $updatedProperties[$item] = $properties;
+                        }
+                        $contentType['schema']['properties'] = $updatedProperties;
+                    }
+                }
+            }
         }
     }
 
     return response()->json($data);
+})->middleware('limitedIp');
 
-});

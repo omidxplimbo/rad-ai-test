@@ -28,6 +28,7 @@ return [
     'justOneSection' => 'برای ایجاد محصول (تعریف روز-سانس)، فقط یک جایگاه میتواند تنظیم شده باشد.',
     'notSectionSize' => 'برای جایگاه های صندلی دار نمی توان از این  سرویس استفاده کرد',
     'notAllowedDate' => 'تاریخ ارسالی در بازه زمانی مجاز نمیباشد',
+    'notAllowedDays' => 'امکان ایجاد محصول در تاریخ :date وجود ندارد',
     'notFoundServiceSetDate' => 'برای سرویس :serviceName زمان مجاز سرویس ست تنظیم نشده است',
     'notAllowedToSetData' => 'شما دسترسی مجاز برای ثبت اطلاعات را ندارید',
     'pageNotFoundWithUniqueId' => 'صفحه با شناسه یکتا :input برای اپلیکیشن با شناسه :appUniqueId  یافت نشد.',
@@ -36,5 +37,6 @@ return [
     'isOnOffDatesCreate' => 'امکان ایجاد محصول در روزهای تعطیل وجود ندارد',
     'startTimeRequired' => 'فیلد زمان شروع الزامی است.',
     'notFoundSectionName' => 'جایگاه بانام :sectionName یافت نشد',
-
+    'pricesMustBeSend' => 'ساختار قیمت برای جایگاه :sectionUniqueId نمیتواند خالی باشد',
+    'relatedProductSansFormatIsNotValid' => 'ساختار محصول مرتبط با شناسه :entityId در تاریخ :date و سانس :startTime معتبر نیست',
 ];

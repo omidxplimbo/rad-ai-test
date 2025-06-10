@@ -2,7 +2,6 @@
 
 return [
     'entityIdNotNullOrZero' => 'مقدار شناسه موجودیت نمی تواند خالی یا صفر باشد',
-    'entityIdArray' => ' شناسه موجودیت باید به صورت آرایه باشد',
     'entityIdRequired' => 'مقادیر شناسه موجودیت را وارد نمایید',
     'entityIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد',
     'entityIdsNotFound' => 'اطلاعاتی برای شناسه موجودیت های :entityIds یافت نشد',
@@ -38,7 +37,6 @@ return [
     'invalidSignature' => 'امضای دیجیتال معتبر نمی‌باشد.',
 
     'postIdNotNullOrZero' => 'مقدار شناسه پست نمی تواند خالی یا صفر باشد',
-    'postIdArray' => ' شناسه پست باید به صورت آرایه باشد',
     'postIdNotContent' => 'پست :postId مربوط به محتوا نمی باشد',
     'postIdNotMatchUniqueId' => 'شناسه پست  :postId با نوع محتوای :uniqueId مطابقت ندارد ',
     'postIdInvalid' => 'شناسه پست :postId معتبر نمی باشد',
@@ -155,9 +153,8 @@ return [
     'entityIdsNotNull'=>'مقدار شناسه موجودیت نمی‌تواند خالی باشد',
     'postIdsMaxCount' => 'حداکثر تعداد شناسه پست های ارسالی می بایست 50 تا باشد',
     'entityIdsMaxCount' => 'حداکثر تعداد شناسه موجودیت های ارسالی می بایست 50 تا باشد',
-    'excludeItemsNotArray' => 'فیلد عدم نمایش (excludeItems) باید آرایه باشد.',
-    'excludeItemsInvalid' => 'امکان عدم نمایش (excludeItems) مقدار :item در خروجی وجود ندارد.',
     'contentTypesFilterMustArray' => 'فیلتر نوع محتوا باید به صورت آرایه باشد.',
+    'tagTreesCategoryMustArray' => 'دسته‌بندی برچسب درختی باید آرایه باشد',
     'contentTypesFilterIsEmpty' => 'فیلتر نوع محتوا نمی‌تواند خالی باشد.',
     'longText' => 'مقدار فیلد لانگ تکست می بایست true یا false باشد. ',
     'UploadError' =>  'آپلود فایل با خطا مواجه شد.',
@@ -168,4 +165,5 @@ return [
     'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
-];
+    'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد',
+    ];

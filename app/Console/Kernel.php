@@ -26,17 +26,28 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command("cloneBusinessServices:start")->everyTenMinutes();
         $schedule->command("podImportContents:start")->everyFiveMinutes();
+        $schedule->command("issueOfflineInvoices:start")->everyFiveMinutes();
+        $schedule->command("issueOfflineTickets:start")->everyFiveMinutes();
+        $schedule->command("payOfflineInvoices:start")->everyFiveMinutes();
         $schedule->command("podImportContentsStatus:start")->everyFiveMinutes();
         $schedule->command("deleteTempFile:start")->everyMinute();
         $schedule->command("businessNameUpdate:start")->daily();
         $schedule->command("closeInvoices:start")->everyTenMinutes();
         $schedule->command('UpdateTemporaryBusinessData:start')->cron('0 3 * * *');
-        $schedule->command("tempBusinessUpdate:start")->hourly();
+        $schedule->command("tempBusinessUpdate:start")->everySixHours();
         $schedule->command("tempBusinesses:updateName")->cron('0 4 * * *');
         $schedule->command("sub:name")->cron('0 4 * * *');
         $schedule->command("PosSyncRetry:start")->everyMinute();
         $schedule->command("sendWebhook:start")->everyMinute();
         $schedule->command("checkWithdraw:start")->everySixHours();
+        //$schedule->command("reduceInvoices:start")->everyMinute();
+        //$schedule->command("cancelTickets:start")->everyMinute();
+        //$schedule->command("cancelInvoices:start")->everyMinute();
+        $schedule->command("expireUnusedTickets:start")->everyFiveMinutes();
+        $schedule->command("pivotCustom:start")->hourly();
+        $schedule->command("parentCustom:start")->hourly();
+        $schedule->command("subCustom:start")->hourly();
+        $schedule->command("schedule:start")->everyMinute();
         //$schedule->command("expireTickets:start")->hourly();
     }
 
