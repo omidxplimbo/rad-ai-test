@@ -14,7 +14,7 @@ return new class extends Migration {
     {
         Schema::connection('content')->table('schedules', function (Blueprint $table) {
             $table->string('post_id')->after('client_id');
-            $table->string('entity_id')->after('client_id');
+            $table->string('entity_id')->after('post_id');
         });
     }
 
