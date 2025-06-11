@@ -15,7 +15,7 @@
         "darkaonline/l5-swagger": "^8.6",
         "enqueue/stomp": "^0.10.16",
         "fanap/platform": "@dev",
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^12.0",
         "laravel/helpers": "^1.7",
         "laravel/legacy-factories": "^1.4.0",
         "laravel/tinker": "^2.9.0",
@@ -24,19 +24,21 @@
         "phpseclib/phpseclib": "^3.0.37",
         "spatie/laravel-ignition": "^2.0",
         "stomp-php/stomp-php": "^5.1",
-        "zircote/swagger-php": "3.3.7"
+        "zircote/swagger-php": "3.3.7",
+        "pestphp/pest": "^3.0"
     },
     "require-dev": {
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^8.1",
-        "phpunit/phpunit": "^10.0"
+        "phpunit/phpunit": "^11.0"
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "pestphp/pest-plugin": true
         }
     },
     "extra": {
