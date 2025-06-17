@@ -791,5 +791,6 @@ return [
     'publishDateNotValidDay' => 'تاریخ انتشار باید از روز جاری به بعد انتخاب شود.',
     'publishDateNotValid' => 'تاریخ انتشار نمی‌تواند بعد از تاریخ عدم انتشار باشد باشد.',
     'userIdNotFound' =>  'شناسه کاربر یافت نشد',
-    'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)'
+    'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)',
+    'notValidFilterDate' => 'فیلتر :input معتبر نمی‌باشد.',
 ];
