@@ -1427,6 +1427,7 @@ return [
                 'dump_edit_file_items' => 'دریافت جزییات فایل import شده',
                 'schedule_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار',
                 'schedule_manage_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده مدیریتی',
+                'schedules_item_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار براساس شناسه پست',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
