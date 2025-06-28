@@ -1060,6 +1060,7 @@ return [
         'providers.*' => 'خدمت‌دهنده‌ها',
         'invoiceStatus' => 'وضعیت صدور فاکتور',
         'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
-        'maxRetryCount' => 'حداکثر تعداد مجاز تلاش'
+        'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
+        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست'
     ]
 ];
