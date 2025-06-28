@@ -529,4 +529,6 @@ return [
     'businesses_provider_lists',
     'businesses_provider_store',
     'businesses_provider_edit',
+    'service_supervisor_lists',
+    'service_edit_supervisor'
 ];
