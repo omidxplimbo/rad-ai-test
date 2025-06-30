@@ -124,6 +124,7 @@ return [
     'dump_excel_file_items_edit',
     'schedule_lists',
     'schedules_item_lists',
+    'schedules_cancel',
     'by_content_unique_id',
     'by_draft_unique_id',
     'contenttypes_dataTypes',
