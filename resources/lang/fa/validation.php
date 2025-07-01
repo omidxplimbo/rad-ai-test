@@ -563,7 +563,7 @@ return [
         'serviceSetOnDays.*' => 'روزهای غیرتعطیل سرویس ست',
         'serviceSetFromDate' => 'زمان مجاز سرویس ست از تاریخ',
         'serviceSetToDate' => 'زمان مجاز سرویس ست تا تاریخ',
-        'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
+        'serviceSetContentId' => 'محتوای مرتبط تعریف روز سانس',
         'minCapacity' => 'حداقل ظرفیت',
         'maxCapacity' => 'حداکثر ظرفیت',
         'maxCapacity.*' => 'حداکثر ظرفیت',
