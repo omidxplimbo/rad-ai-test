@@ -682,4 +682,7 @@ return [
     'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
     'Core\Packages\product\src\controllers\SubProductController@addPublish',
     'Core\Packages\product\src\controllers\SubProductController@editPublish',
+    'Core\Packages\services\src\controllers\ServicePackageController@supervisor_list',
+    'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor'
+
 ];
