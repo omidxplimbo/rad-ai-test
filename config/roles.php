@@ -2231,6 +2231,9 @@ return [
                 'v2_service_enable_lists' => 'لیست سرویس‌های فعال',
                 'tags_tree_enable_lists' => 'لیست برچسب‌های درختی فعال',
                 'v2_service_edit_enable' => 'دریافت سرویس فعال',
+                'service_supervisor_lists' => 'لیست خدمات ناظر',
+                'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر'
+            
             ]
         ]
     ]
