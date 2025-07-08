@@ -24,6 +24,7 @@ return [
     'priceIsNotEnable' => 'قیمت :priceName با شناسه یکتای :priceUniqueId برای ساعت سانس :startTime و جایگاه :sectionName فعال نیست.',
     'notFoundThisSection' => 'شناسه یکتای جایگاه در سرویس :serviceName یافت نشد',
     'notActiveThisSection' => 'شناسه یکتای جایگاه در سرویس :serviceName فعال نیست',
+    'relatedContentTypeRequired' => 'شناسه یکتای نوع محتوای مرتبط در خدمت :serviceName تنظیم نشده است. در نتیجه امکان تنظیم محتوای مرتبط در تعریف روز سانس وجود ندارد.',
     'notActiveThisSectionForThisSans' => 'شناسه یکتای جایگاه :sectionName برای ساعت سانس :startTime فعال نیست',
     'justOneSection' => 'برای ایجاد محصول (تعریف روز-سانس)، فقط یک جایگاه میتواند تنظیم شده باشد.',
     'notSectionSize' => 'برای جایگاه های صندلی دار نمی توان از این  سرویس استفاده کرد',
