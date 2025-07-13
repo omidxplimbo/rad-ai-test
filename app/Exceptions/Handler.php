@@ -51,6 +51,9 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        // check query exception
+        DatabaseExceptionReporter::reportIfDatabaseError($exception);
+
         if (!($exception instanceof CoreException) && !($exception instanceof ValidationException) && env('APP_ENV') != 'local') {
             $this->logException($exception);
             if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() == 404) {
