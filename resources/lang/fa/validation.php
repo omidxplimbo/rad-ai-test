@@ -1063,7 +1063,7 @@ return [
         'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
         'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست',
         'getRelatedContent' => 'دریافت محتوای مرتبط',
-        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول',
-        'showFileMetadataDetail'=>'نمایش متادیتای فایل'
+        'showFileMetadataDetail'=>'نمایش متادیتای فایل',
+        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول'
     ]
 ];
