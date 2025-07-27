@@ -50,5 +50,5 @@ return [
     'webhookServiceNotValid' => 'سرویس :service معتبر نمی باشد',
     'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
     'webhookConfigMatchCategory' => 'سرویس :service با نام :name مربوط به :type نمی باشد',
-
+    'charLimitDescription' =>'تعداد کاراکترهای مجاز برای کد توضیحات :limit کاراکتر می‌باشد.'
 ];
