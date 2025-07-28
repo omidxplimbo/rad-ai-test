@@ -531,5 +531,11 @@ return [
     'businesses_provider_store',
     'businesses_provider_edit',
     'service_supervisor_lists',
-    'service_edit_supervisor'
+    'service_edit_supervisor',
+    'invoices_reduce_log_lists',
+    'invoices_cancel_log_lists',
+    'invoices_cancel_log_edit',
+    'invoices_reduce_log_edit',
+    'tickets_cancel_log_lists',
+    'tickets_cancel_log_edit',
 ];
