@@ -165,5 +165,5 @@ return [
     'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
-    'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد',
-    ];
+    'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد'
+];
