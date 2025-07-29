@@ -1064,6 +1064,6 @@ return [
         'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست',
         'getRelatedContent' => 'دریافت محتوای مرتبط',
         'showFileMetadataDetail'=>'نمایش متادیتای فایل',
-        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول'
+        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول',
     ]
 ];
