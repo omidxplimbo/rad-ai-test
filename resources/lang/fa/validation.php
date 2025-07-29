@@ -1038,6 +1038,7 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'showProviders' => 'نمایش خدمت‌دهنده',
         'itemId' => 'شناسه بند',
         'itemUniqueId' => 'شناسه بند',
         'getRole' => 'دریافت نام نقش ها',
