@@ -793,4 +793,5 @@ return [
     'userIdNotFound' =>  'شناسه کاربر یافت نشد',
     'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)',
     'notValidFilterDate' => 'فیلتر :input معتبر نمی‌باشد.',
+    'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message'
 ];
