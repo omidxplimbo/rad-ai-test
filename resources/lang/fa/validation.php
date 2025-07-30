@@ -1038,6 +1038,7 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'showProviders' => 'نمایش خدمت‌دهنده',
         'itemId' => 'شناسه بند',
         'itemUniqueId' => 'شناسه بند',
         'getRole' => 'دریافت نام نقش ها',
@@ -1064,6 +1065,6 @@ return [
         'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست',
         'getRelatedContent' => 'دریافت محتوای مرتبط',
         'showFileMetadataDetail'=>'نمایش متادیتای فایل',
-        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول'
+        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول',
     ]
 ];
