@@ -145,6 +145,7 @@ return [
     'contenttypes_multi_invoice_percent_add',
     'contenttypes_multi_invoice_percent_update',
     'contenttypes_multi_invoice_percent_delete',
+    'contenttypes_brief_lists',
     'fields_get_attribute_template_info',
     'fields_custom_delete',
     'fields_custom_update',
