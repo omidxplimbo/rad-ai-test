@@ -1061,6 +1061,7 @@ return [
         'invoiceStatus' => 'وضعیت صدور فاکتور',
         'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
         'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
-        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست'
+        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست',
+        'showFileMetadataDetail'=>'نمایش متادیتای فایل'
     ]
 ];
