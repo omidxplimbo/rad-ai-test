@@ -683,6 +683,6 @@ return [
     'Core\Packages\product\src\controllers\SubProductController@addPublish',
     'Core\Packages\product\src\controllers\SubProductController@editPublish',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisor_list',
-    'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor'
-
+    'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor',
+    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief'
 ];

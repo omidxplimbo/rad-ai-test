@@ -51,6 +51,7 @@ return [
     'invalidInvoiceProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شماره قبض :billNumber نیست.',
     'notAllowedToStoreRequest' => 'کاربر جاری خدمت‌دهنده‌ی اقلام انتخاب شده از فاکتور با شماره قبض :billNumber نیست.',
     'invalidInvoiceIdProvider' => 'کاربر جاری خدمت‌دهنده‌ی فاکتور با شناسه :invoiceId نیست.',
+    'invalidInvoiceSeller' => 'کاربر جاری فروشنده‌ی فاکتور با شناسه :invoiceId نیست.',
     'invalidBusinessInfo' => 'اطلاعات کسب‌وکار به منظور استعلام نام صاحب کارت برای ثبت درخواست استرداد فاکتور یافت نشد.',
     'requestedProductsProviders' => 'خدمت دهنده های کاهش شده',
     'reduceAllItemsError' => 'در ثبت درخوست استرداد از نوع کاهش، نمی توان همه اقلام فاکتور را انتخاب کرد.',

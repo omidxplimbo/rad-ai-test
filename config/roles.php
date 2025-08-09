@@ -1444,6 +1444,7 @@ return [
                 'contenttypes_edit' => 'دریافت یک نوع محتوا',
                 'contenttypes_edit_enable' => 'دریافت تکی نوع محتوای کاربر نهایی',
                 'contenttypes_fields' => 'لیست فیلدهای اضافه شده به نوع محتوا و نوع محتوای مرتبط و نوع محصول مرتبط آن',
+                'contenttypes_brief_lists' => 'دریافت لیست نوع محتوا با جزییات محدود',
                 'contenttypes_excel_export' => 'دریافت خروجی اکسل از نوع محتوا',
                 'contenttypes_export_excel' => 'دریافت خروجی اکسل از نوع محتوا',
                 'contenttypes_multi_invoice_percent_add' => 'افزودن درصد تسهیم نوع محتوا',
