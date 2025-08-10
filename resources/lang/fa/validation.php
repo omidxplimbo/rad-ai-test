@@ -1062,9 +1062,9 @@ return [
         'invoiceStatus' => 'وضعیت صدور فاکتور',
         'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
         'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
-        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست',
+        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط تعریف روز سانس',
         'getRelatedContent' => 'دریافت محتوای مرتبط',
         'showFileMetadataDetail'=>'نمایش متادیتای فایل',
-        'getServiceSetRelatedContent' => 'دریافت محتوای مرتبط محصول',
+        'getServiceSetRelatedContent' => 'محتوای مرتبط تعریف روز سانس',
     ]
 ];
