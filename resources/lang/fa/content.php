@@ -7,6 +7,7 @@ return [
     'entityIdsNotFound' => 'اطلاعاتی برای شناسه موجودیت های :entityIds یافت نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
+    'contentIdNotValid' => 'شناسه موجودیت :entityId از نوع محتوا نیست',
     'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
 
     'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
@@ -165,5 +166,5 @@ return [
     'relatedHasQuery' =>  'نوع محتوای :uniqueId دارای query است ',
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
-    'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد',
-    ];
+    'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد'
+];

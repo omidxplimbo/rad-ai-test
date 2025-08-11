@@ -141,6 +141,7 @@ return [
     'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
     'multiInvoicePercentNotExist' => 'تنظیمات تسهیم با شناسه :uniqueId وجود ندارد.',
+    'serviceSetContentIdNotValid' => 'محتوای مرتبط تعریف روز سانس، باید از نوع محتوای مرتبط :uniqueId تنظیم شده باشد',
     'emptyMultiInvoicePercent' => 'تنظیمات تسهیم وجود ندارد',
     'ssoIdInvalid' => 'ناظر معتبر نمی باشد sso شناسه کاربری',
     'currentUserIsNotProviderOrSupervisorOfService' => 'کاربر جاری خدمت‌دهنده یا ناظر این سرویس نیست.',
