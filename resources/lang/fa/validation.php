@@ -297,6 +297,7 @@ return [
         'package_to_date' => 'تاریخ بسته تا',
         'gateway_share' => 'سهم ازاد راه',
         'issuers' => 'صادر کننده ها',
+        'issuers.*' => 'صادر کننده ها',
         'unlimit' => 'بدون محدودیت',
         'businesses.*.percent' => 'درصد سهم',
         'businesses.*.sso_id' => 'شناسه sso',
@@ -1066,5 +1067,15 @@ return [
         'getRelatedContent' => 'دریافت محتوای مرتبط',
         'showFileMetadataDetail'=>'نمایش متادیتای فایل',
         'getServiceSetRelatedContent' => 'محتوای مرتبط تعریف روز سانس',
+        'modifierSsoId' => 'شناسه sso کاربر ویرایش کننده',
+        'modifierUserId' => 'شناسه کاربر ویرایش کننده',
+        'issueInvoiceDateFrom' => 'تاریخ صدور فاکتور از',
+        'issueInvoiceDateTo' => 'تاریخ صدور فاکتور تا',
+        'providerBusinessIds' => 'شناسه خدمت‌دهنده',
+        'providerBusinessIds.*' => 'شناسه خدمت‌دهنده',
+        'sellerBusinessIds' => 'شناسه فروشنده',
+        'sellerBusinessIds.*' => 'شناسه فروشنده',
+        'paymentTypes' => 'نوع پرداخت',
+        'paymentTypes.*' => 'نوع پرداخت',
     ]
 ];
