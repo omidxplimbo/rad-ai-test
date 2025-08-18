@@ -40,4 +40,5 @@ return [
     'notFoundSectionName' => 'جایگاه بانام :sectionName یافت نشد',
     'pricesMustBeSend' => 'ساختار قیمت برای جایگاه :sectionUniqueId نمیتواند خالی باشد',
     'relatedProductSansFormatIsNotValid' => 'ساختار محصول مرتبط با شناسه :entityId در تاریخ :date و سانس :startTime معتبر نیست',
+    'allSectionDataMustBeSend' => 'ایجاد روزسانس (محصول) برای تمام جایگاه‌های یک سانس الزامی است؛ در نتیجه ایجاد روزسانس برای تمام جایگاه‌های :sectionName در تاریخ :date و سانس :startTime الزامی است.',
 ];
