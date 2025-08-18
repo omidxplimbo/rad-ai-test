@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('pivot_businesses', function (Blueprint $table) {
+        Schema::table('sub_businesses', function (Blueprint $table) {
             $table->string('podspace_key_id', 256)->nullable();
             $table->text("podspace_private_key")->nullable();
         });
@@ -22,8 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('pivot_businesses', function (Blueprint $table) {
-            //
+        Schema::table('sub_businesses', function (Blueprint $table) {
+            $table->dropColumn(['podspace_key_id', 'podspace_private_key']);
         });
     }
 };
