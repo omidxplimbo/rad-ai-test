@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'status' =>  'فیلد وضعیت باید یکی از مقادیر waiting,done,failedاین باشد',
+    'status' =>'فیلد وضعیت باید یکی از مقادیر :status این باشد',
     'package' =>  'فیلد پکیج باید یکی از مقادیر conten,productاین باشد',
     'action' =>  'فیلد اکشن باید یکی از مقادیر publish,unpublishاین باشد',
     'rowNotFound' =>'رکوردی یافت نشد',

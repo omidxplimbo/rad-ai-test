@@ -5,7 +5,7 @@ return [
     'Core\Packages\ticket\src\controllers\TicketPackageController@reserved_seats',
     'Core\Packages\ticket\src\controllers\TicketPackageController@multiFactor',
 
-//    'Core\Packages\invoice\src\controllers\InvoicePackageController@index',
+//    'Core\Packages\invoice\src\controllers\InvoicePackageController@lists',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@multiFactorInvoiceType',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@factor_preview',
     'Core\Packages\invoice\src\controllers\InvoicePackageController@cancel',
