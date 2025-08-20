@@ -990,6 +990,7 @@ return [
         'invoiceCancelStatus' => 'وضعیت استرداد فاکتور',
         'invoiceCloseStatus' => 'وضعیت بستن فاکتور',
         'ticketStatus' => 'وضعیت بلیت‌ها',
+        'ticketStatus.*' => 'وضعیت بلیت‌ها',
         'showBusinessNameBasedOn' => 'نمایش نام کسب‌وکار براساس',
         'dealerBusinessId' => 'شناسه کسب‌وکار کارگزار',
         'dealerBusinessId.*' => 'شناسه کسب‌و‌کار کارگزار',
