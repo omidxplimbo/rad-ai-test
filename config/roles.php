@@ -1819,6 +1819,8 @@ return [
                 'ticket_issuer_invoice' => 'لیست فاکتورهای سانس',
                 'ticket_reissue' => 'صادر کردن مجدد بلیت',
                 'tickets_reissue' => 'صادر کردن مجدد بلیت',
+                'tickets_seller_reissue' => 'صدور مجدد بلیت توسط فروشنده',
+                'tickets_provider_reissue' => 'چاپ مجدد فاکتور توسط خدمت‌دهنده',
                 'ticket_reception_aggregate_seller' => ' صدور بلیت‌های یک فاکتور توسط فروشنده',
                 'ticket_reprint_seller' => 'چاپ مجدد بلیت توسط فروشنده',
                 'ticket_reprint_provider' => 'چاپ مجدد بلیت توسط خدمت‌دهنده',
