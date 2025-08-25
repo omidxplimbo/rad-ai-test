@@ -7,6 +7,7 @@ return [
     'entityIdsNotFound' => 'اطلاعاتی برای شناسه موجودیت های :entityIds یافت نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
+    'contentIdNotValid' => 'شناسه موجودیت :entityId از نوع محتوا نیست',
     'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
 
     'productArray' => 'لیست محصولات باید به شکل آرایه‌ای وارد شود.',
@@ -142,7 +143,6 @@ return [
     'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
 
     'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
-    'fieldCodeّFormatInvalid' => 'فرمت فیلد :fieldCode نامعتبر است',
     'contentIsNotPossible' => 'امکان :service وجود ندارد.',
     'contentIsGuestStore' => 'امکان ذخیره محتوای مهمان (isGuest: True) با استفاده از این سرویس وجود ندارد. برای ایجاد این نوع از محتوا، از سرویس مختص ایجاد محتوای مهمان استفاده نمایید.',
     'contentIsGuest' => 'امکان :text وجود ندارد.',
@@ -166,4 +166,5 @@ return [
     'tagTreeNotValid' => 'شناسه برچسب درختی :tagTree متعلق به دسته‌بندی با شناسه :tagTreeCategoryId  نیست.',
     'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
     'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد',
-    ];
+    'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
+];

@@ -145,6 +145,7 @@ return [
     'contenttypes_multi_invoice_percent_add',
     'contenttypes_multi_invoice_percent_update',
     'contenttypes_multi_invoice_percent_delete',
+    'contenttypes_brief_lists',
     'fields_get_attribute_template_info',
     'fields_custom_delete',
     'fields_custom_update',
@@ -531,5 +532,11 @@ return [
     'businesses_provider_store',
     'businesses_provider_edit',
     'service_supervisor_lists',
-    'service_edit_supervisor'
+    'service_edit_supervisor',
+    'invoices_reduce_log_lists',
+    'invoices_cancel_log_lists',
+    'invoices_cancel_log_edit',
+    'invoices_reduce_log_edit',
+    'tickets_cancel_log_lists',
+    'tickets_cancel_log_edit',
 ];

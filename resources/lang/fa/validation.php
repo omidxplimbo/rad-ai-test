@@ -563,7 +563,7 @@ return [
         'serviceSetOnDays.*' => 'روزهای غیرتعطیل سرویس ست',
         'serviceSetFromDate' => 'زمان مجاز سرویس ست از تاریخ',
         'serviceSetToDate' => 'زمان مجاز سرویس ست تا تاریخ',
-        'serviceSetContentId' => 'محتوای مرتبط سرویس ست',
+        'serviceSetContentId' => 'محتوای مرتبط تعریف روز سانس',
         'minCapacity' => 'حداقل ظرفیت',
         'maxCapacity' => 'حداکثر ظرفیت',
         'maxCapacity.*' => 'حداکثر ظرفیت',
@@ -1038,6 +1038,7 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'showProviders' => 'نمایش خدمت‌دهنده',
         'itemId' => 'شناسه بند',
         'itemUniqueId' => 'شناسه بند',
         'getRole' => 'دریافت نام نقش ها',
@@ -1061,6 +1062,9 @@ return [
         'invoiceStatus' => 'وضعیت صدور فاکتور',
         'payInvoiceStatus' => 'وضعیت پرداخت فاکتور',
         'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
-        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط سرویس ست'
+        'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط تعریف روز سانس',
+        'getRelatedContent' => 'دریافت محتوای مرتبط',
+        'showFileMetadataDetail'=>'نمایش متادیتای فایل',
+        'getServiceSetRelatedContent' => 'محتوای مرتبط تعریف روز سانس',
     ]
 ];
