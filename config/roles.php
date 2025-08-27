@@ -2249,6 +2249,10 @@ return [
                 'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر',
                 'tickets_supervisor_lists' => 'دریافت لیست بلیت‌های ناظر',
                 'invoices_supervisor_lists' => 'دریافت لیست فاکتورهای ناظر',
+                'configurations_old_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده قدیمی',
+                'configurations_old_ticket_office_seller' => 'نمایش گیشه فروشنده قدیمی',
+                'configurations_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده',
+                'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
             ]
         ]
     ]
