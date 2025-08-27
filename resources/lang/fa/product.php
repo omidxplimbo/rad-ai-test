@@ -138,4 +138,5 @@ return [
     'providerNotFound' => 'خدمت‌دهنده یافت نشد',
     'productTypeUniqueIdsMustArray' =>  ' فیلد نوع محصول باید به صورت آرایه باشد',
     'productStructureIsNotValidWithId' => 'ساختار محصول با شناسه :entityId صحیح نمی‌باشد.',
+    'barcodeRequired' => 'فیلتر بارکد اجباری است',
 ];
