@@ -903,6 +903,8 @@ return [
         'webhookServices.*' => 'سرویس‌های مجاز وب‌هوک',
         'webhookUrls' => 'آدرس‌های وب‌هوک',
         'webhookUrls.*' => 'آدرس‌های وب‌هوک',
+        'webhookHeaders' => 'هدرهای وب‌هوک',
+        'webhookHeaders.*' => 'هدرهای وب‌هوک',
         'webhookDurations' => 'فاصله زمانی اجرای وب‌هوک',
         'webhookDurations.*' => 'فاصله زمانی اجرای وب‌هوک',
         'webhookEnables' => 'وضعیت های وب هوک',
