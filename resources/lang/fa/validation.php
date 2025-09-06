@@ -1078,5 +1078,7 @@ return [
         'sellerBusinessIds.*' => 'شناسه فروشنده',
         'paymentTypes' => 'نوع پرداخت',
         'paymentTypes.*' => 'نوع پرداخت',
+        'agentIds' => 'نماینده خدمت‌دهنده',
+        'agentIds.*' => 'نماینده خدمت‌دهنده'
     ]
 ];

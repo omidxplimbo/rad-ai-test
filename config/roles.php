@@ -1564,6 +1564,8 @@ return [
                 'product_archive_store' => 'آرشیو کردن محصول',
                 'product_unarchive' => 'بازیابی محصول',
                 'product_dealer_lists' => 'لیست محصولات فروشگاهی',
+                'product_barcode_manage_lists' => 'دریافت مدیریتی محصول با بارکد',
+                'product_barcode_provider_lists' => 'دریافت محصول با بارکد توسط خدمت‌دهنده',
                 'subproduct_update' => 'ویرایش زیرمحصول',
                 'subproduct_store' => 'ذحیره زیرمحصول',
                 'subproduct_lists' => 'لیست زیرمحصولات یک محصول',
@@ -1806,6 +1808,9 @@ return [
                 'invoices_seller_issuer_lists' => 'لیست فاکتورهای صادرکننده',
                 'invoices_provider_lists' => 'لیست فاکتورهای خدمت‌دهنده',
                 'tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
+                'tickets_manage_lists' => 'لیست بلیت ها(مدیریتی)',
+                'v2_tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
+                'v2_tickets_provider_lists' => 'لیست بلیت‌های خدمت‌دهنده',
                 'tickets_seller_lists' => 'لیست بلیت‌های فروشنده',
                 'tickets_agent_lists' => 'لیست بلیت‌های نماینده خدمت‌دهنده',
                 'tickets_user_lists' => 'لیست بلیت‌های کاربر',
@@ -2244,6 +2249,10 @@ return [
                 'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر',
                 'tickets_supervisor_lists' => 'دریافت لیست بلیت‌های ناظر',
                 'invoices_supervisor_lists' => 'دریافت لیست فاکتورهای ناظر',
+                'configurations_old_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده قدیمی',
+                'configurations_old_ticket_office_seller' => 'نمایش گیشه فروشنده قدیمی',
+                'configurations_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده',
+                'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
             ]
         ]
     ]

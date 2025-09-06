@@ -415,6 +415,8 @@ return [
     'product_add_publish',
     'product_edit_publish',
     'product_update',
+    'product_barcode_manage_lists',
+    'product_barcode_provider_lists',
     'sub_product_update',
     'sub_product_store',
     'sub_product_lists',
