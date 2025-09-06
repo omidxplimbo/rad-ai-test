@@ -539,4 +539,5 @@ return [
     'invoices_reduce_log_edit',
     'tickets_cancel_log_lists',
     'tickets_cancel_log_edit',
+    'tickets_manage_reissue',
 ];
