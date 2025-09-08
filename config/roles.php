@@ -1496,6 +1496,7 @@ return [
                 'invoices_cancel_request_edit' => 'دریافت تکی جزییات درخواست استرداد فاکتور',
                 'invoices_cancel_request_lists' => 'سرویس لیست درخواست های استرداد یک فاکتور',
                 'invoices_invoice_cancel_request_provider_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط خدمت‌دهنده',
+                'invoices_invoice_cancel_request_seller_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط فروشنده',
                 'invoices_cancel_request_provider_lists' => 'لیست درخواست های استراداد ثبت شده برای خدمت‌دهنده',
                 'invoices_cancel_request_seller_lists' => 'لیست درخواست های استراداد ثبت شده برای فروشنده',
                 'invoices_manage_note_update' => 'ثبت توضیحات برای فاکتور',
@@ -1513,7 +1514,6 @@ return [
                 'invoice_type_store' => 'ذخیره نوع فاکتور',
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
-
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
                 'inquiry_type_update' => 'ویرایش نوع استعلام',
