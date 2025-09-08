@@ -249,6 +249,7 @@ return [
     'invoices_cancel_request_provider_store',
     'invoices_cancel_request_lists',
     'invoices_invoice_cancel_request_provider_lists',
+    'invoices_invoice_cancel_request_seller_lists',
     'invoices_cancel_request_update',
     'invoices_cancel_request_manage_lists',
     'invoices_cancel_request_edit',
@@ -543,3 +544,5 @@ return [
     'tickets_cancel_log_edit',
     'tickets_manage_reissue',
 ];
+
+
