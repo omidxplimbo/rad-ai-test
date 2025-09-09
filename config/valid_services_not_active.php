@@ -684,5 +684,7 @@ return [
     'Core\Packages\product\src\controllers\SubProductController@editPublish',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisor_list',
     'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor',
-    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief'
+    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
+    'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
+    'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists'
 ];
