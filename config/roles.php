@@ -856,7 +856,6 @@ return [
             'product_enable_edit',
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
-            'tickets_cancel_log_manage_edit',
             'pod_core_less_invoices',
             'pod_core_less_invoices_update',
             'pod_core_less_invoices_show',
