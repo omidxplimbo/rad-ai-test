@@ -893,6 +893,7 @@ return [
                 'suggestion_react_create_form' => 'نمایش فرم ایجاد پیشنهادات',
                 'product_lists' => 'لیست محصولات',
                 'product_store' => 'ذخیره محصولات',
+                'product_manage_store' => 'ذخیره مدیریتی محصولات',
                 'product_status' => 'تعیین وضعیت محصولات',
                 'product_edit' => 'نمایش فرم ویرایش محصولات',
                 'product_store_and_publish' => 'ذخیره و انتشار محصول',
