@@ -489,3 +489,15 @@ Route::get("refactor-swagger-new", function () {
     return response()->json($data);
 })->middleware('limitedIp');
 
+Route::get('/temp/sub/custom', function () {
+
+    Artisan::call('subCustomTemp:start');
+
+    return (object)[
+        'hasError' => false,
+        'count' => 0,
+        'result' => 'All custom posts has been updated!'
+
+    ];
+
+});
