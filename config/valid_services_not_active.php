@@ -381,6 +381,9 @@ return [
     'Core\Packages\product\src\controllers\ProductController@addAndPublishUpdate',
     'Core\Packages\product\src\controllers\ProductController@update',
     'Core\Packages\product\src\controllers\ProductController@searchProductsEnable',
+    'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
+    'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
+    'Core\Packages\product\src\controllers\ProductController@manageStore',
     'Core\Packages\product\src\controllers\SubProductController@allEnables',
     'Core\Packages\product\src\controllers\SubProductController@enableList',
     'Core\Packages\product\src\controllers\SubProductController@list',
@@ -391,6 +394,8 @@ return [
     'Core\Packages\product\src\controllers\SubProductController@update',
     'Core\Packages\product\src\controllers\SubProductController@store',
     'Core\Packages\product\src\controllers\SubProductController@lists',
+    'Core\Packages\product\src\controllers\SubProductController@addPublish',
+    'Core\Packages\product\src\controllers\SubProductController@editPublish',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@lists',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@store',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@delete',
@@ -680,11 +685,7 @@ return [
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentLists',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@businessForAgentEdit',
     'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
-    'Core\Packages\product\src\controllers\SubProductController@addPublish',
-    'Core\Packages\product\src\controllers\SubProductController@editPublish',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisor_list',
     'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor',
-    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
-    'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
-    'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists'
+    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief'
 ];
