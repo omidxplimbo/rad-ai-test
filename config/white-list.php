@@ -45,6 +45,7 @@ return [
     'Core\Packages\support\src\controllers\SupportActionPackageController@store',
     'Core\Packages\support\src\controllers\SupportActionPackageController@lists',
     'Core\Packages\support\src\controllers\SupportActionPackageController@delete',
+    'Core\Packages\support\src\controllers\SupportCachePackageController@cacheDeleteIndex',
     'Core\Packages\webhook\src\controllers\WebhookQueueController@manageListQueues',
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@manageSettings',
     'Core\Packages\tms\src\controllers\PosSyncController@index',
@@ -61,5 +62,8 @@ return [
     'Core\Packages\coreless\src\controllers\CorelessController@updateTicket',
     'Core\Packages\coreless\src\controllers\CorelessController@updatePayInvoice',
     'Core\Packages\schedule\src\controllers\SchedulePackageController@manage_lists',
+    'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
+    'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
+    'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
     'Core\Packages\otp\src\controllers\OtpPackageController@manage_list'
 ];

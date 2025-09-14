@@ -375,6 +375,7 @@ return [
     'drives_download_link',
     'drives_metadata_native_details',
     'product_store',
+    'product_manage_store',
     'product_manage_lists',
     'product_manage_all',
     'product_manage',

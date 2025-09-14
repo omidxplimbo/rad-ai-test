@@ -1068,7 +1068,7 @@ return [
         'maxRetryCount' => 'حداکثر تعداد مجاز تلاش',
         'relatedContentTypeUniqueId' => 'نوع محتوای مرتبط تعریف روز سانس',
         'getRelatedContent' => 'دریافت محتوای مرتبط',
-        'showFileMetadataDetail'=>'نمایش متادیتای فایل',
+        'showFileMetadataDetail' => 'نمایش متادیتای فایل',
         'getServiceSetRelatedContent' => 'محتوای مرتبط تعریف روز سانس',
         'modifierSsoId' => 'شناسه sso کاربر ویرایش کننده',
         'modifierUserId' => 'شناسه کاربر ویرایش کننده',
@@ -1081,6 +1081,9 @@ return [
         'paymentTypes' => 'نوع پرداخت',
         'paymentTypes.*' => 'نوع پرداخت',
         'agentIds' => 'نماینده خدمت‌دهنده',
-        'agentIds.*' => 'نماینده خدمت‌دهنده'
+        'agentIds.*' => 'نماینده خدمت‌دهنده',
+        'index' => 'کلید',
+        'connection' => 'کانکشن',
+        'flushAll' => 'پاک کردن همه کلیدها',
     ]
 ];

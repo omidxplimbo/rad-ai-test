@@ -861,7 +861,8 @@ return [
             'pod_core_less_invoices_show',
             'pod_core_less_tickets_update',
             'pod_core_less_pay_invoice_update',
-            'schedule_manage_lists'
+            'schedule_manage_lists',
+            'support_cache_index_delete',
         ],
         'translate' => [
             'pages' => [
@@ -893,6 +894,7 @@ return [
                 'suggestion_react_create_form' => 'نمایش فرم ایجاد پیشنهادات',
                 'product_lists' => 'لیست محصولات',
                 'product_store' => 'ذخیره محصولات',
+                'product_manage_store' => 'ذخیره مدیریتی محصولات',
                 'product_status' => 'تعیین وضعیت محصولات',
                 'product_edit' => 'نمایش فرم ویرایش محصولات',
                 'product_store_and_publish' => 'ذخیره و انتشار محصول',
@@ -2249,6 +2251,7 @@ return [
                 'configurations_old_ticket_office_seller' => 'نمایش گیشه فروشنده قدیمی',
                 'configurations_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده',
                 'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
+                'support_cache_index_delete' => 'حذف کلید از کش',
             ]
         ]
     ]
