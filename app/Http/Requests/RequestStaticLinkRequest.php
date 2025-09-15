@@ -3,12 +3,15 @@
 namespace App\Http\Requests;
 
 use Core\System\Exceptions\CoreException;
+use Core\System\Helper\ApiRepository;
+use Fanap\Platform\traits\Logger;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Carbon;
 
 class RequestStaticLinkRequest extends FormRequest
 {
+    use Logger;
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -36,6 +39,8 @@ class RequestStaticLinkRequest extends FormRequest
             'clientId' => ['required', 'string'],
             'quality' => ['required', 'array'],
             'quality.*' => ['required', 'numeric'],
+            'parentId' => ['required', 'string'],
+            'radClientId' => ['required', 'string'],
         ];
     }
 
@@ -50,28 +55,17 @@ class RequestStaticLinkRequest extends FormRequest
 
     protected function passedValidation(): void
     {
-        $this->writeCustomLog("callback-data | fileHash:" . $this->input('fileHash', ""), $this->all());
-    }
+        $params = $this->all();
+        $requestUrl = request()->server->get("PATH_INFO");
+        $id = $this->logIdMaker();
+        $logHeaders = (array) request()->headers;
 
-
-    private function writeCustomLog($message, $data = [])
-    {
-        $logPath = storage_path('logs/offline_stream/custom_log.txt');
-
-        // Ensure directory exists
-        if (!File::exists(dirname($logPath))) {
-            File::makeDirectory(dirname($logPath), 0755, true);
+        if (empty($logHeaders['_ott_'])) {
+            $logHeaders['_ott_'] = Carbon::now('Asia/Tehran')->timestamp;
         }
+        $secureHeaders = ApiRepository::_()->makeSecureString($logHeaders);
 
-        $timestamp = now("Asia/Tehran")->format('Y-m-d H:i:s');
-        $context = json_encode($data);
-
-        $logEntry = "[{$timestamp}] {$message} | {$context}" . PHP_EOL;
-
-        File::append($logPath, $logEntry);
+        ApiRepository::_()->podRequestLogger($id, $params['parentId'], $params['radClientId'], $requestUrl, json_encode($params), $params, $secureHeaders, "PUT", 'podspaceCallbackRequest');
     }
-
-
-
 
 }
