@@ -330,7 +330,6 @@ Route::get('/redis/igs/delete', function () {
 
 
 Route::group(['prefix' => 'drives_package'], function(){
-    Route::get('stream_callback/logs', "DrivesController@readAndFilterLogFile");
     Route::put('stream_callback', "DrivesController@staticLink");
 });
 
