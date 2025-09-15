@@ -330,7 +330,6 @@ Route::get('/redis/igs/delete', function () {
 
 
 Route::group(['prefix' => 'drives_package'], function(){
-    Route::get('stream_callback/logs', "DrivesController@readAndFilterLogFile");
     Route::put('stream_callback', "DrivesController@staticLink");
 });
 
@@ -489,3 +488,15 @@ Route::get("refactor-swagger-new", function () {
     return response()->json($data);
 })->middleware('limitedIp');
 
+Route::get('/temp/sub/custom', function () {
+
+    Artisan::call('subCustomTemp:start');
+
+    return (object)[
+        'hasError' => false,
+        'count' => 0,
+        'result' => 'All custom posts has been updated!'
+
+    ];
+
+});

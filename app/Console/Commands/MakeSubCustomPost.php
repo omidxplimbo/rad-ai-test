@@ -49,7 +49,7 @@ class MakeSubCustomPost extends Command
     public function handle()
     {
         // check database;
-        $podMakeData = SubBusinesses::where('pod_make', false)->get()->makeHidden(['pod_make'])->toArray();
+        $podMakeData = SubBusinesses::where('pod_make', false)->get()->makeHidden(['pod_make', 'podspace_key_id', 'podspace_private_key'])->toArray();
 
         // make changes
         if (!empty($podMakeData)) {
@@ -98,7 +98,6 @@ class MakeSubCustomPost extends Command
 
                 // get data from pod
                 $podCustomPosts = Fanapium::_()->listTimelineWithResult($podData);
-
 
                 if (!$podCustomPosts->hasError) {
 

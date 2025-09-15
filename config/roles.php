@@ -846,11 +846,6 @@ return [
             'product_enable_edit',
             'product_enable_by_unique_id_edit',
             'product_enable_user_activity_edit',
-            'invoices_reduce_log_manage_lists',
-            'invoices_cancel_log_manage_lists',
-            'tickets_cancel_log_manage_lists',
-            'invoices_reduce_log_manage_edit',
-            'invoices_cancel_log_manage_edit',
             'product_enable_list',
             'product_search_enable_list',
             'product_enable_user_list',
@@ -1430,8 +1425,8 @@ return [
                 'dump_edit_file_items' => 'دریافت جزییات فایل import شده',
                 'schedule_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار',
                 'schedule_manage_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده مدیریتی',
-                'schedules_item_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار براساس شناسه پست',
-                'schedules_cancel' => 'حذف درخواست‌ زمان‌بندی ثبت شده',
+                'schedule_item_lists' => 'لیست درخواست‌های زمان‌بندی ثبت شده برای کسب‌وکار براساس شناسه پست',
+                'schedule_cancel' => 'حذف درخواست‌ زمان‌بندی ثبت شده',
                 'contenttypes_templates' => ' لیست قالب‌های استاندارد موجود',
                 'contenttypes_lists' => 'دریافت لیست انواع محتوا',
                 'contenttypes_store' => 'ایجاد نوع محتوای جدید',
@@ -1496,6 +1491,7 @@ return [
                 'invoices_cancel_request_edit' => 'دریافت تکی جزییات درخواست استرداد فاکتور',
                 'invoices_cancel_request_lists' => 'سرویس لیست درخواست های استرداد یک فاکتور',
                 'invoices_invoice_cancel_request_provider_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط خدمت‌دهنده',
+                'invoices_invoice_cancel_request_seller_lists' => 'لیست درخواست‌های استرداد فاکتور ثبت شده توسط فروشنده',
                 'invoices_cancel_request_provider_lists' => 'لیست درخواست های استراداد ثبت شده برای خدمت‌دهنده',
                 'invoices_cancel_request_seller_lists' => 'لیست درخواست های استراداد ثبت شده برای فروشنده',
                 'invoices_manage_note_update' => 'ثبت توضیحات برای فاکتور',
@@ -1513,7 +1509,6 @@ return [
                 'invoice_type_store' => 'ذخیره نوع فاکتور',
                 'invoice_type_update' => 'ویرایش نوع فاکتور',
                 'invoice_type_conditions_store' => 'ایجاد یا ویرایش شروط نوع فاکتور',
-
                 'inquiry-types' => 'نوع استعلام',
                 'inquiry_type_store' => 'ذخیره نوع استعلام',
                 'inquiry_type_update' => 'ویرایش نوع استعلام',
@@ -1742,6 +1737,7 @@ return [
                 'file-manager' => 'فایل منیجر',
                 'content-types' => 'نوع محتوا',
                 'contents' => 'محتواها',
+                'schedules' => 'زمان‌بندی ها',
                 'related-product-types' => 'نوع محصول مرتبط',
                 'promotions' => 'پروموشن‌ها',
                 'blockedcredits' => 'مسدودی‌ها',
@@ -2239,8 +2235,13 @@ return [
                 'tags_tree_enable_lists' => 'لیست برچسب‌های درختی فعال',
                 'v2_service_edit_enable' => 'دریافت سرویس فعال',
                 'service_supervisor_lists' => 'لیست خدمات ناظر',
-                'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر'
-
+                'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر',
+                'tickets_supervisor_lists' => 'دریافت لیست بلیت‌های ناظر',
+                'invoices_supervisor_lists' => 'دریافت لیست فاکتورهای ناظر',
+                'configurations_old_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده قدیمی',
+                'configurations_old_ticket_office_seller' => 'نمایش گیشه فروشنده قدیمی',
+                'configurations_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده',
+                'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
             ]
         ]
     ]
