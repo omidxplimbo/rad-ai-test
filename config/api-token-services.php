@@ -544,6 +544,24 @@ return [
     'tickets_cancel_log_lists',
     'tickets_cancel_log_edit',
     'tickets_manage_reissue',
+
+    'service_manage_sans_store',
+    'service_manage_sans_edit',
+    'service_manage_sans_delete',
+    'service_manage_sans_status',
+    'service_manage_section_lists',
+    'service_manage_section_update',
+    'service_manage_section_store',
+    'service_manage_section_delete',
+    'service_manage_section_seats_lists',
+    'service_manage_section_seats_update',
+    'service_manage_sans_section_status',
+    'service_manage_price_store',
+    'service_manage_price_update',
+    'service_manage_price_delete',
+    'service_manage_price_status',
+    'service_clone_manage',
+    'service_manage_store',
 ];
 
 
