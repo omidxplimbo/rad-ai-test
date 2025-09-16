@@ -687,5 +687,27 @@ return [
     'Core\Packages\business\src\controllers\ProviderBusinessRelatedPostController@lists',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisor_list',
     'Core\Packages\services\src\controllers\ServicePackageController@edit_supervisor',
+    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
+
+    'Core\Packages\services\src\controllers\ServicePackageController@add_sans_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@edit_sans_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@delete_sans_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@sans_status_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@add_section_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@update_section_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@delete_section_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@section_list_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@section_seats_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@update_section_seats_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@section_status_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@add_price_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@update_price_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@delete_price_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@deactivate_price_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@clone_manage',
+    'Core\Packages\services\src\controllers\ServicePackageController@store_manage',
+
+    'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
+    'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
     'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief'
 ];
