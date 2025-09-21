@@ -1042,6 +1042,7 @@ return [
         'entityType' => 'نوع علت سند',
         'showSellerDetail' => 'نمایش جزییات فروشنده',
         'showProviderDetail' => 'نمایش جزییات خدمت‌دهنده',
+        'showTagTreesDetail' => 'نمایش جزییات برچسب درختی',
         'showProviders' => 'نمایش خدمت‌دهنده',
         'itemId' => 'شناسه بند',
         'itemUniqueId' => 'شناسه بند',
