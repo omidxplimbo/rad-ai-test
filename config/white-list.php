@@ -61,5 +61,6 @@ return [
     'Core\Packages\coreless\src\controllers\CorelessController@updateTicket',
     'Core\Packages\coreless\src\controllers\CorelessController@updatePayInvoice',
     'Core\Packages\schedule\src\controllers\SchedulePackageController@manage_lists',
-    'Core\Packages\otp\src\controllers\OtpPackageController@manage_list'
+    'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
+    'Core\Packages\drives\src\controllers\StreamCallbackController@staticLink',
 ];
