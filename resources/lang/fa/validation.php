@@ -1085,6 +1085,7 @@ return [
         'agentIds.*' => 'نماینده خدمت‌دهنده',
         'index' => 'کلید',
         'connection' => 'کانکشن',
+        'customAddress' => 'آدرس سفارشی',
         'flushAll' => 'پاک کردن همه کلیدها',
     ]
 ];
