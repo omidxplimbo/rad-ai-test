@@ -65,5 +65,6 @@ return [
     'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
     'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
     'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
-    'Core\Packages\otp\src\controllers\OtpPackageController@manage_list'
+    'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
+    'Core\Packages\drives\src\controllers\StreamCallbackController@staticLink',
 ];
