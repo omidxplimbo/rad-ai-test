@@ -26,17 +26,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+
         if (env('APP_ENV') != 'local') {
             URL::forceScheme('https');
         }
+
         $hostname = gethostname();
         $serverIp = gethostbyname($hostname);
         $serverIpSeperateArray = explode('.', $serverIp);
         $id = end($serverIpSeperateArray) . uniqid();
         $_SERVER["parentId"] = $id;
         Schema::defaultStringLength(191);
-
-
 
         \DB::listen(function ($query) use ($id) {
 
@@ -61,11 +61,13 @@ class AppServiceProvider extends ServiceProvider
             ];
 
             try {
-                $requestLogFile = storage_path('logs/requestLogger.log');
+                if (!empty($query->time)) {
+                    $requestLogFile = storage_path('logs/requestLogger.log');
+                }
+
                 file_put_contents($requestLogFile, json_encode($dbQueryLog, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
             } catch (\Exception $exception) {
             }
         });
-
     }
 }
