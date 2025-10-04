@@ -3,10 +3,12 @@
 namespace App\Console\Commands;
 
 use Carbon\Carbon;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\System\Exceptions\CoreException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use DB;
+use Core\Packages\schedule\src\model\Schedule as Schedules;
 
 class schedule extends Command
 {
@@ -35,8 +37,8 @@ class schedule extends Command
         $nowTime= Carbon::now();
         $descriptionLog = $this->descriptionLog($response, $row, $data);
         $lastCount = $row->try_count + 1;
-        DB::connection('content')->table('schedules')
-            ->whereId($row->id)
+
+        Schedules::whereId($row->id)
             ->update([
                 'response_date' => $nowTime,
                 'response_error' => json_encode($descriptionLog,JSON_UNESCAPED_UNICODE),
@@ -91,8 +93,7 @@ class schedule extends Command
 
     public function handle()
     {
-        $rows = DB::connection('content')->table('schedules')
-            ->where('status', 'waiting')
+        $rows=Schedules::where('status', 'waiting')
             ->where('try_count', '<', '3')
             ->orderBy('id', 'ASC')
             ->limit(50)
@@ -106,9 +107,9 @@ class schedule extends Command
         foreach ($rows as $row) {
             $clientIds[] = $row->client_id;
         }
-        $pivotBusinesses = DB::table('pivot_businesses')
-            ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
-            ->whereIn('client_id', $clientIds)
+
+        $pivotBusinesses =PivotBusinesses::with(['subBusiness', 'parentBusiness'])
+            ->whereIn('client_id', array_unique($clientIds))
             ->get();
 
         $apiTokens = [];
@@ -129,8 +130,7 @@ class schedule extends Command
                     if ($response->hasError == true || empty($response->result)) {
                         $this->errorPodRequestLog($response, $row, []);
                     } else {
-                        DB::connection('content')->table('schedules')
-                            ->whereId($row->id)
+                        Schedules::whereId($row->id)
                             ->update([
                                 'status' => 'done',
                                 'try_count' => $row->try_count + 1,

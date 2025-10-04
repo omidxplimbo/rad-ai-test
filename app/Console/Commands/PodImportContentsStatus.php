@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use Carbon\Carbon;
+use Core\Packages\dump\src\model\DumpFileItems;
+use Core\Packages\dump\src\model\DumpFiles;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -13,9 +15,7 @@ class PodImportContentsStatus extends Command
 
     public function handle()
     {
-        $contentFiles = DB::connection('content')
-            ->table('dump_files')
-            ->where('status', 'imported')
+        $contentFiles = DumpFiles::where('status', 'imported')
             ->get();
 
         $contentFileIds = [];
@@ -26,11 +26,9 @@ class PodImportContentsStatus extends Command
         }
 
         if (count($contentFileIds)) {
-            $contentFileItems = DB::connection('content')
-                ->table('dump_file_items')
-                ->select('dump_file_id', 'dump_file_items.status')
-                ->join('dump_files', 'dump_files.id', 'dump_file_items.dump_file_id')
-                ->where('dump_files.status', 'imported')
+            $contentFileItems =DumpFileItems::with(['dumpFile'=>function ($query) {
+                return $query->where('status', 'imported');
+            }])
                 ->whereIn('dump_file_id', $contentFileIds)
                 ->get();
 
@@ -38,10 +36,9 @@ class PodImportContentsStatus extends Command
                 $data = [];
                 $completeIds = [];
 
-                foreach ($contentFileItems->toArray() as $row) {
+                foreach ($contentFileItems as $row) {
                     $data[$row->dump_file_id][] = $row->status;
                 }
-
                 foreach ($data as $contentId => $status) {
                     $isWaiting = false;
 
@@ -53,11 +50,8 @@ class PodImportContentsStatus extends Command
                         $completeIds[] = $contentId;
                     }
                 }
-
                 if (count($completeIds)) {
-                    DB::connection('content')
-                        ->table('dump_files')
-                        ->whereIn('id', $completeIds)
+                    DumpFiles::whereIn('id', $completeIds)
                         ->update([
                             'status' => 'completed',
                             'updated_at' =>Carbon::now()

@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\dump\src\model\DumpFileItems;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\System\Exceptions\CoreException;
 use Fanap\Platform\Fanapium;
 use Fanap\Platform\shared\FanapElastic;
@@ -42,8 +44,7 @@ class PodImportContents extends Command
         $nowTime= Carbon::now();
         $descriptionLog = $this->descriptionLog($response, $row, $data);
         $lastCount = $row->try_count + 1;
-        DB::connection('content')->table('dump_file_items')
-            ->whereId($row->id)
+        DumpFileItems::whereId($row->id)
             ->update([
                 'response_date' => $nowTime,
                 'response_error' => json_encode($descriptionLog,JSON_UNESCAPED_UNICODE),
@@ -138,12 +139,10 @@ class PodImportContents extends Command
     public function handle()
     {
 
-        $rows = DB::connection('content')->table('dump_file_items')
-            ->select(['dump_files.client_id', 'dump_file_items.*'])
-            ->where('dump_file_items.status', 'waiting')
+        $rows =DumpFileItems::with(['dumpFile'])->where('dump_file_items.status', 'waiting')
             ->join('dump_files', 'dump_files.id', 'dump_file_items.dump_file_id')
             ->where('try_count', '<', '3')
-            ->orderBy('id', 'ASC')
+            ->orderBy('dump_file_items.id', 'ASC')
             ->limit(50)
             ->get();
         if ($rows->isEmpty()) {
@@ -157,9 +156,8 @@ class PodImportContents extends Command
             $inputs = json_decode($row->inputs);
             $contentTypeUniqueIds[$row->client_id][] = $inputs->pathParams->contentTypeUniqueId;
         }
-        $pivotBusinesses = DB::table('pivot_businesses')
-            ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
-            ->whereIn('client_id', $clientIds)
+        $pivotBusinesses =PivotBusinesses::with(['subBusiness', 'parentBusiness'])
+            ->whereIn('client_id', array_unique($clientIds))
             ->get();
 
         $apiTokens = [];
@@ -261,8 +259,7 @@ class PodImportContents extends Command
                     $this->errorPodRequestLog($response, $row, $data);
                 } else {
                     $elastic['_id'] = 123;
-                    DB::connection('content')->table('dump_file_items')
-                        ->whereId($row->id)
+                    DumpFileItems::whereId($row->id)
                         ->update([
                             'status' => 'done',
                             'try_count' => $row->try_count + 1,
