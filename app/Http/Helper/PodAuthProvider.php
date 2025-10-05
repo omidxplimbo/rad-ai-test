@@ -99,8 +99,6 @@ class PodAuthProvider
             'business' => $config['business'],
             'product' => $config['product'],
             'service' => $config['serviceTag'],
-            'entertainment' => $config['entertainment'],
-            'movie' => $config['movie'],
             'activities' => $config['activities'],
         ];
         unset($config['root']);
@@ -108,8 +106,6 @@ class PodAuthProvider
         unset($config['business']);
         unset($config['product']);
         unset($config['serviceTag']);
-        unset($config['entertainment']);
-        unset($config['movie']);
         unset($config['activities']);
 
         return $config;
