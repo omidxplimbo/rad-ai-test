@@ -63,6 +63,7 @@ class WebhookStoreQueue
                     'url' => $selectedConfig->url,
                     'enable' => $selectedConfig->enable,
                     'duration' => $selectedConfig->duration,
+                    'headers' => $selectedConfig->header ?? null,
                     'execution_time' => Carbon::now()->timezone('Asia/Tehran')->addSeconds((int)$selectedConfig->duration),
                 ]);
             }
