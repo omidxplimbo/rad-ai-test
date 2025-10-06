@@ -46,6 +46,7 @@ class SendWebhookRequest extends Command
             foreach ($queues as $queue) {
                 try{
                     $queryStrings = http_build_query($queue->params);
+                    $preparedHeaders = $this->prepareHeaders($queue->headers);
                     $result = json_encode([
                         "content" => json_encode([
                             "messageId" => $queue->tracker_id,
@@ -53,6 +54,7 @@ class SendWebhookRequest extends Command
                             "content" => json_encode([
                                 "uri" => $queue->url . '?' . $queryStrings,
                                 "method" => "GET",
+                                'headers' => $preparedHeaders
                             ])
                         ]),
                         "type" => 3
@@ -100,6 +102,35 @@ class SendWebhookRequest extends Command
         file_put_contents(storage_path('logs/requestLogger_queue.log'), $jsonSerialized . "\n", FILE_APPEND);
     }
 
+    private function prepareHeaders($headers)
+    {
+        if (empty($headers)) {
+            return [];
+        }
+        if (is_string($headers)) {
+            $decoded = json_decode($headers, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $headers = $decoded;
+            } else {
+                return [];
+            }
+        }
+
+        if (is_object($headers)) {
+            $headers = (array) $headers;
+        }
+
+        $prepared = [];
+
+        if (is_array($headers)) {
+            foreach ($headers as $key => $value) {
+                if (is_string($key) && (is_string($value) || is_numeric($value)) && !empty($key) && !empty($value)) {
+                    $prepared[$key] = [(string)$value];
+                }
+            }
+        }
+        return $prepared;
+    }
     private function logToDatabase($data)
     {
         WebhookLog::create($data);
