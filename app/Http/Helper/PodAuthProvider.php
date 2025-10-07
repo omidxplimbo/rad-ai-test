@@ -13,9 +13,10 @@ class PodAuthProvider
     protected static $instance = null;
     protected $oauthIndex = "db_pivot";
 
-    public static function __(){
+    public static function __()
+    {
 
-        if(self::$instance == null){
+        if (self::$instance == null) {
             self::$instance = new PodAuthProvider();
         }
 
@@ -64,7 +65,7 @@ class PodAuthProvider
 
                 if (!empty($result)) {
 
-                    $result = (array) $result[0];
+                    $result = (array)$result[0];
 
                     if ($result['is_active'] == 0) {
                         throw new CoreException('خطایی برای این کسب وکار رخ داده است. لطفا با مدیر سیستم تماس بگیرید');
@@ -78,7 +79,7 @@ class PodAuthProvider
                     config(['oauth' => $finalResult]);
 
                     if (!in_array($clientId, $defaultClient)) {
-                        $this->setCache($newIndex, serialize($finalResult), 300);
+                        $this->setCache($newIndex, serialize($finalResult), $this->CACHE_TTL_HOUR);
                     }
                 } else {
                     if (file_exists(config_path('templates/default.php'))) {
