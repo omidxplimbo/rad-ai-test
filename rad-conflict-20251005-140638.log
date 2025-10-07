@@ -1,0 +1,6 @@
+=== RAD VERSIONING CONFLICT REPORT ===
+When: Sun 05 Oct 2025 02:06:38 PM +0330
+Context: merge dev-v22.3.0
+Branch: dev-v22.4.0
+Conflicted files:
+config/roles.php
