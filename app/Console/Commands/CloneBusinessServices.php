@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Core\Packages\services\Services;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
 use Fanap\Platform\traits\Cache;
@@ -35,7 +36,7 @@ class CloneBusinessServices extends command
             }
 
             try {
-                $result = DB::table('pivot_businesses as pivot')
+                $result = PivotBusinesses::from('pivot_businesses as pivot')
                     ->join('sub_businesses as sub', 'pivot.sub_business_id', '=', 'sub.id')
                     ->where('sub.business_id', $service->subBusinessId)
                     ->join('parent_businesses as parent', 'pivot.parent_business_id', '=', 'parent.id')
@@ -67,7 +68,10 @@ class CloneBusinessServices extends command
                 }
                 $services[$serviceKey] =  $service;
             }
+
             if (!empty($result)) {
+                $result = (object)$result;
+
                 $uniqueId = 'marketServices_' . $service->subBusinessId . '_' . $service->serviceEntityId;
                 $parentService = Fanapium::_()->listTimelineWithResult(['uniqueId' => $uniqueId, '_token_' => $result->parent_api_token]);
                 if (isset($service->archive) && $service->archive) {
