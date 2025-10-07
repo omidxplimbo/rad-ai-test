@@ -41,7 +41,7 @@ class PodAuthProvider
             $clientId = $query['client'];
         }
 
-        if (isset($clientId)) {
+        if (!empty($clientId)) {
 
             $newIndex = $this->oauthIndex;
 
