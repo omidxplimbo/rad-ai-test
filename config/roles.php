@@ -1453,6 +1453,7 @@ return [
                 'contenttypes_multi_invoice_percent_add' => 'افزودن درصد تسهیم نوع محتوا',
                 'contenttypes_multi_invoice_percent_update' => 'ویرایش درصد تسهیم نوع محتوا',
                 'contenttypes_multi_invoice_percent_delete' => 'حذف درصد تسهیم نوع محتوا',
+                'contenttypes_multi_invoice_share_lists' => 'دریافت تنظیمات تسهیم یک نوع محتوا',
                 'fields_get_attribute_template_info' => 'دریافت اطلاعات فیلدهای قالب مشخصه',
                 'fields_custom_delete' => 'حذف فیلد سفارشی',
                 'fields_custom_update' => 'ویرایش گروهی فیلد‌های سفارشی',
