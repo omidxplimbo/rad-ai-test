@@ -66,9 +66,7 @@ class MakeSubCustomPost extends Command
 
     public function prepareData($data)
     {
-        $podData = [];
-        $created = [];
-        $updated = [];
+
 
         if (count($data) > $this->pgSize) {
             // chunk for async request
@@ -81,6 +79,9 @@ class MakeSubCustomPost extends Command
 
 
         foreach ($data as $chunk) {
+            $podData = [];
+            $created = [];
+            $updated = [];
             $uniqueIds = [];
             foreach ($chunk as $item) {
                 $key = $this->env . '_' . $this->uniqueId . '_' . $item['business_id'];

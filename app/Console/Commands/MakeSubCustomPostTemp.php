@@ -31,9 +31,9 @@ class MakeSubCustomPostTemp extends Command
      * @return int
      */
 
-    protected $uniqueId = 'sub_businesses989898';
+    protected $uniqueId = 'sub_businesses';
 
-    protected $tag = 'sub_businesses989898';
+    protected $tag = 'sub_businesses';
 
     protected $podName = 'کسب‌وکار سازمان';
     private $pgSize = 50;
@@ -66,9 +66,7 @@ class MakeSubCustomPostTemp extends Command
 
     public function prepareData($data)
     {
-        $podData = [];
-        $created = [];
-        $updated = [];
+
 
         if (count($data) > $this->pgSize) {
             // chunk for async request
@@ -81,10 +79,15 @@ class MakeSubCustomPostTemp extends Command
 
 
         foreach ($data as $chunk) {
+            $podData = [];
+            $created = [];
+            $updated = [];
             $uniqueIds = [];
-            foreach ($chunk as $item) {
-                $key = $this->env . '_' . $this->uniqueId . '_' . $item['business_id'];
-                $uniqueIds[$key] = $item;
+            foreach ($chunk as $value) {
+                if (!empty($value['business_id'])) {
+                    $key = $this->env . '_' . $this->uniqueId . '_' . $value['business_id'];
+                    $uniqueIds[$key] = $value;
+                }
             }
 
             // try to send async request to pod to get custom posts if exist
