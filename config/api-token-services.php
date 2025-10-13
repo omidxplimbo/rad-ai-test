@@ -396,6 +396,7 @@ return [
     'product_manage_add_multi_invoice_percent',
     'product_manage_update_multi_invoice_percent',
     'product_manage_delete_multi_invoice_percent',
+    'products_multi_invoice_share_lists',
     'product_manage_archive_lists',
     'sub_product_list',
     'sub_product_manage_all',
