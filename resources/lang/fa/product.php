@@ -123,7 +123,7 @@ return [
     'fieldLongTextMustBoolean' => 'فیلد نمایش متن‌های طولانی فقط می‌تواند true یا false وارد شود.',
     'timestampValidate' => 'فیلد :input باید عددی و حداکثر 13 رقم باشد',
     'usedProductsInBundle' => 'َمحصول با شناسه :entityIds در پکیج ویژه فروش استفاده شده اند',
-    'valueMustNotEmpty' => 'در صورت ارسال کد فیلد، مقدار آن نیز باید وارد شود و نمی‌تواند خالی ارسال گردد.',
+    'valueMustNotEmpty' => 'در صورت ارسال کد فیلد :fieldCode ، مقدار فیلد باید به صورت الزامی وارد شود و نمی‌تواند به صورت خالی یا null ارسال شود.',
     'fieldCodePeriodInvalid' => 'مقدار بازه فیلد :fieldCode نامعتبر است',
     'inputMustArray' => 'فیلد :input باید به شکل آرایه وارد شود.',
     'inputMustInteger' => ':input باید به شکل عددی وارد شود.',

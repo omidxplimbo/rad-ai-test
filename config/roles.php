@@ -2127,6 +2127,7 @@ return [
                 'product_manage_add_multi_invoice_percent' => 'افزودن درصد تسهیم محصول',
                 'product_manage_update_multi_invoice_percent' => 'ویرایش درصد تسهیم محصول',
                 'product_manage_delete_multi_invoice_percent' => 'حذف درصد تسهیم محصول',
+                'products_multi_invoice_share_lists' => 'دریافت تنظیمات تسهیم یک محصول',
                 'product_manage_batch_publish' => 'انتشار دسته‌ای مدیریتی محصولات',
                 'product_manage_batch_unpublish' => 'عدم انتشار دسته‌ای محصولات',
                 'product_batch_publish' => 'انتشار دسته‌ای محصولات',
