@@ -285,8 +285,12 @@ Route::group(['prefix' => 'dumps'], function () {
     Route::get('/import/contents/status', function () {
         Artisan::call('podImportContentsStatus:start');
     });
-
 });
+
+Route::get('/schedule', function () {
+    Artisan::call('schedule:start');
+});
+
 
 Route::get('/redis/igs', function () {
 
