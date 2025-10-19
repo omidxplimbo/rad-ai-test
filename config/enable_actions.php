@@ -19,13 +19,13 @@
 return [
 
     'clients' => [
-        /*'17959574q2f0347718971594ccd86f3f4'*/
+        '676ccqa26c4dd390c6dbf690c42626'
     ],
     'actions' => [
-        /*'Core\Packages\services\src\controllers\ServicePackageController@enable_lists',
+        'Core\Packages\services\src\controllers\ServicePackageController@enable_lists',
         'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
         'Core\Packages\services\src\controllers\ServicePackageController@product_list',
-        'Core\Packages\tag\src\controllers\TagPackageController@tagsEnableLists',*/
+        'Core\Packages\tag\src\controllers\TagPackageController@tagsEnableLists',
 
     ],
     'disableActions' => [
