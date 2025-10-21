@@ -560,6 +560,7 @@ return [
     'service_manage_price_status',
     'service_clone_manage',
     'service_manage_store',
+    'service_manage_edit_multi_invoice_share',
 ];
 
 
