@@ -8,6 +8,7 @@ class GenerateCurlFromLog extends Command
 {
 
     protected $signature = 'log:tocurl {lineNumber}';
+
 //    protected $signature = 'log:tocurl {file} {lineNumber}';
 
     public function handle()
@@ -15,7 +16,6 @@ class GenerateCurlFromLog extends Command
         $file = base_path('../radpod-services/storage/logs/requestLogger.log');
 //        $file = $this->argument('file');
         $lineNumber = (int)$this->argument('lineNumber');
-
 
         if (!file_exists($file)) {
             $this->error("File not found: $file");
@@ -27,7 +27,7 @@ class GenerateCurlFromLog extends Command
 
         foreach ($lines as $line) {
             $data = json_decode($line, true);
-            if ($data && isset($data['parentId']) && isset($data['type']) && $data['type']=='podRequest' && $data['parentId'] == $searchId) {
+            if ($data && isset($data['parentId']) && isset($data['type']) && $data['type'] == 'podRequest' && $data['parentId'] == $searchId) {
                 $matches[] = $data;
             }
         }
@@ -57,11 +57,10 @@ class GenerateCurlFromLog extends Command
         $headers = json_decode($entry['headers'] ?? '{}', true);
         $body = json_decode($entry['data'] ?? '{}', true);
 
-        $method =strtoupper($entry['method']);
+        $method = strtoupper($entry['method']);
         $curl = "curl --location --request $method '$url'";
 
         if (!empty($headers)) {
-            =======
             $totalLines = count($lines);
 
             if ($lineNumber < 1 || $lineNumber > $totalLines) {
@@ -92,11 +91,10 @@ class GenerateCurlFromLog extends Command
             $curl = "curl --location --request $method '$url'";
 
             if (!empty($headers) && is_array($headers)) {
-                >>>>>>> dev-v22.4.0
-            foreach ($headers as $key => $value) {
-                $curl .= " \\\n  --header '" . $key . ": " . $value . "'";
+                foreach ($headers as $key => $value) {
+                    $curl .= " \\\n  --header '" . $key . ": " . $value . "'";
+                }
             }
-        }
 
             if (!empty($body)) {
                 if (isset($headers['Content-Type']) &&
@@ -108,19 +106,14 @@ class GenerateCurlFromLog extends Command
                 }
             }
 
-            <<<<<<< HEAD
-        $this->info("\nGenerated CURL command:\n");
-        $this->line($curl);
 
-// کپی در کلیپ‌بورد
-=======
-        $this->info("\nGenerated CURL command (from line $lineNumber):\n");
-        $this->line($curl);
+            $this->info("\nGenerated CURL command (from line $lineNumber):\n");
+            $this->line($curl);
 
->>>>>>> dev-v22.4.0
-        $this->copyToClipboard($curl);
+            $this->copyToClipboard($curl);
 
-        return 0;
+            return 0;
+        }
     }
 
     private function copyToClipboard($text)
