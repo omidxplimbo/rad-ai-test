@@ -439,6 +439,7 @@ return [
     'comment_dislike_lists',
     'comment_comment',
     'comment_post_lists',
+    'comments_store',
     'social_rate_post',
     'temporary_business_lists',
     'temporary_business_edit',
