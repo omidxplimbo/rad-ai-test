@@ -794,5 +794,6 @@ return [
     'charLimitContentAndMetaDescription'=>'حداکثر تعداد کاراکتر :fieldTitle :limit کاراکتر می باشد.(تعداد کاراکتر وارد شده :fieldCountChar)',
     'notValidFilterDate' => 'فیلتر :input معتبر نمی‌باشد.',
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
-    'showFileMetadataDetail'=>'نمایش متادیتای فایل'
+    'showFileMetadataDetail'=>'نمایش متادیتای فایل',
+    'folderForContentFilesInvalid'=>'فایل انتخاب شده زیر مجموعه پوشه مجاز تنظیم شده در نوع :type نیست'
 ];
