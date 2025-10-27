@@ -36,7 +36,7 @@ class MakePivotCustomPost extends Command
     protected $tag = 'pivot_businesses';
 
     protected $podName = ' ارتباط کسب‌وکار سازمان با والد';
-    private $pgSize = 50;
+    private $pgSize = 20;
 
     private $env;
 
