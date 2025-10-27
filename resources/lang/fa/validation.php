@@ -1086,6 +1086,8 @@ return [
         'index' => 'کلید',
         'connection' => 'کانکشن',
         'customAddress' => 'آدرس سفارشی',
+        'agentMobile' => 'شماره موبایل نماینده کسب وکار',
+        'agentNikName' => 'نام نماینده کسب وکار',
         'flushAll' => 'پاک کردن همه کلیدها',
     ]
 ];
