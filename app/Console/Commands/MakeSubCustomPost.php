@@ -36,7 +36,7 @@ class MakeSubCustomPost extends Command
     protected $tag = 'sub_businesses';
 
     protected $podName = 'کسب‌وکار سازمان';
-    private $pgSize = 50;
+    private $pgSize = 20;
 
     private $env;
 

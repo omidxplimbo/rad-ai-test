@@ -37,7 +37,7 @@ class MakeParentCustomPost extends Command
     protected $tag = 'parent_businesses';
 
     protected $podName = 'کسب‌وکار والد';
-    private $pgSize = 50;
+    private $pgSize = 20;
 
     private $env;
 
