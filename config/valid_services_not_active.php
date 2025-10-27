@@ -130,6 +130,7 @@ return [
     'Core\Packages\comment\src\controllers\CommentPackageController@confirm',
     'Core\Packages\comment\src\controllers\CommentPackageController@unconfirm',
     'Core\Packages\comment\src\controllers\CommentPackageController@commentCommentList',
+    'Core\Packages\comment\src\controllers\CommentPackageController@addCommentManage',
     'Core\Packages\comment\src\controllers\CommentPackageController@delete',
     'Core\Packages\comment\src\controllers\CommentPackageController@commentComment',
     'Core\Packages\comment\src\controllers\CommentPackageController@likes',
