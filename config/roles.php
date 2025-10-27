@@ -987,6 +987,7 @@ return [
                 'comment_lists' => 'لیست نظر‌ها',
                 'comment_store' => 'ذخیره نظر',
                 'comment_comment_lists' => 'لیست نظر‌های یک نظر',
+                'comments_store' => 'ثبت نظر توسط سازمان',
                 'business_lists' => 'لیست کسب‌وکار',
                 'business_create' => 'ایجاد کسب‌وکار زیرمجموعه',
                 //                'v2_business_create' => 'ایجاد کسب‌وکار زیرمجموعه',
