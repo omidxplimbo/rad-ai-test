@@ -267,8 +267,6 @@ return [
     'ai_custom_field_delete',
     'configurations_business_store',
     'businesses_user_business_store',
-    'sub_product_update',
-    'sub_product_store',
     'gallery_manage_lists',
     'gallery_manage_store',
     'gallery_manage_delete',
@@ -420,6 +418,8 @@ return [
     'product_barcode_provider_lists',
     'sub_product_update',
     'sub_product_store',
+    'sub_product_manage_store',
+    'sub_product_manage_update',
     'sub_product_lists',
     'sub_product_publish',
     'sub_product_unpublish',
@@ -562,7 +562,7 @@ return [
     'service_manage_price_status',
     'service_clone_manage',
     'service_manage_store',
-    'service_manage_edit_multi_invoice_share',
+    'service_manage_edit_multi_invoice_share'
 ];
 
 
