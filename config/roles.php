@@ -1797,6 +1797,8 @@ return [
                 'comment_comment_list' => ' لیست نظرات روی نظر',
                 'comment_comment' => 'ثبت نظر برای نظر',
                 'sub_product_store' => 'ایجاد زیرمحصول بر اساس نوع محصول',
+                'sub_product_manage_store' => 'افزودن زیرمحصول مدیریتی',
+                'sub_product_manage_update' => 'ویرایش زیرمحصول مدیریتی',
                 'sub_product_add_publish' => 'ایجاد و تعیین وضعیت انتشار زیرمحصول',
                 'sub_product_edit_publish' => 'ویرایش و تعیین وضعیت انتشار زیرمحصول',
                 'sub_product_manage_all' => 'لیست مدیریتی همه زیرمحصولات',

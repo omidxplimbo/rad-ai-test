@@ -398,6 +398,8 @@ return [
     'Core\Packages\product\src\controllers\SubProductController@lists',
     'Core\Packages\product\src\controllers\SubProductController@addPublish',
     'Core\Packages\product\src\controllers\SubProductController@editPublish',
+    'Core\Packages\product\src\controllers\SubProductController@storeManage',
+    'Core\Packages\product\src\controllers\SubProductController@updateManage',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@lists',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@store',
     'Core\Packages\product_gallery\src\controllers\ProductGalleryPackageController@delete',
