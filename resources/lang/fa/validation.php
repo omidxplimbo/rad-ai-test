@@ -1091,5 +1091,6 @@ return [
         'agentNikName' => 'نام نماینده کسب وکار',
         'flushAll' => 'پاک کردن همه کلیدها',
         'autoLoginCode' => 'کد ورود خودکار',
+        'uploadLink' => 'لینک آپلود',
     ]
 ];
