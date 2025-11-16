@@ -1087,5 +1087,6 @@ return [
         'connection' => 'کانکشن',
         'customAddress' => 'آدرس سفارشی',
         'flushAll' => 'پاک کردن همه کلیدها',
+        'autoLoginCode' => 'کد ورود خودکار',
     ]
 ];
