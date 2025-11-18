@@ -795,5 +795,6 @@ return [
     'notValidFilterDate' => 'فیلتر :input معتبر نمی‌باشد.',
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
     'showFileMetadataDetail'=>'نمایش متادیتای فایل',
-    'folderForContentFilesInvalid'=>'فایل انتخاب شده زیر مجموعه پوشه مجاز تنظیم شده در نوع :type نیست'
+    'folderForContentFilesInvalid'=>'فایل انتخاب شده زیر مجموعه پوشه مجاز تنظیم شده در نوع :type نیست',
+    'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.'
 ];
