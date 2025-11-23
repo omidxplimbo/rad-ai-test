@@ -19,6 +19,8 @@ return [
     'tokenNotFound' => 'توکن وارد شده معتبر نمی‌باشد.',
     'notValidType' => 'نوع انتخاب شده صحیح نمی‌باشد.',
     'roleNotFoundWithId' => 'نقش با شناسه :id یافت نشد.',
+    'cmsUserNotFound' => 'شناسه کاربری :ssoId به عنوان کاربر سیستمی ثبت نشده است.',
+    'userIsSupervisor' => 'شناسه کاربری :ssoId قبلا به عنوان ناظر ثبت شده است.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
