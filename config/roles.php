@@ -1725,6 +1725,8 @@ return [
                 'users_signature' => 'دریافت امضا از طرف کاربر',
                 'user_delete' => 'حذف کاربر',
 
+                'users-supervisor-store' => 'افزودن نقش ناظر به کاربر',
+
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
                 'voucher_add_to_black_lists' => 'افزودن محصول به لیست سیاه',
                 'voucher_get_black_lists' => 'محصولات موجود در لیست سیاه',

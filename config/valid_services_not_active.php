@@ -713,5 +713,8 @@ return [
 
     'Core\Packages\product\src\controllers\ProductController@barcodeManageLists',
     'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
-    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief'
+    'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
+
+    'Core\Packages\users\src\controllers\UserPackageController@supervisorStore',
+
 ];
