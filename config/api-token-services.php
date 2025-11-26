@@ -563,7 +563,8 @@ return [
     'service_clone_manage',
     'service_manage_store',
     'service_manage_edit_multi_invoice_share',
-    'users-supervisor-store'
+    'users-supervisor-store',
+    'users-supervisor-update'
 ];
 
 

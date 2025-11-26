@@ -1726,6 +1726,7 @@ return [
                 'user_delete' => 'حذف کاربر',
 
                 'users-supervisor-store' => 'افزودن نقش ناظر به کاربر',
+                'users-supervisor-update' => 'فعال/غیرفعال کردن نقش ناظر برای کاربر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
                 'voucher_add_to_black_lists' => 'افزودن محصول به لیست سیاه',
