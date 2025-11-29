@@ -564,7 +564,8 @@ return [
     'service_manage_store',
     'service_manage_edit_multi_invoice_share',
     'users-supervisor-store',
-    'users-supervisor-update'
+    'users-supervisor-update',
+    'users-supervisor-delete',
 ];
 
 

@@ -22,6 +22,7 @@ return [
     'cmsUserNotFound' => 'شناسه کاربری :ssoId به عنوان کاربر سیستمی ثبت نشده است.',
     'userIsSupervisor' => 'شناسه کاربری :ssoId قبلا به عنوان ناظر ثبت شده است.',
     'userIsNotSupervisor' => 'شناسه کاربری :ssoId به عنوان ناظر ثبت نشده است.',
+    'userIsSetInService' => 'شناسه کاربری :ssoId به عنوان ناظر خدمت تنظیم شده است و امکان حذف این کاربر از نقش ناظر وجود ندارد.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
     'userNotAllowedVerifyInvoice' => 'شماره قبض وارد شده متعلق به کاربر نیست.',
     'userHasNotScopes' => 'کاربر اسکوپ :scope را ندارد.',
