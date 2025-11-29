@@ -116,6 +116,10 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('parent-custom', function () {
         Artisan::call('parentCustom:start');
     });
+
+    Route::get('assign-multi-invoice-shares-to-post', function () {
+        Artisan::call('assignMultiInvoiceSharesToPost:start');
+    });
 });
 Route::get('swagger', function () {
     die(file_get_contents(storage_path('api-docs/api-docs.json')));
