@@ -716,5 +716,6 @@ return [
     'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
 
     'Core\Packages\users\src\controllers\UserPackageController@supervisorStore',
+    'Core\Packages\users\src\controllers\UserPackageController@supervisorUpdate',
 
 ];
