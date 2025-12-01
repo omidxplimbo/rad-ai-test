@@ -371,6 +371,8 @@ return [
     'drives_download_link',
     'drives_metadata_native_details',
     'drives_stream_offline_prepare',
+    'drives_offline_stream_static_link_store',
+    'drives_offline_stream_static_link_state',
     'product_store',
     'product_manage_store',
     'product_manage_lists',
