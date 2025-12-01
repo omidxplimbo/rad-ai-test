@@ -2069,6 +2069,8 @@ return [
                 'drives_download_link' => 'لینک دانلود فایل',
                 'drives_metadata_native_details' => 'دریافت اطلاعات متادیتای native فایل',
                 'drives_stream_offline_prepare' => 'آماده‌سازی استریم آفلاین',
+                'drives_offline_stream_static_link_store' => 'ایجاد لینک ثابت استریم آفلاین',
+                'drives_offline_stream_static_link_state' => 'استعلام وضعیت لینک  ثابت استریم آفلاین',
                 'temporary_business_user_lists' => 'لیست کسب‌وکارهای موقت کاربر',
                 'temporary_business_user_update' => 'ویرایش کسب‌وکار موقت کاربر',
                 'temporary_sub_business_user_store' => 'تبدیل کسب‌وکار موقت کاربر به سازمان',

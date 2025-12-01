@@ -257,6 +257,8 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@removeUserFromShare',
     'Core\Packages\drives\src\controllers\DrivesController@zipDownload',
     'Core\Packages\drives\src\controllers\DrivesController@prepare',
+    'Core\Packages\drives\src\controllers\OfflineStreamController@manualStaticLinkRequest',
+    'Core\Packages\drives\src\controllers\OfflineStreamController@staticLinkState',
     'Core\Packages\drives\src\controllers\FileController@fileMetadata',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@lists',
     'Core\Packages\entertainment\src\controllers\EntertainmentPackageController@store',
