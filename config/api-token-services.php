@@ -568,6 +568,7 @@ return [
     'users-supervisor-store',
     'users-supervisor-update',
     'users-supervisor-delete',
+    'users-supervisor-lists',
 ];
 
 

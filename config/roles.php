@@ -1729,6 +1729,8 @@ return [
 
                 'users-supervisor-store' => 'افزودن نقش ناظر به کاربر',
                 'users-supervisor-update' => 'فعال/غیرفعال کردن نقش ناظر برای کاربر',
+                'users-supervisor-delete' => ' حذف نقش ناظر به کاربر',
+                'users-supervisor-lists' => 'لیست کاربران با نقش ناظر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
                 'voucher_add_to_black_lists' => 'افزودن محصول به لیست سیاه',
