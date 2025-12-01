@@ -1092,6 +1092,8 @@ return [
         'flushAll' => 'پاک کردن همه کلیدها',
         'autoLoginCode' => 'کد ورود خودکار',
         'uploadLink' => 'لینک آپلود',
+        'publishDate' => 'تاریخ انتشار',
+        'unpublishDate' => 'تاریخ عدم انتشار',
         'operationValueBillNumber' => 'عملگر شماره قبض',
     ]
 ];
