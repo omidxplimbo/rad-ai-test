@@ -720,5 +720,6 @@ return [
     'Core\Packages\users\src\controllers\UserPackageController@supervisorStore',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorUpdate',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorDelete',
+    'Core\Packages\users\src\controllers\UserPackageController@supervisorLists',
 
 ];
