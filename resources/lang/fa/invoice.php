@@ -61,4 +61,6 @@ return [
     'invalidIssuer' => 'کاربر جاری ثبت‌کننده درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست.',
     'closedInvoiceError' => 'فاکتور با شماره قبض :billNumber ، بسته شده است و امکان ثبت درخواست استرداد وجود ندارد',
     'invalidProductCount' => 'تعداد اقلام انتخاب شده برای بند فاکتور با نام :productName و شناسه :uniqueId بیشتر از تعداد موجود در فاکتور می‌باشد.',
+    'notFoundProviderBusiness' => 'کسب‌وکار خدمت دهنده با شناسه :businessId یافت نشد',
+    'notFoundSellerBusiness' => 'کسب‌وکار فروشنده با شناسه :businessId یافت نشد.',
 ];
