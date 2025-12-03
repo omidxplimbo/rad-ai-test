@@ -1095,5 +1095,6 @@ return [
         'publishDate' => 'تاریخ انتشار',
         'unpublishDate' => 'تاریخ عدم انتشار',
         'operationValueBillNumber' => 'عملگر شماره قبض',
+        'userInfoOperationValue' => 'عملگر اطلاعات کاربر'
     ]
 ];
