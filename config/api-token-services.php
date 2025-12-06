@@ -567,10 +567,10 @@ return [
     'service_clone_manage',
     'service_manage_store',
     'service_manage_edit_multi_invoice_share',
-    'users-supervisor-store',
-    'users-supervisor-update',
-    'users-supervisor-delete',
-    'users-supervisor-lists',
+    'users_supervisor_store',
+    'users_supervisor_update',
+    'users_supervisor_delete',
+    'users_supervisor_lists',
 ];
 
 
