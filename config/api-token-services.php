@@ -574,6 +574,7 @@ return [
     'users_supervisor_update',
     'users_supervisor_delete',
     'users_supervisor_lists',
+    'services_supervisor_role_add',
 ];
 
 
