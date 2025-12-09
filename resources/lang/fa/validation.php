@@ -1095,6 +1095,21 @@ return [
         'publishDate' => 'تاریخ انتشار',
         'unpublishDate' => 'تاریخ عدم انتشار',
         'operationValueBillNumber' => 'عملگر شماره قبض',
-        'userInfoOperationValue' => 'عملگر اطلاعات کاربر'
+        'userInfoOperationValue' => 'عملگر اطلاعات کاربر',
+        'fromInvoiceItemVoucherAmount' => 'بن تخفیف بند فاکتور از مبلغ',
+        'toInvoiceItemVoucherAmount' => 'بن تخفیف بند فاکتور تا مبلغ',
+        'fromInvoiceItemDiscountAmount' => 'مجموع تخفیف بند فاکتوراز مبلغ',
+        'toInvoiceItemDiscountAmount' => 'مجموع تخفیف بند فاکتور تا مبلغ',
+        'fromInvoiceItemproductDiscountAmount' => 'بند فاکتور محصول از مبلغ',
+        'toInvoiceItemproductDiscountAmount' => 'تخفیف بند فاکتور محصول تا مبلغ',
+        'hasVoucher' => 'فاکتور با بن تخفیف',
+        'hasProductDiscount' => 'فاکتور با تخفیف محصول',
+        'hasDiscount' => 'فاکتور با هر نوعی از تخفیف',
+        'fromTotalVoucherAmount' => 'مجموع بن تخفیف فاکتور از مبلغ',
+        'toTotalVoucherAmount' => 'مجموع بن تخفیف فاکتور تا مبلغ',
+        'fromProductDiscountAmount' => 'مجموع تخفیف محصول فاکتور از مبلغ',
+        'toProductDiscountAmount' => 'مجموع تخفیف محصول فاکتور تا مبلغ',
+        'fromTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور از مبلغ ',
+        'toTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور تا مبلغ',
     ]
 ];
