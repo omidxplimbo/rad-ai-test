@@ -2291,6 +2291,7 @@ return [
                 'service_supervisor_lists' => 'لیست خدمات ناظر',
                 'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر',
                 'services_supervisor_role_add' => 'افزودن ناظر به خدمت',
+                'services_supervisor_role_delete' => 'حذف ناظر از خدمت',
                 'tickets_supervisor_lists' => 'دریافت لیست بلیت‌های ناظر',
                 'invoices_supervisor_lists' => 'دریافت لیست فاکتورهای ناظر',
                 'configurations_old_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده قدیمی',

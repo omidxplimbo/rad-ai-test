@@ -24,6 +24,7 @@ return [
     'userNotValid' => 'شناسه کاربری :ssoId کلاینت متادیتا(client_metadata) ندارد.',
     'userIsSupervisor' => 'شناسه کاربری :ssoId قبلا به عنوان ناظر ثبت شده است.',
     'userIsNotSupervisor' => 'شناسه کاربری :ssoId به عنوان ناظر ثبت نشده است.',
+    'userIsNotSupervisorInService' => 'شناسه کاربری :ssoId به عنوان ناظر برای خدمت :serviceName با شناسه :entityId ثبت نشده است.',
     'userIsNotSupervisorToAddService' => 'کاربر با شناسه :ssoId نقش ناظر ندارد. در صورت نیاز به تنظیم ناظر برای خدمت، ابتدا نقش ناظر را برای کاربر تنظیم نمایید',
     'userIsSetInService' => 'شناسه کاربری :ssoId به عنوان ناظر خدمت تنظیم شده است و امکان حذف این کاربر از نقش ناظر وجود ندارد.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
