@@ -30,5 +30,6 @@ return [
     'userStatusTypeNotValid' => 'وضعیت کاربر انتخاب شده معتبر نمی‌باشد.',
     'businessClientIdRequired' => 'شناسه کسب‌وکار مشتری را وارد نمایید',
     'invalidClientWithInput' => 'شناسه مشتری :clientId در سیستم تنظیم نشده است.',
-    'notFoundClientSecret'=>'رمز مشتری برای شناسه مشتری :clientId در سیستم ثبت نشده است.'
+    'notFoundClientSecret'=>'رمز مشتری برای شناسه مشتری :clientId در سیستم ثبت نشده است.',
+    'actionFilterInvalid'=> 'اکشن :action معتبر نمی باشد'
 ];
