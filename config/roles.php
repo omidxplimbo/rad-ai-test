@@ -2290,6 +2290,7 @@ return [
                 'v2_service_enable_edit' => 'دریافت سرویس فعال',
                 'service_supervisor_lists' => 'لیست خدمات ناظر',
                 'service_edit_supervisor' => 'دریافت تکی خدمت توسط ناظر',
+                'services_supervisor_role_add' => 'افزودن ناظر به خدمت',
                 'tickets_supervisor_lists' => 'دریافت لیست بلیت‌های ناظر',
                 'invoices_supervisor_lists' => 'دریافت لیست فاکتورهای ناظر',
                 'configurations_old_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده قدیمی',
