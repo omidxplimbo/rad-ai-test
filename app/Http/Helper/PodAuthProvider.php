@@ -47,8 +47,9 @@ class PodAuthProvider
             $newIndex = $this->oauthIndex;
 
 
-            if (!empty($this->getCacheWithoutOauth($newIndex))) {
-                $config = unserialize($this->getCacheWithoutOauth($newIndex));
+            $getCache = $this->getCacheWithoutOauth($newIndex);
+            if (!empty($getCache)) {
+                $config = unserialize($getCache);
             }
 
 
