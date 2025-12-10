@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Core\Packages\invoice\src\traits\InvoiceUpdateTrait;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\tickets\Tickets;
 use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
@@ -39,9 +40,13 @@ class ExpireUnusedTickets extends Command
         try {
             $currentTimestamp = Carbon::now()->timezone('Asia/Tehran')->getTimestamp();
             $developTime = strtotime("2024-11-25");
-            $apiTokens = DB::table('pivot_businesses as p_b')
-                ->leftJoin("sub_businesses as s_b", 'p_b.sub_business_id', '=', 's_b.id')
-                ->get(['p_b.api_token', 's_b.user_id', 's_b.sso_id'])->toArray();
+
+            $apiTokens = PivotBusinesses::query()
+                ->leftJoin('sub_businesses as s_b', 'pivot_businesses.sub_business_id', '=', 's_b.id')
+                ->select('pivot_businesses.api_token', 's_b.user_id', 's_b.sso_id')
+                ->get()
+                ->toArray();
+
             foreach ($apiTokens as $apiTokenObject) {
                 try {
                     $apiToken = $apiTokenObject->api_token;
