@@ -920,6 +920,8 @@ return [
         'useStepsUniqueId.*' => 'شناسه یکتامراحل استفاده بلیت',
         'useStepsName' => 'نام مراحل استفاده بلیت',
         'useStepsName.*' => 'نام مراحل استفاده بلیت',
+        'supervisors' => 'ناظر sso شناسه کاربری',
+        'supervisors.*' => 'ناظر sso شناسه کاربری',
         'supervisorsSsoIds' => 'ناظر sso شناسه کاربری',
         'supervisorsSsoIds.*' => 'شناسه کاربری sso ناظر',
         'supervisorsNicknames' => 'نام مستعار ناظر',
