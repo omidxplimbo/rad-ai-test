@@ -35,5 +35,6 @@ return [
     'businessClientIdRequired' => 'شناسه کسب‌وکار مشتری را وارد نمایید',
     'invalidClientWithInput' => 'شناسه مشتری :clientId در سیستم تنظیم نشده است.',
     'notFoundClientSecret'=>'رمز مشتری برای شناسه مشتری :clientId در سیستم ثبت نشده است.',
-    'actionFilterInvalid'=> 'اکشن :action معتبر نمی باشد'
+    'actionFilterInvalid'=> 'اکشن :action معتبر نمی باشد',
+    'invalidBusinessType'=> 'نوع کسب‌وکار انتخاب شده معتبر نمی‌باشد'
 ];

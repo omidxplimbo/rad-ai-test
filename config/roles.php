@@ -1727,10 +1727,14 @@ return [
                 'users_signature' => 'دریافت امضا از طرف کاربر',
                 'user_delete' => 'حذف کاربر',
 
+                //users package(new)
                 'users_supervisor_store' => 'افزودن نقش ناظر به کاربر',
                 'users_supervisor_update' => 'فعال/غیرفعال کردن نقش ناظر برای کاربر',
                 'users_supervisor_delete' => ' حذف نقش ناظر به کاربر',
                 'users_supervisor_lists' => 'لیست کاربران با نقش ناظر',
+
+                'users_store' => 'ذخیره کاربر',
+                'users_update' => 'ویرایش کاربر',
 
                 'voucher_add_product' => 'افزودن محصول به کدتخفیف',
                 'voucher_add_to_black_lists' => 'افزودن محصول به لیست سیاه',
