@@ -200,6 +200,7 @@ return [
         'director' => 'کارگردان',
         'producer' => 'نولید کننده',
         'preview' => 'تصویر',
+        'folder' => 'فولدر',
         'competitionId' => 'شناسه مسابقه',
         'question' => 'سوال',
         'multiple' => 'چند گزینه ای',
@@ -1116,5 +1117,9 @@ return [
         'toProductDiscountAmount' => 'مجموع تخفیف محصول فاکتور تا مبلغ',
         'fromTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور از مبلغ ',
         'toTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور تا مبلغ',
+        'allowedProviders' => 'خدمت دهنده های مجاز',
+        'allowedProviders.*' => 'خدمت دهنده های مجاز',
+        'organizationalPosition' => 'جایگاه سازمانی',
+        'accessibleFolder' => 'فولدر مجاز',
     ]
 ];
