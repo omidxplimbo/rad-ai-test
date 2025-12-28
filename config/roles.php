@@ -1732,6 +1732,7 @@ return [
                 'users_supervisor_update' => 'فعال/غیرفعال کردن نقش ناظر برای کاربر',
                 'users_supervisor_delete' => ' حذف نقش ناظر به کاربر',
                 'users_supervisor_lists' => 'لیست کاربران با نقش ناظر',
+                'users_provider_update' => 'ویرایش شناسه کسب وکارخدمت دهنده کاربر براساس خدمت دهنده های مجاز',
 
                 'users_store' => 'ذخیره کاربر',
                 'users_update' => 'ویرایش کاربر',

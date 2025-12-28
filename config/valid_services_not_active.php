@@ -721,6 +721,7 @@ return [
     'Core\Packages\users\src\controllers\UserPackageController@supervisorUpdate',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorDelete',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorLists',
+    'Core\Packages\users\src\controllers\UserPackageController@userProviderUpdate',
 
     'Core\Packages\services\src\controllers\ServicePackageController@supervisorRoleAdd',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisorRoleDelete',
