@@ -1121,5 +1121,6 @@ return [
         'allowedProviders.*' => 'خدمت دهنده های مجاز',
         'organizationalPosition' => 'جایگاه سازمانی',
         'accessibleFolder' => 'فولدر مجاز',
+        'isCloseAllowed' => 'مجاز بودن بستن فاکتور',
     ]
 ];
