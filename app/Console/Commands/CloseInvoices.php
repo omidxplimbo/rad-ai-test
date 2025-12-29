@@ -68,6 +68,18 @@ class CloseInvoices extends Command
                                 [
                                     'field' => 'autoClose',
                                     'is' => 'true',
+                                    'and' => [
+                                        [
+                                            'field' => 'isCloseAllowed',
+                                            'exist' => 'true',
+                                            'and' => [
+                                                [
+                                                    'field' => 'isCloseAllowed',
+                                                    'is' => 'true',
+                                                ]
+                                            ]
+                                        ]
+                                    ]
                                 ]
                             ]
                         ]
