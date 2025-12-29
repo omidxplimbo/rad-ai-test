@@ -1093,5 +1093,11 @@ return [
         'agentNickname' => 'نام نماینده کسب وکار',
         'flushAll' => 'پاک کردن همه کلیدها',
         'autoLoginCode' => 'کد ورود خودکار',
+        'ticketRequiredInquiries' => 'استعلامات اجباری بلیت',
+        'ticketRequiredInquiries.sabteAhval' => 'استعلام ثبت احوال بلیت',
+        'ticketRequiredInquiries.shahkar' => 'استعلام شاهکار بلیت',
+        'buyerRequiredInquiries' => 'استعلامات اجباری خریدار',
+        'buyerRequiredInquiries.sabteAhval' => 'استعلام ثبت احوال خریدار',
+        'buyerRequiredInquiries.shahkar' => 'استعلام شاهکار خریدار',
     ]
 ];
