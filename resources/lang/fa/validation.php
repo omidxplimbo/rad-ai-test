@@ -1131,5 +1131,8 @@ return [
         'accessibleFolder' => 'فولدر مجاز',
         'isCloseAllowed' => 'مجاز بودن بستن فاکتور',
         'checkAge' => 'بررسی سن مجاز در فروش خدمت',
+        'sendSms' => 'ارسال پیامک',
+        'branchType' => 'نوع شعبه',
+        'branchCode' => 'کد شعبه',
     ]
 ];

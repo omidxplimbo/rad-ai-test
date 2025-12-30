@@ -616,8 +616,8 @@ return [
                 'key' => 'entityId',
                 'value' => 'شناسه درخواست فروش گروهی'
             ]
+        ],
     ],
-],
     'invoiceCancelRequestBusiness' => [
         'name' => 'قالب ارسال اعلان به کاربر نماینده کسب‌وکار برای عملیات ثبت درخواست استرداد فاکتور',
         'ssoIdConfigurable' => true,
@@ -740,5 +740,67 @@ return [
                 'value' => 'شناسه درخواست فروش گروهی'
             ]
         ],
-    ]
-    ];
+    ],
+    'addBranchForBusiness' => [
+        'name' => 'قالب ارسال اعلان به کسب‌وکار والد برای عملیات ایجاد شعبه',
+        'ssoIdConfigurable' => true,
+        'ssoIdRequired' => false,
+        'type' => 'business',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
+    ],
+    'addBranchForUser' => [
+        'name' => 'قالب ارسال اعلان به کاربرنماینده کسب‌وکار برای عملیات ایجاد شعبه',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'date',
+                'value' => 'تاریخ تحویل'
+            ],
+            [
+                'key' => 'time',
+                'value' => 'ساعت تحویل'
+            ],
+            [
+                'key' => 'username',
+                'value' => 'نام کاربری'
+            ]
+        ]
+    ],
+];
