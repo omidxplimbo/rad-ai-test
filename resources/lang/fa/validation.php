@@ -1130,5 +1130,6 @@ return [
         'organizationalPosition' => 'جایگاه سازمانی',
         'accessibleFolder' => 'فولدر مجاز',
         'isCloseAllowed' => 'مجاز بودن بستن فاکتور',
+        'checkAge' => 'بررسی سن مجاز در فروش خدمت',
     ]
 ];
