@@ -78,5 +78,6 @@ return [
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@pod',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@status',
     'Core\Packages\user\src\controllers\UserPackageController@userExist',
-    'Core\Packages\loan\src\controllers\LoanUserController@userPlanUpdate'
+    'Core\Packages\loan\src\controllers\LoanUserController@userPlanUpdate',
+    'Core\Packages\businesses\src\controllers\BranchPackageController@store',
 ];
