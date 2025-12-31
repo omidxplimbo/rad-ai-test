@@ -1540,6 +1540,7 @@ return [
                 'inquiry_macna' => 'استعلام کارت اعتباری - مکنا',
                 'inquiry_pod' => 'استعلام بدهی پادی',
                 'inquiry_status' => 'دریافت استعلام تجمیعیِ وضعیتِ استعلام‌ها',
+                'identity_inquiry' => 'استعلام هویتی',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
