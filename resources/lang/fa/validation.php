@@ -1134,5 +1134,6 @@ return [
         'sendSms' => 'ارسال پیامک',
         'branchType' => 'نوع شعبه',
         'branchCode' => 'کد شعبه',
+        'relatedContentId' => 'شناسه محتوای مرتبط',
     ]
 ];
