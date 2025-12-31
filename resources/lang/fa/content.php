@@ -167,4 +167,5 @@ return [
     'contentTypeUniqueIdNotArray' => 'فیلتر نوع محتوا (contentTypeUniqueId) نمی تواند از نوع آرایه باشد ',
     'operationExcludeValuesArray' => 'عملگر عدم نمایش فیلد باید از نوع آرایه باشد',
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
+    'contentEntityIdNotFound'=>'محتوا با شناسه :entityId یافت نشد.'
 ];
