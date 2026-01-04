@@ -1513,6 +1513,7 @@ return [
                 'invoices_cancel_request_verify' => 'تایید درخواست استرداد فاکتور',
                 'invoices_cancel_request_provider_edit' => 'دریافت درخواست استرداد خدمت دهنده',
                 'invoices_cancel_request_seller_edit' => 'دریافت درخواست استرداد فروشنده',
+                'invoices-request-emergency-code-manage-store' => 'ثبت درخواست کد اضطرار توسط مدیر',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
