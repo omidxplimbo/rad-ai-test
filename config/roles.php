@@ -1514,6 +1514,7 @@ return [
                 'invoices_cancel_request_provider_edit' => 'دریافت درخواست استرداد خدمت دهنده',
                 'invoices_cancel_request_seller_edit' => 'دریافت درخواست استرداد فروشنده',
                 'invoices-request-emergency-code-manage-store' => 'ثبت درخواست کد اضطرار توسط مدیر',
+                'invoices-request-emergency-code-seller-store' => 'ثبت درخواست کد اضطرار توسط فروشنده',
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
