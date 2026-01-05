@@ -566,7 +566,7 @@ return [
     'service_manage_price_status',
     'service_clone_manage',
     'service_manage_store',
-    'service_manage_edit_multi_invoice_share',
+    'service_multi_invoice_share_lists',
     'users_supervisor_store',
     'users_supervisor_update',
     'users_supervisor_delete',

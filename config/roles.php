@@ -1685,7 +1685,7 @@ return [
                 'service_add_multi_invoice_percent' => 'افزودن درصد تسهیم سرویس',
                 'service_update_multi_invoice_percent' => 'ویرایش درصد تسهیم سرویس',
                 'service_delete_multi_invoice_percent' => 'حذف درصد تسهیم سرویس',
-                'service_manage_edit_multi_invoice_share' => 'دریافت تنظیمات تسهیم یک خدمت',
+                'service_multi_invoice_share_lists' => 'دریافت تنظیمات تسهیم یک خدمت',
 
                 'service_clone' => 'کپی سرویس',
                 'service_clone_manage' => 'کپی سرویس',
