@@ -545,7 +545,7 @@ return [
     'businesses_provider_store',
     'businesses_provider_edit',
     'service_supervisor_lists',
-    'service_edit_supervisor',
+    'service_supervisor_edit',
     'invoices_reduce_log_lists',
     'invoices_cancel_log_lists',
     'invoices_cancel_log_edit',
@@ -579,6 +579,7 @@ return [
     'services_supervisor_role_add',
     'services_supervisor_role_delete',
     'users_provider_update',
+    'service_provider_update',
 ];
 
 

@@ -725,5 +725,6 @@ return [
 
     'Core\Packages\services\src\controllers\ServicePackageController@supervisorRoleAdd',
     'Core\Packages\services\src\controllers\ServicePackageController@supervisorRoleDelete',
+    'Core\Packages\services\src\controllers\ServicePackageController@updateServiceProvider',
 
 ];
