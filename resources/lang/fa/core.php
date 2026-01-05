@@ -796,5 +796,6 @@ return [
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
     'showFileMetadataDetail'=>'نمایش متادیتای فایل',
     'folderForContentFilesInvalid'=>'فایل انتخاب شده زیر مجموعه پوشه مجاز تنظیم شده در نوع :type نیست',
-    'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.'
+    'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.',
+    'tokenIsNotIssuedByTheCurrentBusiness'=>'توکن ارسالی الزاما باید توسط کسب کار جاری صادر شده باشد'
 ];

@@ -1144,5 +1144,6 @@ return [
         'branchType' => 'نوع شعبه',
         'branchCode' => 'کد شعبه',
         'relatedContentId' => 'شناسه محتوای مرتبط',
+        'isTokenIssuedByClient' => 'وضعیت توکن صادر شده توسط کلاینت',
     ]
 ];
