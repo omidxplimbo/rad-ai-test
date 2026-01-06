@@ -51,5 +51,6 @@ return [
     'webhookConfigNotSet' => 'تنظیمات وب هوک یافت نشد ',
     'webhookConfigMatchCategory' => 'سرویس :service با نام :name مربوط به :type نمی باشد',
     'charLimitDescription' =>'تعداد کاراکترهای مجاز برای کد توضیحات :limit کاراکتر می‌باشد.',
-    'invalidTokenForGuest' =>'وضعیت توکن صادر شده توسط کلاینت برای نوع محتوای مهمان قابل تنظیم نیست‌'
+    'invalidGuestForIsTokenIssuedByClient' =>'وضعیت توکن صادر شده توسط کلاینت برای نوع محتوای مهمان قابل تنظیم نیست‌',
+    'invalidGuestForFinancialLevel' =>'سطح مالی کاربر برای نوع محتوای مهمان قابل تنظیم نیست‌'
 ];
