@@ -263,6 +263,8 @@ return [
     'invoices_cancel_request_seller_edit',
     'invoices-request-emergency-code-manage-store',
     'invoices-request-emergency-code-seller-store',
+    'invoices-request-emergency-code-seller-lists',
+    'invoices-request-emergency-code-seller-edit',
     'parent_business_sub',
     'ai_advance_search',
     'ai_custom_field_store',
