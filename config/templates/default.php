@@ -36,5 +36,4 @@ $config = [
     'notification' => 'https://api.sandpod.ir/srv/notif-sandbox',
     "podspaceViewer" => "https://podspace.sandpod.ir/api/",
     "serviceCall" => "https://api.sandpod.ir/srv/sc/",
-    "serviceCall2" => "https://api.sandpod.ir/srv/sc2/",
 ];
