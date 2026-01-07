@@ -1148,5 +1148,6 @@ return [
         'documentUrl' => 'آدرس مدرک',
         'isTokenIssuedByClient' => 'وضعیت توکن صادر شده توسط کلاینت',
         'financialLevel' => 'سطح مالی کاربر',
+        'adminNote' => 'توضیحات مدیریت',
     ]
 ];

@@ -2310,7 +2310,9 @@ return [
                 'configurations_ticket_office_provider' => 'نمایش گیشه خدمت‌دهنده',
                 'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
                 'support_cache_index_delete' => 'حذف کلید از کش',
-                'businesses_branch_store'=>'ایجاد شعبه برای کسب‌وکار'
+                'businesses_branch_store' => 'ایجاد شعبه برای کسب‌وکار',
+                'temporary_business_branch_request_confirmation_store' => 'درخواست تایید کسب‌وکار شعبه',
+                'temporary_business_branch_request_confirmation_lists' => 'لیست درخواست‌های تایید کسب‌وکار شعبه',
             ]
         ]
     ]
