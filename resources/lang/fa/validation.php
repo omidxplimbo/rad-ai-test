@@ -1144,7 +1144,10 @@ return [
         'branchType' => 'نوع شعبه',
         'branchCode' => 'کد شعبه',
         'relatedContentId' => 'شناسه محتوای مرتبط',
+        'documentName' => 'نام مدرک',
+        'documentUrl' => 'آدرس مدرک',
         'isTokenIssuedByClient' => 'وضعیت توکن صادر شده توسط کلاینت',
         'financialLevel' => 'سطح مالی کاربر',
+        'adminNote' => 'توضیحات مدیریت',
     ]
 ];
