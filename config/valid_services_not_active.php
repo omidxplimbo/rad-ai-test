@@ -731,5 +731,5 @@ return [
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@providerSupervisorRoleDelete',
 
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
-
+    'Core\Packages\content\src\controllers\ContentPackageController@update_user'
 ];
