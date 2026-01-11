@@ -728,5 +728,5 @@ return [
     'Core\Packages\services\src\controllers\ServicePackageController@updateServiceProvider',
 
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
-
+    'Core\Packages\content\src\controllers\ContentPackageController@update_user'
 ];
