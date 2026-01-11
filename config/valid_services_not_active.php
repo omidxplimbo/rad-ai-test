@@ -727,6 +727,9 @@ return [
     'Core\Packages\services\src\controllers\ServicePackageController@supervisorRoleDelete',
     'Core\Packages\services\src\controllers\ServicePackageController@updateServiceProvider',
 
+    'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@providerSupervisorRoleAdd',
+    'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@providerSupervisorRoleDelete',
+
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
 
 ];
