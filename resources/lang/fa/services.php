@@ -142,6 +142,8 @@ return [
     'sellerIsNOtActive' => ' فروشنده فعال نیست ',
     'sellerIsNotConfig' => ' فروشنده تنظیم نشده است ',
     'invalidHash' => ' هش :hash برای :type معتبر نمیباشد ',
+    'relatedPostNotFound' => ' پست مرتبط خدمت مورد نظر یافت نشد ',
+    'userMustBeSupervisor' => 'کاربر جاری، ناظر این خدمت نیست. فقط کاربر ناظر امکان ویرایش خدمت را دارد.',
     'notExistPercentError' => 'حداقل یکی از فیلدهای سهم در نوع فاکتور باید درصدی باشد',
     'multiInvoicePercentNotExist' => 'تنظیمات تسهیم با شناسه :uniqueId وجود ندارد.',
     'serviceSetContentIdNotValid' => 'محتوای مرتبط تعریف روز سانس، باید از نوع محتوای مرتبط :uniqueId تنظیم شده باشد',
