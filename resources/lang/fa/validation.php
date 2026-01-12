@@ -1155,6 +1155,7 @@ return [
         'birthDates.*' => 'تاریخ تولد ',
         'mobiles' => 'موبایل ها ',
         'mobiles.*' => 'موبایل ',
+        'cmsActive' => 'وضعیت کسب‌وکار در cms',
 
     ]
 ];

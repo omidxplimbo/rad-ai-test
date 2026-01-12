@@ -2059,9 +2059,9 @@ return [
                 'businesses_owner_edit' => 'نمایش کسب‌وکاری که مالک آن هستیم',
                 'businesses_user_business_edit' => 'نمایش کسب‌وکار کاربر جاری',
                 'temporary_business_document_upload' => 'آپلود فایل برای کسب‌وکار موقت',
-                'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
-                'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار موقت',
-                'temporary_business_confirmation_request_cancel' => 'رد درخواست ارسال شده برای تایید کسب‌وکار موقت',
+                'temporary_business_confirmation_request_pod_lists' => 'لیست درخواست‌های تایید کسب‌وکار در پاد',
+                'temporary_business_confirmation_request_pod_store' => ' ارسال درخواست تایید کسب‌وکار در پاد',
+                'temporary_business_confirmation_request_pod_cancel' => 'لغو درخواست تایید کسب‌وکار در پاد',
                 'drives' => 'مدیریت فایل ها',
                 'drives_root' => 'مسیر اصلی فایل منیجر',
                 'drives_upload' => 'آپلود فایل',
@@ -2257,7 +2257,7 @@ return [
                 'favorites_store' => 'افزودن به علاقه‌مندی‌ها',
                 'favorites_lists' => 'لیست علاقه‌مندی‌ها',
                 'favorites_delete' => 'حذف از لیست علاقه‌مندی‌ها',
-                'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار موقت',
+                'temporary_business_confirmation_request_pod_manage_lists' => 'لیست مدیریتی درخواست‌های ارسال شده برای تایید کسب‌وکار در پاد',
                 'tms-services' => 'مدیریت ترمینال',
                 'tms_services_lists' => 'سرویس لیست تنظیمات ترمینال',
                 'tms_services_edit' => 'سرویس نمایش تنظیمات ترمینال',
@@ -2317,8 +2317,10 @@ return [
                 'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
                 'support_cache_index_delete' => 'حذف کلید از کش',
                 'businesses_branch_store' => 'ایجاد شعبه برای کسب‌وکار',
-                'temporary_business_branch_request_confirmation_store' => 'درخواست تایید کسب‌وکار شعبه',
-                'temporary_business_branch_request_confirmation_lists' => 'لیست درخواست‌های تایید کسب‌وکار شعبه',
+                'temporary_business_request_confirmation_store' => 'درخواست تایید کسب‌وکار شعبه',
+                'temporary_business_request_confirmation_lists' => 'لیست درخواست‌های تایید کسب‌وکار شعبه',
+                'temporary_business_request_confirmation_status_manage' => 'تغییر وضعیت درخواست تایید کسب‌وکار موقت',
+
             ]
         ]
     ]
