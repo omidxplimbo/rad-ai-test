@@ -1256,6 +1256,8 @@ return [
                 'service_store' => 'ذخیره سرویس‌',
                 'v2_service_store' => 'ذخیره سرویس‌',
                 'service_manage_store' => 'ذخیره سرویس‌',
+                'service_supervisor_store' => 'افزودن خدمت توسط ناظر',
+                'service_supervisor_update' => 'ویرایش خدمت توسط ناظر',
                 'service_pdf_export' => 'خروجی PDF سرویس‌ها',
                 'v2_service_pdf_export' => 'خروجی PDF سرویس‌ها',
 
