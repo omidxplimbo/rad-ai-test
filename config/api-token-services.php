@@ -261,10 +261,12 @@ return [
     'invoices_cancel_request_verify',
     'invoices_cancel_request_provider_edit',
     'invoices_cancel_request_seller_edit',
-    'invoices-request-emergency-code-manage-store',
-    'invoices-request-emergency-code-seller-store',
-    'invoices-request-emergency-code-seller-lists',
-    'invoices-request-emergency-code-seller-edit',
+    'invoices_request_emergency_code_manage_store',
+    'invoices_request_emergency_code_seller_store',
+    'invoices_request_emergency_code_manage_lists',
+    'invoices_request_emergency_code_seller_lists',
+    'invoices_request_emergency_code_manage_edit',
+    'invoices_request_emergency_code_seller_edit',
     'parent_business_sub',
     'ai_advance_search',
     'ai_custom_field_store',
@@ -582,6 +584,9 @@ return [
     'services_supervisor_role_delete',
     'users_provider_update',
     'service_provider_update',
+
+    'businesses_provider_supervisor_role_add',
+    'businesses_provider_supervisor_role_delete',
 ];
 
 

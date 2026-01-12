@@ -1149,5 +1149,12 @@ return [
         'isTokenIssuedByClient' => 'وضعیت توکن صادر شده توسط کلاینت',
         'financialLevel' => 'سطح مالی کاربر',
         'adminNote' => 'توضیحات مدیریت',
+        'nationalCodes' => 'کدملی ها',
+        'nationalCodes.*' => 'کدملی ',
+        'birthDates' => 'تاریخ تولد ها',
+        'birthDates.*' => 'تاریخ تولد ',
+        'mobiles' => 'موبایل ها ',
+        'mobiles.*' => 'موبایل ',
+
     ]
 ];

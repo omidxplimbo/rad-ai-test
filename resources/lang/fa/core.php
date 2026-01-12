@@ -799,4 +799,5 @@ return [
     'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.',
     'tokenIsNotIssuedByTheCurrentBusiness'=>'توکن ارسالی الزاما باید توسط کسب کار جاری صادر شده باشد',
     'accessFinancialLevel' =>'ایجاد و ویرایش :type تنها برای کاربران با سطح مالی :Level یا بالاتر ممکن است.',
+    'requiredAccessToken' => 'هدر Access-Token الزامی است',
 ];
