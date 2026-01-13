@@ -1522,6 +1522,7 @@ return [
                 'invoices_request_emergency_code_seller_store' => 'ثبت درخواست کد اضطرار توسط فروشنده',
                 'invoices_request_emergency_code_seller_lists' => 'لیست درخواست کد اضطرار توسط فروشنده',
                 'invoices_request_emergency_code_seller_edit' => 'دریافت تکی درخواست کد اضطرار توسط فروشنده',
+                'invoices_request_emergency_code_manage_update' => "تعیین وضعیت درخواست کد اضطرار توسط مدیر",
                 'invoice_type_lists' => 'لیست انواع فاکتورها',
                 'invoice_type_archive_lists' => 'لیست آرشیو انواع فاکتورها',
                 'invoice_type_archive_store' => 'آرشیو نوع فاکتور',
