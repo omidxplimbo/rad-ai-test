@@ -2320,7 +2320,7 @@ return [
                 'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_status_manage' => 'تایید یا رد درخواست تایید کسب‌وکار ثبت‌نام شده',
-                'temporary_business_confirmation_request_cancel'
+                'temporary_business_confirmation_request_cancel' => 'لغو درخواست تایید کسب‌وکارثبت‌نام شده',
 
             ]
         ]

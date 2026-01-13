@@ -7,5 +7,6 @@ return [
     'storeBranchHasError' => 'ثبت درخواست تایید کسب‌وکار با خطا مواجه شد.',
     'branchBusinessNotFoundWithActiveRequest' => 'درخواست فعالی برای تایید کسب‌وکار با شناسه :businessId یافت نشد.',
     'changeStateHasError' => 'تغییر وضعیت درخواست تایید کسب‌وکار با خطا مواجه شد.',
-    'cancelConfirmationRequestBranchHasError' => 'لغو درخواست تایید کسب‌وکار با خطا مواجه شد.'
+    'cancelConfirmationRequestBranchHasError' => 'لغو درخواست تایید کسب‌وکار با خطا مواجه شد.',
+    'branchHasNotActiveRequest' => 'کسب‌وکار با شناسه :businessId درخواست فعالی برای تایید کسب‌وکار ندارد.'
 ];
