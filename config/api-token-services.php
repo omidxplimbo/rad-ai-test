@@ -267,6 +267,7 @@ return [
     'invoices_request_emergency_code_seller_lists',
     'invoices_request_emergency_code_manage_edit',
     'invoices_request_emergency_code_seller_edit',
+    'invoices_request_emergency_code_manage_update',
     'parent_business_sub',
     'ai_advance_search',
     'ai_custom_field_store',
