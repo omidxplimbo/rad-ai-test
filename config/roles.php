@@ -2319,7 +2319,7 @@ return [
                 'businesses_branch_store' => 'ایجاد شعبه برای کسب‌وکار',
                 'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
-                'temporary_business_confirmation_request_status_manage' => 'تایید یا رد درخواست تایید کسب‌وکار ثبت‌نام شده',
+                'temporary_business_confirmation_request_business_status_update' => 'تعیین وضعیت درخواست تائید کسب‌وکار توسط مدیر',
                 'temporary_business_confirmation_request_cancel' => 'لغو درخواست تایید کسب‌وکارثبت‌نام شده',
 
             ]
