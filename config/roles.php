@@ -2317,9 +2317,10 @@ return [
                 'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
                 'support_cache_index_delete' => 'حذف کلید از کش',
                 'businesses_branch_store' => 'ایجاد شعبه برای کسب‌وکار',
-                'temporary_business_request_confirmation_store' => 'ارسال درخواست تایید کسب‌وکار ثبت‌نام شده',
-                'temporary_business_request_confirmation_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
-                'temporary_business_request_confirmation_status_manage' => 'تایید یا رد درخواست تایید کسب‌وکار ثبت‌نام شده',
+                'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار ثبت‌نام شده',
+                'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
+                'temporary_business_confirmation_request_status_manage' => 'تایید یا رد درخواست تایید کسب‌وکار ثبت‌نام شده',
+                'temporary_business_confirmation_request_cancel'
 
             ]
         ]
