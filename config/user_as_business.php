@@ -80,4 +80,8 @@ return [
     'Core\Packages\user\src\controllers\UserPackageController@userExist',
     'Core\Packages\loan\src\controllers\LoanUserController@userPlanUpdate',
     'Core\Packages\businesses\src\controllers\BranchPackageController@store',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@branchRequestConfirmationStore',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@branchRequestConfirmationUserLists',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@requestConfirmatioCancel',
+
 ];
