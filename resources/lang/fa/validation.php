@@ -1156,6 +1156,7 @@ return [
         'mobiles' => 'موبایل ها ',
         'mobiles.*' => 'موبایل ',
         'cmsActive' => 'وضعیت کسب‌وکار در cms',
+        'getCmsConfirmationRequests' => 'دریافت لیست درخواست‌های تایید کسب‌وکار',
 
     ]
 ];
