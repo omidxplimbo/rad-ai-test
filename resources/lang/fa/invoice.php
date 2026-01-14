@@ -33,7 +33,7 @@ return [
     'invalidItemUniqueId' => 'شناسه :uniqueId وارد شده معتبر نیست.',
     'invalidStateToCancel' => 'درخواست شما :state است و امکان لغو درخواست وجود ندارد',
     'invalidStateToVerify' => 'درخواست شما :state است',
-    'invalidUniqueIdForCancelRequest' => ' درخواست استرداد فاکتور با شناسه :uniqueId یافت نشد',
+    'invalidUniqueIdForCancelRequest' => 'درخواست استرداد فاکتور با شناسه :uniqueId یافت نشد',
     'invalidUniqueIdForCancelRequestProvider' => 'کاربر جاری، خدمت دهنده هیچ یک از اقلام ثبت شده در درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست',
     'invalidUniqueIdForCancelRequestSeller' => 'کاربر جاری، فروشنده درخواست استرداد فاکتور با شناسه یکتای :uniqueId نیست',
     'invalidInvoiceId' => 'فاکتور با شناسه یکتای :invoiceId یافت نشد',
@@ -63,4 +63,5 @@ return [
     'invalidProductCount' => 'تعداد اقلام انتخاب شده برای بند فاکتور با نام :productName و شناسه :uniqueId بیشتر از تعداد موجود در فاکتور می‌باشد.',
     'notFoundProviderBusiness' => 'کسب‌وکار خدمت دهنده با شناسه :businessId یافت نشد',
     'notFoundSellerBusiness' => 'کسب‌وکار فروشنده با شناسه :businessId یافت نشد.',
+    'invalidUniqueIdForEmergencyCodeRequest' => 'درخواست کداضطرار با شناسه :uniqueId یافت نشد',
 ];
