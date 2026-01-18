@@ -64,4 +64,5 @@ return [
     'notFoundProviderBusiness' => 'کسب‌وکار خدمت دهنده با شناسه :businessId یافت نشد',
     'notFoundSellerBusiness' => 'کسب‌وکار فروشنده با شناسه :businessId یافت نشد.',
     'invalidUniqueIdForEmergencyCodeRequest' => 'درخواست کداضطرار با شناسه :uniqueId یافت نشد',
+    'statusUpdatedError' => 'درخواست کد اضطرار با شناسه یکتای :uniqueId قبلا :status است.',
 ];
