@@ -869,6 +869,7 @@ return [
             'pod_core_less_pay_invoice_update',
             'schedules_manage_lists',
             'support_cache_index_delete',
+            'temporary_business_confirmation_request_manage_lists',
         ],
         'translate' => [
             'pages' => [
@@ -2326,6 +2327,8 @@ return [
                 'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_business_status_update' => 'تعیین وضعیت درخواست تائید کسب‌وکار توسط مدیر',
                 'temporary_business_confirmation_request_cancel' => 'لغو درخواست تایید کسب‌وکارثبت‌نام شده',
+                'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های تایید کسب‌وکار ثبت نام شده',
+                'temporary_business_confirmation_request_business_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده برای مدیر کسب‌وکار',
 
             ]
         ]

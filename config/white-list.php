@@ -39,6 +39,7 @@ return [
     'Core\Packages\sub_business\src\controllers\SubBusinessPackageController@updateParentPercent',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageLists',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageEdit',
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@manageConfirmationRequestLists',
     'Core\Packages\support\src\controllers\SupportPackageController@store',
     'Core\Packages\support\src\controllers\SupportPackageController@lists',
     'Core\Packages\support\src\controllers\SupportPackageController@delete',
