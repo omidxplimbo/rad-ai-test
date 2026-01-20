@@ -32,6 +32,8 @@ return [
     'businessTypeNotValid' => 'نوع فروشنده :businessType برای فروشنده با شناسه :businessId مجاز نیست ',
     'businessIdNotValid' => 'کسب وکار :businessId فروشنده نیست ',
     'businessIdNotActive' => 'کسب وکار فروشنده :businessId فعال نیست.',
+    'financialLevelNotValid' => 'سطح مالی کابر نماینده فروش باید حداقل 3 باشد. سطح فعلی کاربر :value است.',
+    'financialLevelNotSet' => 'سطح مالی کابر نماینده فروش تعریف نشده است ',
     'ssoIdNotActive' => 'نماینده فروش فعال نیست. ',
     'saleRulesNotFound' => 'محدودیت فروش تنظیم نشده است. ',
     'periodTimesOverlap' => ' محدودیت بازه زمانی با نام  :paramName با محدودیت بازه زمانی با نام :param1Name همپوشانی دارند.',
