@@ -16,5 +16,13 @@ return [
     [
         'name' => 'اپلیکیشن موبایل',
         'id' => 'mobileApp'
+    ],
+    [
+        'name' => 'اپلیکیشن پوز',
+        'id' => 'posApp'
+    ],
+    [
+        'name' => 'API',
+        'id' => 'API'
     ]
 ];
