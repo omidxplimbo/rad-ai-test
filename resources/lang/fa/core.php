@@ -32,7 +32,7 @@ return [
 
     'inputBoolean' => 'لطفا ورودی را به شکل صحیح true یا false وارد نمایید.',
 
-    'fieldDuplicate' => "فیلد :field تکراری می‌باشد",
+    'fieldDuplicate' => "فیلد :field تکراری است",
 
     'fieldNotFound' => 'فیلد یافت نشد',
 
@@ -309,12 +309,12 @@ return [
 
     'fieldNotCustomCode' => "کد :customCode نمی تواند به عنوان کد سفارشی استفاده شود.",
 
-    'contentTypeNotFound' => 'نوع محتوا وارد شده وجود ندارد.',
-    'contentTypeNotContent' => ":code  :نوع محتوای ارسال شده از نوع محتوا نمی باشد",
-    'contentTypeNotProduct' => ":code  :نوع محتوای ارسال شده از نوع محصول نمی باشد",
-    'templateInvalid' => 'کد یکتا قالب را صحیح وارد نمایید',
+    'contentTypeNotFound' => 'نوع محتوای موردنظر یافت نشد.',
+    'contentTypeNotContent' => "نوع محتوای مرتبط :uniqueId باید از نوع محتوا باشد",
+    'contentTypeNotProduct' => "نوع محتوای مرتبط :uniqueId باید از نوع محصول باشد",
+    'templateInvalid' => 'کد یکتای قالب را صحیح وارد نمایید',
 
-    'productTypeNotExist' => 'نوع محصول وارد شده وجود ندارد.',
+    'productTypeNotExist' => 'نوع محصول :uniqueId یافت نشد.',
 
     /*
            * ---------------------------------------------Voucher---------------------------------------------
@@ -800,4 +800,10 @@ return [
     'tokenIsNotIssuedByTheCurrentBusiness'=>'توکن ارسالی الزاما باید توسط کسب کار جاری صادر شده باشد',
     'accessFinancialLevel' =>'ایجاد و ویرایش :type تنها برای کاربران با سطح مالی :Level یا بالاتر ممکن است.',
     'requiredAccessToken' => 'هدر Access-Token الزامی است',
+    'uniqueIdNotFound' => 'نوع :type با شناسه یکتای :uniqueId یافت نشد',
+    'queryIsJson' => 'مقدار وارد شده برای query باید JSON باشد.',
+    'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code وجود ندارد زیرا این فیلد در محتوا، از نوع :type تعریف شده است.',
+    'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code وجود ندارد زیرا این فیلد در محصول، از نوع :type تعریف شده است.',
+    'relatedContentNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محصول مرتبط با کد :fieldCode به نوع :type وجود ندارد.',
+    'relatedProductNotInFields' => 'فیلدکد :fieldCode قبلاً با عنوان :fieldTitle به نوع :type اضافه شده است، در نتیجه امکان افزودن نوع محتوای مرتبط با کد :fieldCode به نوع :type وجود ندارد.'
 ];
