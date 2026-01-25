@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>{{config('l5-swagger.documentations.'.$documentation.'.api.title')}}</title>
     <link
-        href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700"
+        href="{{asset('/css/swagger-fonts.css')}}"
         rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/swagger-ui.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/bootstrap.min.css') }}">
