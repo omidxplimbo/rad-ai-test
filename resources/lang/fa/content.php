@@ -144,8 +144,7 @@ return [
 
     'fieldCodeTimeInvalid' => 'مقدار زمان فیلد :fieldCode نامعتبر است',
     'contentIsNotPossible' => 'امکان :service وجود ندارد.',
-    'contentIsGuestStore' => 'امکان ذخیره محتوای مهمان (isGuest: True) با استفاده از این سرویس وجود ندارد. برای ایجاد این نوع از محتوا، از سرویس مختص ایجاد محتوای مهمان استفاده نمایید.',
-    'contentIsGuest' => 'امکان :text وجود ندارد.',
+    'checkPermission' => 'امکان :role وجود ندارد.',
     'contentNotGuest' => 'نوع محتوای ارسالی باید از نوع Guest یا مهمان باشد.',
     'contentTypeNotAccess' => 'دسترسی به نوع محتوا مورد نظر وجود ندارد',
     'tagTreeArray' => ' برچسب درختی باید به صورت آرایه باشد',
