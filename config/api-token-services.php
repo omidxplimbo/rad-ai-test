@@ -587,7 +587,7 @@ return [
     'services_supervisor_role_delete',
     'users_provider_update',
     'service_provider_update',
-
+    'identity_inquiry',
     'businesses_provider_supervisor_role_add',
     'businesses_provider_supervisor_role_delete',
 ];
