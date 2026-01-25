@@ -1125,5 +1125,6 @@ return [
         'toProductDiscountAmount' => 'مجموع تخفیف محصول فاکتور تا مبلغ',
         'fromTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور از مبلغ ',
         'toTotalDiscountAmount' => 'مجموع تخفیف روی کل فاکتور تا مبلغ',
+        'valuesEnable.*' => 'وضعیت فعال',
     ]
 ];
