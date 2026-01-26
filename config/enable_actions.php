@@ -26,6 +26,7 @@ return [
         'Core\Packages\services\src\controllers\ServicePackageController@edit_enable',
         'Core\Packages\services\src\controllers\ServicePackageController@product_list',
         'Core\Packages\tag\src\controllers\TagPackageController@tagsEnableLists',
+        'Core\Packages\tickets\src\controllers\TicketPackageController@getTicketUser',
 
     ],
     'disableActions' => [
