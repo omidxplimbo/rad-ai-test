@@ -26,4 +26,8 @@ return [
     'toDate' => 'تاریخ پایان',
     'fromStartTime' => 'تاریخ شروع سانس',
     'toStartTime' => 'تاریخ پایان شروع سانس',
+    'invalidSellerBarCode' => 'کاربر جاری فروشنده بلیت با بارکد :barCode نیست.',
+    'invalidProviderBarCode' => 'کاربر جاری خدمت دهنده بلیت با بارکد :barCode نیست.',
+    'invalidTicketBarCode' => 'بلیت با بارکد :barCode یافت نشد.'
+
 ];
