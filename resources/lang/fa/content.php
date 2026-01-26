@@ -168,4 +168,5 @@ return [
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
     'contentEntityIdNotFound' => 'محتوا با شناسه :entityId یافت نشد.',
     'contentGetError' => 'دریافت محتوای مرتبط با خطا مواجه شد.',
+    'unknownRoute' => 'دسترسی به این مسیر تعریف نشده است.',
 ];
