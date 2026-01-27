@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;
 
 class RemoveUserAccess extends Command
@@ -27,8 +28,7 @@ class RemoveUserAccess extends Command
      */
     public function handle()
     {
-        $businesses = \DB::select("SELECT * FROM pivot_businesses where parent_business_id = '4' ");
-
+        $businesses =   PivotBusinesses::where('parent_business_id',4)->get();
 
         $removeUsers = [
             "masoudhasani65",
@@ -38,7 +38,6 @@ class RemoveUserAccess extends Command
         ];
 
         foreach($businesses  as $business ) {
-
             foreach($removeUsers as $user) {
 
                 echo $user . " : " . ( $business->alternative_name ?? "-" ) . "\n\n";
