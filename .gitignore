@@ -27,5 +27,5 @@ public/vendor/
 /config/database.php
 /config/elastic.php
 /config/acl.php
-
+/config/manage_businesses.php
 ifanap.spec
