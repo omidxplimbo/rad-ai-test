@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
@@ -29,12 +30,11 @@ class AddFieldContent extends Command
     public function handle()
     {
 
-        $businesses = \DB::select("SELECT * FROM pivot_businesses where parent_business_id = '4' ");
+        $businesses =   PivotBusinesses::where('parent_business_id',4)->get();
 
         foreach ($businesses as $business) {
 
             $curl = curl_init();
-
             curl_setopt_array($curl, array(
                 CURLOPT_URL => 'https://api.pod.ir/srv/core/nzh/biz/addGuildToBusiness/?guildCode=TOILETRIES_GUILD&currency=IRR',
                 CURLOPT_RETURNTRANSFER => true,
