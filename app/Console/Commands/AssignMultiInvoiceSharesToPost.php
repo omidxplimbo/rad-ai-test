@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\System\Exceptions\CoreException;
 use Core\System\Helper\ApiRepository;
 use Fanap\Platform\Fanapium;
@@ -15,8 +16,7 @@ class AssignMultiInvoiceSharesToPost extends Command
 
     public function handle()
     {
-        $apiTokens = DB::table('pivot_businesses')
-            ->get(['client_id', 'api_token']);
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
 
         $metaQuery = [
             'field' => 'product_type_id',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Helper;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\System\Exceptions\CoreException;
 use Fanap\Platform\Fanapium;
 use Fanap\Platform\traits\Cache;
@@ -25,7 +26,6 @@ class PodAuthProvider
 
     public function auth()
     {
-
         $defaultClient = $this->defaultClients();
 
         $server = request()->server();
@@ -59,14 +59,16 @@ class PodAuthProvider
 
             } else {
 
-                $result = \DB::table('pivot_businesses')
-                    ->join('sub_businesses', 'pivot_businesses.sub_business_id', '=', 'sub_businesses.id')
-                    ->where('client_id', $clientId)->get()->toArray();
+                $pivot = PivotBusinesses::with('subBusiness')
+                    ->where('client_id', $clientId)
+                    ->first();
+                if ($pivot) {
 
+                    $result = array_merge($pivot->toArray(),
+                        $pivot->subBusiness ? $pivot->subBusiness->toArray() : []
+                    );
 
-                if (!empty($result)) {
-
-                    $result = (array)$result[0];
+                    unset($result['sub_business']);
 
                     if ($result['is_active'] == 0) {
                         throw new CoreException('خطایی برای این کسب وکار رخ داده است. لطفا با مدیر سیستم تماس بگیرید');
