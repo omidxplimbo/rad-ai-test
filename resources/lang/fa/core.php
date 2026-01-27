@@ -310,7 +310,7 @@ return [
     'contentTypeNotFound' => 'نوع محتوای موردنظر یافت نشد.',
     'contentTypeNotContent' => "نوع محتوای مرتبط :uniqueId باید از نوع محتوا باشد",
     'contentTypeNotProduct' => "نوع محتوای مرتبط :uniqueId باید از نوع محصول باشد",
-    'templateInvalid' => 'کد یکتای قالب را صحیح وارد نمایید',
+    'templateInvalid' => 'کد یکتای قالب صحیح نیست',
 
     'productTypeNotExist' => 'نوع محصول :uniqueId یافت نشد.',
 
