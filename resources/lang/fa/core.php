@@ -796,5 +796,9 @@ return [
     'getFileDetailError' => 'خطا در دریافت اطلاعات فایل : :message',
     'showFileMetadataDetail'=>'نمایش متادیتای فایل',
     'folderForContentFilesInvalid'=>'فایل انتخاب شده زیر مجموعه پوشه مجاز تنظیم شده در نوع :type نیست',
-    'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.'
+    'integerDiscountOnly'=>'درصد تخفیف باید عدد صحیح باشد و مقدار اعشاری مجاز نیست.',
+    'tokenIsNotIssuedByTheCurrentBusiness'=>'توکن ارسالی الزاما باید توسط کسب کار جاری صادر شده باشد',
+    'accessFinancialLevel' =>'ایجاد و ویرایش :type تنها برای کاربران با سطح مالی :Level یا بالاتر ممکن است.',
+    'requiredAccessToken' => 'هدر Access-Token الزامی است',
+    'checkControlledValueDisable' =>   'مقدار :fieldValue برای فیلد :fieldTitle با کد :fieldCode در نوع :type :contentTypeUniqueId غیر فعال است و امکان استفاده از این مقدار وجود ندارد.',
 ];
