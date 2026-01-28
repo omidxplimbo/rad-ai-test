@@ -1158,5 +1158,6 @@ return [
         'cmsActive' => 'وضعیت کسب‌وکار در cms',
         'getCmsConfirmationRequests' => 'دریافت لیست درخواست‌های تایید کسب‌وکار',
         'valuesEnable.*' => 'وضعیت فعال',
+        'getCmsConfirmationRequest' => 'دریافت درخواست تایید کسب‌وکار',
     ]
 ];
