@@ -1159,5 +1159,9 @@ return [
         'getCmsConfirmationRequests' => 'دریافت لیست درخواست‌های تایید کسب‌وکار',
         'valuesEnable.*' => 'وضعیت فعال',
         'getCmsConfirmationRequest' => 'دریافت درخواست تایید کسب‌وکار',
+        'showServiceDetail' => 'نمایش جزئیات خدمت',
+        'showBusinessDetail' => 'نمایش جزئیات کسب‌وکار',
+        'showTicketTemplateDetail' => 'نمایش جزئیات قالب بلیت',
+        'showInvoiceDetail' => 'نمایش جزئیات فاکتور',
     ]
 ];
