@@ -37,4 +37,5 @@ $config = [
     "podspaceViewer" => "https://podspace.sandpod.ir/api/",
     "serviceCall" => "https://api.sandpod.ir/srv/sc/",
     "serviceCall2" => "https://api.sandpod.ir/srv/sc2/",
+    "captcha" => "https://api.sandpod.ir/srv/captcha/",
 ];
