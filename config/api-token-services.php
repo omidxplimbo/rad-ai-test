@@ -591,6 +591,7 @@ return [
     'businesses_provider_supervisor_role_add',
     'businesses_provider_supervisor_role_delete',
     'businesses_seller_supervisor_role_add',
+    'businesses_seller_supervisor_role_delete',
 ];
 
 

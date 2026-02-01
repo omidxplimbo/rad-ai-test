@@ -733,6 +733,7 @@ return [
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@supervisorShow',
 
     'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@sellerSupervisorRoleAdd',
+    'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@sellerSupervisorRoleDelete',
 
 
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
