@@ -2126,6 +2126,7 @@ return [
                 'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_supervisor_role_add' => 'افزودن ناظر به خدمت دهنده',
+                'businesses_seller_supervisor_role_add' => 'افزودن ناظر به فروشنده',
                 'businesses_provider_supervisor_role_delete' => 'حذف ناظر از خدمت دهنده',
                 'group_sales_manage_lists' => 'لیست مدیریتی درخواست‌های فروش گروهی ',
                 'group_sales_manage_update' => 'ویرایش درخواست فروش گروهی',
