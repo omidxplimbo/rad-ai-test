@@ -1894,6 +1894,7 @@ return [
                 'ticket_reprint_provider' => 'چاپ مجدد بلیت توسط خدمت‌دهنده',
                 'ticket_increase_credit' => 'افزایش موجودی',
                 'ticket_secure_factor' => 'صادر کردن فاکتور امن',
+                'tickets_customer_lists' => 'لیست بلیت‌های مشتری',
                 'provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'v2_provider_business_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'provider_business_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
