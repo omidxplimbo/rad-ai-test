@@ -732,6 +732,9 @@ return [
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@supervisorLists',
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@supervisorShow',
 
+    'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@sellerSupervisorRoleAdd',
+
+
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
     'Core\Packages\content\src\controllers\ContentPackageController@update_user'
 ];
