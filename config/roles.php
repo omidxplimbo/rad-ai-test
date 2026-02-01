@@ -2129,6 +2129,7 @@ return [
                 'businesses_provider_supervisor_role_add' => 'افزودن ناظر به خدمت دهنده',
                 'businesses_seller_supervisor_role_add' => 'افزودن ناظر به فروشنده',
                 'businesses_provider_supervisor_role_delete' => 'حذف ناظر از خدمت دهنده',
+                'businesses_seller_supervisor_role_delete' => 'حذف ناظر از فروشنده',
                 'group_sales_manage_lists' => 'لیست مدیریتی درخواست‌های فروش گروهی ',
                 'group_sales_manage_update' => 'ویرایش درخواست فروش گروهی',
                 'group_sales_manage_get' => 'دریافت تکی مدیریتی درخواست فروش گروهی',

@@ -29,6 +29,7 @@ return [
     'userIsNotSupervisor' => 'شناسه کاربری :ssoId به عنوان ناظر ثبت نشده است.',
     'userIsNotSupervisorInService' => 'شناسه کاربری :ssoId به عنوان ناظر برای خدمت :serviceName با شناسه :entityId ثبت نشده است.',
     'userIsNotSupervisorInProvider' => 'شناسه کاربری :ssoId به عنوان ناظر برای خدمت دهنده کسب و کار :businessName با شناسه :businessId ثبت نشده است.',
+    'userIsNotSupervisorInSeller' => 'شناسه کاربری :ssoId به عنوان ناظر برای فروشنده کسب و کار :businessName با شناسه :businessId ثبت نشده است.',
     'userIsNotSupervisorToAddService' => 'کاربر با شناسه :ssoId نقش ناظر ندارد. در صورت نیاز به تنظیم ناظر برای خدمت، ابتدا نقش ناظر را برای کاربر تنظیم نمایید',
     'userIsSetInService' => 'شناسه کاربری :ssoId به عنوان ناظر خدمت تنظیم شده است و امکان حذف این کاربر از نقش ناظر وجود ندارد.',
     'userHasNotScope' => 'کاربر اسکوپ wallet_balance را ندارد.',
