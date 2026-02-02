@@ -2125,6 +2125,7 @@ return [
                 'businesses_provider_supervisor_lists' => 'لیست خدمت‌دهنده‌های ناظر',
                 'businesses_seller_supervisor_lists' => 'لیست فروشنده‌های ناظر',
                 'businesses_provider_supervisor_edit' => 'دریافت تکی خدمت‌دهنده توسط ناظر',
+                'businesses_seller_supervisor_edit' => 'دریافت تکی فروشنده توسط ناظر',
                 'businesses_provider_store' => 'تخصیص نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_edit' => 'نمایش فرم ویرایش نقش کسب‌وکاری خدمت‌دهنده',
                 'businesses_provider_supervisor_role_add' => 'افزودن ناظر به خدمت‌دهنده',
