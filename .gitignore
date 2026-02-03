@@ -23,7 +23,7 @@ composer.lock
 public/vendor/
 .vscode/
 /storage/api-docs
-/config/templates
+/config/templates/default.php
 /config/database.php
 /config/elastic.php
 /config/acl.php
