@@ -580,6 +580,7 @@ return [
     'service_manage_store',
     'service_multi_invoice_share_lists',
     'users_supervisor_store',
+    'users_supervisor_edit',
     'users_supervisor_update',
     'users_supervisor_delete',
     'users_supervisor_lists',

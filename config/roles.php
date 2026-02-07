@@ -1747,8 +1747,9 @@ return [
 
                 //users package(new)
                 'users_supervisor_store' => 'افزودن نقش ناظر به کاربر',
+                'users_supervisor_edit' => 'دریافت تکی کاربر با نقش ناظر',
                 'users_supervisor_update' => 'فعال/غیرفعال کردن نقش ناظر برای کاربر',
-                'users_supervisor_delete' => ' حذف نقش ناظر به کاربر',
+                'users_supervisor_delete' => ' حذف نقش ناظر از کاربر',
                 'users_supervisor_lists' => 'لیست کاربران با نقش ناظر',
                 'users_provider_update' => 'ویرایش شناسه کسب وکارخدمت‌دهنده کاربر براساس خدمت‌دهنده های مجاز',
 
