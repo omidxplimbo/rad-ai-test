@@ -718,6 +718,7 @@ return [
     'Core\Packages\content_type\src\controllers\ContentTypePackageController@brief',
 
     'Core\Packages\users\src\controllers\UserPackageController@supervisorStore',
+    'Core\Packages\users\src\controllers\UserPackageController@supervisorEdit',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorUpdate',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorDelete',
     'Core\Packages\users\src\controllers\UserPackageController@supervisorLists',
