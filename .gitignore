@@ -23,6 +23,8 @@ composer.lock
 public/vendor/
 .vscode/
 /storage/api-docs
+/config/templates
+/config/sms_templates.php
 /config/templates/default.php
 /config/database.php
 /config/elastic.php
