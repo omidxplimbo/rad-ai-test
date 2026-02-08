@@ -535,6 +535,8 @@ return [
         'gender' => 'جنسیت',
         'birthDate' => 'تاریخ تولد',
         'birthDate.*' => 'تاریخ تولد',
+        'fromBirthDate' => 'تاریخ تولد از',
+        'toBirthDate' => 'تاریخ تولد تا',
         'country' => 'کشور',
         'addressType' => 'نوع آدرس',
         'birthState' => 'شهر محل تولد',
