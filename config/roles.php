@@ -872,6 +872,10 @@ return [
             'schedules_manage_lists',
             'support_cache_index_delete',
             'temporary_business_confirmation_request_manage_lists',
+            'inquiry_shahkar_manage_lists',
+            'inquiry_shahkar_failed_manage_lists',
+            'inquiry_sabte_ahval_manage_lists',
+            'inquiry_sabte_ahval_failed_manage_lists',
         ],
         'translate' => [
             'pages' => [
@@ -1558,6 +1562,14 @@ return [
                 'inquiry_pod' => 'استعلام بدهی پادی',
                 'inquiry_status' => 'دریافت استعلام تجمیعیِ وضعیتِ استعلام‌ها',
                 'identity_inquiry' => 'استعلام هویتی',
+                'inquiry_shahkar_lists' => 'دریافت لیست استعلام‌ شاهکار',
+                'inquiry_sabte_ahval_lists' => 'دریافت لیست استعلام‌ ثبت احوال',
+                'inquiry_shahkar_failed_lists' => 'دریافت لیست استعلام‌ شاهکار ناموفق',
+                'inquiry_sabte_ahval_failed_lists' => 'دریافت لیست استعلام‌ ثبت احوال ناموفق',
+                'inquiry_shahkar_manage_lists' => 'دریافت لیست مدیریتی استعلام‌شاهکار',
+                'inquiry_shahkar_failed_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ شاهکار ناموفق',
+                'inquiry_sabte_ahval_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ ثبت احوال',
+                'inquiry_sabte_ahval_failed_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ ثبت احوال ناموفق',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
