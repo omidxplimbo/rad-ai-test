@@ -94,6 +94,7 @@ return [
     'Core\Packages\business_type\src\controllers\BusinessTypePackageController@update',
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@enableLists',
     'Core\Packages\businesses\src\controllers\ProviderBusinessRelatedPostController@enableEdit',
+    'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@enableEdit',
     'Core\Packages\businesses\src\controllers\BusinessPackageController@lists',
     'Core\Packages\businesses\src\controllers\AllBusinessRelatedPostController@lists',
     'Core\Packages\businesses\src\controllers\AllBusinessRelatedPostController@lists',
