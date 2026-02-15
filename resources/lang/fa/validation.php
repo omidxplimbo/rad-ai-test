@@ -182,6 +182,7 @@ return [
         'comment' => 'متن نظر',
         'postId' => 'شناسه پست',
         'businessId' => 'شناسه کسب وکار',
+        'businessId.*' => 'شناسه کسب وکار',
         'sellerBusinessId' => 'شناسه کسب‌وکار فروشنده',
         'providerBusinessId' => 'شناسه کسب‌وکار خدمت دهنده',
         'commentId' => 'شناسه نظر',
