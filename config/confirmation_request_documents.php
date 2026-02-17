@@ -22,7 +22,7 @@ return [
     'NATIONAL_CARD_IMAGE_BACK_BOD_6' => 'تصویر پشت کارت ملی عضو هیئت مدیره 6',
     'NATIONAL_CARD_IMAGE_BOD_7' => 'تصویر روی کارت ملی عضو هیئت مدیره 7',
     'NATIONAL_CARD_IMAGE_BACK_BOD_7' => 'تصویر پشت کارت ملی عضو هیئت مدیره 7',
-    'COMMERCIAL_LICENSE ' => 'مجوز فعالیت اقتصادی',
+    'COMMERCIAL_LICENSE' => 'مجوز فعالیت اقتصادی',
     'OPERATION_LICENSE' => 'پروانه کسب وبهره‌برداری',
 
 ];
