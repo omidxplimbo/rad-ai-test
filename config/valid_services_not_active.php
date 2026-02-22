@@ -245,6 +245,7 @@ return [
     'Core\Packages\drives\src\controllers\DrivesController@detail',
     'Core\Packages\drives\src\controllers\DrivesController@batchDetail',
     'Core\Packages\drives\src\controllers\DrivesController@children',
+    'Core\Packages\drives\src\controllers\DrivesController@enabledChildren',
     'Core\Packages\drives\src\controllers\DrivesController@rename',
     'Core\Packages\drives\src\controllers\DrivesController@destroy',
     'Core\Packages\drives\src\controllers\DrivesController@batchDelete',
