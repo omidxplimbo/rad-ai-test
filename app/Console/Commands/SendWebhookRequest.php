@@ -47,15 +47,18 @@ class SendWebhookRequest extends Command
                 try{
                     $queryStrings = http_build_query($queue->params);
                     $preparedHeaders = $this->prepareHeaders($queue->headers);
+                    $content = [
+                        "uri" => $queue->url . '?' . $queryStrings,
+                        "method" => "GET"
+                    ];
+                    if (!empty($preparedHeaders)) {
+                        $content['headers'] = $preparedHeaders;
+                    }
                     $result = json_encode([
                         "content" => json_encode([
                             "messageId" => $queue->tracker_id,
                             "peerName" => "cms-server-webhook",
-                            "content" => json_encode([
-                                "uri" => $queue->url . '?' . $queryStrings,
-                                "method" => "GET",
-                                'headers' => $preparedHeaders
-                            ])
+                            "content" => json_encode($content)
                         ]),
                         "type" => 3
                     ]);
