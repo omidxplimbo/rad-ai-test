@@ -50,6 +50,7 @@ return [
     'entityIdFieldMostBeArray' => " شناسه موجودیت باید به صورت آرایه باشد",
     'entityIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد',
     'serviceIdMustBeSend' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، فیلد شناسه سرویس اجباری است',
+    'serviceIsNotActive' => 'خدمت فعال نیست. برای دریافت لیست :product، خدمت باید در وضعیت فعال باشد.',
     'toDateMustBeSend' => 'در صورت ارسال پارامتر بر پایه  سرویس (serviceBase)، فیلد تا تاریخ اجباری است',
     'refundPenaltyValueTypeMustBeSend' => 'در صورت ارسال پارامتر مقدار جریمه استرداد، فیلد مقادیر مجاز جریمه استرداد اجباری است',
     'refundPenaltyValueIsNotValid' => 'مقدار جریمه استرداد باید عددی بین 0 تا100 باشد',
