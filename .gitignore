@@ -31,3 +31,4 @@ public/vendor/
 /config/acl.php
 /config/manage_businesses.php
 ifanap.spec
+/config/base_urls.php
