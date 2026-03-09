@@ -106,6 +106,13 @@ class WebhookStoreQueue
                 $this->paramsAndValues[$localKey] = null;
             }
         }
+        $category = data_get($this->webhookConfig, "category.name");
+        if ($category == 'content') {
+            $this->paramsAndValues['contentTypeUniqueId'] = data_get($object, 'result.0.metadata.content_type_id');
+        }
+        if ($category == 'product') {
+            $this->paramsAndValues['contentTypeUniqueId'] = data_get($object, 'result.0.metadata.product_type_id');
+        }
     }
 
     /**
