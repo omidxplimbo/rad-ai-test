@@ -1170,5 +1170,7 @@ return [
         'showBusinessDetail' => 'نمایش جزئیات کسب‌وکار',
         'showTicketTemplateDetail' => 'نمایش جزئیات قالب بلیت',
         'showInvoiceDetail' => 'نمایش جزئیات فاکتور',
+        'errorCode' => 'کد خطا',
+        'identificationType' => 'نوع استعلام',
     ]
 ];
