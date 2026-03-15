@@ -9,4 +9,5 @@ return [
     'Core\Packages\notification\src\controllers\NotificationPackageController@templateEdit',
     'Core\Packages\notification\src\controllers\NotificationPackageController@notificationTypeLists',
     'Core\Packages\universal\src\controllers\UniversalPackageController@searchTimelineMetadata',
+    'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList'
 ];

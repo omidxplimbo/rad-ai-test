@@ -744,7 +744,8 @@ return [
     'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@supervisorLists',
     'Core\Packages\businesses\src\controllers\SellerBusinessesRelatedPostController@supervisorShow',
 
-
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
-    'Core\Packages\content\src\controllers\ContentPackageController@update_user'
+    'Core\Packages\content\src\controllers\ContentPackageController@update_user',
+
+    'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList'
 ];

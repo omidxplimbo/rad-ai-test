@@ -448,6 +448,7 @@ return [
     'inquiry_sabte_ahval_lists',
     'inquiry_shahkar_failed_lists',
     'inquiry_sabte_ahval_failed_lists',
+    'inquiry_identification_posts_lists',
     'sub_business_parent_percent',
     'content_batch_publish_manage',
     'content_batch_unpublish_manage',
