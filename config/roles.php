@@ -1570,6 +1570,7 @@ return [
                 'inquiry_shahkar_failed_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ شاهکار ناموفق',
                 'inquiry_sabte_ahval_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ ثبت احوال',
                 'inquiry_sabte_ahval_failed_manage_lists' => 'دریافت لیست مدیریتی استعلام‌ ثبت احوال ناموفق',
+                'inquiry_identification_posts_lists' => 'لیست پست متناظر درخواست های استعلام احراز هویت و شاهکار  مدیریتی',
 
                 'notification_send' => 'ارسال نوتیفیکیشن',
 
