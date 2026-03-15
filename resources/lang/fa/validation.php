@@ -1169,5 +1169,13 @@ return [
         'showBusinessDetail' => 'نمایش جزئیات کسب‌وکار',
         'showTicketTemplateDetail' => 'نمایش جزئیات قالب بلیت',
         'showInvoiceDetail' => 'نمایش جزئیات فاکتور',
+        'checkBuyerPurchaseForLike' => 'بررسی خرید ثبت شده برای خریدار به منظور ثبت پسندیدن خریدار',
+        'checkBuyerPurchaseForDislike' => 'بررسی خرید ثبت شده برای خریدار به منظور ثبت نپسندیدن خریدار',
+        'checkBuyerPurchaseForComment' => 'بررسی خرید ثبت شده برای خریدار به منظور ثبت نظر خریدار',
+        'checkBuyerPurchaseForRate' => 'بررسی خرید ثبت شده برای خریدار به منظور ثبت امتیاز خریدار',
+        'checkCustomerPurchaseForLike' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت پسندیدن مشتری',
+        'checkCustomerPurchaseForDislike' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت نپسندیدن مشتری',
+        'checkCustomerPurchaseForComment' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت نظر مشتری',
+        'checkCustomerPurchaseForRate' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت امتیاز مشتری',
     ]
 ];

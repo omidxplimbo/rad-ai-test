@@ -462,6 +462,8 @@ return [
     'comment_post_lists',
     'comments_store',
     'social_rate_post',
+    'configurations_social_store',
+    'configurations_social',
     'temporary_business_lists',
     'temporary_business_edit',
     'webhook_queues',
