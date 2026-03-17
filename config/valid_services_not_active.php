@@ -157,6 +157,8 @@ return [
     'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@store',
     'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@edit',
     'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@editEndUser',
+    'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@socialsStore',
+    'Core\Packages\configurations\src\controllers\ConfigurationsPackageController@socialsShow',
     'Core\Packages\content\src\controllers\ContentPackageController@archive_list',
     'Core\Packages\content\src\controllers\ContentPackageController@draft_list',
     'Core\Packages\content\src\controllers\ContentPackageController@lists',
