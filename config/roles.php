@@ -2357,6 +2357,8 @@ return [
                 'temporary_business_confirmation_request_cancel' => 'لغو درخواست تایید کسب‌وکارثبت‌نام شده',
                 'temporary_business_confirmation_request_manage_lists' => 'لیست مدیریتی درخواست‌های تایید کسب‌وکار ثبت نام شده',
                 'temporary_business_confirmation_request_business_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده برای مدیر کسب‌وکار',
+                'configurations_social_store' => 'ذخیره تنظیمات اجتماعی',
+                'configurations_social' => 'دریافت تنظیمات اجتماعی',
 
             ]
         ]
