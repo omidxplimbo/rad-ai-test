@@ -748,6 +748,7 @@ return [
 
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
     'Core\Packages\content\src\controllers\ContentPackageController@update_user',
-
+    'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@statusUpdate',
+    'Core\Packages\content\src\controllers\ContentPackageController@update_user',
     'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList'
 ];
