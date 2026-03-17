@@ -41,7 +41,8 @@ $array = [
     'forceLog',
     'ticket',
     'section_wrapper',
-    'group_sales'
+    'group_sales',
+    'socialActionConfig'
 ];
 
 if (!empty($config)) {
