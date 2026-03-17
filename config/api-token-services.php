@@ -596,6 +596,7 @@ return [
     'identity_inquiry',
     'businesses_provider_supervisor_role_add',
     'businesses_provider_supervisor_role_delete',
+    'temporary_business_status_update',
 ];
 
 

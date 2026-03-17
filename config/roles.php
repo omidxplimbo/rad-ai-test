@@ -2352,6 +2352,7 @@ return [
                 'temporary_business_confirmation_request_business_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده برای مدیر کسب‌وکار',
                 'configurations_social_store' => 'ذخیره تنظیمات اجتماعی',
                 'configurations_social' => 'دریافت تنظیمات اجتماعی',
+                'temporary_business_status_update' => 'فعال یا غیرفعال کردن کسب‌وکار موقت توسط مدیر',
 
             ]
         ]
