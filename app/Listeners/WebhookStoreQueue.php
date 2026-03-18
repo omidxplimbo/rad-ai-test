@@ -109,6 +109,7 @@ class WebhookStoreQueue
         $category = data_get($this->webhookConfig, "category.name");
         if ($category == 'content') {
             $this->paramsAndValues['contentTypeUniqueId'] = data_get($object, 'result.0.metadata.content_type_id');
+            $this->paramsAndValues['entityId'] = data_get($object, 'result.0.entityId');
         }
         if ($category == 'product') {
             $this->paramsAndValues['contentTypeUniqueId'] = data_get($object, 'result.0.metadata.product_type_id');
