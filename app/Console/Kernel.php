@@ -51,6 +51,8 @@ class Kernel extends ConsoleKernel
             $schedule->command("subCustom:start")->hourly();
             $schedule->command("schedule:start")->everyMinute();
             $schedule->command("expireTickets:start")->hourly();
+            $schedule->command("deleteExpiredSabteAhvalInquiries:start")->everyMinute();
+            $schedule->command("deleteExpiredShahkarInquiries:start")->everyMinute();
         }
     }
 
