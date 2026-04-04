@@ -11,8 +11,6 @@ return [
 
         'service_market_edit_enable',
         'service_market_enable_list',
-        'v2_service_edit_enable',
-        'v2_service_enable_lists',
 
         'product_enable_list',
         'product_enable_user_list',
