@@ -97,12 +97,6 @@ return [
             'tms_services_pos_sync_list',
             'add_comment_post',
             'comment_comment_enable',
-            'social_like_post',
-            'social_dislike_post',
-            'social_rate_post',
-            'socials_like_lists',
-            'socials_dislike_lists',
-            'socials_rate_lists',
             'businesses_seller_enable_lists',
             'comment_enable_list',
             'content_store_enable',
@@ -2365,7 +2359,12 @@ return [
                 'configurations_social_store' => 'ذخیره تنظیمات اجتماعی',
                 'configurations_social' => 'دریافت تنظیمات اجتماعی',
                 'temporary_business_status_update' => 'فعال یا غیرفعال کردن کسب‌وکار موقت توسط مدیر',
-
+                'social_like_post'=>'لایک و لغو لایک کردن پست',
+                'social_dislike_post'=>'دیس لایک ولغو دیس لایک کردن پست',
+                'social_rate_post'=>'ثبت امتیاز برای پست',
+                'socials_like_lists'=>'لیست لایک های پست',
+                'socials_dislike_lists'=>'لیست دیس لایک های پست',
+                'socials_rate_lists'=>'لیست امتیازات پست',
             ]
         ]
     ]
