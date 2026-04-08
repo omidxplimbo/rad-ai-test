@@ -127,7 +127,6 @@ return [
     'priceUniqueIdNotFound' => 'اطلاعاتی برای شناسه یکتاقیمت :priceUniqueId یافت نشد',
     'multiInvoicePercentNotFound' => ' درصد تسهیم بدون فیلد طبقه‌بندی فروشنده یافت نشد',
     'businessLevelIsDuplicate' => ' فیلد طبقه‌بندی فروشنده نمیتواند تکراری باشد ',
-    'accessTokenRequired' => ' فیلد توکن الزامی است ',
     'productsRequired' => ' فیلد شناسه محصول الزامی است ',
     'productNotValid' => ' شناسه محصول :productId با شناسه سرویس ارسالی مطابقت ندارد ',
     'configNotFound' => 'تنظیمات گیشه :param یافت نشد',
