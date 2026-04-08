@@ -805,5 +805,4 @@ return [
     'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code وجود ندارد زیرا این فیلد در محصول، از نوع :type تعریف شده است.',
     'checkControlledValueDisable' =>   'مقدار :fieldValue برای فیلد :fieldTitle با کد :fieldCode در نوع :type :contentTypeUniqueId غیر فعال است و امکان استفاده از این مقدار وجود ندارد.',
     'invalidCaptcha' =>  'کد امنیتی وارد شده اشتباه می باشد',
-    'accessTokenRequired' => ' فیلد توکن الزامی است '
 ];
