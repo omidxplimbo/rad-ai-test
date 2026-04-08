@@ -461,6 +461,8 @@ return [
     'comment_comment',
     'comment_post_lists',
     'comments_store',
+    'social_like_post',
+    'social_dislike_post',
     'social_rate_post',
     'socials_like_lists',
     'socials_dislike_lists',
