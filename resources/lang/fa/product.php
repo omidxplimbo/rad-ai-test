@@ -34,7 +34,6 @@ return [
     'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
     'fieldCodeValuesSame' => 'تعداد فیلدها و مقادیر باید یکسان باشد',
     'tagsArray' => ' تگ می بایست به صورت آرایه باشد',
-    'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
     'cannotLoadIg' => 'عدم امکان دریافت قالب مشخصه :igCode',
     'relatedPostIdIsNotValid' => "شناسه محتوای مرتبط صحیح نمی باشد",
     'relatedProductIdIsNotValid' => "شناسه محصول مرتبط صحیح نمی باشد",
