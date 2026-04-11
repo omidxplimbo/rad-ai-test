@@ -54,6 +54,13 @@ return [
 	        'days' => 1,
         ],
 
+        'notification_queue' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/notificationQueueLogger.log'),
+            'level' => 'debug',
+            'days' => 1,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

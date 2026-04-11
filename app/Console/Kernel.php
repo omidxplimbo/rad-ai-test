@@ -53,6 +53,8 @@ class Kernel extends ConsoleKernel
             $schedule->command("expireTickets:start")->hourly();
             $schedule->command("deleteExpiredSabteAhvalInquiries:start")->everyMinute();
             $schedule->command("deleteExpiredShahkarInquiries:start")->everyMinute();
+            $schedule->command("notification:process")->everyMinute();
+            $schedule->command("notification:clean")->cron('0 3 * * *');
         }
     }
 
@@ -61,9 +63,21 @@ class Kernel extends ConsoleKernel
      *
      * @return void
      */
+
+
+    protected function loadCommandsFromServices(): void
+    {
+        $servicesPath = app_path('Services');
+
+        foreach (glob($servicesPath . '/*/Commands') as $commandsPath) {
+            $this->load($commandsPath);
+        }
+    }
+
     protected function commands()
     {
         $this->load(__DIR__ . '/Commands');
+        $this->loadCommandsFromServices();
 
         require base_path('routes/console.php');
     }
