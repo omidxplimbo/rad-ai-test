@@ -51,14 +51,14 @@ return [
             'driver' => 'single',
             'path' => storage_path('logs/requestLogger.log'),
             'level' => 'debug',
-	        'days' => 1,
+            'days' => 1,
         ],
 
         'notification_queue' => [
             'driver' => 'single',
             'path' => storage_path('logs/notificationQueueLogger.log'),
             'level' => 'debug',
-            'days' => 1,
+            'permission' => 0777
         ],
 
         'daily' => [
