@@ -353,7 +353,7 @@ return [
     /*
             * ---------------------------------------------product start---------------------------------------------
            */
-    'operationAndOrForName' => "عبارت شرطی name فقط میتواند has یا is باشد",
+    'operationIsHasStartWithEndWith' => "عبارت شرطی :fieldName فقط میتواند has|is|startWith|endWith باشد",
     'cannotLoadIg' => 'عدم امکان دریافت قالب مشخصه :igCode',
     'relatedPostIdIsNotValid' => "شناسه محتوای مرتبط صحیح نمی باشد",
     'relatedProductIdIsNotValid' => "شناسه محصول مرتبط صحیح نمی باشد",
