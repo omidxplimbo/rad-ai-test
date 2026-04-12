@@ -299,9 +299,34 @@ trait ManagesNotificationQueue
 
     public function cleanOldSentNotifications(int $days = 15): int
     {
-        $deletedCount = NotificationQueue::sent()
-            ->where('sent_at', '<', now('Asia/Tehran')->subDays($days))
-            ->delete();
+        $environment = config('oauth');
+        $productionEnv = false;
+        if (!empty($environment['environment'] && $environment['environment'] == 'production')) {
+            $productionEnv = true;
+        } elseif (!empty($environment['env'] && $environment['env'] == 'production')) {
+            $productionEnv = true;
+        }
+
+        if ($productionEnv) {
+            $deletedCount = NotificationQueue::sent()
+                ->where('sent_at', '<', now('Asia/Tehran')->subDays($days))
+                ->delete();
+        } else {
+            $threshold = now('Asia/Tehran')->subDays($days);
+            $deletedCount = NotificationQueue::where(function ($q) use ($threshold) {
+                $q->where(function ($q2) use ($threshold) {
+                    $q2->where('is_sent', true)
+                        ->where('sent_at', '<', $threshold);
+                })
+                    ->orWhere(function ($q2) use ($threshold) {
+                        $q2->where('created_at', '<', $threshold)
+                            ->whereColumn('retry_count', '=', 'max_retry_count')
+                            ->where('has_error', '=', true);
+                    });
+
+            })->delete();
+        }
+
 
         if ($deletedCount > 0) {
 
