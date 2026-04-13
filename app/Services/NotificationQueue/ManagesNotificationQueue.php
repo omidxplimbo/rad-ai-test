@@ -21,6 +21,7 @@ trait ManagesNotificationQueue
 
         $clientId = config('oauth.client_id');
         $businessId = config('oauth.business_id');
+        $now = now('Asia/Tehran');
         $maxRetryCount = !empty($maxRetryCount) ? $maxRetryCount : config('notification.retry_limit');
         $currentUser = Fanapium::_()->getUserProfile();
 
@@ -37,6 +38,8 @@ trait ManagesNotificationQueue
             'is_locked' => false,
             'has_error' => false,
             'parent_method' => $method,
+            'created_at' => $now,
+            'updated_at' => $now,
             'creator_user_sso_id' => !empty($currentUser->result->ssoId) ? $currentUser->result->ssoId : null,
             'updater_user_sso_id' => !empty($currentUser->result->ssoId) ? $currentUser->result->ssoId : null,
         ]);
