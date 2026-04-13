@@ -37,6 +37,8 @@ return new class extends Migration {
                 'created_at',
                 'locked_at'
             ], 'notification_queue_worker_index');
+            $table->index(['is_sent', 'sent_at'], 'notification_queue_cleanup_sent_index');
+            $table->index(['created_at', 'retry_count', 'max_retry_count'], 'notification_queue_cleanup_retry_index');
             $table->timestamps();
         });
     }
