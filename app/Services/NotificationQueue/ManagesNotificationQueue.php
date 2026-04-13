@@ -183,7 +183,6 @@ trait ManagesNotificationQueue
                 $errorPayload = [
                     'message' => $e->getMessage(),
                     'code' => $e->getCode(),
-                    'file' => $e->getFile(),
                     'line' => $e->getLine()
                 ];
 
