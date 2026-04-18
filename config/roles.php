@@ -873,6 +873,7 @@ return [
             'inquiry_shahkar_failed_manage_lists',
             'inquiry_sabte_ahval_manage_lists',
             'inquiry_sabte_ahval_failed_manage_lists',
+            'notification_manage_lists'
         ],
         'translate' => [
             'pages' => [
@@ -2365,6 +2366,9 @@ return [
                 'socials_like_lists'=>'لیست لایک های پست',
                 'socials_dislike_lists'=>'لیست دیس لایک های پست',
                 'socials_rate_lists'=>'لیست امتیازات پست',
+                'notification_manage_lists' => '‌لیست مدیریتی نوتیفیکیشن‌ها',
+                'notification_lists' => 'لیست نوتیفیکیشن‌های کسب‌وکار',
+
             ]
         ]
     ]

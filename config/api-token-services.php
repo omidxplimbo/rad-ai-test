@@ -606,6 +606,7 @@ return [
     'temporary_business_status_update',
     'businesses_seller_supervisor_role_add',
     'businesses_seller_supervisor_role_delete',
+    'notification_lists',
 ];
 
 

@@ -1165,7 +1165,7 @@ return [
         'getCmsConfirmationRequests' => 'دریافت لیست درخواست‌های تایید کسب‌وکار',
         'valuesEnable.*' => 'وضعیت فعال',
         'getCmsConfirmationRequest' => 'دریافت درخواست تایید کسب‌وکار',
-        'newVersion'=>'ورژن جدید',
+        'newVersion' => 'ورژن جدید',
         'showServiceDetail' => 'نمایش جزئیات خدمت',
         'showBusinessDetail' => 'نمایش جزئیات کسب‌وکار',
         'showTicketTemplateDetail' => 'نمایش جزئیات قالب بلیت',
@@ -1180,5 +1180,7 @@ return [
         'checkCustomerPurchaseForDislike' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت نپسندیدن مشتری',
         'checkCustomerPurchaseForComment' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت نظر مشتری',
         'checkCustomerPurchaseForRate' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت امتیاز مشتری',
+        'isSent' => 'وضعیت ارسال',
+        'hasError' => 'وضعیت خطای سرویس',
     ]
 ];
