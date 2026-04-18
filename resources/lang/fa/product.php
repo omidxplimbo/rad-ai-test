@@ -138,4 +138,5 @@ return [
     'productTypeUniqueIdsMustArray' =>  ' فیلد نوع محصول باید به صورت آرایه باشد',
     'productStructureIsNotValidWithId' => 'ساختار محصول با شناسه :entityId صحیح نمی‌باشد.',
     'barcodeRequired' => 'فیلتر بارکد اجباری است',
+    'entityIdIsArchive' => 'به علت آرشیو بودن محصول مرتبط با شناسه :entityId امکان دریافت محتوا وجود ندارد',
 ];
