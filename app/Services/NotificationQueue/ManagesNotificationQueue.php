@@ -16,7 +16,7 @@ trait ManagesNotificationQueue
 
     //----------------------------------------- Add Data To Database Functions-----------------------------------//
 
-    public function addToNotificationQueue(array $payload, string $method, NotificationQueueType $type, NotificationQueueOrder $order = NotificationQueueOrder::ONE, int $maxRetryCount = null): NotificationQueue
+    public function addToNotificationQueue(array $payload, string $method, NotificationQueueType $type, NotificationQueueOrder $order = NotificationQueueOrder::THREE, int $maxRetryCount = null): NotificationQueue
     {
 
         $clientId = config('oauth.client_id');
@@ -45,7 +45,7 @@ trait ManagesNotificationQueue
         ]);
     }
 
-    public function addBulkToNotificationQueue(array $payloads, string $method, NotificationQueueType $type, NotificationQueueOrder $order = NotificationQueueOrder::ONE, int $maxRetryCount = null): int
+    public function addBulkToNotificationQueue(array $payloads, string $method, NotificationQueueType $type, NotificationQueueOrder $order = NotificationQueueOrder::THREE, int $maxRetryCount = null): int
     {
         $clientId = config('oauth.client_id');
         $businessId = config('oauth.business_id');
