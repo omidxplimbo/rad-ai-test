@@ -26,7 +26,7 @@ return new class extends Migration {
             $table->timestamp('sent_at')->nullable();
             $table->text('error_message')->nullable();
             $table->text('result')->nullable();
-            $table->enum('order', [1, 2, 3]);
+            $table->enum('order', [1, 2, 3, 4, 5]);
             $table->boolean('is_locked')->default(false);
             $table->timestamp('locked_at')->nullable();
             $table->string('parent_method')->nullable();
