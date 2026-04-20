@@ -746,4 +746,7 @@ return [
     'Core\Packages\content\src\controllers\ContentPackageController@member_list',
     'Core\Packages\content\src\controllers\ContentPackageController@update_user',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@statusUpdate',
+
+    'Core\Packages\users\src\controllers\UserPackageController@store',
+    'Core\Packages\users\src\controllers\UserPackageController@update',
 ];
