@@ -803,7 +803,7 @@ return [
             ]
         ]
     ],
-    'sendSmsToCustomer' => [
+    'sendSmsToCustomerForIssueTicket' => [
         'name' => 'قالب ارسال پیامک صدور بلیت به مشتری',
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
@@ -908,6 +908,10 @@ return [
                 'value' => 'تلفن خدمت دهنده'
             ],
             [
+                'key' => 'providerCustomPhoneNumber',
+                'value' => 'تلفن سفارشی خدمت دهنده'
+            ],
+            [
                 'key' => 'serviceAddress',
                 'value' => 'آدرس ارائه خدمت'
             ],
@@ -921,7 +925,7 @@ return [
             ],
         ],
     ],
-    'sendSmsToBuyer' => [
+    'sendSmsToBuyerForIssueTicket' => [
         'name' => 'قالب ارسال پیامک صدور بلیت به خریدار',
         'ssoIdConfigurable' => false,
         'ssoIdRequired' => false,
@@ -1024,6 +1028,10 @@ return [
             [
                 'key' => 'providerPhoneNumber',
                 'value' => 'تلفن خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomPhoneNumber',
+                'value' => 'تلفن سفارشی خدمت دهنده'
             ],
             [
                 'key' => 'serviceAddress',
