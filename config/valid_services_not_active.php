@@ -761,4 +761,5 @@ return [
 
     'Core\Packages\users\src\controllers\UserPackageController@store',
     'Core\Packages\users\src\controllers\UserPackageController@update',
+    'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList',
 ];
