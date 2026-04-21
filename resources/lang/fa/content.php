@@ -169,4 +169,5 @@ return [
     'contentEntityIdNotFound' => 'محتوا با شناسه :entityId یافت نشد.',
     'contentGetError' => 'دریافت محتوای مرتبط با خطا مواجه شد.',
     'unknownRoute' => 'دسترسی به این مسیر تعریف نشده است.',
+    'contentUniqueINotFound' =>  'محتوا با شناسه یکتای :uniqueId یافت نشد.'
 ];
