@@ -139,4 +139,6 @@ return [
     'productStructureIsNotValidWithId' => 'ساختار محصول با شناسه :entityId صحیح نمی‌باشد.',
     'barcodeRequired' => 'فیلتر بارکد اجباری است',
     'entityIdIsArchive' => 'به علت آرشیو بودن محصول مرتبط با شناسه :entityId امکان دریافت محتوا وجود ندارد',
+    'productIsRelatedProduct' => 'محصول :name با شناسه :entityId و با شناسه پست :postId در محصول :relatedName با شناسه :relatedEntityId به عنوان محصول مرتبط تعریف شده است.',
+    'productIsRelatedContent' => 'محصول :name با شناسه :entityId و با شناسه پست :postId در محتوای :relatedName با شناسه :relatedEntityId به عنوان محصول مرتبط تعریف شده است.',
 ];
