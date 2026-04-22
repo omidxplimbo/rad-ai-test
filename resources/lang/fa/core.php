@@ -126,7 +126,6 @@ return [
 
     'checkBoolean' => 'مقدار فیلد :field فقط می تواند true یا false باشد',
 
-    'relatedContentEntityIdInvalid' => 'شناسه محتوای مرتبط معتبر نمی باشد',
     'relatedContentStructureInvalid' => 'ساختار محتوای مرتبط معتبر نمی باشد',
     'relatedContentPostIdInvalid' => 'شناسه پست :postIdمحتوای مرتبط یک محتوای دیگر می باشد',
     'relatedContentEntityIdInvalid' => 'شناسه :entityId نمی تواند به عنوان محتوای مرتبط باشد ',
