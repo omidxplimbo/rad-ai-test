@@ -16,7 +16,7 @@ class AssignMultiInvoiceSharesToPost extends Command
 
     public function handle()
     {
-        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token','business']);
 
         $metaQuery = [
             'field' => 'product_type_id',
@@ -40,7 +40,7 @@ class AssignMultiInvoiceSharesToPost extends Command
             $offset = 0;
             $size = 50;
             $rowsCount = $rows->count;
-            echo 'token: ' . $apiToken->api_token . ' count: ' . $rowsCount . "\n";
+            echo 'token: ' .  $apiToken?->business . ' count: ' . $rowsCount . "\n";
             while ($rowsCount > 0) {
                 $rowsCount -= $size;
 
@@ -91,7 +91,7 @@ class AssignMultiInvoiceSharesToPost extends Command
                 foreach ($responses as $response) {
                     if (!$response->hasError) {
                         if (isset($response->result->entityId)) {
-                            echo 'token: ' . $apiToken->api_token . ' entityId: ' . $response->result->entityId . " ✔️\n";
+                            echo 'token: ' . $apiToken?->business. ' entityId: ' . $response->result->entityId . " ✔️\n";
                         }
                     } else {
                         // dump($response,$posts);//for debugging
