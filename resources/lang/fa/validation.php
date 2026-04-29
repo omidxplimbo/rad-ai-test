@@ -1182,6 +1182,7 @@ return [
         'checkCustomerPurchaseForRate' => 'بررسی خرید ثبت شده برای مشتری به منظور ثبت امتیاز مشتری',
         'isSent' => 'وضعیت ارسال',
         'hasError' => 'وضعیت خطای سرویس',
+        'showSellerShare' => 'نمایش سهم فروشنده',
         'cancelTicketVerificationNeeded' => 'امکان استرداد بلیت با کد استرداد',
     ]
 ];
