@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\sub_business\SubBusinesses;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 
 class subCopy extends Command
 {
@@ -44,7 +44,7 @@ class subCopy extends Command
         if (!empty($getAllSub)) {
             try {
                 foreach ($getAllSub as $item) {
-                    DB::table('pivot_businesses')->where('sub_business_id', $item['id'])
+                    PivotBusinesses::where('sub_business_id', $item['id'])
                         ->update(['alternative_name' => $item['name'], 'alternative_description' => $item['description']]);
                 }
                 $this->info('Successful Copy');

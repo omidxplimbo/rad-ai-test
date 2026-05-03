@@ -11,26 +11,9 @@
 |
 */
 
-// selfDeclaration
-
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Redis;
-use Fanap\Platform\Fanapium;
 use Illuminate\Support\Facades\Route;
-
-
-
-//
-//Route::get("/wer4fwed", function () {
-//    return app(\App\Console\Commands\CancelInvoices::class)->handle();
-//
-//
-//    echo 'done';
-//});
-
-
-
 
 
 Route::get("/", function () {
@@ -39,77 +22,23 @@ Route::get("/", function () {
 
 
 Route::group(['prefix' => '/jobs/'], function () {
+
     Route::get('close-invoices', function () {
         Artisan::call('closeInvoices:start');
     });
+
     Route::get('expire_tickets', function () {
         Artisan::call('expireTickets:start');
-    });
-    Route::get('self_declaration', function () {
-        Artisan::call('traverser:selfDeclaration');
-    });
-    Route::get('sms_classification', function (\Illuminate\Http\Request $request) {
-        Artisan::call('smsClassification:start', [
-            'counter' => $request->get('counter')
-        ]);
-    });
-    Route::get('no_self_declaration', function () {
-        Artisan::call('traverser:noSelfDeclaration');
     });
 
     Route::get('run_unused_ticket_expire', function () {
         Artisan::call('expireUnusedTickets:start');
     });
 
-    Route::get('repair_invoice', function () {
-        Artisan::call('repair:invoice');
-    });
-    Route::get('add_things', function () {
-        Artisan::call('addThings:start', [
-            'apiToken' => '1752efd76f184713a477ad9437369e97'
-        ]);
-    });
-    Route::get('check_operates', function () {
-        Artisan::call('checkOperate:start');
-    });
-    Route::get('pod_invoices', function () {
-        Artisan::call('podInvoice:start');
-    });
-    Route::get('send_sms', function () {
-        Artisan::call('sendSms:start');
-    });
-    Route::get('unassigned_tags', function () {
-        Artisan::call('unassignedTag:start');
-    });
-    Route::get('black_traverse_invoices', function () {
-        Artisan::call('blackTraverseInvoice:start');
-    });
-    Route::get('pay_back', function () {
-        Artisan::call('payBack:start');
-    });
-    Route::get('check_operate_classification', function (\Illuminate\Http\Request $request) {
-        Artisan::call('checkOperateClassification:start', [
-            'counter' => $request->get('counter')
-        ]);
-    });
-    Route::get('assgined_to_classification', function (\Illuminate\Http\Request $request) {
-        Artisan::call('assginedToClassification:start', [
-            'counter' => $request->get('counter')
-        ]);
-    });
-    Route::get('assgined_to_classification_status', function (\Illuminate\Http\Request $request) {
-        Artisan::call('assginedToClassificationStatus:start', [
-            'counter' => $request->get('counter')
-        ]);
-    });
-    Route::get('self_declaration_to_pay_back', function (\Illuminate\Http\Request $request) {
-        Artisan::call('selfDeclarationToPayBack:start', [
-            'counter' => $request->get('counter')
-        ]);
-    });
     Route::get('pivot-custom', function () {
         Artisan::call('pivotCustom:start');
     });
+
     Route::get('sub-custom', function () {
         Artisan::call('subCustom:start');
     });
@@ -120,260 +49,177 @@ Route::group(['prefix' => '/jobs/'], function () {
     Route::get('assign-multi-invoice-shares-to-post', function () {
         Artisan::call('assignMultiInvoiceSharesToPost:start');
     });
+
+    Route::get('/schedule', function () {
+        Artisan::call('schedule:start');
+    });
+
+    Route::get('cancel-invoices', function () {
+        Artisan::call('cancelInvoices:start');
+    });
+
+    Route::get('cancel-tickets', function () {
+        Artisan::call('cancelTickets:start');
+    });
+
+    Route::get('issue-offline-invoices', function () {
+        Artisan::call('issueOfflineInvoices:start');
+    });
+
+    Route::get('issue-offline-tickets', function () {
+        Artisan::call('issueOfflineTickets:start');
+    });
+
+    Route::get('pay-offline-invoices', function () {
+        Artisan::call('payOfflineInvoices:start');
+    });
+
+    Route::get('pos-sync-retry', function () {
+        Artisan::call('PosSyncRetry:start');
+    });
+
+    Route::get('reduce-invoices', function () {
+        Artisan::call('reduceInvoices:start');
+    });
+
+    Route::get('temp-businesses-update-name', function () {
+        Artisan::call('tempBusinesses:updateName');
+    });
+
+    Route::get('temp-notif-update', function () {
+        Artisan::call('tempNotifUpdate:start');
+    });
+
+    Route::get('sub-name', function () {
+        Artisan::call('sub:name');
+    });
+
+
+//    Route::get('/temp/sub/custom', function () {
+//
+//        Artisan::call('subCustomTemp:start');
+//
+//        return (object)[
+//            'hasError' => false,
+//            'count' => 0,
+//            'result' => 'All custom posts has been updated!'
+//
+//        ];
+//
+//    });
+
+    Route::group(['prefix' => 'dumps'], function () {
+        Route::get('/import/contents', function () {
+            Artisan::call('podImportContents:start');
+        });
+
+        Route::get('/import/contents/status', function () {
+            Artisan::call('podImportContentsStatus:start');
+        });
+    });
+
+//    Route::get('sms_classification', function (\Illuminate\Http\Request $request) {
+//        Artisan::call('smsClassification:start', [
+//            'counter' => $request->get('counter')
+//        ]);
+//    });
+
+//     Route::get('no_self_declaration', function () {
+//        Artisan::call('traverser:noSelfDeclaration');
+//    });
+
+//    Route::get('self_declaration', function () {
+//        Artisan::call('traverser:selfDeclaration');
+//    });
+
+//    Route::get('repair_invoice', function () {
+//        Artisan::call('repair:invoice');
+//    });
+//    Route::get('add_things', function () {
+//        Artisan::call('addThings:start', [
+//            'apiToken' => '1752efd76f184713a477ad9437369e97'
+//        ]);
+//    });
+//    Route::get('check_operates', function () {
+//        Artisan::call('checkOperate:start');
+//    });
+//    Route::get('pod_invoices', function () {
+//        Artisan::call('podInvoice:start');
+//    });
+//    Route::get('send_sms', function () {
+//        Artisan::call('sendSms:start');
+//    });
+//    Route::get('unassigned_tags', function () {
+//        Artisan::call('unassignedTag:start');
+//    });
+//    Route::get('black_traverse_invoices', function () {
+//        Artisan::call('podInvoice:start');
+//    });
+//    Route::get('pay_back', function () {
+//        Artisan::call('payBack:start');
+//    });
+//    Route::get('check_operate_classification', function (\Illuminate\Http\Request $request) {
+//        Artisan::call('checkOperateClassification:start', [
+//            'counter' => $request->get('counter')
+//        ]);
+//    });
+//    Route::get('assgined_to_classification', function (\Illuminate\Http\Request $request) {
+//        Artisan::call('assginedToClassification:start', [
+//            'counter' => $request->get('counter')
+//        ]);
+//    });
+//    Route::get('assgined_to_classification_status', function (\Illuminate\Http\Request $request) {
+//        Artisan::call('assginedToClassificationStatus:start', [
+//            'counter' => $request->get('counter')
+//        ]);
+//    });
+//    Route::get('self_declaration_to_pay_back', function (\Illuminate\Http\Request $request) {
+//        Artisan::call('selfDeclarationToPayBack:start', [
+//            'counter' => $request->get('counter')
+//        ]);
+//    });
+
+    //    Route::get('/redis/igs/set', function () {
+//
+//        set_time_limit(0);
+//        Artisan::call('setHomatFieldsInRedis:start');
+//
+//        return (object)[
+//            'hasError' => false,
+//            'count' => 0,
+//            'result' => 'Set homat fields in redis'
+//        ];
+//
+//    });
+//
+//    Route::get('/redis/igs/delete', function () {
+//
+//        Fanapium::_()->delCache('igFields');
+//
+//        return (object)[
+//            'hasError' => false,
+//            'count' => 0,
+//            'result' => 'Delete homat fields in redis'
+//
+//        ];
+//
+//    });
+//    Route::get('/redis/igs', function () {
+//
+//        $cache = Fanapium::_()->getCache('igFields');
+//        $igs = json_decode($cache);
+//
+//        return (object)[
+//            'hasError' => false,
+//            'count' => count((array)$igs),
+//            'result' => $igs
+//        ];
+//
+//    });
 });
+
 Route::get('swagger', function () {
     die(file_get_contents(storage_path('api-docs/api-docs.json')));
-})->middleware('limitedIp');
-
-
-Route::get('police', function (\Illuminate\Http\Request $request) {
-    Artisan::call('police:start', [
-        'license' => $request->get('license')
-    ]);
-});
-Route::get('text', function (\Illuminate\Http\Request $request) {
-    Artisan::call('text:start', [
-        'license' => $request->get('license')
-    ]);
-});
-
-
-Route::get("/deployment", 'BusinessController@starter')->name("starter");
-
-
-Route::group(['prefix' => 'businesses'], function () {
-    Route::get('/', [
-        'uses' => 'BusinessController@index',
-        'as' => 'business_deploy_index'
-    ]);
-    Route::get('/create', [
-        'uses' => 'BusinessController@create',
-        'as' => 'business_deploy_create'
-    ]);
-    Route::post('/', [
-        'uses' => 'BusinessController@store',
-        'as' => 'business_deploy_store'
-    ]);
-    Route::get('/{id}', [
-        'uses' => 'BusinessController@view',
-        'as' => 'business_deploy_view'
-    ]);
-    Route::post('/{id}', [
-        'uses' => 'BusinessController@update',
-        'as' => 'business_deploy_update'
-    ]);
-});
-
-Route::group(['prefix' => 'collections'], function () {
-    Route::get('/', [
-        'uses' => 'CollectionController@index',
-        'as' => 'collection_deploy_index'
-    ]);
-    Route::get('/create', [
-        'uses' => 'CollectionController@create',
-        'as' => 'collection_deploy_create'
-    ]);
-    Route::post('/', [
-        'uses' => 'CollectionController@store',
-        'as' => 'collection_deploy_store'
-    ]);
-    Route::get('/{id}', [
-        'uses' => 'CollectionController@view',
-        'as' => 'collection_deploy_view'
-    ]);
-    Route::post('/{id}', [
-        'uses' => 'CollectionController@update',
-        'as' => 'collection_deploy_update'
-    ]);
-});
-
-
-Route::group(['prefix' => 'processes'], function () {
-
-    Route::get('/running', [
-        'uses' => 'ProcessController@running',
-        'as' => 'process_running'
-    ]);
-
-    Route::get('/', [
-        'uses' => 'ProcessController@index',
-        'as' => 'process_index'
-    ]);
-    Route::get('/create', [
-        'uses' => 'ProcessController@create',
-        'as' => 'process_create'
-    ]);
-
-    Route::get('/multiple', [
-        'uses' => 'ProcessController@multiple',
-        'as' => 'process_multiple'
-    ]);
-
-    Route::post('/', [
-        'uses' => 'ProcessController@store',
-        'as' => 'process_store'
-    ]);
-
-    Route::get('/{id}', [
-        'uses' => 'ProcessController@view',
-        'as' => 'process_view'
-    ]);
-
-    Route::post('/{id}', [
-        'uses' => 'ProcessController@update',
-        'as' => 'process_update'
-    ]);
-});
-
-
-Route::group(['prefix' => 'variables'], function () {
-
-    Route::get('/', [
-        'uses' => 'VariableController@index',
-        'as' => 'variables_index'
-    ]);
-
-    Route::get('/create', [
-        'uses' => 'VariableController@create',
-        'as' => 'variables_create'
-    ]);
-
-    Route::get('/create/bulk', [
-        'uses' => 'VariableController@bulk',
-        'as' => 'variables_bulk'
-    ]);
-
-    Route::get('/delete/{id}', [
-        'uses' => 'VariableController@remove',
-        'as' => 'variables_delete'
-    ]);
-
-
-    Route::get('/reset/{id}/{status}', [
-        'uses' => 'VariableController@resetStatus',
-        'as' => 'variables_reset'
-    ]);
-
-    Route::post('/bulk-success/{status}', [
-        'uses' => 'VariableController@bulkUpdate',
-        'as' => 'variables_bulk_update'
-    ]);
-
-
-    Route::get('/argument/{id}', [
-        'uses' => 'VariableController@arguments',
-        'as' => 'variables_argument'
-    ]);
-
-    Route::get('/{id}', [
-        'uses' => 'VariableController@view',
-        'as' => 'variables_view'
-    ]);
-
-    Route::post('/', [
-        'uses' => 'VariableController@store',
-        'as' => 'variables_store'
-    ]);
-
-    Route::post('/{id}', [
-        'uses' => 'VariableController@update',
-        'as' => 'variables_update'
-    ]);
-});
-
-Route::group(['prefix' => 'dumps'], function () {
-    Route::get('/import/contents', function () {
-        Artisan::call('podImportContents:start');
-    });
-
-    Route::get('/import/contents/status', function () {
-        Artisan::call('podImportContentsStatus:start');
-    });
-});
-
-Route::get('/schedule', function () {
-    Artisan::call('schedule:start');
-});
-
-
-Route::get('/redis/igs', function () {
-
-    $cache = Fanapium::_()->getCache('igFields');
-    $igs = json_decode($cache);
-
-    return (object)[
-        'hasError' => false,
-        'count' => count((array)$igs),
-        'result' => $igs
-    ];
-
-});
-
-
-Route::get('/redis/igs/set', function () {
-
-    set_time_limit(0);
-    Artisan::call('setHomatFieldsInRedis:start');
-
-    return (object)[
-        'hasError' => false,
-        'count' => 0,
-        'result' => 'Set homat fields in redis'
-    ];
-
-});
-
-Route::get('/redis/igs/delete', function () {
-
-    Fanapium::_()->delCache('igFields');
-
-    return (object)[
-        'hasError' => false,
-        'count' => 0,
-        'result' => 'Delete homat fields in redis'
-
-    ];
-
-});
-
-
-Route::group(['prefix' => 'drives_package'], function(){
-    Route::put('stream_callback', "DrivesController@staticLink");
-});
-
-
-Route::get("refactor-swagger", function () {
-
-    $httpHelper = new Client();
-
-    $request = $httpHelper->get('http://api.qc.cms.test/docs/api-docs.json');
-
-    $response = json_decode($request->getBody(), true);
-    if (!empty($response["paths"])) {
-
-        foreach ($response["paths"] as $p => $methods) {
-
-            foreach ($methods as $m => $method) {
-
-                if (!empty($method["parameters"])) {
-                    foreach ($method["parameters"] as $pm => $parameter) {
-                        if (!isset($parameter["required"])) {
-                            $parameter["required"] = false;
-                        }
-                        $method["parameters"][$pm] = $parameter;
-                    }
-                }
-
-                $methods[$m] = $method;
-            }
-
-            $response["paths"][$p] = $methods;
-        }
-
-    }
-
-    return response()->json($response);
-
 })->middleware('limitedIp');
 
 Route::get("refactor-swagger-new", function () {
@@ -496,15 +342,195 @@ Route::get("refactor-swagger-new", function () {
     return response()->json($data);
 })->middleware('limitedIp');
 
-Route::get('/temp/sub/custom', function () {
+Route::get("refactor-swagger", function () {
 
-    Artisan::call('subCustomTemp:start');
+    $httpHelper = new Client();
 
-    return (object)[
-        'hasError' => false,
-        'count' => 0,
-        'result' => 'All custom posts has been updated!'
+    $request = $httpHelper->get('http://api.qc.cms.test/docs/api-docs.json');
 
-    ];
+    $response = json_decode($request->getBody(), true);
+    if (!empty($response["paths"])) {
 
-});
+        foreach ($response["paths"] as $p => $methods) {
+
+            foreach ($methods as $m => $method) {
+
+                if (!empty($method["parameters"])) {
+                    foreach ($method["parameters"] as $pm => $parameter) {
+                        if (!isset($parameter["required"])) {
+                            $parameter["required"] = false;
+                        }
+                        $method["parameters"][$pm] = $parameter;
+                    }
+                }
+
+                $methods[$m] = $method;
+            }
+
+            $response["paths"][$p] = $methods;
+        }
+
+    }
+
+    return response()->json($response);
+
+})->middleware('limitedIp');
+
+//
+//Route::get('police', function (\Illuminate\Http\Request $request) {
+//    Artisan::call('police:start', [
+//        'license' => $request->get('license')
+//    ]);
+//});
+//Route::get('text', function (\Illuminate\Http\Request $request) {
+//    Artisan::call('text:start', [
+//        'license' => $request->get('license')
+//    ]);
+//});
+
+
+//Route::get("/deployment", 'BusinessController@starter')->name("starter");
+
+//Route::group(['prefix' => 'businesses'], function () {
+//    Route::get('/', [
+//        'uses' => 'BusinessController@index',
+//        'as' => 'business_deploy_index'
+//    ]);
+//    Route::get('/create', [
+//        'uses' => 'BusinessController@create',
+//        'as' => 'business_deploy_create'
+//    ]);
+//    Route::post('/', [
+//        'uses' => 'BusinessController@store',
+//        'as' => 'business_deploy_store'
+//    ]);
+//    Route::get('/{id}', [
+//        'uses' => 'BusinessController@view',
+//        'as' => 'business_deploy_view'
+//    ]);
+//    Route::post('/{id}', [
+//        'uses' => 'BusinessController@update',
+//        'as' => 'business_deploy_update'
+//    ]);
+//});
+
+//Route::group(['prefix' => 'collections'], function () {
+//    Route::get('/', [
+//        'uses' => 'CollectionController@index',
+//        'as' => 'collection_deploy_index'
+//    ]);
+//    Route::get('/create', [
+//        'uses' => 'CollectionController@create',
+//        'as' => 'collection_deploy_create'
+//    ]);
+//    Route::post('/', [
+//        'uses' => 'CollectionController@store',
+//        'as' => 'collection_deploy_store'
+//    ]);
+//    Route::get('/{id}', [
+//        'uses' => 'CollectionController@view',
+//        'as' => 'collection_deploy_view'
+//    ]);
+//    Route::post('/{id}', [
+//        'uses' => 'CollectionController@update',
+//        'as' => 'collection_deploy_update'
+//    ]);
+//});
+
+//Route::group(['prefix' => 'processes'], function () {
+//
+//    Route::get('/running', [
+//        'uses' => 'ProcessController@running',
+//        'as' => 'process_running'
+//    ]);
+//
+//    Route::get('/', [
+//        'uses' => 'ProcessController@index',
+//        'as' => 'process_index'
+//    ]);
+//    Route::get('/create', [
+//        'uses' => 'ProcessController@create',
+//        'as' => 'process_create'
+//    ]);
+//
+//    Route::get('/multiple', [
+//        'uses' => 'ProcessController@multiple',
+//        'as' => 'process_multiple'
+//    ]);
+//
+//    Route::post('/', [
+//        'uses' => 'ProcessController@store',
+//        'as' => 'process_store'
+//    ]);
+//
+//    Route::get('/{id}', [
+//        'uses' => 'ProcessController@view',
+//        'as' => 'process_view'
+//    ]);
+//
+//    Route::post('/{id}', [
+//        'uses' => 'ProcessController@update',
+//        'as' => 'process_update'
+//    ]);
+//});
+
+//Route::group(['prefix' => 'variables'], function () {
+//
+//    Route::get('/', [
+//        'uses' => 'VariableController@index',
+//        'as' => 'variables_index'
+//    ]);
+//
+//    Route::get('/create', [
+//        'uses' => 'VariableController@create',
+//        'as' => 'variables_create'
+//    ]);
+//
+//    Route::get('/create/bulk', [
+//        'uses' => 'VariableController@bulk',
+//        'as' => 'variables_bulk'
+//    ]);
+//
+//    Route::get('/delete/{id}', [
+//        'uses' => 'VariableController@remove',
+//        'as' => 'variables_delete'
+//    ]);
+//
+//
+//    Route::get('/reset/{id}/{status}', [
+//        'uses' => 'VariableController@resetStatus',
+//        'as' => 'variables_reset'
+//    ]);
+//
+//    Route::post('/bulk-success/{status}', [
+//        'uses' => 'VariableController@bulkUpdate',
+//        'as' => 'variables_bulk_update'
+//    ]);
+//
+//
+//    Route::get('/argument/{id}', [
+//        'uses' => 'VariableController@arguments',
+//        'as' => 'variables_argument'
+//    ]);
+//
+//    Route::get('/{id}', [
+//        'uses' => 'VariableController@view',
+//        'as' => 'variables_view'
+//    ]);
+//
+//    Route::post('/', [
+//        'uses' => 'VariableController@store',
+//        'as' => 'variables_store'
+//    ]);
+//
+//    Route::post('/{id}', [
+//        'uses' => 'VariableController@update',
+//        'as' => 'variables_update'
+//    ]);
+//});
+
+//Route::group(['prefix' => 'drives_package'], function(){
+//    Route::put('stream_callback', "DrivesController@staticLink");
+//});
+
+

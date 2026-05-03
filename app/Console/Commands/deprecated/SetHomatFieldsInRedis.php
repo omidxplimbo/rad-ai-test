@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 use Core\System\Helper\ApiRepository;
-
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Redis;
 
 class SetHomatFieldsInRedis extends Command
 {

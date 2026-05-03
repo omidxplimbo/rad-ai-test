@@ -758,7 +758,8 @@ return [
     'Core\Packages\content\src\controllers\ContentPackageController@update_user',
     'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList',
     'Core\Packages\notification\src\controllers\NotificationPackageController@notificationLists',
-    'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList',
+
     'Core\Packages\users\src\controllers\UserPackageController@store',
     'Core\Packages\users\src\controllers\UserPackageController@update',
+    'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList',
 ];

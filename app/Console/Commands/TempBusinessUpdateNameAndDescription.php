@@ -62,7 +62,7 @@ class TempBusinessUpdateNameAndDescription extends Command
                     DB::beginTransaction();
                     foreach ($nameAndDec as $key => $item) {
                         if ($item['pod_name'] != $allTempData[$key]['pod_name'] || $item['pod_description'] != $allTempData[$key]['pod_description']) {
-                            DB::table('temporary_businesses')->where('id', $key)->update($item);
+                            TemporaryBusinesses::where('id', $key)->update($item);
                         }
                     }
                     DB::commit();

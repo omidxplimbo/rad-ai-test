@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 
 use Core\Packages\invoice\CancelInvoiceLog;
 use Core\Packages\invoice\Invoices;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\tickets\CancelTicketLog;
 use Core\System\Helper\ApiRepository;
 use Illuminate\Console\Command;
@@ -19,8 +20,7 @@ class CancelInvoices extends Command
     {
         $records = $this->getRecords();
 
-        $apiTokens = DB::table('pivot_businesses')
-            ->get(['client_id', 'api_token']);
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
 
         foreach ($records as $record) {
 

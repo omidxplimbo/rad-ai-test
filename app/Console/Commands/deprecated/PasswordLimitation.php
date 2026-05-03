@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Illuminate\Console\Command;
+use function request;
 
 class PasswordLimitation extends Command
 {
@@ -25,7 +26,7 @@ class PasswordLimitation extends Command
      */
     public function handle()
     {
-        
+
         $username = request()->header("username");
 
         $password = request()->header("password");

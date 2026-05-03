@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Illuminate\Console\Command;
 
@@ -27,11 +27,11 @@ class UpdateInvoicePercent extends Command
     {
 
         $token = "49243083847e418b8fea994660048da4.XzIwMjQ1";
- 
+
         $services = $this->getServices($token);
 
         foreach($services->result as $item){
-            
+
             $this->multiInvoicePercent($token, $item);
 
         }
@@ -58,7 +58,7 @@ class UpdateInvoicePercent extends Command
         ]);
 
         $response = curl_exec($curl);
- 
+
         curl_close($curl);
 
         return json_decode($response);
@@ -71,11 +71,11 @@ class UpdateInvoicePercent extends Command
             $multiInvoicePercents = $item->metadata->multiInvoicePercent ;
 
             foreach($multiInvoicePercents as $multiInvoicePercent) {
-    
+
                 $dealerBusinessIds = [];
                 $dealerBusinessShares = [];
                 $dealerBusinessShareTypes = [];
-                
+
                 if(!empty($multiInvoicePercent->dealers)){
 
                     foreach($multiInvoicePercent->dealers as $dealer){
@@ -83,7 +83,7 @@ class UpdateInvoicePercent extends Command
                         array_push($dealerBusinessShares , $dealer->share);
                         array_push($dealerBusinessShareTypes , $dealer->shareType);
                     }
-                  
+
                 }
 
                 $clientMetadata = $multiInvoicePercent->clientMetadata;
@@ -96,11 +96,11 @@ class UpdateInvoicePercent extends Command
 
                 if(isset($clientMetadata->version)){
 
-                    $clientMetadata->version = $clientMetadata->version + 1;    
-                    $clientMetadata->date = date("Y/m/d");    
-                    // $clientMetadata->version =  1;    
+                    $clientMetadata->version = $clientMetadata->version + 1;
+                    $clientMetadata->date = date("Y/m/d");
+                    // $clientMetadata->version =  1;
                 }
-                
+
                 $payload = [
                     "dealerBusinessId" => $dealerBusinessIds ,
                     "dealerBusinessShare" => $dealerBusinessShares ,
@@ -138,8 +138,8 @@ class UpdateInvoicePercent extends Command
                         "Client-Id: c5fd8h87b048578ebf4f4ca7e8603f",
                     ],
                 ]);
-        
-                $response = json_decode(curl_exec($curl));  
+
+                $response = json_decode(curl_exec($curl));
 
                 if($response->hasError){
                     \Log::info($item->entityId);
@@ -149,7 +149,7 @@ class UpdateInvoicePercent extends Command
                 }
 
                 curl_close($curl);
-                
+
             }
 
         }

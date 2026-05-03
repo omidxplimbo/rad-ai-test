@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Illuminate\Console\Command;
+use function config;
 
 class ServiceHolidayGenerator extends Command
 {

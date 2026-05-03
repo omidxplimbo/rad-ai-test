@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
-use Exception;
 use Illuminate\Console\Command;
+use function config;
 
 class GrantGenerator extends Command
 {
