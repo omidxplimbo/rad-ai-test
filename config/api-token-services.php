@@ -577,7 +577,8 @@ return [
     'tickets_cancel_log_lists',
     'tickets_cancel_log_edit',
     'tickets_manage_reissue',
-
+    'tickets_seller_cancel',
+    'tickets_manage_cancel',
     'service_manage_sans_store',
     'service_manage_sans_edit',
     'service_manage_sans_delete',

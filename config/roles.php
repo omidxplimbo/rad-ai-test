@@ -941,6 +941,8 @@ return [
                 'invoices_cancel_log_edit' => 'ویرایش گزارش استرداد فاکتور',
                 'tickets_cancel_log_manage_edit' => 'تغییر تعداد تلاش های مجاز کنسل بلیت',
                 'tickets_cancel_log_edit' => 'ویرایش گزارش کنسل بلیت',
+                'tickets_seller_cancel' => 'استرداد بلیت توسط فروشنده',
+                'tickets_manage_cancel' => 'استرداد مدیریتی بلیت',
                 'tags_update' => 'ویرایش برچسب‌ درختی',
                 'tag_categories_edit' => 'نمایش فرم ویرایش دسته‌بندی برچسب درختی',
                 'tag_categories_update' => 'ویرایش دسته‌بندی برچسب درختی',
