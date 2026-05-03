@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
-use Illuminate\Contracts\Http\Kernel;
-use Illuminate\Console\Command;
 use Exception;
+use Illuminate\Console\Command;
+use Illuminate\Contracts\Http\Kernel;
 use Stomp\Client;
 use Stomp\Network\Connection;
 use Stomp\StatefulStomp;
 use Stomp\Transport\Message;
+use function app;
+use function dd;
+use function request;
 
 class StompQueue extends Command
 {

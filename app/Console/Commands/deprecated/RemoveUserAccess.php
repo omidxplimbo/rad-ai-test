@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\sub_business\SubBusinesses;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
@@ -53,7 +54,7 @@ class businessNameUpdate extends Command
             try {
                 // get api_token from database
                 foreach ($getAllSub as $item) {
-                    $allApiToken[$item['id']] = DB::table('pivot_businesses')->where('sub_business_id', $item['id'])->pluck('api_token')->toArray();
+                    $allApiToken[$item['id']] = PivotBusinesses::where('sub_business_id', $item['id'])->pluck('api_token')->toArray();
                 }
 
                 if (!empty($allApiToken)) {

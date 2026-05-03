@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -45,7 +46,7 @@ class expireTickets extends Command
     public function handle()
     {
         try {
-            $apiTokens = DB::table('pivot_businesses')->get('api_token')->toArray();
+            $apiTokens = PivotBusinesses::get('api_token');
         } catch (\Exception $exception) {
             return false;
         }

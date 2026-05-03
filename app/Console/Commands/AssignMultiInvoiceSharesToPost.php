@@ -16,8 +16,7 @@ class AssignMultiInvoiceSharesToPost extends Command
 
     public function handle()
     {
-        $apiTokens = PivotBusinesses::get(['client_id', 'api_token','business']);
-
+        $apiTokens = PivotBusinesses::with(['parentBusiness'])->get();
         $metaQuery = [
             'field' => 'product_type_id',
             'exist' => 'true',
@@ -34,71 +33,78 @@ class AssignMultiInvoiceSharesToPost extends Command
         ];
 
         foreach ($apiTokens as $apiToken) {
-            $rows = Fanapium::_()->searchTimelineByMetadata(1, $metaQuery, ['offset' => 0, 'size' => 50, '_token_' => $apiToken->api_token]);
+            try {
+                $rows = Fanapium::_()->searchTimelineByMetadata(1, $metaQuery, ['offset' => 0, 'size' => 50, '_token_' => $apiToken->api_token]);
 
-            $promises = [];
-            $offset = 0;
-            $size = 50;
-            $rowsCount = $rows->count;
-            echo 'token: ' .  $apiToken?->business . ' count: ' . $rowsCount . "\n";
-            while ($rowsCount > 0) {
-                $rowsCount -= $size;
+                $promises = [];
+                $offset = 0;
+                $size = 50;
+                $rowsCount = $rows->count;
+                echo 'businessId => ' . $apiToken?->parentBusiness?->business_id . ' product count=> ' . $rowsCount . "\n";
+                while ($rowsCount > 0) {
+                    $rowsCount -= $size;
 
-                $data['offset'] = $offset;
-                $data['size'] = $size;
-                $data['metaQuery'] = json_encode($metaQuery);
-                $data['_token_'] = $apiToken->api_token;
+                    $data['offset'] = $offset;
+                    $data['size'] = $size;
+                    $data['metaQuery'] = json_encode($metaQuery);
+                    $data['_token_'] = $apiToken->api_token;
 
-                $promises[] = [
-                    'data' => $data,
-                    'url' => 'searchTimelineByMetadata',
-                ];
+                    $promises[] = [
+                        'data' => $data,
+                        'url' => 'searchTimelineByMetadata',
+                    ];
 
-                $offset += $size;
-            }
+                    $offset += $size;
+                }
 
-            $posts = [];
-            $counter = 0;
-            $responsePromise = ApiRepository::_()->get(ApiRepository::_()->_threadApi . '/multi-url', ['threads' => $promises]);
+                $posts = [];
+                $counter = 0;
+                $responsePromise = ApiRepository::_()->get(ApiRepository::_()->_threadApi . '/multi-url', ['threads' => $promises]);
 
-            if(!empty($responsePromise)){
-                foreach ($responsePromise as $promise) {
-                    if (isset($promise->hasError) && !$promise->hasError) {
-                        if (!empty($promise->result)) {
-                            foreach ($promise->result as  $row) {
-                                $counter++;
-                                $row = $row->item ?? $row;
-                                $metadata = json_decode($row->metadata);
-                                if (!empty($metadata->multiInvoicePercent)) {
-                                    echo 'Check=> ' . $counter  . ' ' . $row->entityId . "\n";
-                                    $checkHasProductRelated = $this->checkHasProductRelated($metadata->multiInvoicePercent, $row->entityId, $row->id, $apiToken->api_token);
-                                    if (isset($checkHasProductRelated['name'])) {
-                                        $posts[] = $checkHasProductRelated;
+                if (!empty($responsePromise)) {
+                    foreach ($responsePromise as $promise) {
+                        if (isset($promise->hasError) && !$promise->hasError) {
+                            if (!empty($promise->result)) {
+                                foreach ($promise->result as $row) {
+                                    $counter++;
+                                    $row = $row->item ?? $row;
+                                    $metadata = json_decode($row->metadata);
+                                    if (!empty($metadata->multiInvoicePercent)) {
+                                        echo "entityId({$counter})=> . " . $row->entityId . "\n";
+                                        $checkHasProductRelated = $this->checkHasProductRelated($metadata->multiInvoicePercent, $row->entityId, $row->id, $apiToken->api_token);
+                                        if (isset($checkHasProductRelated['name'])) {
+                                            $posts[] = $checkHasProductRelated;
+                                        }
                                     }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            if ($posts) {
-                $promise = [];
-                foreach ($posts as $index => $post) {
-                    $promise[$index + 1] = Fanapium::_()->createPost($post, null, true);
-                }
-                $responses = Fanapium::_()->guzzleRequestsAsync($promise);
-                foreach ($responses as $response) {
-                    if (!$response->hasError) {
-                        if (isset($response->result->entityId)) {
-                            echo 'token: ' . $apiToken?->business. ' entityId: ' . $response->result->entityId . " ✔️\n";
+                if ($posts) {
+                    $promise = [];
+                    foreach ($posts as $index => $post) {
+                        $promise[$index + 1] = Fanapium::_()->createPost($post, null, true);
+                    }
+                    $responses = Fanapium::_()->guzzleRequestsAsync($promise);
+                    foreach ($responses as $response) {
+                        if (!$response->hasError) {
+                            if (isset($response->result->entityId)) {
+                                echo 'businessId => ' . $apiToken?->parentBusiness?->business_id . ' entityId: ' . $response->result->entityId . " ✔️\n";
+                            }
+                        } else {
+                            // dump($response,$posts);//for debugging
                         }
-                    } else {
-                        // dump($response,$posts);//for debugging
                     }
                 }
-            }
+            } catch (\Throwable $e) {
+                echo '❌ Error for businessId: '
+                    . $apiToken?->parentBusiness?->business_id
+                    . ' message: ' . $e->getMessage() . "\n";
 
+                continue;
+            }
         }
     }
 

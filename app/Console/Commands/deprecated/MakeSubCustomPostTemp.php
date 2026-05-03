@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Core\Packages\sub_business\SubBusinesses;
 use Fanap\Platform\Fanapium;
 use Fanap\Platform\traits\Cache;
 use Illuminate\Console\Command;
+use function config;
+use function env;
 
 class MakeSubCustomPostTemp extends Command
 {

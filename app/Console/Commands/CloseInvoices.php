@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Core\Packages\invoice\Invoices;
+use Core\Packages\sub_business\PivotBusinesses;
 use Fanap\Platform\Fanapium;
 use Illuminate\Bus\Queueable;
 use Illuminate\Console\Command;
@@ -46,7 +47,7 @@ class CloseInvoices extends Command
     public function handle()
     {
         try {
-            $apiTokens = DB::table('pivot_businesses')->get('api_token')->toArray();
+            $apiTokens = PivotBusinesses::get('api_token');
         } catch (\Exception $exception) {
             return;
         }

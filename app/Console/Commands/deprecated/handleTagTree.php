@@ -1,12 +1,10 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Core\Packages\tag_category\TagCategories;
 use Core\System\Helper\ApiRepository;
-use Fanap\Platform\Fanapium;
 use Illuminate\Console\Command;
-use Illuminate\Support\Carbon;
 
 class handleTagTree extends Command
 {
@@ -45,7 +43,7 @@ class handleTagTree extends Command
             $postData['id'] = $treeItem->id;
             $response = ApiRepository::_()->post('/tags/update-metadata', $postData);
             if(!empty($response->result)){
-                echo $treeItem->id . "\n"; 
+                echo $treeItem->id . "\n";
             }
         }
     }

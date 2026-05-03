@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\temporary_business\TemporaryBusinesses;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -49,8 +50,8 @@ class TempNotifUpdate extends Command
 
     private function getPivotBusiness()
     {
-        return DB::table('pivot_businesses as pivot')
-            ->where('business_notif_sent', true)
+        return PivotBusinesses::from('pivot_businesses as pivot')
+            ->where('pivot.business_notif_sent', true)
             ->join('sub_businesses as sub', 'sub.id', '=', 'pivot.sub_business_id')
             ->join('parent_businesses as parent', 'parent.id', '=', 'pivot.parent_business_id')
             ->select([

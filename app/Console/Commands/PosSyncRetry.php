@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Carbon\Carbon;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\tms\PosSync;
 use Core\Packages\tms\PosSyncLog;
 use Illuminate\Bus\Queueable;
@@ -54,8 +55,7 @@ class PosSyncRetry extends Command
 
         foreach ($records as $record) {
             try {
-                $apiToken = DB::table('pivot_businesses')
-                    ->where('client_id', $record->client_id)
+                $apiToken = PivotBusinesses::where('client_id', $record->client_id)
                     ->first('api_token')
                     ->api_token;
 

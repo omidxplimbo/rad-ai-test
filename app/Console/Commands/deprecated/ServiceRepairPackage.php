@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Exception;
 use Illuminate\Console\Command;
@@ -53,7 +53,7 @@ class ServiceRepairPackage extends Command
 
         $business = (object) $business;
 
-        
+
         echo "Generating Service Business : " . $business->bizId . "\n";
 
         $packages = [
@@ -107,7 +107,7 @@ class ServiceRepairPackage extends Command
             }
 
         }
-        
+
     }
 
 
