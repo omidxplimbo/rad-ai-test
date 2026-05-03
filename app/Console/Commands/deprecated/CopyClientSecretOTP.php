@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
+use Core\Packages\otp\Otp;
+use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -30,11 +32,11 @@ class CopyClientSecretOTP extends Command
     {
         try {
             DB::beginTransaction();
-            $getOtp = DB::table('signatures')->pluck('client_id')->toArray();
+            $getOtp = Otp::pluck('client_id')->toArray();
             if (!empty($getOtp)) {
-                $getSubBusinessClientSecret = DB::table('pivot_businesses')->whereIn('client_id', $getOtp)->get(['client_id', 'client_secret']);
+                $getSubBusinessClientSecret = PivotBusinesses::whereIn('client_id', $getOtp)->get(['client_id', 'client_secret']);
                 foreach ($getSubBusinessClientSecret as $value) {
-                    DB::table('signatures')->where('client_id', $value->client_id)->update(['client_secret' => $value->client_secret]);
+                    Otp::where('client_id', $value->client_id)->update(['client_secret' => $value->client_secret]);
                 }
                 DB::commit();
                 $this->info('Successful Copy');

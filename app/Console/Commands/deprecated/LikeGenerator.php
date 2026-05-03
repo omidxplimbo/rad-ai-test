@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Illuminate\Console\Command;
 
@@ -52,7 +52,7 @@ class LikeGenerator extends Command
                 $this->enableCommentOnPost($business);
 
                 $this->enableLikePost($business);
-            
+
                 $this->enableRatePost($business);
 
             }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Exception;
 use Illuminate\Console\Command;
@@ -73,7 +73,7 @@ class ServiceRepair extends Command
             $response = curl_exec($curl);
 
             curl_close($curl);
-            
+
             $rows = json_decode($response);
 
             if (!empty($rows->result)) {
@@ -144,7 +144,7 @@ class ServiceRepair extends Command
 
         $updatedService = json_decode($response);
 
-        
+
         if (!empty($updatedService->result)) {
 
             $getSections = $updatedService->result;

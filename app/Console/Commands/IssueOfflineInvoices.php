@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 use Carbon\Carbon;
 use Core\Packages\invoice\Invoices;
 use Core\Packages\invoice\OfflineInvoice;
+use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Support\Facades\DB;
@@ -20,9 +21,7 @@ class IssueOfflineInvoices extends Command implements ShouldBeUnique
 
         if (empty($records->toArray())) return true;
 
-        $apiTokens = DB::table('pivot_businesses')
-            ->get(['client_id', 'api_token']);
-
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
 
         foreach ($records as $record) {
 

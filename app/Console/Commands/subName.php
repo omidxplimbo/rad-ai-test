@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\sub_business\SubBusinesses;
 use Fanap\Platform\Fanapium;
 use Fanap\Platform\traits\Cache;
@@ -51,7 +52,7 @@ class subName extends Command
             try {
                 // get api_token from database
                 foreach ($getAllSub as $item) {
-                    $allApiToken[$item['id']] = DB::table('pivot_businesses')->where('sub_business_id', $item['id'])->pluck('api_token')->toArray();
+                    $allApiToken[$item['id']] = PivotBusinesses::where('sub_business_id', $item['id'])->pluck('api_token')->toArray();
                 }
 
                 if (!empty($allApiToken)) {
@@ -93,7 +94,7 @@ class subName extends Command
                         foreach ($nameAndDec as $key => $item) {
                             $businessId = $item['businessId'];
                             unset($item['businessId']);
-                            DB::table('sub_businesses')->where('business_id', $businessId)->update($item);
+                            SubBusinesses::where('business_id', $businessId)->update($item);
                         }
                         DB::commit();
                     } catch (\Exception $exception) {

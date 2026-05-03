@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 use Carbon\Carbon;
 use Core\Packages\invoice\Invoices;
 use Core\Packages\invoice\OfflinePayInvoice;
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\ticket\OfflineTicket;
 use Core\Packages\ticket\Tickets;
 use Illuminate\Console\Command;
@@ -30,8 +31,7 @@ class IssueOfflineTickets extends Command implements ShouldBeUnique
 
         if (empty($records->toArray())) return true;
 
-        $apiTokens = DB::table('pivot_businesses')
-            ->get(['client_id', 'api_token']);
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
 
         $errorLogs = $record->error_log ?? [];
         $error = false;

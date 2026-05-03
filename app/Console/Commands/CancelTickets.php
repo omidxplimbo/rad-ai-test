@@ -3,10 +3,10 @@
 namespace App\Console\Commands;
 
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Core\Packages\tickets\CancelTicketLog;
 use Core\Packages\tickets\Tickets;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CancelTickets extends Command
@@ -19,8 +19,7 @@ class CancelTickets extends Command
             ->whereColumn('retry_count', '<', 'max_retry_count')
             ->get();
 
-        $apiTokens = DB::table('pivot_businesses')
-            ->get(['client_id', 'api_token']);
+        $apiTokens = PivotBusinesses::get(['client_id', 'api_token']);
 
         foreach ($records as $record) {
             $success = true;

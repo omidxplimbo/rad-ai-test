@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
+use Core\Packages\sub_business\PivotBusinesses;
 use Illuminate\Console\Command;
-use ParentBusiness;
-use SubBusiness;
 
 class GenerateTerminal extends Command
 {
@@ -39,8 +38,7 @@ class GenerateTerminal extends Command
      */
     public function handle()
     {
-        $businesses = \DB::table('pivot_businesses')
-            ->select("pivot_businesses.*", "sub_businesses.business_id")
+        $businesses = PivotBusinesses::select("pivot_businesses.*", "sub_businesses.business_id")
             ->join("sub_businesses", "sub_businesses.id", "pivot_businesses.sub_business_id")
             ->where("parent_business_id", 4)->get();
 

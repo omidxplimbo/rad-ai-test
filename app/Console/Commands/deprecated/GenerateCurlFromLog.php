@@ -1,8 +1,12 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Console\Commands\deprecated;
 
 use Illuminate\Console\Command;
+use function App\Console\Commands\str_contains;
+use function base_path;
+use function collect;
+use const App\Console\Commands\PHP_OS_FAMILY;
 
 class GenerateCurlFromLog extends Command
 {
