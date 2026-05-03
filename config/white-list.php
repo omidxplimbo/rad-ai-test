@@ -69,4 +69,9 @@ return [
     'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
     'Core\Packages\drives\src\controllers\StreamCallbackController@staticLink',
     'Core\Packages\notification\src\controllers\NotificationPackageController@notificationManageLists',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalList',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@shahkarFailedManageList',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalManageList',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalFailedManageList',
+
 ];
