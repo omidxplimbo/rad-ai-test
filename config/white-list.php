@@ -68,7 +68,7 @@ return [
     'Core\Packages\product\src\controllers\ProductController@barcodeProviderLists',
     'Core\Packages\otp\src\controllers\OtpPackageController@manage_list',
     'Core\Packages\drives\src\controllers\StreamCallbackController@staticLink',
-    'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalList',
+    'Core\Packages\inquiry\src\controllers\InquiryPackageController@shahkarManageList',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@shahkarFailedManageList',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalManageList',
     'Core\Packages\inquiry\src\controllers\InquiryPackageController@sabteAhvalFailedManageList',
