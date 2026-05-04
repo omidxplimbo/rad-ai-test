@@ -1047,4 +1047,250 @@ return [
             ],
         ],
     ],
+    'sendSmsToBuyerForUseTicket' => [
+        'name' => 'قالب ارسال پیامک به خریدار در زمان استفاده از بلیت',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'barcode',
+                'value' => 'بارکد بلیت'
+            ],
+            [
+                'key' => 'issueDate',
+                'value' => 'تاریخ صدور بلیت'
+            ],
+            [
+                'key' => 'price',
+                'value' => 'مبلغ کل بلیت'
+            ],
+            [
+                'key' => 'payablePrice',
+                'value' => 'مبلغ پرداخت شده بلیت'
+            ],
+            [
+                'key' => 'customerFullName',
+                'value' => 'اسم و فامیل مشتری'
+            ],
+            [
+                'key' => 'buyerFullName',
+                'value' => 'اسم و فامیل خریدار'
+            ],
+            [
+                'key' => 'customerMobile',
+                'value' => 'شماره موبایل مشتری'
+            ],
+            [
+                'key' => 'buyerMobile',
+                'value' => 'شماره موبایل خریدار'
+            ],
+            [
+                'key' => 'buyerCellphoneNumber',
+                'value' => 'شماره موبایل پادی خریدار'
+            ],
+            [
+                'key' => 'serviceName',
+                'value' => 'نام خدمت'
+            ],
+            [
+                'key' => 'SansStartDate',
+                'value' => 'تاریخ شروع سانس (شمسی)'
+            ],
+            [
+                'key' => 'SansEndDate',
+                'value' => 'تاریخ پایان سانس (شمسی)'
+            ],
+            [
+                'key' => 'SansStartTime',
+                'value' => 'ساعت شروع سانس'
+            ],
+            [
+                'key' => 'SansEndTime',
+                'value' => 'ساعت پایان سانس'
+            ],
+            [
+                'key' => 'serviceDuration',
+                'value' => 'مدت زمان ارائه خدمت'
+            ],[
+                'key' => 'invoiceId',
+                'value' => 'شماره فاکتور'
+            ],
+            [
+                'key' => 'billNumber',
+                'value' => 'شماره قبض'
+            ],
+            [
+                'key' => 'providerName',
+                'value' => 'نام خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomName',
+                'value' => 'نام سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'providerAddress',
+                'value' => 'آدرس خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomAddress',
+                'value' => 'آدرس سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'providerPhoneNumber',
+                'value' => 'تلفن خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomPhoneNumber',
+                'value' => 'تلفن سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'serviceAddress',
+                'value' => 'آدرس ارائه خدمت'
+            ],
+            [
+                'key' => 'sellerName',
+                'value' => 'نام فروشنده'
+            ],
+            [
+                'key' => 'sellerPhoneNumber',
+                'value' => 'تلفن پشتیبانی فروشنده'
+            ],
+        ],
+    ],
+    'sendSmsToCustomerForUseTicket' => [
+        'name' => 'قالب ارسال پیامک به مشتری در زمان استفاده از بلیت',
+        'ssoIdConfigurable' => false,
+        'ssoIdRequired' => false,
+        'type' => 'user',
+        'defaultEmailTitle' => '',
+        'defaultSmsMessage' => '',
+        'defaultEmailMessage' => '',
+        'variables' => [
+            [
+                'key' => 'businessName',
+                'value' => 'نام کسب‌وکار'
+            ],
+            [
+                'key' => 'businessId',
+                'value' => 'شناسه کسب‌وکار'
+            ],
+            [
+                'key' => 'barcode',
+                'value' => 'بارکد بلیت'
+            ],
+            [
+                'key' => 'issueDate',
+                'value' => 'تاریخ صدور بلیت'
+            ],
+            [
+                'key' => 'price',
+                'value' => 'مبلغ کل بلیت'
+            ],
+            [
+                'key' => 'payablePrice',
+                'value' => 'مبلغ پرداخت شده بلیت'
+            ],
+            [
+                'key' => 'customerFullName',
+                'value' => 'اسم و فامیل مشتری'
+            ],
+            [
+                'key' => 'buyerFullName',
+                'value' => 'اسم و فامیل خریدار'
+            ],
+            [
+                'key' => 'customerMobile',
+                'value' => 'شماره موبایل مشتری'
+            ],
+            [
+                'key' => 'buyerMobile',
+                'value' => 'شماره موبایل خریدار'
+            ],
+            [
+                'key' => 'buyerCellphoneNumber',
+                'value' => 'شماره موبایل پادی خریدار'
+            ],
+            [
+                'key' => 'serviceName',
+                'value' => 'نام خدمت'
+            ],
+            [
+                'key' => 'SansStartDate',
+                'value' => 'تاریخ شروع سانس (شمسی)'
+            ],
+            [
+                'key' => 'SansEndDate',
+                'value' => 'تاریخ پایان سانس (شمسی)'
+            ],
+            [
+                'key' => 'SansStartTime',
+                'value' => 'ساعت شروع سانس'
+            ],
+            [
+                'key' => 'SansEndTime',
+                'value' => 'ساعت پایان سانس'
+            ],
+            [
+                'key' => 'serviceDuration',
+                'value' => 'مدت زمان ارائه خدمت'
+            ],[
+                'key' => 'invoiceId',
+                'value' => 'شماره فاکتور'
+            ],
+            [
+                'key' => 'billNumber',
+                'value' => 'شماره قبض'
+            ],
+            [
+                'key' => 'providerName',
+                'value' => 'نام خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomName',
+                'value' => 'نام سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'providerAddress',
+                'value' => 'آدرس خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomAddress',
+                'value' => 'آدرس سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'providerPhoneNumber',
+                'value' => 'تلفن خدمت دهنده'
+            ],
+            [
+                'key' => 'providerCustomPhoneNumber',
+                'value' => 'تلفن سفارشی خدمت دهنده'
+            ],
+            [
+                'key' => 'serviceAddress',
+                'value' => 'آدرس ارائه خدمت'
+            ],
+            [
+                'key' => 'sellerName',
+                'value' => 'نام فروشنده'
+            ],
+            [
+                'key' => 'sellerPhoneNumber',
+                'value' => 'تلفن پشتیبانی فروشنده'
+            ],
+        ],
+    ],
+
+
 ];
