@@ -84,4 +84,6 @@ return [
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@branchRequestConfirmationUserLists',
     'Core\Packages\temporary_business\src\controllers\TemporaryBusinessPackageController@requestConfirmatioCancel',
 
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@storeUser',
+
 ];
