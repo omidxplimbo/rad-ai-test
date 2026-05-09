@@ -23,79 +23,89 @@ Route::get("/", function () {
 
 Route::group(['prefix' => '/jobs/'], function () {
 
-    Route::get('close-invoices', function () {
-        Artisan::call('closeInvoices:start');
-    });
+//    Route::get('close-invoices', function () {
+//        Artisan::call('closeInvoices:start');
+//    });
+//
+//    Route::get('expire_tickets', function () {
+//        Artisan::call('expireTickets:start');
+//    });
+//
+//    Route::get('run_unused_ticket_expire', function () {
+//        Artisan::call('expireUnusedTickets:start');
+//    });
+//
+//    Route::get('pivot-custom', function () {
+//        Artisan::call('pivotCustom:start');
+//    });
+//
+//    Route::get('sub-custom', function () {
+//        Artisan::call('subCustom:start');
+//    });
+//    Route::get('parent-custom', function () {
+//        Artisan::call('parentCustom:start');
+//    });
+//
+//    Route::get('assign-multi-invoice-shares-to-post', function () {
+//        Artisan::call('assignMultiInvoiceSharesToPost:start');
+//    });
+//
+//    Route::get('/schedule', function () {
+//        Artisan::call('schedule:start');
+//    });
+//
+//    Route::get('cancel-invoices', function () {
+//        Artisan::call('cancelInvoices:start');
+//    });
+//
+//    Route::get('cancel-tickets', function () {
+//        Artisan::call('cancelTickets:start');
+//    });
+//
+//    Route::get('issue-offline-invoices', function () {
+//        Artisan::call('issueOfflineInvoices:start');
+//    });
+//
+//    Route::get('issue-offline-tickets', function () {
+//        Artisan::call('issueOfflineTickets:start');
+//    });
+//
+//    Route::get('pay-offline-invoices', function () {
+//        Artisan::call('payOfflineInvoices:start');
+//    });
+//
+//    Route::get('pos-sync-retry', function () {
+//        Artisan::call('PosSyncRetry:start');
+//    });
+//
+//    Route::get('reduce-invoices', function () {
+//        Artisan::call('reduceInvoices:start');
+//    });
+//
+//    Route::get('temp-businesses-update-name', function () {
+//        Artisan::call('tempBusinesses:updateName');
+//    });
+//
+//    Route::get('temp-notif-update', function () {
+//        Artisan::call('tempNotifUpdate:start');
+//    });
+//
+//    Route::get('sub-name', function () {
+//        Artisan::call('sub:name');
+//    });
+//
+//
+//    Route::group(['prefix' => 'dumps'], function () {
+//        Route::get('/import/contents', function () {
+//            Artisan::call('podImportContents:start');
+//        });
+//
+//        Route::get('/import/contents/status', function () {
+//            Artisan::call('podImportContentsStatus:start');
+//        });
+//    });
 
-    Route::get('expire_tickets', function () {
-        Artisan::call('expireTickets:start');
-    });
-
-    Route::get('run_unused_ticket_expire', function () {
-        Artisan::call('expireUnusedTickets:start');
-    });
-
-    Route::get('pivot-custom', function () {
-        Artisan::call('pivotCustom:start');
-    });
-
-    Route::get('sub-custom', function () {
-        Artisan::call('subCustom:start');
-    });
-    Route::get('parent-custom', function () {
-        Artisan::call('parentCustom:start');
-    });
-
-    Route::get('assign-multi-invoice-shares-to-post', function () {
-        Artisan::call('assignMultiInvoiceSharesToPost:start');
-    });
-
-    Route::get('/schedule', function () {
-        Artisan::call('schedule:start');
-    });
-
-    Route::get('cancel-invoices', function () {
-        Artisan::call('cancelInvoices:start');
-    });
-
-    Route::get('cancel-tickets', function () {
-        Artisan::call('cancelTickets:start');
-    });
-
-    Route::get('issue-offline-invoices', function () {
-        Artisan::call('issueOfflineInvoices:start');
-    });
-
-    Route::get('issue-offline-tickets', function () {
-        Artisan::call('issueOfflineTickets:start');
-    });
-
-    Route::get('pay-offline-invoices', function () {
-        Artisan::call('payOfflineInvoices:start');
-    });
-
-    Route::get('pos-sync-retry', function () {
-        Artisan::call('PosSyncRetry:start');
-    });
-
-    Route::get('reduce-invoices', function () {
-        Artisan::call('reduceInvoices:start');
-    });
-
-    Route::get('temp-businesses-update-name', function () {
-        Artisan::call('tempBusinesses:updateName');
-    });
-
-    Route::get('temp-notif-update', function () {
-        Artisan::call('tempNotifUpdate:start');
-    });
-
-    Route::get('sub-name', function () {
-        Artisan::call('sub:name');
-    });
-
-
-//    Route::get('/temp/sub/custom', function () {
+    //    Route::get('/temp/sub/custom', function () {
 //
 //        Artisan::call('subCustomTemp:start');
 //
@@ -107,16 +117,6 @@ Route::group(['prefix' => '/jobs/'], function () {
 //        ];
 //
 //    });
-
-    Route::group(['prefix' => 'dumps'], function () {
-        Route::get('/import/contents', function () {
-            Artisan::call('podImportContents:start');
-        });
-
-        Route::get('/import/contents/status', function () {
-            Artisan::call('podImportContentsStatus:start');
-        });
-    });
 
 //    Route::get('sms_classification', function (\Illuminate\Http\Request $request) {
 //        Artisan::call('smsClassification:start', [
