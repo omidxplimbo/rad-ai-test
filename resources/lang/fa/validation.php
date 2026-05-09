@@ -1184,6 +1184,9 @@ return [
         'hasError' => 'وضعیت خطای سرویس',
         'showSellerShare' => 'نمایش سهم فروشنده',
         'cancelTicketVerificationNeeded' => 'امکان استرداد بلیت با کد استرداد',
+        'attachments' => 'کد هش فایل',
+        'priority' => 'اولویت',
+        'dueDate' => 'تاریخ سررسید',
         'enablePostIssueTicketInquiry' => 'فعال بودن امکان استعلام بلیت پس از صدور',
         'postIssueTicketInquiryTime' => 'مدت زمان امکان استعلام صدور بلیت تا زمان شروع سانس',
     ]

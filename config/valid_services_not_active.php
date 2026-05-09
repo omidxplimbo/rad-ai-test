@@ -762,4 +762,7 @@ return [
     'Core\Packages\users\src\controllers\UserPackageController@store',
     'Core\Packages\users\src\controllers\UserPackageController@update',
     'Core\Packages\inquiry\src\controllers\IdentityInquiryController@postsList',
+
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@storeBusiness',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@storeUser',
 ];
