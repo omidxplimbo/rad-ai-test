@@ -2379,9 +2379,9 @@ return [
                 'socials_rate_lists'=>'لیست امتیازات پست',
                 'notification_manage_lists' => '‌لیست مدیریتی نوتیفیکیشن‌ها',
                 'notification_lists' => 'لیست نوتیفیکیشن‌های کسب‌وکار',
+                'universals_post_versions_lists' => 'لیست نسخه های یک پست',
                 'support_ticket_business_store' => 'ثبت درخواست پشتیبانی کسب‌وکار',
                 'support_ticket_user_store' => 'ثبت درخواست پشتیبانی کاربر',
-
             ]
         ]
     ]

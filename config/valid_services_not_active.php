@@ -613,6 +613,7 @@ return [
     'Core\Packages\universal\src\controllers\UniversalPackageController@cities',
     'Core\Packages\universal\src\controllers\UniversalPackageController@getAllRoutes',
     'Core\Packages\universal\src\controllers\UniversalPackageController@getAllSystemRoutes',
+    'Core\Packages\universal\src\controllers\UniversalPackageController@postVersionsList',
     'Core\Packages\user\src\controllers\UserPackageController@cover',
     'Core\Packages\user\src\controllers\UserPackageController@user_authorize',
     'Core\Packages\user\src\controllers\UserPackageController@guest',
