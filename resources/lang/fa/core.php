@@ -59,6 +59,7 @@ return [
     'entityIdArray' => ' شناسه موجودیت باید به صورت آرایه باشد',
     'entityIdRequired' => 'مقادیر شناسه موجودیت را وارد نمایید',
     'entityIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد',
+    'entityIdWithVersionIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId با شناسه نسخه :versionId نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
     'entityIdNotMatchUniqueId' => 'شناسه موجودیت  :entityId با نوع محتوای :uniqueId مطابقت ندارد ',
@@ -803,5 +804,6 @@ return [
     'queryNotAllowedContent' => 'امکان ایجاد مقدار query برای :code وجود ندارد زیرا این فیلد در محتوا، از نوع :type تعریف شده است.',
     'queryNotAllowedProduct' => 'امکان ایجاد مقدار query برای :code وجود ندارد زیرا این فیلد در محصول، از نوع :type تعریف شده است.',
     'checkControlledValueDisable' =>   'مقدار :fieldValue برای فیلد :fieldTitle با کد :fieldCode در نوع :type :contentTypeUniqueId غیر فعال است و امکان استفاده از این مقدار وجود ندارد.',
-    'invalidCaptcha' =>  'کد امنیتی وارد شده اشتباه می باشد'
+    'invalidCaptcha' =>  'کد امنیتی وارد شده اشتباه می باشد',
+    'versionHistoryIdMustNumeric' => "فیلتر شناسه نسخه باید بصورت عدد وارد شود",
 ];
