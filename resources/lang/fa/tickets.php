@@ -3,6 +3,7 @@
 return [
     'inputTicketWrong' => 'فیلد :input به صورت صحیح وارد نشده است.',
     'barcodeNotFound' => 'بلیت با بارکد :input یافت نشد.',
+    'ticketEntityNotFound' => 'بلیت با شناسه :input یافت نشد.',
     'barcodeNotExpired' => 'زمان پایان سانسِ بلیت با بارکد :input نگذشته است و امکان تنظیم وضعیت منقضی شده وجود ندارد.',
     'dateNotValidFormat' => 'فرمت فیلد :input صحیح نمی‌باشد.',
     'invoiceNotFound' => 'فاکتور با شماره قبض :input یافت نشد',
@@ -28,6 +29,10 @@ return [
     'toStartTime' => 'تاریخ پایان شروع سانس',
     'invalidSellerBarCode' => 'کاربر جاری فروشنده بلیت با بارکد :barCode نیست.',
     'invalidProviderBarCode' => 'کاربر جاری خدمت دهنده بلیت با بارکد :barCode نیست.',
-    'invalidTicketBarCode' => 'بلیت با بارکد :barCode یافت نشد.'
+    'invalidTicketBarCode' => 'بلیت با بارکد :barCode یافت نشد.',
+    'mustBeSendOneOfParams' => 'ارسال یکی از پارامترهای ورودی بارکد بلیت و شناسه بلیت اجباری است',
+    'notSendBothAtTheSameTime' => 'امکان ارسال همزمان بارکد بلیت و شناسه بلیت وجود ندارد.',
+    'TicketTagInvalid' => "تگ شناسه موجودیت :ticket از نوع بلیت نمی باشد",
+
 
 ];
