@@ -32,3 +32,4 @@ public/vendor/
 /config/manage_businesses.php
 ifanap.spec
 /config/base_urls.php
+/config/rate_limit.php
