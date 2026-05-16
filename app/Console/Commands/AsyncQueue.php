@@ -99,6 +99,7 @@ class AsyncQueue extends Command
         $request->headers->set('asyncProduceTime', $produceTime);
         $request->headers->set('asyncTrackerId', $body->trackerId);
         $request->headers->set('asyncReadTime', $readTime);
+        $request->headers->set('clientSourceIp', $body->address);
         if (!empty($options['arn'])) {
             $request->headers->set('arn', $options['arn']);
             $request->headers->set('arnStep', $options['arnStep']);
