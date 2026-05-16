@@ -132,6 +132,38 @@ return [
             'uniqueId' => $contentTypeUniqueId,
         ],
         [
+            "title" => "آرشیو محتوا (همراه با امکان بازیابی محتوا)",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@archive_store",
+            "name" => "content_archive_store",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "آرشیو مدیریتی محتوا(همراه با امکان بازیابی محتوا)",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@archive_manage",
+            "name" => "content_archive_manage",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "بازیابی محتوای آرشیو شده",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@unarchive_store",
+            "name" => "content_unarchive",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "بازیابی محتوای آرشیو شده مدیریتی",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@unarchive_manage",
+            "name" => "content_unarchive_manage",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
             "title" => "ذخیره محصولات",
             "url" => "Core\Packages\product\src\controllers\ProductController@store",
             "name" => "product_store",
@@ -247,6 +279,54 @@ return [
             "title" => "انتشار دسته‌ای مدیریتی محصولات",
             "url" => "Core\Packages\product\src\controllers\ProductController@batchPublishManage",
             "name" => "product_manage_batch_publish",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "آرشیو  محصولات ( خدمت‌دهنده)",
+            "url" => "Core\Packages\product\src\controllers\ProductController@manageArchiveStore",
+            "name" => "product_manage_archive_store",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "آرشیو مدیریتی محصولات (مدیریتی)",
+            "url" => "Core\Packages\product\src\controllers\ProductController@manageArchive",
+            "name" => "product_archive_manage",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "(خدمت دهنده بر اساس نوع محصول)آرشیو محصول (همراه با امکان بازیابی محصول) ",
+            "url" => "Core\Packages\product\src\controllers\ProductController@archive_store",
+            "name" => "product_archive_store",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "بازیابی محصولات آرشیو شده ( خدمت‌دهنده)",
+            "url" => "Core\Packages\product\src\controllers\ProductController@manageUnArchiveStore",
+            "name" => "product_manage_unarchive",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "بازیابی  محصولات آرشیو شده (مدیریتی)",
+            "url" => "Core\Packages\product\src\controllers\ProductController@manageUnArchive",
+            "name" => "product_unarchive_manage",
+            "category" => $productCategory,
+            'params' => $productsParams,
+            'uniqueId' => $productTypeUniqueId
+        ],
+        [
+            "title" => "بازیابی محصولات آرشیو شده (خدمت‌دهنده بر اساس نوع محصول)",
+            "url" => "Core\Packages\product\src\controllers\ProductController@unarchive_store",
+            "name" => "product_unarchive",
             "category" => $productCategory,
             'params' => $productsParams,
             'uniqueId' => $productTypeUniqueId
