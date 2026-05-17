@@ -102,6 +102,7 @@ return [
     'countNotSame-12' => ' تعداد پارامتر های درصد، زمان ،وضعیت ومقادیرمجاز جریمه استرداد همخوانی ندارد. ',
     'notAllowedToUpdate' => ' امکان ویرایش شناسه یکتای جایگاه :sectionName وجود ندارد، زیرا جایگاه از نوع صندلی‌دار است ',
     'notAllowedToUpdateForProduct' => ' امکان ویرایش شناسه یکتای جایگاه :sectionName وجود ندارد، زیرا برای جایگاه موردنظر محصول ثبت شده است. ',
+    'notAllowedToUpdateSectionTypeForProduct' => ' امکان ویرایش نوع جایگاه(صندلی دار، بدون صندلی) :sectionName وجود ندارد، زیرا برای جایگاه موردنظر محصول ثبت شده است. ',
     'notAllowedToUpdatePriceForProduct' => ' امکان ویرایش شناسه یکتای قیمت :priceName وجود ندارد، زیرا برای قیمت موردنظر محصول ثبت شده است. ',
     'notAllowedToDeletePriceForProduct' => ' امکان حذف قیمت :priceName وجود ندارد، زیرا برای قیمت موردنظر محصول ثبت شده است. ',
     'sectionsNotFound' => ' جایگاهی برای سرویس :serviceId یافت نشد ',
