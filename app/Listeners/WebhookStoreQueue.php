@@ -113,6 +113,7 @@ class WebhookStoreQueue
         }
         if ($category == 'product') {
             $this->paramsAndValues['contentTypeUniqueId'] = data_get($object, 'result.0.metadata.product_type_id');
+            $this->paramsAndValues['entityId'] = data_get($object, 'result.0.entityId');
         }
     }
 
