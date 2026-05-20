@@ -1077,6 +1077,7 @@ return [
         'isInvoiceReduced' => 'فاکتور کاهش یافته',
         'isInvoiceMetadataUpdated' => 'متادیتا فاکتور جدید آپدیت شده',
         'barcodes' => 'بارکد',
+        'barcodes.*' => 'بارکد',
         'issuanceState' => 'وضعیت صدور',
         'cardNumber' => 'شماره کارت',
         'cardName' => 'نام کارت',
@@ -1191,5 +1192,7 @@ return [
         'dueDate' => 'تاریخ سررسید',
         'enablePostIssueTicketInquiry' => 'فعال بودن امکان استعلام بلیت پس از صدور',
         'postIssueTicketInquiryTime' => 'مدت زمان امکان استعلام صدور بلیت تا زمان شروع سانس',
+        'cancelVerificationCode' => 'کد استرداد',
+        'cancelVerificationCode.*' => 'کد استرداد',
     ]
 ];
