@@ -1192,6 +1192,12 @@ return [
         'dueDate' => 'تاریخ سررسید',
         'enablePostIssueTicketInquiry' => 'فعال بودن امکان استعلام بلیت پس از صدور',
         'postIssueTicketInquiryTime' => 'مدت زمان امکان استعلام صدور بلیت تا زمان شروع سانس',
+        'fromDueDate' => 'از تاریخ سررسید',
+        'toDueDate' => 'تا تاریخ سررسید',
+        'fromUpdateDate' => 'از تاریخ ویرایش',
+        'toUpdateDate' => 'تا تاریخ ویرایش',
+        'issuerSsoId' => 'ثبت‌کننده درخواست پشتیبانی',
+        'updaterSsoId' => 'پاسخ‌دهنده درخواست پشتیبانی',
         'cancelVerificationCode' => 'کد استرداد',
         'cancelVerificationCode.*' => 'کد استرداد',
     ]

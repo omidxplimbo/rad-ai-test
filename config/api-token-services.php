@@ -616,6 +616,8 @@ return [
     'notification_lists',
     'support_ticket_business_store',
     'support_ticket_user_store',
+    'support_ticket_manage_lists',
+    'support_ticket_issuer_lists',
 ];
 
 
