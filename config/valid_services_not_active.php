@@ -768,4 +768,6 @@ return [
     'Core\Packages\support\src\controllers\SupportTicketPackageController@storeUser',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@manageLists',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerLists',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@manageEdit',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerEdit',
 ];
