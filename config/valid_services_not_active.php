@@ -766,4 +766,6 @@ return [
 
     'Core\Packages\support\src\controllers\SupportTicketPackageController@storeBusiness',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@storeUser',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@manageLists',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerLists',
 ];
