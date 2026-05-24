@@ -620,6 +620,7 @@ return [
     'support_ticket_issuer_lists',
     'support_ticket_manage_edit',
     'support_ticket_issuer_edit',
+    'support_ticket_manage_update',
 ];
 
 
