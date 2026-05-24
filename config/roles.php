@@ -2386,6 +2386,7 @@ return [
                 'support_ticket_issuer_lists' => 'لیست درخواست‌های پشتیبانی کاربر',
                 'support_ticket_manage_edit' => 'دریافت تکی مدیریتی درخواست پشتیبانی',
                 'support_ticket_issuer_edit' => 'دریافت تکی درخواست پشتیبانی توسط کاربر ثبت‌کننده درخواست',
+                'support_ticket_manage_update' => 'تعیین وضعیت درخواست پشتیبانی',
             ]
         ]
     ]
