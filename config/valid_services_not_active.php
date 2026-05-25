@@ -771,4 +771,5 @@ return [
     'Core\Packages\support\src\controllers\SupportTicketPackageController@manageEdit',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerEdit',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@manageUpdate',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerCancel',
 ];
