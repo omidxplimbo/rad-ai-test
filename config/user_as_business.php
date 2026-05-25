@@ -87,6 +87,7 @@ return [
     'Core\Packages\support\src\controllers\SupportTicketPackageController@storeUser',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerLists',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerEdit',
+    'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerCancel',
 
 
 ];
