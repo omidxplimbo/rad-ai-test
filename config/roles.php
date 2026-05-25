@@ -2387,6 +2387,7 @@ return [
                 'support_ticket_manage_edit' => 'دریافت تکی مدیریتی درخواست پشتیبانی',
                 'support_ticket_issuer_edit' => 'دریافت تکی درخواست پشتیبانی توسط کاربر ثبت‌کننده درخواست',
                 'support_ticket_manage_update' => 'تعیین وضعیت درخواست پشتیبانی',
+                'invoices_seller_customer_update' => 'ثبت اطلاعات مشتری در فاکتور'
             ]
         ]
     ]
