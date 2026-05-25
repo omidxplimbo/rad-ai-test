@@ -621,6 +621,7 @@ return [
     'support_ticket_manage_edit',
     'support_ticket_issuer_edit',
     'support_ticket_manage_update',
+    'invoices_seller_customer_update'
 ];
 
 
