@@ -806,4 +806,6 @@ return [
     'checkControlledValueDisable' =>   'مقدار :fieldValue برای فیلد :fieldTitle با کد :fieldCode در نوع :type :contentTypeUniqueId غیر فعال است و امکان استفاده از این مقدار وجود ندارد.',
     'invalidCaptcha' =>  'کد امنیتی وارد شده اشتباه می باشد',
     'versionHistoryIdMustNumeric' => "فیلتر شناسه نسخه باید بصورت عدد وارد شود",
+    'valueMustNotEmptyContent' => 'در صورت ارسال فیلد :fieldTitle با کد :fieldCode ، مقدار فیلد باید به صورت الزامی وارد شود و نمی‌تواند به صورت خالی یا null ارسال شود.',
+    'valueMustNotEmptyProduct' => 'در صورت ارسال کد فیلد :fieldCode ، مقدار فیلد باید به صورت الزامی وارد شود و نمی‌تواند به صورت خالی یا null ارسال شود.',
 ];
