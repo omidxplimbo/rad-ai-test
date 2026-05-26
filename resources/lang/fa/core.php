@@ -58,7 +58,7 @@ return [
     'entityIdNotNullOrZero' => 'مقدار شناسه موجودیت نمی تواند خالی یا صفر باشد',
     'entityIdArray' => ' شناسه موجودیت باید به صورت آرایه باشد',
     'entityIdRequired' => 'مقادیر شناسه موجودیت را وارد نمایید',
-    'entityIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId یافت نشد',
+    'entityIdNotFound' => 'اطلاعاتی برای شناسه :entityId یافت نشد',
     'entityIdWithVersionIdNotFound' => 'اطلاعاتی برای شناسه موجودیت :entityId با شناسه نسخه :versionId نشد',
     'entityIdInvalid' => 'شناسه :entityId معتبر نمی باشد',
     'entityIdNotContent' => 'شناسه موجودیت از نوع محتوا نیست',
