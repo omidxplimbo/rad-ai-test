@@ -813,6 +813,10 @@ return [
         'defaultEmailMessage' => '',
         'variables' => [
             [
+                'key' => 'cancelVerificationCode',
+                'value' => 'کد استرداد'
+            ],
+            [
                 'key' => 'businessName',
                 'value' => 'نام کسب‌وکار'
             ],
@@ -934,6 +938,10 @@ return [
         'defaultSmsMessage' => '',
         'defaultEmailMessage' => '',
         'variables' => [
+            [
+                'key' => 'cancelVerificationCode',
+                'value' => 'کد استرداد'
+            ],
             [
                 'key' => 'businessName',
                 'value' => 'نام کسب‌وکار'
