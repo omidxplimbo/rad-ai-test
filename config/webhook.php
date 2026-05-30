@@ -24,13 +24,24 @@ $multiInvoiceParams = [
     'metadata.totalAmountWithoutDiscount' => 'totalAmountWithoutDiscount'
 ];
 
+$tagTreeParams = [
+    'category.id'=>'categoryId',
+    'category.name'=>'categoryName',
+    'code'=>'code',
+    'enable'=>'enable',
+    'id'=>'id',
+    'name'=>'name'
+];
+
 $contentCategory = ['name' => 'content', 'title' => 'محتوا'];
 $productCategory = ['name' => 'product', 'title' => 'محصول'];
 $multiInvoiceCategory = ['name' => 'multi_invoice', 'title' => 'فاکتور تسهیمی'];
+$tagTreeCategory = ['name' => 'tag', 'title' => 'برچسب درختی'];
 
 $contentTypeUniqueId = 'contentTypeUniqueId';
 $productTypeUniqueId = 'contentTypeUniqueId';
 $invoiceTypeUniqueId = 'invoiceTypeUniqueId';
+$tagTreeTypeUniqueId = 'tagTreeTypeUniqueId';
 
 
 return [
@@ -127,6 +138,38 @@ return [
             "title" => "عدم انتشار محتوا",
             "url" => "Core\Packages\content\src\controllers\ContentPackageController@unpublish",
             "name" => "content_unpublish",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "آرشیو محتوا (همراه با امکان بازیابی محتوا)",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@archive_store",
+            "name" => "content_archive_store",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "آرشیو مدیریتی محتوا(همراه با امکان بازیابی محتوا)",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@archive_manage",
+            "name" => "content_archive_manage",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "بازیابی محتوای آرشیو شده",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@unarchive_store",
+            "name" => "content_unarchive",
+            "category" => $contentCategory,
+            'params' => $contentParams,
+            'uniqueId' => $contentTypeUniqueId,
+        ],
+        [
+            "title" => "بازیابی محتوای آرشیو شده مدیریتی",
+            "url" => "Core\Packages\content\src\controllers\ContentPackageController@unarchive_manage",
+            "name" => "content_unarchive_manage",
             "category" => $contentCategory,
             'params' => $contentParams,
             'uniqueId' => $contentTypeUniqueId,
@@ -299,5 +342,53 @@ return [
             'params' => $multiInvoiceParams,
             'uniqueId' => $invoiceTypeUniqueId
         ],
+        [
+            "title" => "ایجاد برچسب درختی جدید در دسته بندی",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsStore",
+            "name" => "tags_tree_store",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ],
+        [
+            "title" => "ویرایش یک برچسب درختی از دسته بندی",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsUpdate",
+            "name" => "tags_tree_update",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ],
+        [
+            "title" => "فعال کردن یک برچسب درختی از دسته بندی",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsPublish",
+            "name" => "tags_tree_publish",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ],
+        [
+            "title" => "غیر فعال کردن یک برچسب درختی از دسته بندی ",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsUnpublish",
+            "name" => "tags_tree_unpublish",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ],
+        [
+            "title" => "ویرایش والد برچسب درختی",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsParentUpdate",
+            "name" => "tags_tree_parent_update",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ],
+        [
+            "title" => "ویرایش کد برچسب درختی",
+            "url" => "Core\Packages\\tag\src\controllers\TagPackageController@tagsCodeUpdate",
+            "name" => "tags_tree_code_update",
+            "category" => $tagTreeCategory,
+            'params' => $tagTreeParams,
+            'uniqueId' => $tagTreeTypeUniqueId,
+        ]
     ]
 ];
