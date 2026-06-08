@@ -2362,6 +2362,8 @@ return [
                 'configurations_ticket_office_seller' => 'نمایش گیشه فروشنده',
                 'support_cache_index_delete' => 'حذف کلید از کش',
                 'businesses_branch_store' => 'ایجاد شعبه برای کسب‌وکار',
+                'businesses_branch_manage_lists' => 'لیست شعب کسب‌وکاربه صورت مدیریتی',
+                'businesses_branch_manage_edit' => 'دریافت تکی شعبه کسب‌وکار',
                 'temporary_business_confirmation_request_store' => 'ارسال درخواست تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_lists' => 'لیست درخواست‌های تایید کسب‌وکار ثبت‌نام شده',
                 'temporary_business_confirmation_request_business_status_update' => 'تعیین وضعیت درخواست تائید کسب‌وکار توسط مدیر',

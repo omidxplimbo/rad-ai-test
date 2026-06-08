@@ -622,7 +622,9 @@ return [
     'support_ticket_issuer_edit',
     'support_ticket_manage_update',
     'invoices_seller_customer_update',
-    'support_ticket_cancel'
+    'support_ticket_cancel',
+    'businesses_branch_manage_lists',
+    'businesses_branch_manage_edit'
 ];
 
 
