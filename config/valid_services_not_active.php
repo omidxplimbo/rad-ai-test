@@ -772,4 +772,7 @@ return [
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerEdit',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@manageUpdate',
     'Core\Packages\support\src\controllers\SupportTicketPackageController@issuerCancel',
+
+    'Core\Packages\businesses\src\controllers\BranchPackageController@list',
+    'Core\Packages\businesses\src\controllers\BranchPackageController@edit',
 ];

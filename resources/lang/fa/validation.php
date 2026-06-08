@@ -558,6 +558,7 @@ return [
         'jobs' => 'مشاغل',
         'jobDescriptions' => 'شرح مشاغل',
         'guildCodes' => 'اصناف',
+        'guildCodes.*' => 'اصناف',
         'siblingOrder' => 'ترتیب نمایش بین فرزندانی با والد یکسان',
         'discountAmount' => 'مقدار تخفیف',
         'score' => 'امتیاز',
