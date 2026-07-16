@@ -1959,6 +1959,7 @@ return [
                 'role_manage_archive_lists' => 'لیست مدیریتی آرشیو نقش‌ها',
                 'role_manage_archive' => 'آرشیو کردن مدیریتی نقش‌ها',
                 'role_manage_unarchive' => 'بازیابی مدیریتی نقش‌ها',
+                'role_all_roles' => 'دریافت تمامی نقش‌ها',
                 'role_content_type_permission' => 'دسترسی‌های نوع محتوا و نوع محصول',
                 'role_assign_content_type_actions' => 'تخصیص دسترسی‌های نوع محتوا و نوع محصول',
                 'universal_content_type_actions_lists' => 'لیست دسترسی‌های نوع محتوا و نوع محصول',

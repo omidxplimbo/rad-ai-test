@@ -1,0 +1,48 @@
+networks:
+  rad_local_net:
+    driver: bridge
+
+services:
+  zookeeper:
+    image: zookeeper:3.8
+    container_name: local_zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_4LW_COMMANDS_WHITELIST: "srvr, mntr, conf, ruok"
+    networks:
+      - rad_local_net
+
+  # تنظیم دقیق بر اساس ایمیج موجود در داکر دسکتاپ شما
+  zoonavigator:
+    image: elkozmon/zoonavigator:latest
+    container_name: local_zoonavigator
+    ports:
+      - "9000:9000"
+    environment:
+      - HTTP_PORT=9000
+    depends_on:
+      - zookeeper
+    networks:
+      - rad_local_net
+
+  app:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    container_name: local_rad_api
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - ZOOKEEPER_HOST=zookeeper:2181
+      - ZOOKEEPER_USER=           # در پروداکشن پر می‌شود
+      - ZOOKEEPER_PASSWORD=       # در پروداکشن پر می‌شود
+      - ZOOKEEPER_PATHS=/pod/rad/backend/rad-core-cms/rad-api/infra,/pod/rad/backend/rad-core-cms/rad-api/service
+     # - DECRYPTION_PRIVATE_KEY=-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA6gp3iB480VCn31l0b13kA57waZDUVSTEPJliYlEEPYO5Kmqc\nBqeukDBzgt0YNHn79I5O1I1gsqRxLAElrqtQybmnpLMX0i/3Hku0TPAuNuETDa2S\noZN2ZRWVFFM/HuenxvjebmTG25+A7OjhEfuu+sBn4SlJt5ghiUrzBHxIVaFglpBG\nndGlRPeAd+wP1AWP3AaqJZTXBLRrK/JIlMBEfcUOBgHBmmwLJqH1YYHT4wDjlFFF\n0F1g16spl2ZXZ4OF5oJpRs3nWzHnkpXqcuYaI2WvExRlkZVmEsd7kvFiESy+rBoY\n5nVmQ/wTcjF3TdH8L3UNxpLQG75qfq4O5SMJYwIDAQABAoIBABmjGeLsRQc8yZba\nyrlkVJTc9ULrHYdSJrjoqHFSpJ9EbaUq1nqYJbQfypd8NqmQ7zuj1xjLf9sxzj/e\nxEz08T2Xu7h78dERdgV4j4CaEsXqM9ccu2I9sAt0qMb4M4LkJ2nRWzRGj84BE/Nf\nsz/wDQPkzbxJdIzK+ml6r1I/dwECHdVJWarQnvfnqkewbN8RJHVqXMX9WJM4TSRD\ncu9sQI4PbmVrU+fCpTcrp4pNVqBsqRGw+bHTdUuVo88ULqXVfVOOECvJF1d+hRM+\nVGxWsrHufW8iYXlBTXYGq+vf65QUpcPV5biiBnZ9g2O5ScFrfgeA9zujwqxk0Ho6\nCFuWpZECgYEA/Sz1ECY+5/XgnbERuqinnnVwMxcYiQpwUaRXPE4IkvhyrQUG1qRy\nrrqiweN+TntdVlpsZ0ml2Gd8QA6n8NUoQOg7tdezg8mEqtaUTYXbb5lqmbu8A4SR\n/G9S7QNfbjxC9rMgoTxZIeUfrnAHVkKU29y1+llP6i6eZHBybiJY2DkCgYEA7Kbc\n5jooO2sGHoeRUUz1MS0BAlSNZqtkN1IqpFVLrnFjeq8dml35Lv+GbrltSjfqiEHF\n8EqySWP9cDr4dtT2tC2eQUHpvqiKF58JSqvQ5X9Y/2Nnn6XbsrF2+81fsSX1lwfJ\nBZs2uRoAzqjHDLp2Bd0tTxltCV3KuwbDCspQVnsCgYEA5b72ZEFQtI6b1n3o6MpD\n0bggqTw8N6ARbQUFZOQrQ7PR3NDC8+UnbQhQykH3TKEGgmZsGQ7sQQUn67lhDVth\nvAUCqnGjpeQpUB6JVhAyoYNHCVsjss2K7NjZF9wHrbFh0x2abrak6+1QYqum/NBO\n5XXUbeq+anUDp4GjVe41UYECgYB1w6+nrgc5Uk/wP1xUTeyyNQgMhdD754xubygj\nMQMBYxGzCpO7rsoC1kuqrAGz7lF6zuhWZIWGOgjzoZTlZaMDFLRtGwTbyPk3OgAg\ntZG1swKxzGDTtHC44tEoCxJ0kEQ/jTM+4/d+c281aA3typhS4LbcZvW4tIDfQ0Uq\nCHWkIwKBgQDdchnsNoiciK6K+AdhJpy2Rdh39I6rHqbu6iKTkmvGBTmSnjHqqHiv\nE+H6AgZnV+799DMRCwCJ9alvP2y5sWwznyayyb6Xx36aq8Ss+wMweSld9iNEsycL\nagXDzQDj7WANKa/yE4FejgOahaH7ThQ/JBRmZcmg8QxP05EavSpiSQ==\n-----END RSA PRIVATE KEY-----\n
+    depends_on:
+      - zookeeper
+    networks:
+      - rad_local_net 
