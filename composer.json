@@ -1,0 +1,19 @@
+{
+    "name": "rad/ai-test",
+    "description": "Test repository for Rad AI system",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rad\\Test\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Rad\\Test\\Tests\\": "tests/"
+        }
+    }
+}
